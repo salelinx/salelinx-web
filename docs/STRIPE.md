@@ -70,6 +70,8 @@ Customer Portal handles:
 
 No custom UI needed.
 
+The extension's plan cards post `{ priceId }` too: an `active` (not trialing) subscriber then lands on the portal's confirm step for that plan (`flow_data` `subscription_update_confirm`, same price allowlist as checkout). A trial is left out because switching keeps its `trial_end`, which would give a free Pro or Business trial. If Stripe refuses the switch (the current plan, or a product the portal settings don't offer), the plain portal opens.
+
 ## Webhook events to handle
 
 All in `supabase/functions/stripe-webhook/index.ts`. Priority:
