@@ -1,20 +1,40 @@
-import { routing } from '@/i18n/routing';
-import { SITE_URL, absoluteUrl } from '@/lib/site';
-import { organizationNode } from '@/lib/docs/jsonld';
-import { AUTHORS } from './posts';
+import { SITE_URL, absoluteUrl, organizationNode } from '@/lib/site';
+import { BLOG_COPY } from './copy';
+import { AUTHORS, AUTHOR_SLUGS } from './posts';
 import type { FaqItem } from './faq';
-import type { PostMetadata } from './types';
+import type { AuthorId, BlogLocale, PostMetadata } from './types';
 
-// Posts are English-only, so every URL here is the default-locale one, which
-// is also what the localized copies canonicalize to.
-const LOCALE = routing.defaultLocale;
+// Every URL here is the one the page canonicalizes to: English posts live at
+// /blog/<slug> (the localized copies point there), French and German ones at
+// /fr/blog/<slug> and /de/blog/<slug>.
 
-export function postUrl(slug: string): string {
-  return absoluteUrl(LOCALE, `/blog/${slug}`);
+export function postUrl(slug: string, locale: BlogLocale = 'en'): string {
+  return absoluteUrl(locale, `/blog/${slug}`);
 }
 
-export function postJsonLd(meta: PostMetadata, faq: FaqItem[]): Record<string, unknown> {
-  const url = postUrl(meta.slug);
+export function authorPath(author: AuthorId): string {
+  return `/blog/authors/${AUTHOR_SLUGS[author]}`;
+}
+
+// One Person per author across languages: the @id is always the English
+// author page, so the French and German pages describe the same person.
+function personNode(author: AuthorId, locale: BlogLocale) {
+  return {
+    '@type': 'Person',
+    '@id': `${absoluteUrl('en', authorPath(author))}#person`,
+    name: AUTHORS[author],
+    url: absoluteUrl(locale, authorPath(author)),
+    worksFor: { '@id': `${SITE_URL}/#organization` },
+  };
+}
+
+export function postJsonLd(
+  meta: PostMetadata,
+  faq: FaqItem[],
+  locale: BlogLocale = 'en',
+): Record<string, unknown> {
+  const url = postUrl(meta.slug, locale);
+  const blogUrl = absoluteUrl(locale, '/blog');
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -26,21 +46,17 @@ export function postJsonLd(meta: PostMetadata, faq: FaqItem[]): Record<string, u
         url,
         mainEntityOfPage: url,
         image: `${SITE_URL}/blog/photos/${meta.slug}.jpg`,
-        inLanguage: LOCALE,
+        inLanguage: locale,
         datePublished: meta.published,
         dateModified: meta.updated,
-        author: {
-          '@type': 'Person',
-          name: AUTHORS[meta.author],
-          worksFor: { '@id': `${SITE_URL}/#organization` },
-        },
+        author: personNode(meta.author, locale),
         publisher: { '@id': `${SITE_URL}/#organization` },
-        isPartOf: { '@id': `${absoluteUrl(LOCALE, '/blog')}#blog` },
+        isPartOf: { '@id': `${blogUrl}#blog` },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Guides', item: absoluteUrl(LOCALE, '/blog') },
+          { '@type': 'ListItem', position: 1, name: BLOG_COPY[locale].guides, item: blogUrl },
           { '@type': 'ListItem', position: 2, name: meta.title },
         ],
       },
@@ -62,26 +78,57 @@ export function postJsonLd(meta: PostMetadata, faq: FaqItem[]): Record<string, u
   };
 }
 
-export function blogJsonLd(posts: PostMetadata[]): Record<string, unknown> {
-  const url = absoluteUrl(LOCALE, '/blog');
+export function blogJsonLd(posts: PostMetadata[], locale: BlogLocale = 'en'): Record<string, unknown> {
+  const url = absoluteUrl(locale, '/blog');
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Blog',
         '@id': `${url}#blog`,
-        name: 'SaleLinx Guides',
+        name: `SaleLinx ${BLOG_COPY[locale].guides}`,
         url,
-        inLanguage: LOCALE,
+        inLanguage: locale,
         publisher: { '@id': `${SITE_URL}/#organization` },
         blogPost: posts.map((p) => ({
           '@type': 'BlogPosting',
-          '@id': `${postUrl(p.slug)}#article`,
+          '@id': `${postUrl(p.slug, locale)}#article`,
           headline: p.title,
-          url: postUrl(p.slug),
+          url: postUrl(p.slug, locale),
           datePublished: p.published,
           dateModified: p.updated,
         })),
+      },
+      organizationNode(),
+    ],
+  };
+}
+
+// Google's profile page markup: a ProfilePage whose mainEntity is the person.
+export function authorJsonLd(author: AuthorId, locale: BlogLocale): Record<string, unknown> {
+  const url = absoluteUrl(locale, authorPath(author));
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${url}#profile`,
+        url,
+        name: AUTHORS[author],
+        inLanguage: locale,
+        mainEntity: personNode(author, locale),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: BLOG_COPY[locale].guides,
+            item: absoluteUrl(locale, '/blog'),
+          },
+          { '@type': 'ListItem', position: 2, name: AUTHORS[author] },
+        ],
       },
       organizationNode(),
     ],

@@ -1,5 +1,5 @@
 import { routing } from '@/i18n/routing';
-import { SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
+import { SITE_URL, absoluteUrl, organizationNode } from '@/lib/site';
 import { TRANSLATED_DOCS_LOCALES } from '@/lib/docs/manifest';
 import type { ArticleMetadata } from '@/lib/docs/types';
 
@@ -15,18 +15,9 @@ export function docsCanonicalLocale(locale: string): string {
     : routing.defaultLocale;
 }
 
-// Referenced (not restated) by @id on every page: the full Organization node
-// with aliases and sameAs lives in the homepage graph. A compact copy here
-// keeps the article graph self-contained for parsers that read one page.
-export function organizationNode() {
-  return {
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
-    name: SITE_NAME,
-    url: SITE_URL,
-    logo: `${SITE_URL}/salelinx-icon.png`,
-  };
-}
+// Lives in lib/site so graphs that do not touch the docs (pricing) can use it
+// without pulling in the MDX manifest; re-exported for the existing imports.
+export { organizationNode };
 
 export function breadcrumbJsonLd(
   locale: string,

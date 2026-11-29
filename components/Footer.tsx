@@ -1,8 +1,8 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { CookieSettingsButton } from '@/components/CookieConsent';
 import { SOCIALS } from '@/components/home/SocialLinks';
-import { LANDING_PAGES } from '@/lib/landing/pages';
+import { LANDING_PAGES, getLandingPage } from '@/lib/landing/pages';
 
 const MONO =
   'font-mono text-[0.68rem] uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400';
@@ -11,7 +11,7 @@ const linkClass =
   'text-zinc-600 transition hover:text-black dark:text-zinc-400 dark:hover:text-white';
 
 export async function Footer() {
-  const t = await getTranslations('Footer');
+  const [t, locale] = await Promise.all([getTranslations('Footer'), getLocale()]);
   const year = new Date().getFullYear();
 
   // bg-background keeps the page's column guides from striping the footer:
@@ -72,7 +72,8 @@ export async function Footer() {
               {LANDING_PAGES.map(({ slug, navLabel }) => (
                 <li key={slug}>
                   <Link href={`/features/${slug}`} className={linkClass}>
-                    {navLabel}
+                    {/* French or German where the page is translated. */}
+                    {getLandingPage(slug, locale)?.navLabel ?? navLabel}
                   </Link>
                 </li>
               ))}

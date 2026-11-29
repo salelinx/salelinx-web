@@ -3,8 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import {
   CHROME_WEB_STORE_URL,
+  COMPANIES_HOUSE_URL,
+  COMPANY_NUMBER,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_LINKS,
   absoluteUrl,
   pageMetadata,
 } from '@/lib/site';
@@ -71,10 +74,25 @@ export default async function Home({
         logo: `${SITE_URL}/salelinx-icon.png`,
         image: `${SITE_URL}/og.png`,
         email: 'hello@salelinx.com',
-        // The store listing is the same entity as this site. Without sameAs
-        // they are two unconnected things that happen to share a name, and
-        // neither inherits the other's signals.
-        sameAs: [CHROME_WEB_STORE_URL],
+        // Every profile that is the same entity as this site. Without sameAs
+        // they are unconnected things that happen to share a name, and none
+        // inherits the others' signals. The social accounts are our own
+        // (lib/site SOCIAL_LINKS); Companies House is the independent record
+        // that the company exists, which answer engines lean on to tell a
+        // real business from a namesake.
+        sameAs: [
+          CHROME_WEB_STORE_URL,
+          SOCIAL_LINKS.youtube,
+          SOCIAL_LINKS.tiktok,
+          SOCIAL_LINKS.instagram,
+          SOCIAL_LINKS.facebook,
+          COMPANIES_HOUSE_URL,
+        ],
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'Companies House company number',
+          value: COMPANY_NUMBER,
+        },
       },
       {
         '@type': 'WebSite',
@@ -131,7 +149,9 @@ export default async function Home({
           lowPrice: TIER_PRICES.starter.gbp.replace(/[^0-9.]/g, ''),
           highPrice: TIER_PRICES.business.gbp.replace(/[^0-9.]/g, ''),
           offerCount: 3,
-          url: absoluteUrl(locale, '/features'),
+          // The price list lives on /pricing (with its own per-plan Offer
+          // markup); /features has no prices on it.
+          url: absoluteUrl(locale, '/pricing'),
         },
       },
     ],

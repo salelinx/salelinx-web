@@ -19,8 +19,11 @@ function plain(md: string): string {
     .trim();
 }
 
-export function parseFaq(source: string): FaqItem[] {
-  const section = source.split(/^## Questions\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+// The heading the closing FAQ section uses in each blog language.
+export const FAQ_HEADINGS = { en: 'Questions', fr: 'Questions', de: 'Fragen' } as const;
+
+export function parseFaq(source: string, heading: string = FAQ_HEADINGS.en): FaqItem[] {
+  const section = source.split(new RegExp(`^## ${heading}\\s*$`, 'm'))[1]?.split(/^## /m)[0] ?? '';
   return section
     .split(/^### /m)
     .slice(1)

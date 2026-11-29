@@ -96,7 +96,7 @@
   "Home": {
     "introducing": "隆重推出 SaleLinx",
     "heroEyebrow": "已支持 <depop></depop> + <vinted></vinted>",
-    "heroTitle": "一个工具，搞定 <logos></logos>",
+    "heroTitle": "一个工具，搞定 <logos>Depop、Vinted 和 eBay</logos>",
     "heroSubtitle": "让你可以<word></word>",
     "heroWords": [
       "几秒内跨平台上架商品。",
@@ -870,6 +870,7 @@
     "vatNote": "显示的价格就是你最终支付的金额，不额外收取增值税。可随时取消。在 14 天免费试用结束前取消，你无需支付任何费用。所有付款均不予退款。",
     "ebayNote": "大多数功能适用于 Depop、Vinted 和 eBay。关注、取消关注和库存同步仅适用于 Depop 和 Vinted，自动刷新和店铺设计器仅适用于 Depop。",
     "unlimited": "无限",
+    "notIncluded": "不包含",
     "cloudStorage": "云端存储",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",

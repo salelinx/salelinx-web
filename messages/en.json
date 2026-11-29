@@ -96,7 +96,7 @@
   "Home": {
     "introducing": "Introducing SaleLinx",
     "heroEyebrow": "Live for <depop></depop> + <vinted></vinted>",
-    "heroTitle": "One tool for <logos></logos>",
+    "heroTitle": "One tool for <logos>Depop, Vinted and eBay</logos>",
     "heroSubtitle": "So you can <word></word>",
     "heroWords": [
       "crosslist items in seconds.",
@@ -870,6 +870,7 @@
     "vatNote": "Prices shown are the final price you pay. No VAT is added. Cancel any time. Cancel before your 14-day free trial ends and you pay nothing. Payments are non-refundable.",
     "ebayNote": "Most features work on Depop, Vinted and eBay. Follows, unfollows and the Restocker work on Depop and Vinted only, and Auto-refresh and Shop designer on Depop only.",
     "unlimited": "Unlimited",
+    "notIncluded": "not included",
     "cloudStorage": "Cloud storage",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",

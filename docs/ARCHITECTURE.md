@@ -56,7 +56,7 @@ extension sees, and vice versa.
 
 - Public marketing pages: the homepage (feature carousel, pricing, FAQ, then the public roadmap, whose cards live in `roadmap_items` and are edited in `/admin/roadmap`)
 - Legal pages (`/legal/*`)
-- Product content surfaces (`/docs`, `/docs/status`, `/docs/changelog`, `/faq`) and the English-only SEO blog (`/blog`)
+- Product content surfaces (`/docs`, `/docs/status`, `/docs/changelog`, `/faq`) and the SEO blog (`/blog`: UK guides in English, plus guides of their own for France and Germany at `/fr/blog` and `/de/blog`, and author pages)
 - Standalone `/features`, `/pricing` and `/roadmap` pages (Stripe `cancelUrl` points at `/pricing`)
 - Free fee and tax calculators (`/tools`), English-only and fully client-side: nothing typed is sent to us, apart from the item figures in a fee calculator share link when someone opens it. Income never goes in a link
 - Email/password auth UI (`/auth/*`) - Supabase Auth does the work

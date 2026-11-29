@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -33,11 +34,20 @@ const HERO_BRAND_TAGS = {
   // The three marketplaces as a row of their own under the headline. Sizes
   // even out each logo's lowercase height; the row is scaled down so it
   // supports the headline rather than outweighing it.
-  logos: () => (
+  //
+  // The logos are SVGs, so as text the h1 ended at "One tool for": that is
+  // what search and AI crawlers took as the page's main heading. The message
+  // carries the names inside the tag ("Depop, Vinted and eBay", translated),
+  // shown only to text readers, and the logo row is hidden from screen
+  // readers so they hear the names once.
+  logos: (names: ReactNode) => (
     <span className="mt-[0.5em] block text-[0.8em] sm:mt-[0.4em]">
-      <BrandWordmark brand="depop" variant="wordmark" height="0.8em" className="logo-bob mx-[0.15em]" />
-      <BrandWordmark brand="vinted" variant="wordmark" height="1em" className="logo-bob mx-[0.15em] [animation-delay:-1.5s]" />
-      <BrandWordmark brand="ebay" variant="wordmark" height="1em" className="logo-bob mx-[0.15em] [animation-delay:-3s]" />
+      <span className="sr-only">{names}</span>
+      <span aria-hidden>
+        <BrandWordmark brand="depop" variant="wordmark" height="0.8em" className="logo-bob mx-[0.15em]" />
+        <BrandWordmark brand="vinted" variant="wordmark" height="1em" className="logo-bob mx-[0.15em] [animation-delay:-1.5s]" />
+        <BrandWordmark brand="ebay" variant="wordmark" height="1em" className="logo-bob mx-[0.15em] [animation-delay:-3s]" />
+      </span>
     </span>
   ),
 };

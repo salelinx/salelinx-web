@@ -80,8 +80,9 @@ app/[locale]/                Every user-facing route is localized (next-intl).
 │   ├── faq/                 FAQ under the help hub
 │   └── support/             Login-gated contact form (create a ticket)
 ├── faq/                     Frequently asked questions - accordion Q&A
-├── blog/                    SEO blog, English-only: index + [slug]/ posts (MDX from content/blog/en,
-│                            registered in lib/blog/posts.ts) with a generated per-post OG image
+├── blog/                    SEO blog: index + [slug]/ posts (MDX from content/blog/<en|fr|de>,
+│                            registered in lib/blog/posts.ts) with a generated per-post OG image,
+│                            and authors/[author]/ (each author's posts)
 ├── tools/                   Free fee and tax calculators, English-only: /tools hub + [slug]/ pages
 │                            from lib/tools/pages.tsx, maths in lib/calculators/
 ├── invited/                 Referral invite landing (/r/CODE redirects here)
@@ -106,12 +107,18 @@ components/features/         FeaturesSection (/features), PricingSection (/prici
 
 content/docs/                MDX article source, filed by <category>/<slug>.mdx
 content/changelog/           MDX release notes, filed by <date>-<slug>.mdx
-content/blog/en/             MDX blog posts, filed by <slug>.mdx (English only)
+content/blog/<en|fr|de>/     MDX blog posts, filed by <slug>.mdx. en is UK guides served under every
+                             locale; fr and de are their own guides, served only under /fr and /de
 
 assets/fonts/                Geist TTF instances for the generated Open Graph images
                              (next/og needs raw font data; see the README there)
 
 scripts/build-docs-index.mjs Builds public/docs/search-index.json (predev + prebuild)
+scripts/indexnow.mjs         Pings IndexNow (Bing, which ChatGPT search reads). `npm run indexnow`
+                             sends the whole sitemap; `.github/workflows/indexnow.yml` runs it with
+                             --changed after each production deploy, sending only the pages whose
+                             content files (content/, lib/landing, lib/tools, lib/faq, lib/pricing,
+                             legal pages) changed since the previous production deploy
 
 lib/
 ├── supabase/
@@ -122,7 +129,8 @@ lib/
 │   ├── referrals.ts         Referral RPC wrappers
 │   └── tier-config.ts       Reads tier_limits rows (cached + uncached variants)
 ├── docs/                    Article manifest, helpers, marketplace status, changelog
-├── blog/                    Blog post manifest, categories, JSON-LD
+├── blog/                    Blog post manifest per language, interface text (copy.ts), JSON-LD
+├── landing/                 /features/<slug> pages: English (pages.ts) and French and German translations
 ├── calculators/             Marketplace fee and UK tax maths for /tools (pure, tested in tests/calculators/)
 ├── tools/                   /tools page config: titles, copy, FAQ, which calculator each page shows
 ├── og/article-card.tsx      Open Graph card shared by docs articles and blog posts

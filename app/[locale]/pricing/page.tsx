@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PricingSection } from '@/components/features/PricingSection';
 import { getCachedTierConfigs } from '@/lib/supabase/tier-config';
 import { pageMetadata } from '@/lib/site';
+import { pricingJsonLd } from '@/lib/pricing-jsonld';
 
 export const revalidate = 60;
 
@@ -28,10 +29,22 @@ export default async function PricingPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const tiers = await getCachedTierConfigs();
+  const [tiers, t] = await Promise.all([
+    getCachedTierConfigs(),
+    getTranslations('Pricing'),
+  ]);
+  const jsonLd = pricingJsonLd({
+    locale,
+    title: t('sectionHeader.title'),
+    description: t('sectionHeader.body'),
+  });
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PricingSection tiers={tiers} standalone />
     </main>
   );

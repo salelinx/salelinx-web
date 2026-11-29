@@ -14,6 +14,13 @@ import { organizationNode } from '@/lib/docs/jsonld';
 import { SITE_URL, absoluteUrl, pageMetadata } from '@/lib/site';
 import { TOOLS_CONTENT_LOCALES, TOOL_PAGES, getToolPage } from '@/lib/tools/pages';
 
+// Only the pages generateStaticParams lists exist. Rendering an unknown slug
+// on demand reached notFound() in a static route, and next-intl then read the
+// request headers, which Next refuses at runtime: every mistyped or retired
+// URL answered 500 instead of 404, and crawlers back off from a site that
+// returns server errors.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return TOOL_PAGES.map(({ slug }) => ({ slug }));
 }

@@ -96,7 +96,7 @@
   "Home": {
     "introducing": "Presentamos SaleLinx",
     "heroEyebrow": "Disponible para <depop></depop> + <vinted></vinted>",
-    "heroTitle": "Una sola herramienta para <logos></logos>",
+    "heroTitle": "Una sola herramienta para <logos>Depop, Vinted y eBay</logos>",
     "heroSubtitle": "Para que puedas <word></word>",
     "heroWords": [
       "crosslistar en segundos.",
@@ -870,6 +870,7 @@
     "vatNote": "Los precios mostrados son el precio final que pagas. No se añade IVA. Cancela cuando quieras. Si cancelas antes de que termine tu prueba gratuita de 14 días, no pagas nada. Los pagos no son reembolsables.",
     "ebayNote": "La mayoría de las funciones están disponibles en Depop, Vinted y eBay. Seguir, dejar de seguir y el Restocker solo funcionan en Depop y Vinted, y la Actualización automática y el Shop designer solo en Depop.",
     "unlimited": "Ilimitado",
+    "notIncluded": "no incluido",
     "cloudStorage": "Almacenamiento en la nube",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",

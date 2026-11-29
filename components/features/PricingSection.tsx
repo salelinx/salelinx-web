@@ -12,13 +12,11 @@ import {
   CURRENCY_SYMBOL,
   resolveCurrency,
   TIER_PRICES,
+  TRIAL_DAYS,
 } from "@/lib/pricing";
 
 const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
 
-// Display only. The trial actually granted is decided by the
-// create-checkout-session Edge Function; keep the two in step.
-const TRIAL_DAYS = 14;
 const PAID_TIER_ORDER: TierId[] = ["starter", "pro", "business"];
 
 const PRICE_IDS: Partial<Record<TierId, string | undefined>> = {
@@ -144,6 +142,7 @@ function FeatureList({
               className={`flex-1 ${included ? "" : "line-through decoration-zinc-300 dark:decoration-zinc-700"}`}
             >
               {t("cloudStorage")}
+              <NotIncluded included={included} t={t} />
             </span>
             {included && storage !== undefined && (
               <span className="font-medium">
@@ -172,12 +171,28 @@ function FeatureList({
               }
             >
               {t(`feature.${key}`)}
+              <NotIncluded included={included} t={t} />
             </span>
           </li>
         );
       })}
     </ul>
   );
+}
+
+// A missing feature is shown only by grey strikethrough, which is styling:
+// screen readers, and the search and AI crawlers that read the page as text,
+// saw every feature listed under every plan, so an answer engine could say
+// Starter has the Restocker. This puts "(not included)" in the text itself.
+function NotIncluded({
+  included,
+  t,
+}: {
+  included: boolean;
+  t: (key: string) => string;
+}) {
+  if (included) return null;
+  return <span className="sr-only">{` (${t("notIncluded")})`}</span>;
 }
 
 export async function PricingSection({

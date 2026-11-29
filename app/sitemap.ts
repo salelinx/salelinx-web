@@ -7,8 +7,8 @@ import {
   TRANSLATED_DOCS_LOCALES,
 } from "@/lib/docs/manifest";
 import { TRANSLATED_CHANGELOG_LOCALES } from "@/lib/docs/changelog";
-import { LANDING_PAGES } from "@/lib/landing/pages";
-import { listPosts } from "@/lib/blog/posts";
+import { LANDING_PAGES, landingContentLocales } from "@/lib/landing/pages";
+import { AUTHOR_SLUGS, BLOG_LOCALES, listPosts } from "@/lib/blog/posts";
 import { TOOL_PAGES } from "@/lib/tools/pages";
 
 // `locales` limits which language alternates an entry claims; it must match
@@ -47,7 +47,8 @@ const STATIC_PATHS: {
     locales: TRANSLATED_CHANGELOG_LOCALES,
   },
   { path: "/docs/status", priority: 0.5, changeFrequency: "daily" },
-  { path: "/blog", priority: 0.7, changeFrequency: "weekly", locales: ["en"] },
+  // /blog, /fr/blog and /de/blog are each an index of that language's posts.
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly", locales: BLOG_LOCALES },
   { path: "/tools", priority: 0.7, changeFrequency: "monthly", locales: ["en"] },
   {
     path: "/legal/privacy",
@@ -100,11 +101,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  // English, plus French and German where the page is translated.
   for (const { slug } of LANDING_PAGES) {
+    const path = `/features/${slug}`;
     entries.push({
-      url: absoluteUrl(routing.defaultLocale, `/features/${slug}`),
+      url: absoluteUrl(routing.defaultLocale, path),
       changeFrequency: "monthly",
       priority: 0.8,
+      alternates: alternatesFor(path, landingContentLocales(slug)),
     });
   }
 
@@ -117,13 +121,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // English-only, like the landing pages: no alternates.
-  for (const { metadata } of listPosts()) {
+  // One language per post, so no alternates: the English posts at /blog/<slug>
+  // and the French and German guides (their own posts, not translations) at
+  // /fr/blog/<slug> and /de/blog/<slug>.
+  for (const locale of BLOG_LOCALES) {
+    for (const { metadata } of listPosts(locale)) {
+      entries.push({
+        url: absoluteUrl(locale, `/blog/${metadata.slug}`),
+        lastModified: new Date(metadata.updated),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      });
+    }
+  }
+
+  for (const slug of Object.values(AUTHOR_SLUGS)) {
+    const path = `/blog/authors/${slug}`;
     entries.push({
-      url: absoluteUrl(routing.defaultLocale, `/blog/${metadata.slug}`),
-      lastModified: new Date(metadata.updated),
+      url: absoluteUrl(routing.defaultLocale, path),
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.4,
+      alternates: alternatesFor(path, BLOG_LOCALES),
     });
   }
 

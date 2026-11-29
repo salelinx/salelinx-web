@@ -217,7 +217,7 @@ export const TOOL_PAGES: ToolPage[] = [
             </p>
             <p>
               The buyer pays the Vinted fee at checkout, called the Buyer Protection fee until October 2026. Vinted
-              does not publish the exact formula: the {src('https://www.vinted.co.uk/pricelist', 'price list')} gives
+              does not publish the exact formula: the {src('https://www.vinted.co.uk/pricelist', 'price list')}{' '}gives
               &ldquo;usually 3% to 8% + £0.3 to £0.8&rdquo;. Our own £25 and £56 listings were charged 5% plus 70p,
               so that is the estimate the calculator shows. The buyer also pays postage, and you get a prepaid
               label.
