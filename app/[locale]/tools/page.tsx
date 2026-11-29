@@ -42,7 +42,7 @@ export default async function ToolsHubPage({ params }: { params: Promise<{ local
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600">
           What you keep after fees on Vinted, Depop, eBay and Etsy, and what HMRC wants from the profit. Free, no
-          sign-up, and nothing you type leaves your browser.
+          sign-up, and what you type stays in your browser unless you copy a link to share it.
         </p>
       </header>
       <ul className="border-t border-zinc-200">

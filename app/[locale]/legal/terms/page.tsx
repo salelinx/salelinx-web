@@ -27,7 +27,7 @@ export async function generateMetadata({
   });
 }
 
-const LAST_UPDATED = "16 November 2026";
+const LAST_UPDATED = "29 November 2026";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -109,6 +109,12 @@ const SECTIONS: LegalSection[] = [
     heading: "Availability and changes to the service",
     paragraphs: [
       "We work to keep the service reliable, but it is provided \"as is\" and \"as available\". Because the extension depends on third-party marketplaces we do not control, features can break when marketplaces change their sites, and we may modify or discontinue features to keep the service working. eBay also limits how many requests SaleLinx can make each day across all users, so eBay features can occasionally be unavailable until that limit resets. If we discontinue a material paid feature, we will give you reasonable notice.",
+    ],
+  },
+  {
+    heading: "Guides and calculators",
+    paragraphs: [
+      "Our guides and calculators give general information, not tax, legal or financial advice. Their figures are estimates based on published rates on the dates shown, and fees and tax rules change. Check with HMRC or an accountant before relying on them.",
     ],
   },
   {

@@ -184,7 +184,7 @@ export const TOOL_PAGES: ToolPage[] = [
       },
       {
         q: 'Does the calculator store what I type?',
-        a: 'No. It runs in your browser and sends nothing anywhere. The copy link button puts your item figures, never your income, into the link so you can share or bookmark a result.',
+        a: 'No. It runs in your browser and sends nothing to us while you use it. The copy link button puts your item figures, never your income, into the link so you can share or bookmark a result. Anyone who opens that link sends those figures with the address, as with any link.',
       },
     ],
     guides: ['vinted-vs-ebay-uk', 'depop-vs-vinted-uk', 'tax-on-vinted-and-depop-sales'],
