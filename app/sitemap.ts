@@ -9,6 +9,7 @@ import {
 import { TRANSLATED_CHANGELOG_LOCALES } from "@/lib/docs/changelog";
 import { LANDING_PAGES } from "@/lib/landing/pages";
 import { listPosts } from "@/lib/blog/posts";
+import { TOOL_PAGES } from "@/lib/tools/pages";
 
 // `locales` limits which language alternates an entry claims; it must match
 // the contentLocales the page itself passes to pageMetadata. Untranslated
@@ -47,6 +48,7 @@ const STATIC_PATHS: {
   },
   { path: "/docs/status", priority: 0.5, changeFrequency: "daily" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", locales: ["en"] },
+  { path: "/tools", priority: 0.7, changeFrequency: "monthly", locales: ["en"] },
   {
     path: "/legal/privacy",
     priority: 0.3,
@@ -101,6 +103,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const { slug } of LANDING_PAGES) {
     entries.push({
       url: absoluteUrl(routing.defaultLocale, `/features/${slug}`),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
+
+  // English-only (UK fees and tax), like the landing pages: no alternates.
+  for (const { slug } of TOOL_PAGES) {
+    entries.push({
+      url: absoluteUrl(routing.defaultLocale, `/tools/${slug}`),
       changeFrequency: "monthly",
       priority: 0.8,
     });

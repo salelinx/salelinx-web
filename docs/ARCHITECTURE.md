@@ -58,6 +58,7 @@ extension sees, and vice versa.
 - Legal pages (`/legal/*`)
 - Product content surfaces (`/docs`, `/docs/status`, `/docs/changelog`, `/faq`) and the English-only SEO blog (`/blog`)
 - Standalone `/features`, `/pricing` and `/roadmap` pages (Stripe `cancelUrl` points at `/pricing`)
+- Free fee and tax calculators (`/tools`), English-only and fully client-side: nothing typed is sent anywhere
 - Email/password auth UI (`/auth/*`) - Supabase Auth does the work
 - Account dashboard (`/account`) - current tier, manage subscription
 - **Stripe integration** - Checkout session, Customer Portal, webhook (all in `supabase/functions/`)

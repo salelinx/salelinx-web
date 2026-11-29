@@ -82,6 +82,8 @@ app/[locale]/                Every user-facing route is localized (next-intl).
 ├── faq/                     Frequently asked questions - accordion Q&A
 ├── blog/                    SEO blog, English-only: index + [slug]/ posts (MDX from content/blog/en,
 │                            registered in lib/blog/posts.ts) with a generated per-post OG image
+├── tools/                   Free fee and tax calculators, English-only: /tools hub + [slug]/ pages
+│                            from lib/tools/pages.tsx, maths in lib/calculators/
 ├── invited/                 Referral invite landing (/r/CODE redirects here)
 ├── legal/                   ToS + Privacy
 └── [...rest]/               Locale-scoped catch-all 404
@@ -99,6 +101,7 @@ components/                  Shared React components (Header, VerifyEmailBanner,
 components/admin/            Admin console components (AdminSidebar, support/AdminTicketTable, …)
 components/docs/             Docs-only components (Sidebar, CategoryCard, DocsSearch, MDX widgets)
 components/blog/             Blog-only components (PostCard, PostCta, MDX CompareTable)
+components/calculators/      FeeCalculator, TaxCalculator and their form controls (/tools)
 components/features/         FeaturesSection (/features), PricingSection (/pricing + homepage), RoadmapSection (/roadmap + homepage, under the FAQ)
 
 content/docs/                MDX article source, filed by <category>/<slug>.mdx
@@ -120,6 +123,8 @@ lib/
 │   └── tier-config.ts       Reads tier_limits rows (cached + uncached variants)
 ├── docs/                    Article manifest, helpers, marketplace status, changelog
 ├── blog/                    Blog post manifest, categories, JSON-LD
+├── calculators/             Marketplace fee and UK tax maths for /tools (pure, tested in tests/calculators/)
+├── tools/                   /tools page config: titles, copy, FAQ, which calculator each page shows
 ├── og/article-card.tsx      Open Graph card shared by docs articles and blog posts
 ├── faq/                     FAQ entries, one data file per locale (data.en.tsx, .fr, .es, .de)
 ├── admin/                   Admin-console helpers (reauth, period, usage caps, formatting)
