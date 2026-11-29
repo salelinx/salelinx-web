@@ -22,7 +22,29 @@ export const SOCIAL_LINKS = {
   tiktok: 'https://www.tiktok.com/@salelinx',
   instagram: 'https://www.instagram.com/salelinx/',
   youtube: 'https://www.youtube.com/@Salelinx',
+  // The Page marketing-publish posts reels to. It has no username yet, hence
+  // the numeric id. Not in the footer's SOCIALS: only the JSON-LD sameAs and
+  // llms.txt name it.
+  facebook: 'https://www.facebook.com/profile.php?id=61595420939222',
 };
+
+// SaleLinx Ltd, registered in England and Wales. The legal pages state the
+// same number in their own copy; the Organization JSON-LD uses these.
+export const COMPANY_NUMBER = '17351832';
+export const COMPANIES_HOUSE_URL = `https://find-and-update.company-information.service.gov.uk/company/${COMPANY_NUMBER}`;
+
+// Referenced (not restated) by @id on every page: the full Organization node
+// with aliases and sameAs lives in the homepage graph. A compact copy here
+// keeps each page's graph self-contained for parsers that read one page.
+export function organizationNode() {
+  return {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/salelinx-icon.png`,
+  };
+}
 
 export function localePathPrefix(locale: string): string {
   return locale === routing.defaultLocale ? '' : `/${locale}`;
