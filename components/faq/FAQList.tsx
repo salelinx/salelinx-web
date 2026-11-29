@@ -98,14 +98,18 @@ export function FAQList({ groups }: { groups: FAQGroup[] }) {
                           +
                         </span>
                       </button>
-                      {isOpen ? (
-                        <div
-                          id={`faq-a-${item.id}`}
-                          className="bg-black/[0.02] px-5 py-5 text-sm leading-relaxed text-zinc-700 dark:bg-white/[0.02] dark:text-zinc-300"
-                        >
-                          {item.a}
-                        </div>
-                      ) : null}
+                      {/* Every answer is in the HTML, closed ones hidden.
+                          Rendering only the open one left the page's answers
+                          out of what search and AI crawlers read (they do
+                          not click), and out of step with the FAQPage
+                          JSON-LD, which lists them all. */}
+                      <div
+                        id={`faq-a-${item.id}`}
+                        hidden={!isOpen}
+                        className="bg-black/[0.02] px-5 py-5 text-sm leading-relaxed text-zinc-700 dark:bg-white/[0.02] dark:text-zinc-300"
+                      >
+                        {item.a}
+                      </div>
                     </li>
                   );
                 })}
