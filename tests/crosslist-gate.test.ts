@@ -44,13 +44,11 @@ const activePro = {
 };
 
 describe('checkCrosslistAllowed', () => {
-  it('refuses a user with no plan', async () => {
-    const gate = await checkCrosslistAllowed(fakeClient({}), 'u1', 'test');
-    expect(gate).toEqual({
-      ok: false,
-      status: 403,
-      body: { error: 'Your plan does not include crosslisting', code: 'upgrade_required' },
-    });
+  it("holds a user with no plan to Basic's 5 a month", async () => {
+    const under = fakeClient({ usage_counters: { data: { count: 4 } } });
+    expect(await checkCrosslistAllowed(under, 'u1', 'test')).toEqual({ ok: true });
+    const used = fakeClient({ usage_counters: { data: { count: 5 } } });
+    expect(await checkCrosslistAllowed(used, 'u1', 'test')).toMatchObject({ ok: false, body: { code: 'limit_reached' } });
   });
 
   it('lets an admin through with no plan', async () => {

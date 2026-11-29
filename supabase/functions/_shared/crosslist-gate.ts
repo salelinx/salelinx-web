@@ -26,6 +26,9 @@ import { isSubscriptionEntitled } from './entitlement.ts';
 // lib/supabase/subscription.ts.
 const ENTITLED_STATUSES = ['active', 'trialing', 'past_due'];
 
+// Basic (no plan). Mirrors LOCKED_OUT in the extension's utils/cloud/subscription.ts.
+const BASIC_CROSSLISTS_PER_MONTH = 5;
+
 export type CrosslistGate =
   | { ok: true }
   | { ok: false; status: 403 | 500; body: { error: string; code?: string } };
@@ -60,14 +63,13 @@ export async function checkCrosslistAllowed(userScoped: any, userId: string, tag
     return FAILED;
   }
 
-  // No entitled subscription at all means no plan: cap stays 0 and the
-  // request is refused below. There is no free tier to fall back to.
+  // No entitled subscription at all means Basic: its small monthly allowance.
   //
   // A past_due row reaching here is not automatically entitled: a first-ever
   // charge that failed (a trial that never converted) is refused outright,
   // and an established customer gets a bounded grace window. See
   // entitlement.ts.
-  let monthlyCap: number | null = 0;
+  let monthlyCap: number | null = BASIC_CROSSLISTS_PER_MONTH;
   if (sub && isSubscriptionEntitled(sub)) {
     // A trialing row resolves to the 'trial' tier, not the Starter tier Stripe
     // billed it against: the trial is capped tighter than Starter on purpose.
