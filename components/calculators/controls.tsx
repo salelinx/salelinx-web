@@ -53,9 +53,14 @@ export function NumberField({
         </p>
       ) : null}
       <div
-        className={`mt-2 flex items-baseline rounded-xl border border-zinc-200 bg-white px-3.5 transition-colors focus-within:border-zinc-900 focus-within:ring-4 focus-within:ring-zinc-900/[0.06] hover:border-zinc-300 ${
-          size === 'lg' ? 'py-3' : 'py-2.5'
-        }`}
+        className="mt-2 flex cursor-text items-baseline rounded-xl border border-zinc-200 bg-white px-3.5 transition-colors focus-within:border-zinc-900 focus-within:ring-4 focus-within:ring-zinc-900/[0.06] hover:border-zinc-300"
+        onPointerDown={(e) => {
+          // A tap on the box's own padding (the £ sign, the edges) still lands in the field.
+          if (e.target === e.currentTarget || (e.target as HTMLElement).tagName === 'SPAN') {
+            e.preventDefault();
+            (e.currentTarget.querySelector('input') as HTMLInputElement | null)?.focus();
+          }
+        }}
       >
         {prefix ? (
           <span aria-hidden className={`me-1 text-zinc-400 ${size === 'lg' ? 'text-2xl' : 'text-base'}`}>
@@ -88,7 +93,7 @@ export function NumberField({
           }}
           onBlur={() => setDraft(null)}
           className={`w-full min-w-0 bg-transparent font-medium tabular-nums text-zinc-950 outline-none placeholder:text-zinc-300 ${
-            size === 'lg' ? 'text-2xl tracking-tight' : 'text-base'
+            size === 'lg' ? 'py-3 text-2xl tracking-tight' : 'py-2.5 text-base'
           }`}
           placeholder="0"
         />

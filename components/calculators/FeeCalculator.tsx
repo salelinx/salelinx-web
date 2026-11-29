@@ -221,7 +221,7 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
                   aria-expanded={moreOpen}
                   aria-controls="fee-more-options"
                   onClick={() => setMoreOpen((o) => !o)}
-                  className="flex w-full items-center justify-between rounded-lg text-sm font-medium text-zinc-700 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+                  className="-my-2 flex w-full items-center justify-between rounded-lg py-2 text-sm font-medium text-zinc-700 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
                 >
                   {showsEbay || showsDepop ? 'Other platform options' : 'Platform options'}
                   <svg
@@ -355,8 +355,8 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
         </div>
         <div className="flex flex-col gap-3 border-t border-zinc-200 px-6 py-4 text-[0.8125rem] text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            Fees checked {FEES_CHECKED} against each platform’s own fee page. No sign-up, and
-            nothing you type leaves your browser.
+            Fees checked {FEES_CHECKED} against each platform’s own fee page. No sign-up. What you
+            type stays in your browser unless you copy a link to share it.
           </p>
           <button
             type="button"
@@ -671,7 +671,7 @@ function YearSummary({
       <Link
         href="/tools/reseller-tax-calculator"
         onClick={handOff}
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-950 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900"
+        className="mt-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm font-medium text-zinc-950 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900"
       >
         See the full tax breakdown
       </Link>
