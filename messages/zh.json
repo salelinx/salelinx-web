@@ -1,7 +1,7 @@
 {
   "Layout": {
     "metaTitle": "SaleLinx - Vinted、Depop 和 eBay 跨平台上架工具",
-    "metaDescription": "一键在 Vinted、Depop 和 eBay 之间跨平台上架。批量重新上架、自动报价、定时降价和运单打印，尽在一个 Chrome 扩展。免费试用 14 天。"
+    "metaDescription": "SaleLinx 是面向 Vinted、Depop 和 eBay 卖家的 Chrome 扩展：一键跨平台上架，批量重新上架，自动报价，定时降价，还能把运单合并成一个 PDF 打印。免费试用 14 天，可随时取消。"
   },
   "Header": {
     "navFeatures": "功能",
@@ -238,7 +238,7 @@
     "orDivider": "或",
     "login": {
       "title": "登录",
-      "metaDescription": "登录你的 SaleLinx 账户，管理套餐、账单和推荐奖励。",
+      "metaDescription": "登录你的 SaleLinx 账户，管理套餐和账单，查看支持工单的进展和推荐奖励，选择你想接收的邮件，并保护账户安全。SaleLinx 是面向 Depop、Vinted 和 eBay 卖家的 Chrome 扩展。",
       "submitIdle": "登录",
       "submitSubmitting": "正在登录…",
       "createAccount": "创建账户",

@@ -238,7 +238,7 @@
     "orDivider": "o",
     "login": {
       "title": "Iniciar sesión",
-      "metaDescription": "Inicia sesión en tu cuenta de SaleLinx para gestionar tu plan, la facturación y tus referidos.",
+      "metaDescription": "Inicia sesión en tu cuenta de SaleLinx para gestionar tu plan y la facturación, seguir tus tickets de soporte y tus referidos, y elegir qué correos recibes.",
       "submitIdle": "Iniciar sesión",
       "submitSubmitting": "Iniciando sesión…",
       "createAccount": "Crear cuenta",
