@@ -1,4 +1,5 @@
-import { categoryTitle, getPost } from '@/lib/blog/posts';
+import { BLOG_COPY } from '@/lib/blog/copy';
+import { categoryTitle, resolvePost } from '@/lib/blog/posts';
 import { OG_SIZE, articleOgImage } from '@/lib/og/article-card';
 
 // Per-post Open Graph image; the page sets segmentOgImage: true so the
@@ -13,12 +14,14 @@ export default async function Image({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
-  const post = getPost(slug);
+  const { locale, slug } = await params;
+  const found = resolvePost(locale, slug);
+  const post = found?.post;
+  const postLocale = found?.locale ?? 'en';
 
   return articleOgImage({
-    section: 'Guides',
-    eyebrow: post ? categoryTitle(post.metadata.category) : undefined,
+    section: BLOG_COPY[postLocale].guides,
+    eyebrow: post ? categoryTitle(post.metadata.category, postLocale) : undefined,
     title: post?.metadata.title ?? 'SaleLinx Guides',
     description: post?.metadata.description,
     marketplaces: post?.metadata.marketplaces,

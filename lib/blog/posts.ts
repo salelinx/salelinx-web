@@ -1,18 +1,33 @@
-import type { AuthorId, BlogCategory, PostMetadata, PostModule } from './types';
+import { BLOG_COPY } from './copy';
+import type { AuthorId, BlogCategory, BlogLocale, PostMetadata, PostModule } from './types';
 
 export const AUTHORS: Record<AuthorId, string> = {
   lewis: 'Lewis Ludlam',
   matt: 'Matt Valetsky',
 };
 
-// Blog posts are English-only: they target UK search queries, so there is no
-// per-locale content tree like content/docs/. Every locale serves these
-// modules and pageMetadata's contentLocales: ['en'] canonicalizes the
-// localized URLs to the English one.
+// Each author's page is /blog/authors/<slug>.
+export const AUTHOR_SLUGS: Record<AuthorId, string> = {
+  lewis: 'lewis-ludlam',
+  matt: 'matt-valetsky',
+};
+
+export function authorFromSlug(slug: string): AuthorId | undefined {
+  return (Object.keys(AUTHOR_SLUGS) as AuthorId[]).find((id) => AUTHOR_SLUGS[id] === slug);
+}
+
+// The blog has three content trees. content/blog/en/ targets UK search
+// queries and is served under every site locale, with pageMetadata's
+// contentLocales: ['en'] canonicalizing the localized URLs to the English
+// one. content/blog/fr/ and content/blog/de/ are guides of their own for
+// sellers in France and Germany (their figures are French and German, not
+// translations of the UK posts), served only at /fr/blog/<slug> and
+// /de/blog/<slug>.
 //
-// Adding a post: create content/blog/en/<slug>.mdx with a named
-// `export const metadata`, import it here and add it to POSTS. The sitemap,
-// the index page and related-post links all read from this list.
+// Adding a post: create content/blog/<locale>/<slug>.mdx with a named
+// `export const metadata`, import it here and add it to that locale's list.
+// The sitemap, the index page, author pages and related-post links all read
+// from these lists.
 import * as bestCrosslistingAppsUk from '@/content/blog/en/best-crosslisting-apps-uk.mdx';
 import * as bestTimeToPostOnVinted from '@/content/blog/en/best-time-to-post-on-vinted.mdx';
 import * as crosslistVintedToEbay from '@/content/blog/en/crosslist-vinted-to-ebay.mdx';
@@ -47,9 +62,15 @@ import * as ebayInternationalShipping from '@/content/blog/en/ebay-international
 import * as selfAssessment from '@/content/blog/en/self-assessment-for-online-sellers.mdx';
 import * as depopShippingChanges from '@/content/blog/en/depop-shipping-changes-2026.mdx';
 
-export const BLOG_CONTENT_LOCALES = ['en'] as const;
+// France and Germany: guides of their own, not translations of the UK posts.
+import * as fraisVintedVendeur from '@/content/blog/fr/frais-vinted-vendeur.mdx';
+import * as vendreSurVintedEtEbay from '@/content/blog/fr/vendre-sur-vinted-et-ebay.mdx';
+import * as vintedGebuehren from '@/content/blog/de/vinted-gebuehren.mdx';
+import * as aufVintedUndEbay from '@/content/blog/de/auf-vinted-und-ebay-gleichzeitig-verkaufen.mdx';
 
-const POSTS: PostModule[] = [
+export const BLOG_LOCALES: readonly BlogLocale[] = ['en', 'fr', 'de'];
+
+const POSTS_EN: PostModule[] = [
   bestCrosslistingAppsUk as unknown as PostModule,
   bestTimeToPostOnVinted as unknown as PostModule,
   crosslistVintedToEbay as unknown as PostModule,
@@ -85,30 +106,60 @@ const POSTS: PostModule[] = [
   depopShippingChanges as unknown as PostModule,
 ];
 
-export const BLOG_CATEGORIES: { slug: BlogCategory; title: string; blurb: string }[] = [
-  {
-    slug: 'guides',
-    title: 'Selling guides',
-    blurb: 'Answers to the questions Depop, Vinted and eBay sellers ask most.',
-  },
+const POSTS_FR: PostModule[] = [
+  fraisVintedVendeur as unknown as PostModule,
+  vendreSurVintedEtEbay as unknown as PostModule,
 ];
 
-export function categoryTitle(slug: BlogCategory): string {
-  return BLOG_CATEGORIES.find((c) => c.slug === slug)?.title ?? slug;
+const POSTS_DE: PostModule[] = [
+  vintedGebuehren as unknown as PostModule,
+  aufVintedUndEbay as unknown as PostModule,
+];
+
+const POSTS: Record<BlogLocale, PostModule[]> = { en: POSTS_EN, fr: POSTS_FR, de: POSTS_DE };
+
+export const BLOG_CATEGORIES: BlogCategory[] = ['guides'];
+
+// The blog language a site locale reads: its own tree for fr and de, the
+// English one for every other locale.
+export function blogLocaleFor(siteLocale: string): BlogLocale {
+  return (BLOG_LOCALES as readonly string[]).includes(siteLocale)
+    ? (siteLocale as BlogLocale)
+    : 'en';
+}
+
+export function categoryTitle(slug: BlogCategory, locale: BlogLocale = 'en'): string {
+  return BLOG_COPY[locale].category[slug]?.title ?? slug;
 }
 
 // Newest first, by publish date.
-export function listPosts(): PostModule[] {
-  return [...POSTS].sort((a, b) => b.metadata.published.localeCompare(a.metadata.published));
+export function listPosts(locale: BlogLocale = 'en'): PostModule[] {
+  return [...POSTS[locale]].sort((a, b) => b.metadata.published.localeCompare(a.metadata.published));
 }
 
-export function getPost(slug: string): PostModule | undefined {
-  return POSTS.find((p) => p.metadata.slug === slug);
+export function getPost(slug: string, locale: BlogLocale = 'en'): PostModule | undefined {
+  return POSTS[locale].find((p) => p.metadata.slug === slug);
 }
 
-// Same-category posts first, then the rest, newest first within each.
-export function relatedPosts(meta: PostMetadata, limit = 3): PostMetadata[] {
-  const others = listPosts()
+// The post a /<siteLocale>/blog/<slug> URL serves, and the language it is in:
+// the reader's own blog language first, then English, which every locale
+// serves. A French or German post exists only under its own locale, so
+// /blog/<french-slug> is a 404.
+export function resolvePost(
+  siteLocale: string,
+  slug: string,
+): { post: PostModule; locale: BlogLocale } | undefined {
+  const own = blogLocaleFor(siteLocale);
+  const post = getPost(slug, own);
+  if (post) return { post, locale: own };
+  const english = own === 'en' ? undefined : getPost(slug, 'en');
+  return english ? { post: english, locale: 'en' } : undefined;
+}
+
+// Same-category posts in the same language first, then the rest, newest
+// first within each.
+export function relatedPosts(meta: PostMetadata, limit = 3, locale: BlogLocale = 'en'): PostMetadata[] {
+  const others = listPosts(locale)
     .map((p) => p.metadata)
     .filter((m) => m.slug !== meta.slug);
   return [
@@ -117,10 +168,16 @@ export function relatedPosts(meta: PostMetadata, limit = 3): PostMetadata[] {
   ].slice(0, limit);
 }
 
-export function formatPostDate(date: string): string {
-  // Fixed to en-GB and UTC: the posts are English-only and a date-only string
-  // parses as UTC midnight, so a local timezone could shift it a day.
-  return new Date(date).toLocaleDateString('en-GB', {
+export function postsByAuthor(author: AuthorId, locale: BlogLocale): PostMetadata[] {
+  return listPosts(locale)
+    .map((p) => p.metadata)
+    .filter((m) => m.author === author);
+}
+
+export function formatPostDate(date: string, locale: BlogLocale = 'en'): string {
+  // Fixed per blog language and to UTC: a date-only string parses as UTC
+  // midnight, so a local timezone could shift it a day.
+  return new Date(date).toLocaleDateString(BLOG_COPY[locale].dateLocale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
