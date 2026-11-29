@@ -16,6 +16,7 @@ interface Labels {
   navFaq: string;
   navDocs: string;
   navBlog: string;
+  navTools: string;
   account: string;
   support: string;
   signOut: string;
@@ -140,6 +141,7 @@ export function MobileMenu({ labels }: Props) {
     { href: "/help/faq", label: labels.navFaq, icon: "message" },
     { href: "/docs", label: labels.navDocs, icon: "book" },
     { href: "/blog", label: labels.navBlog, icon: "pencil" },
+    { href: "/tools", label: labels.navTools, icon: "calculator" },
   ];
 
   return (

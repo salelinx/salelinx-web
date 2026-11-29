@@ -28,7 +28,7 @@ export async function generateMetadata({
   });
 }
 
-const LAST_UPDATED = "24 November 2026";
+const LAST_UPDATED = "29 November 2026";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -94,6 +94,7 @@ const SECTIONS: LegalSection[] = [
       "Your marketplace passwords, or your Depop and Vinted session credentials.",
       "Your Shopify store's customers and orders.",
       "Advertising identifiers or analytics profiles for ad targeting.",
+      "What you type into our calculators, including income. They run in your browser and send nothing to us. The copy link button on the fee calculator puts only that item's figures, never income, into the link it makes.",
     ],
   },
   {

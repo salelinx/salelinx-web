@@ -59,6 +59,12 @@ export async function Header() {
           >
             {t("navBlog")}
           </Link>
+          <Link
+            href="/tools"
+            className="hidden transition-colors duration-200 hover:text-black md:block dark:hover:text-white"
+          >
+            {t("navTools")}
+          </Link>
           <AuthSwitch
             signedIn={
               <>
@@ -169,6 +175,7 @@ export async function Header() {
               navFaq: t("navFaq"),
               navDocs: t("navDocs"),
               navBlog: t("navBlog"),
+              navTools: t("navTools"),
               account: t("account"),
               support: t("support"),
               signOut: t("signOut"),

@@ -14,6 +14,7 @@ export type IconName =
   | 'users'
   | 'filter'
   | 'tag'
+  | 'calculator'
   | 'zap'
   | 'message'
   | 'box'
@@ -131,6 +132,13 @@ const ICON_PATHS: Record<IconName, ReactNode> = {
     <>
       <path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z" />
       <circle cx="8" cy="8" r="1.2" />
+    </>
+  ),
+  calculator: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M8.5 7h7" />
+      <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01" />
     </>
   ),
   zap: <path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z" />,
