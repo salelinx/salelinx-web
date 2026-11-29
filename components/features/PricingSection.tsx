@@ -205,11 +205,7 @@ export async function PricingSection({
 
   const starterTier = paidTiers.find((tier) => tier.tier_id === "starter");
 
-  // The trial has its own tier row, and its allowances are deliberately lower
-  // than Starter's - that gap is what the upgrade sells. The card must show
-  // the trial's real numbers, not Starter's, or we advertise an allowance the
-  // trial does not grant. Falls back to Starter only if the row is missing,
-  // which is the pre-split behaviour.
+  // The trial's own row, so the card can never advertise more than the trial grants.
   const trialTier =
     tiers.find((tier) => tier.tier_id === "trial") ?? starterTier;
   const starterPriceId = PRICE_IDS.starter;

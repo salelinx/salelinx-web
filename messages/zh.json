@@ -877,7 +877,7 @@
     "supportDays": "{value} 天",
     "trial": {
       "name": "14 天免费试用",
-      "tagline": "Starter 全部功能，额度较低。",
+      "tagline": "Starter 全部功能，免费 14 天。",
       "priceSuffix": "共 {days} 天",
       "thenPrice": "需绑定支付卡。之后按 {price} / 月收费，除非你在试用结束前取消",
       "cta": "开始免费试用"

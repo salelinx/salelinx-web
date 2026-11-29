@@ -170,7 +170,9 @@ The trial row has Starter's features with lower caps: 50 crosslists, 100 relists
 
 **Note:** the JSON feature key for auto-offers is `auto_offer` (singular), not `auto_offers`. Match the key exactly when reading - typos silently fail as "feature absent" = disabled.
 
-**There is no free plan, and no fallback tier row.** The product model is a 14-day trial (card required) followed by a paid plan. A signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - resolves to no tier at all: the extension builds a locked-out blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features and no limits.
+Live caps have moved on from this seed: read `tier_limits`. Migration 066 gives the `trial` row Starter's features and limits, and 067 caps Business at 2,000 crosslists and relists a month and 1,000 follows and unfollows a day.
+
+**There is no free plan, and no fallback tier row.** The product model is a 14-day trial of Starter (card required) followed by a paid plan. A signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - resolves to no tier at all: the extension builds a locked-out blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features and no limits.
 
 This used to be a zero-limit `free` row in `tier_limits`, and the indirection was a trap. An absent limit key reads as **unlimited** in `preflightMetered`, so if that row had ever gone missing or been renamed, every metered cap would have silently un-gated for exactly the users who had stopped paying. A constant cannot go missing. `entitled: false` is checked before the limits map is trusted, in both `checkFeature` and `preflightMetered`.
 

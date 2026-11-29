@@ -877,7 +877,7 @@
     "supportDays": "{value} Tage",
     "trial": {
       "name": "Kostenlose 14-Tage-Testphase",
-      "tagline": "Starter-Funktionen, geringere Limits.",
+      "tagline": "Alles aus Starter, 14 Tage kostenlos.",
       "priceSuffix": "für {days} Tage",
       "thenPrice": "Karte nötig. Danach {price} / Monat, sofern nicht vor Ende der Testphase gekündigt",
       "cta": "Kostenlose Testphase starten"

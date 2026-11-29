@@ -877,7 +877,7 @@
     "supportDays": "{value} jours",
     "trial": {
       "name": "Essai gratuit de 14 jours",
-      "tagline": "Fonctions Starter, limites réduites.",
+      "tagline": "Tout Starter, gratuit pendant 14 jours.",
       "priceSuffix": "pendant {days} jours",
       "thenPrice": "Carte requise. Puis {price} / mois sauf annulation avant la fin de l'essai",
       "cta": "Démarrer l'essai gratuit"
