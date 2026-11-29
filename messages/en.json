@@ -238,7 +238,7 @@
     "orDivider": "or",
     "login": {
       "title": "Sign in",
-      "metaDescription": "Sign in to your SaleLinx account to manage your plan, billing, and referrals.",
+      "metaDescription": "Sign in to your SaleLinx account to manage your plan and billing, follow your support tickets and referral rewards, and choose which emails you get.",
       "submitIdle": "Sign in",
       "submitSubmitting": "Signing in…",
       "createAccount": "Create account",

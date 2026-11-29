@@ -238,7 +238,7 @@
     "orDivider": "oder",
     "login": {
       "title": "Anmelden",
-      "metaDescription": "Melde dich bei deinem SaleLinx-Konto an, um Tarif, Abrechnung und Empfehlungen zu verwalten.",
+      "metaDescription": "Melde dich bei deinem SaleLinx-Konto an, um Tarif und Abrechnung zu verwalten, Support-Tickets und Empfehlungen zu verfolgen und deine E-Mails auszuwählen.",
       "submitIdle": "Anmelden",
       "submitSubmitting": "Anmeldung läuft…",
       "createAccount": "Konto erstellen",
