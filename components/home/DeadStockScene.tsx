@@ -175,7 +175,7 @@ export function DeadStockScene() {
                       showActions ? "opacity-100" : "opacity-0"
                     }`}
                   >
-                    {r.action} &rsaquo;
+                    {r.action}{' '}&rsaquo;
                   </span>
                 ) : null}
               </div>
