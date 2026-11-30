@@ -57,12 +57,6 @@ import {
   IconRefresh,
   IconX,
 } from "./icons";
-import {
-  AttachHandoff,
-  attachRequest,
-  type AttachedFile,
-  type AttachRequest,
-} from "./AttachHandoff";
 import { DraftCard, toneOf } from "./PlannerCard";
 import { usePlannerPrefs } from "./plannerPrefs";
 import { PlannerSkeleton } from "./PlannerSkeleton";
@@ -132,12 +126,6 @@ export function Planner({
     seen?: string;
     ig?: string;
     diag?: string;
-    // ?attach= / &bytes= / &type= / &post=: a video to take from a Mac
-    // (AttachHandoff).
-    attach?: string;
-    bytes?: string;
-    type?: string;
-    post?: string;
   };
 }) {
   const router = useRouter();
@@ -148,11 +136,7 @@ export function Planner({
   const [editing, setEditing] = useState<{
     state: EditorState;
     source: SocialPost | null;
-    attached?: AttachedFile;
   } | null>(null);
-  const [attachReq, setAttachReq] = useState<AttachRequest | null>(() =>
-    attachRequest(notice),
-  );
   const [sheetId, setSheetId] = useState<string | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
   const [banner, setBanner] = useState<string | null>(() =>
@@ -218,18 +202,6 @@ export function Planner({
     const when = day ? toLocalInput(slotOnDay(posts, times, day, now)) : "";
     setSheetId(null);
     setEditing({ state: newEditor(accounts, when), source: null });
-  }
-
-  // The attach panel's file has landed: open its post (or a new one) with it.
-  function attachReady(file: AttachedFile) {
-    const req = attachReq;
-    setAttachReq(null);
-    router.replace("/admin/marketing/planner");
-    const target = req?.postId ? posts.find((p) => p.id === req.postId) : null;
-    setSheetId(null);
-    if (target && isEditable(target))
-      setEditing({ state: editorFromPost(target), source: target, attached: file });
-    else setEditing({ state: newEditor(accounts), source: null, attached: file });
   }
 
   function open(p: SocialPost) {
@@ -788,7 +760,6 @@ export function Planner({
         <PostEditor
           key={editing.state.id ?? "new"}
           initial={editing.state}
-          attached={editing.attached}
           accounts={accounts}
           posts={shown}
           bestHours={bestHours}
@@ -827,17 +798,6 @@ export function Planner({
           onDuplicate={duplicate}
           onDelete={(p) => void remove(p)}
           onEdit={(p) => open(p)}
-        />
-      )}
-
-      {attachReq && now !== null && (
-        <AttachHandoff
-          request={attachReq}
-          onReady={attachReady}
-          onCancel={() => {
-            setAttachReq(null);
-            router.replace("/admin/marketing/planner");
-          }}
         />
       )}
 
