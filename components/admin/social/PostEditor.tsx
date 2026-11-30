@@ -94,7 +94,7 @@ type TargetForm = {
   aiGenerated: boolean;
 };
 
-type FileRef = {
+export type FileRef = {
   path: string;
   bytes: number | null;
   type: string | null;
@@ -381,6 +381,7 @@ export function PostEditor({
   onSaved,
   onDuplicate,
   onDelete,
+  attached,
 }: {
   initial: EditorState;
   accounts: SocialAccount[];
@@ -392,8 +393,20 @@ export function PostEditor({
   onSaved: (message: string, postNow: boolean) => void | Promise<void>;
   onDuplicate?: () => void;
   onDelete?: () => void;
+  // A video uploaded for this post from elsewhere (AttachHandoff): it starts
+  // as the post's video and counts as an unsaved upload until the post saves.
+  attached?: FileRef;
 }) {
-  const [s, setS] = useState<EditorState>(initial);
+  const [s, setS] = useState<EditorState>(() =>
+    attached
+      ? {
+          ...initial,
+          media: attached,
+          mediaSeconds: null,
+          name: initial.name || (attached.label ?? "").replace(/\.[^.]+$/, ""),
+        }
+      : initial,
+  );
   const now = useClientNow();
   const [upload, setUpload] = useState<{
     kind: "video" | "cover";
@@ -419,7 +432,7 @@ export function PostEditor({
     notes: !!initial.notes,
   });
   // Files uploaded in this editor and not yet saved, deleted if they never are.
-  const fresh = useRef<string[]>([]);
+  const fresh = useRef<string[]>(attached ? [attached.path] : []);
   const pickedFile = useRef<File | null>(null);
   const [volume, setVolume] = useState(1);
 
