@@ -16,6 +16,7 @@ The internal staff console at `/admin`. It is a dedicated, English-only tool, de
 | Search | `/admin/search` | Live, read-only | Every sitemap URL (with its hreflang alternates) and every page Google reports, with clicks, impressions, CTR and average position over 7, 28 or 90 days from the Search Console API. A Searches tab lists the searches the site showed for, each with its top page and a brand tag (salelinx in the search), from two queries (by search, and by search and page) so the totals are Google's own. Sitemap pages Google has never shown sit at zero; Google pages missing from the sitemap are tagged. Read server-side in `app/admin/search/page.tsx` with `GOOGLE_SERVICE_ACCOUNT_JSON` (a service account added as a user on the Search Console property) and `GSC_SITE_URL` (default `sc-domain:salelinx.com`); the page checks `is_admin()` itself because the layout gate renders in parallel with it. |
 | Support | `/admin/support` | Live | Triage + reply to tickets (read/write). |
 | Users | `/admin/users` | Live, read/write | Roster + per-user detail (dropdown filters for status, tier, cancellation, last active, linked, version, country, browser, source and device; signup source column with brand icons and filter with per-source counts, from `signup_source` in user metadata, migration 030; share the short links in `next.config.ts` `SHORT_LINKS` (`/tt`, `/yt`, ...), which redirect with `utm_source` set, rather than raw utm URLs; country column from `country` in auth app metadata, migration 031, set by `proxy.ts` from `x-vercel-ip-country` on signed-in visits; browser column and filter with per-browser counts, parsed from the freshest install's `device_sessions.user_agent`, migration 035; device column (phone, tablet or computer icon) and filter, the device of the first visit that led to signup, from `signup_source.device`, migration 039, blank for accounts created before it and for UK/EEA/Swiss visitors who did not accept cookies; extension signups record source `extension` and device computer, which `components/ExtensionSignupSource.tsx` replaces with a site visit recorded before the signup; subscription + tier, linked marketplace accounts, devices, listings + storage, usage vs caps for a selectable period (all time by default, this period, the usage pages' trailing windows from last 5 minutes to last 72 hours, last 7 / 30 days; caps and percent only on the current-period view), ticket count, admin badge; the drawer also shows the panel's theme, animations and language, which the extension saves to `user_settings.preferences.panel`, migration 045, a dash until that account's extension has saved them). See "User observability" below. The detail drawer can edit the user's subscription (tier / version / status) via `admin_set_user_subscription` (audit-logged), change a customer's paid plan in Stripe via the `admin-change-plan` Edge Function (step-up reauth, audit-logged), and delete the account via the `admin-delete-user` Edge Function (step-up reauth, audit-logged, GDPR runbook). |
+| Reviews | `/admin/reviews` | Live, read/write | Rating requests: ask specific users (by email) to rate SaleLinx out of five, with an optional comment, in their extension, and read the answers. Each request shows who it went to, how many answered, the average, the count at each star and every answer (person, stars, comment, language, extension version, time), with CSV. Send, close now, delete. A request is an announcement of kind `rating`; answers are `review_responses` (migration `070_review_requests.sql`). Internal only. Each user's ratings also show in the user drawer. See "Reviews" below. |
 | Configuration: Tier limits | `/admin/tiers` | Live, read/write | Edit the numeric caps in `tier_limits.limits` for active tier versions (jsonb_set via RPC). |
 | Configuration: Feature flags | `/admin/flags` | Live, read/write | Toggle the boolean gates in `tier_limits.features` for active tier versions. |
 | Configuration: Roadmap | `/admin/roadmap` | Live, read/write | Edit the public roadmap shown on `/roadmap` and at the bottom of the homepage (`roadmap_items`, migrations `032_roadmap_items.sql` + `033_roadmap_sync_main.sql`): create, copy, edit, hide, archive, delete, reorder within a column, move between Exploring / Building / Shipped. English copy required, other locales optional. See "Roadmap" below. |
@@ -31,7 +32,7 @@ The internal staff console at `/admin`. It is a dedicated, English-only tool, de
 | Storage | `/admin/storage` | Live, read-only | Per-user cloud storage bytes vs tier cap, from the `user_storage` gauge (migration `004_storage_quota.sql`). |
 | eBay quota | `/admin/ebay` | Live, read-only | The app's eBay call limits per API resource, used against limit and when each resets, read live from eBay's Developer Analytics API through the `ebay` function's admin-only `rateLimits` action. |
 
-Finance / Usage / Storage / Audit are **read-only**: no mutations, no step-up reauth, no `log_admin_action` writes. The one exception is Remove comment on Finance > Cancellations > Feedback, which clears a comment from the anonymous uninstall survey. Support, the two tier edit modules (Tier limits / Feature flags), Roadmap, Announcements, and the Users subscription edit mutate data; every mutation lands in the audit log (Support logs client-side via `log_admin_action`, the tier, roadmap, announcement and subscription RPCs log server-side inside the function). Tier and subscription edits are reversible (the audit entry records the old value), so they use a confirm step, not step-up reauth; reauth stays reserved for destructive/irreversible actions (currently: ticket delete, the Stripe plan change below, which bills the customer, account deletion, and removing an uninstall survey comment).
+Finance / Usage / Storage / Audit are **read-only**: no mutations, no step-up reauth, no `log_admin_action` writes. The one exception is Remove comment on Finance > Cancellations > Feedback, which clears a comment from the anonymous uninstall survey. Support, the two tier edit modules (Tier limits / Feature flags), Roadmap, Announcements, Reviews, and the Users subscription edit mutate data; every mutation lands in the audit log (Support logs client-side via `log_admin_action`, the tier, roadmap, announcement and subscription RPCs log server-side inside the function). Tier and subscription edits are reversible (the audit entry records the old value), so they use a confirm step, not step-up reauth; reauth stays reserved for destructive/irreversible actions (currently: ticket delete, the Stripe plan change below, which bills the customer, account deletion, removing an uninstall survey comment, and deleting a rating request that has answers).
 
 ## Routing & layout
 
@@ -526,6 +527,82 @@ login screen place). The extension draws and targets them
   NULL` like `status_overrides.set_by`, and `announcement_recipients.user_id`,
   which cascades on account deletion (see `docs/GDPR.md`). Neither is returned
   by the public read, and neither is in audit metadata.
+- **Kinds.** `kind` (070) is `message` for everything this page writes, or
+  `rating` for a rating request, which `/admin/reviews` writes through the
+  same `admin_save_announcement` (see "Reviews" below). This page lists
+  messages only, and the RPC refuses an edit that would change a row's kind
+  (`invalid_kind`).
+
+## Reviews
+
+`/admin/reviews` asks specific users to rate SaleLinx out of five, with an
+optional comment, inside their extension, and shows what they said. It is
+internal: nothing here is published, and the copy tells users only the team
+reads the comment. Migration `070_review_requests.sql`; the extension side is
+salelinx-app `docs/technical/ANNOUNCEMENTS.md` "Rating requests".
+
+- **A request is an announcement** of kind `rating`, so it uses the whole
+  announcements pipeline: specific users by email (`announcement_recipients`),
+  the schedule, the four languages and the `announcement_signal` push (open
+  extensions show it within about 15 seconds). The form (`NewRequest` in
+  `components/admin/reviews/AdminReviews.tsx`) fills in the rest
+  (`reviewRequestRpcData` in `lib/reviews/types.ts`): amber, the star icon,
+  normal priority, until closed, starting now, signed in only, no buttons or
+  image. The admin picks the question and the note under it (filled in for
+  en, fr, es and de, in the extension's own tone: French vous, German du,
+  Spanish tú), the people, popup and/or banner, and when it closes (14 days
+  unless changed). "Just me" fills in your own email, for a test.
+- **What the RPC requires of one.** `admin_save_announcement` with `kind:
+  'rating'` refuses buttons or an image, any place but `banner` and `popup`,
+  `always` (it needs its close button, Not now), and an empty recipient list
+  (`no_recipients`); it forces `signed_in_only`. A table CHECK
+  (`announcements_rating_shape`) backs this up for direct SQL edits.
+- **Which extensions see it.** `active_announcements(p_kinds)` returns rating
+  requests only when asked for them. Extension builds from before rating
+  requests call it with no arguments, which means messages only, so they never
+  show a request as a plain message with no stars; a request reaches a user
+  once they run a build that asks. It also leaves out a request the caller
+  has answered, so answering on one computer clears it on the others.
+- **Answers.** `submit_review(p_announcement_id, p_rating, p_comment,
+  p_version, p_locale)`, called by the extension with the user's session,
+  writes one `review_responses` row per user per request: stars 1 to 5, the
+  comment (line breaks kept, other control characters dropped, trimmed, cut
+  to 500 characters, NULL when blank), the extension version and display
+  language (NULL when they do not look right). Only a live request sent to the
+  caller can be answered (`not_found` otherwise, so it never says whether a
+  request exists); a second answer is `already_answered` and changes nothing.
+  An answer is not an admin action, so it writes no audit entry.
+- **The page.** Open and Closed lists, newest first (the latest 100), under
+  a strip with the average and the count at each star across them. Each
+  request shows its stars, how many of the people it went to answered, where
+  it shows and when it was sent and closes. Answers opens the count at each
+  star, the note it showed and a table of answers (the email opens the user
+  drawer), with Download CSV (`reviewAnswersCsv`, which defuses a comment that
+  starts like a spreadsheet formula) and the people who have not answered.
+  Read with the admin's session (`lib/reviews/data.ts`): the requests from
+  `announcements`, who they went to from `admin_announcement_recipients()`,
+  the answers from `review_responses` (its only policy is `is_admin()`) and
+  the answerers' emails from `admin_user_emails()`.
+- **Close now and delete.** Close now is `admin_end_announcement`: open
+  extensions drop it, and the answers stay. Delete is
+  `admin_delete_announcement`, and the answers go with it (the foreign key
+  cascades). The audit entry keeps the request but not the answers, so
+  deleting one that has answers needs step-up reauth; one with none asks for
+  a confirm.
+- **The user drawer.** A Ratings part lists every rating the user gave, with
+  the question, the comment and when (`components/admin/reviews/UserRatings.tsx`,
+  its own query on `review_responses`).
+- **Personal data.** `review_responses` ties the stars and comment to the
+  user, so it has a ROPA entry, a 24-month limit (`prune_review_responses()`,
+  nightly at 03:35 through pg_cron), the account-deletion cascade and a line
+  in the export runbook (`docs/GDPR.md`), and a paragraph in the privacy
+  policy. Never log a comment.
+- **Public reviews.** If answers are ever shown on the site or people are
+  invited to review publicly, invite everyone, not only those who gave four
+  or five stars: asking only happy users breaks Google's and Trustpilot's
+  rules and is risky under the UK's fake-review law. The extension's one-time
+  Chrome Web Store ask (after 25 successful actions) asks everyone and is
+  separate from this.
 
 ## Rendering performance
 
