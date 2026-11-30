@@ -12,6 +12,10 @@
 -- source). Cascades on account deletion, only the owner can read it, and the
 -- export runbook includes it (docs/GDPR.md).
 --
+-- ALREADY APPLIED to the live project (2026-11-30, with
+-- `supabase db query --linked -f`; verified: RLS on, one owner policy, no anon
+-- access).
+--
 -- Apply by hand (supabase db query --linked -f), never db push. Re-runnable.
 
 BEGIN;
