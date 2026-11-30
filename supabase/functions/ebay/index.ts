@@ -49,6 +49,7 @@
 //   sendMessage { reply, text, photos? }     -> { ok } (reply: { itemId, parentMessageId, recipientId },
 //                                              or { itemId, recipientId, subject } to start one with an order's buyer;
 //                                              photos: addresses from uploadMessagePhoto)
+//   rateLimits {}                            -> eBay's Developer Analytics rate_limit response (admins only)
 //
 // Errors: { error, code } with code 'not_linked' or 'reauth' when the user
 // must connect eBay again, 'quota' when the app's daily eBay call limit is used
@@ -72,6 +73,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { corsHeaders as sharedCorsHeaders } from '../_shared/security.ts';
 import { checkCrosslistAllowed, monthKey } from '../_shared/crosslist-gate.ts';
 import { checkFeatureAllowed } from '../_shared/feature-gate.ts';
+import { requireAdmin } from '../_shared/admin-gate.ts';
 import {
   countMessagePhoto,
   decodeMessagePhoto,
@@ -1072,6 +1074,20 @@ Deno.serve(async (req: Request) => {
           `<ItemID>${esc(body.itemId)}</ItemID><EndingReason>NotAvailable</EndingReason>`,
         );
         return json(200, { ok: true });
+      }
+
+      case 'rateLimits': {
+        const gate = await requireAdmin(req, admin, CORS_HEADERS);
+        if (gate instanceof Response) return gate;
+        const app = await tokenRequest({
+          grant_type: 'client_credentials',
+          scope: 'https://api.ebay.com/oauth/api_scope',
+        });
+        const res = await fetch(`${API_HOST}/developer/analytics/v1_beta/rate_limit/`, {
+          headers: { Authorization: `Bearer ${app.access_token}` },
+        });
+        if (!res.ok) throw new EbayError(`eBay rate limit lookup failed (${res.status})`, 'ebay', 502);
+        return json(200, await res.json());
       }
 
       default:

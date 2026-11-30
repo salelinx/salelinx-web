@@ -28,6 +28,7 @@ The internal staff console at `/admin`. It is a dedicated, English-only tool, de
 | Endpoint self-test | `/admin/health` | Live, read-only | History of admin-triggered endpoint self-test runs (migration `012_endpoint_selftest.sql`). Runs are started in the extension panel, not here. Results under 60 minutes old also feed the feature-status rollup (failures escalate, passes only annotate). See "Endpoint self-test" below. |
 | Audit log | `/admin/audit` | Live, read-only | Every admin mutation, newest first; reads `admin_audit_log` directly. |
 | Storage | `/admin/storage` | Live, read-only | Per-user cloud storage bytes vs tier cap, from the `user_storage` gauge (migration `004_storage_quota.sql`). |
+| eBay quota | `/admin/ebay` | Live, read-only | The app's eBay call limits per API resource, used against limit and when each resets, read live from eBay's Developer Analytics API through the `ebay` function's admin-only `rateLimits` action. |
 
 Finance / Usage / Storage / Audit are **read-only**: no mutations, no step-up reauth, no `log_admin_action` writes. The one exception is Remove comment on Finance > Cancellations > Feedback, which clears a comment from the anonymous uninstall survey. Support, the two tier edit modules (Tier limits / Feature flags), Roadmap, Announcements, and the Users subscription edit mutate data; every mutation lands in the audit log (Support logs client-side via `log_admin_action`, the tier, roadmap, announcement and subscription RPCs log server-side inside the function). Tier and subscription edits are reversible (the audit entry records the old value), so they use a confirm step, not step-up reauth; reauth stays reserved for destructive/irreversible actions (currently: ticket delete, the Stripe plan change below, which bills the customer, account deletion, and removing an uninstall survey comment).
 
@@ -69,6 +70,7 @@ Consequences:
 | Shared usage loader | `lib/admin/usage-data.ts` |
 | Audit log module | `app/admin/audit/page.tsx` + `components/admin/audit/*` |
 | Storage module | `app/admin/storage/page.tsx` + `components/admin/storage/*` |
+| eBay quota module | `app/admin/ebay/page.tsx` |
 | Shared needs-reply predicate + open-ticket loader | `lib/admin/needs-reply.ts` (support table, dashboard, nav alert) |
 | Support nav alert triangle | `components/admin/NeedsReplyProvider.tsx`: a client read, not a layout prop, because the layout stays mounted across soft navigations. Re-checks on navigation and window focus, and after any ticket change. No polling |
 | Per-request memoized gate lookups | `lib/admin/session.ts` (`getAdminUser`, `getIsAal2`) |
