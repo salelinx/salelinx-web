@@ -183,6 +183,13 @@ export const ADMIN_MODULES: AdminModule[] = [
     enabled: true,
     section: "Analytics",
   },
+  {
+    key: "ebay-quota",
+    label: "eBay quota",
+    href: "/admin/ebay",
+    enabled: true,
+    section: "Analytics",
+  },
 
   { key: "audit", label: "Audit log", href: "/admin/audit", enabled: true },
 ];
