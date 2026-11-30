@@ -316,7 +316,7 @@
     "title": "你的账户",
     "signOut": "退出登录",
     "currentPlanTitle": "当前套餐",
-    "noSubscriptionBody": "你还没有生效的套餐。开始 14 天免费试用即可使用 SaleLinx。",
+    "noSubscriptionBody": "你目前使用 Basic：我的商品，每月 5 次跨平台发布和 5 次重新发布。开始 14 天 Starter 免费试用，获得更多额度。",
     "startTrial": "开始免费试用",
     "trialEndsInDays": "你的免费试用将在 {days} 天后结束。之后会按 Starter 套餐扣费。",
     "trialEndsTomorrow": "你的免费试用将在明天结束。之后会按 Starter 套餐扣费。",

@@ -51,10 +51,7 @@ export async function getCurrentSubscription(
     rows.find((r) => CURRENT_STATUSES.has(r.status)) ?? rows[0] ?? null;
   if (!subscription) return { subscription: null, tier: null };
 
-  // A trialing row resolves to the "trial" tier, not the Starter tier Stripe
-  // billed it against. The trial is deliberately capped tighter than Starter,
-  // which is what makes upgrading worth doing, so it owns a row of its own.
-  // Keep this in step with the extension's utils/cloud/subscription.ts.
+  // Trialing resolves to the "trial" row; keep in step with the extension's utils/cloud/subscription.ts.
   const tierId =
     subscription.status === "trialing" ? TRIAL_TIER_ID : subscription.tier_id;
 

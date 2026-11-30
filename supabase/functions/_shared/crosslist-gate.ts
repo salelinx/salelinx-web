@@ -71,11 +71,7 @@ export async function checkCrosslistAllowed(userScoped: any, userId: string, tag
   // entitlement.ts.
   let monthlyCap: number | null = BASIC_CROSSLISTS_PER_MONTH;
   if (sub && isSubscriptionEntitled(sub)) {
-    // A trialing row resolves to the 'trial' tier, not the Starter tier Stripe
-    // billed it against: the trial is capped tighter than Starter on purpose.
-    // Mirrors the extension's utils/cloud/subscription.ts and the website's
-    // lib/supabase/subscription.ts - all three must agree or the server would
-    // grant a trialing user Starter's allowance.
+    // Trialing resolves to the 'trial' row; keep in step with lib/supabase/subscription.ts and the extension.
     const isTrialing = sub.status === 'trialing';
     const tierId = isTrialing ? 'trial' : sub.tier_id;
     const tierVersion = isTrialing ? 1 : sub.tier_version;

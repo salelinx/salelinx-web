@@ -145,7 +145,7 @@ Deno.serve(async (req) => {
 
   // The tier the user is BILLED on. A trialing row says tier_id 'starter'
   // because that is the price Stripe is holding, even though entitlements
-  // resolve it to the tighter 'trial' config - so compare against the price's
+  // resolve it to the 'trial' config - so compare against the price's
   // tier, not the row's, or "trialing on Starter -> upgrade to Starter" would
   // look like a downgrade.
   const billedTier =
