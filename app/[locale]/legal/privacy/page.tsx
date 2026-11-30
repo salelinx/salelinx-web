@@ -28,7 +28,7 @@ export async function generateMetadata({
   });
 }
 
-const LAST_UPDATED = "29 November 2026";
+const LAST_UPDATED = "30 November 2026";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -66,6 +66,7 @@ const SECTIONS: LegalSection[] = [
       "Referrals. If you take part in our referral program, we record the link between you and the people you refer, the status of each referral, and any reward amounts. If you refer others and the app offers a referral leaderboard, a display name and your number of successful referrals may be shown on it to other participants. The display name used is any name you have chosen for the leaderboard, otherwise your linked shop username, or failing that a neutral placeholder (never any part of your email address). A name you choose is visible to other participants, must be unique, and can be removed by us if it is offensive or misleading. The referral program and its conditions are described in our Referral Program Terms.",
       "Diagnostics from the extension. The extension reports anonymous technical counters to us: whether calls to marketplace endpoints succeeded or failed, how many times each feature's actions worked, failed or found nothing, and, when something in the extension crashes, where it happened and the class of error (for example the error type name, never the error message, your listings, or anything you typed). These reports contain no account identifier and cannot be linked to you; we use them to detect marketplace changes and fix bugs.",
       "Uninstall feedback. If you remove the extension, the page that opens invites you to tell us why. The survey is anonymous: it records only the reason you pick, an optional comment, the extension version, and its language. It is not linked to your account, email address, or IP address, so please do not put personal details in the comment box.",
+      "Ratings. We sometimes ask some users, inside the extension, to rate SaleLinx out of five. Answering is optional, and you can close the question without answering. If you answer, we keep the stars you pick, any comment you write, the extension version and its language, and when you answered, with your account, so the SaleLinx team can see what is working and what to improve. Only the SaleLinx team reads them: we do not publish them or share them with anyone else.",
       "Approximate location. When you visit salelinx.com, our hosting provider (Vercel) derives a two-letter country code from your network address, and we use it to show prices in your likely currency and to suggest a language. If you are signed in, we also store the most recent country code with your account so we know which countries our customers are in. We do not store your network address for this or use the country for tracking or advertising.",
     ],
   },
@@ -142,6 +143,7 @@ const SECTIONS: LegalSection[] = [
     paragraphs: [
       "We keep your account data for as long as your account exists. Cloud-synced listings and images can be removed at any time from within the extension, which deletes them from our storage.",
       "Support tickets and their replies are deleted 24 months after the ticket is closed.",
+      "Ratings you give in the extension are deleted 24 months after you give them, or sooner if your account is deleted.",
       "To delete your account and all associated data, use the Delete account section on your account page; deletion takes effect immediately. You can also email support@salelinx.com from your account email address and we will complete the deletion within 30 days. Either way, records we are legally required to keep (for example invoices) are retained. If Shopify bills you for a SaleLinx plan, deleting your account also cancels that plan.",
       "When an account is deleted we keep, for 24 months, a one-way scrambled code made from its email address (never the address itself), with when the account was created and deleted, its plan, country and how you found us. This lets us keep a record of closed accounts and recognise an account that is deleted and created again to get around our trial rules. We cannot turn the code back into an email address.",
       "We also keep a one-way scrambled code made from each Depop, Vinted or eBay account that has been linked to SaleLinx (never its username), with no time limit and even after the SaleLinx account is deleted. It lets us recognise the same marketplace account if it is linked again, so that each marketplace account gets only one free trial.",

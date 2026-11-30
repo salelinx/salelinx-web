@@ -38,6 +38,7 @@ a data flow, update this file, the policy, and the record below in the same PR.
 | Status overrides | Admin ID (`set_by`), public status note, timestamps (011_status_overrides.sql) | Admins | Legitimate interest (public incident communication) | Supabase `status_overrides` | Life of the override. `set_by` is `ON DELETE SET NULL`, not CASCADE, so deleting an admin anonymises the row without silently clearing a live incident notice |
 | Extension announcements | Admin ID of the author (`created_by`), the message copy, image, audience and schedule (064_announcements.sql) | Admins | Legitimate interest (telling users about outages, updates and the product) | Supabase `announcements` (admin-only read; the extension's read, `active_announcements()`, leaves `created_by` out), images in the public `announcement-images` bucket | Until an admin deletes the row (its image goes with it when no other message uses it). `created_by` is `ON DELETE SET NULL`, like `set_by` above, so deleting an admin anonymises the row without taking down a live notice |
 | Announcement recipients | User ID of each user a targeted announcement is sent to (`announcement_recipients`, 064_announcements.sql) | Users an admin picked by email | Legitimate interest (telling a specific user or group about something that concerns them) | Supabase `announcement_recipients` (admin-only read; the extension's read only tells a user that a message is meant for them, never who else it is for). Audit entries record how many recipients a message had, never who | Until the announcement is deleted; cascades on account deletion |
+| Rating requests and answers | Stars from 1 to 5, an optional free-text comment, the extension version and display language, the time, and which rating request it answers, against the user ID (`review_responses`, 070_review_requests.sql); who each request was sent to is in `announcement_recipients` | Users an admin picked by email who choose to answer | Legitimate interest (understanding how satisfied users are and what to improve; answering is optional and the request can be closed with Not now) | Supabase `review_responses`, read by admins only in `/admin/reviews` and the user drawer; never published | 24 months, then pruned nightly by `prune_review_responses()`; deleted with the account or with the request |
 | Endpoint self-test runs | Admin ID (`run_by`), extension version, marketplace, per-endpoint outcomes (012_endpoint_selftest.sql; see the dedicated section below) | Admins | Legitimate interest (operating and debugging the service) | Supabase `endpoint_selftest_runs` / `endpoint_selftest_results` | 180 days via `prune_endpoint_selftest()`; cascades on account deletion |
 
 Anti-abuse tombstones: `trial_history` and `link_history` store a SHA-256 hash
@@ -181,6 +182,12 @@ separate controller, not buyer data on our behalf).
   available; otherwise
   `SELECT cron.schedule('prune-endpoint-selftest', '30 3 * * *', 'SELECT public.prune_endpoint_selftest()');`
 
+- Rating answers (`review_responses`, migration `070_review_requests.sql`):
+  24 months from the answer, via `prune_review_responses()`. Scheduled by the
+  migration when pg_cron is available; otherwise
+  `SELECT cron.schedule('prune-review-responses', '35 3 * * *', 'SELECT public.prune_review_responses()');`
+  Deleting a request in `/admin/reviews` deletes its answers straight away.
+
 The same reasoning covers `crash_health` (014_crash_health.sql): context, kind and
 error CONSTRUCTOR NAME only - never the message or stack, since either can
 embed whatever user data was being interpolated when the code threw. Prune
@@ -271,7 +278,8 @@ Trigger: user emails a deletion request from their account email address
    law, which the policy discloses - then any plan Shopify still bills for one
    of the user's stores, cancelled through Shopify's Partner API, then the auth
    user, which cascades all
-   user-owned rows including tickets, `ebay_tokens` and `shopify_tokens`; the
+   user-owned rows including tickets, rating answers (`review_responses`),
+   `ebay_tokens` and `shopify_tokens`; the
    grant on eBay's or Shopify's side is useless without the tokens, and the user
    can revoke it in their eBay account or by uninstalling the app in Shopify):
    - **Admin console:** `/admin/users` > open the user > Danger zone >
@@ -309,7 +317,9 @@ On request from the account email:
    (and cascaded results) keyed by `run_by`, any `status_overrides` rows
    keyed by `set_by`, and any `announcements` rows keyed by `created_by`.
    For any data subject, also include the `announcement_recipients` rows for
-   their `user_id`, with each announcement's copy (what was sent to them).
+   their `user_id`, with each announcement's copy (what was sent to them),
+   and their `review_responses` rows (the stars, comment, version, language
+   and time of each rating they gave), each with the question it answered.
 3. Storage: download `listing-images/{userId}/` if they want the images.
 4. Do not export `platform_credentials` content (it is encrypted client-side
    and useless outside their device); note its existence instead. The same

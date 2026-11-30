@@ -81,6 +81,7 @@ const NOW = Date.parse('2026-11-18T12:00:00Z');
 function row(over: Partial<Announcement>): Announcement {
   return {
     id: 'a',
+    kind: 'message',
     priority: 'normal',
     theme: 'blue',
     icon: 'info',

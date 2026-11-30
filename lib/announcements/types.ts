@@ -304,6 +304,9 @@ export type AnnouncementButtonInput = { label: AnnouncementTextInput; url: strin
 
 export type Announcement = {
   id: string;
+  // 'rating' for a rating request (070_review_requests.sql), which
+  // /admin/reviews lists; this console reads 'message' rows only.
+  kind: 'message' | 'rating';
   priority: AnnouncementPriority;
   theme: AnnouncementTheme;
   icon: AnnouncementIcon;
