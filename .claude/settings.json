@@ -2,5 +2,16 @@
   "attribution": {
     "commit": "",
     "pr": ""
+  },
+  "extraKnownMarketplaces": {
+    "salelinx-tools": {
+      "source": {
+        "source": "github",
+        "repo": "salelinx/claude-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "salelinx@salelinx-tools": true
   }
 }

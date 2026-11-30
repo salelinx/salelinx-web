@@ -85,6 +85,10 @@ Live in `supabase/functions/`. They run on Supabase, not Vercel. Deno, not Node 
 
 See `docs/EDGE-FUNCTIONS.md` for deploy + secrets, `docs/SUPPORT.md` for the ticket flow.
 
+## Shared Claude skills
+
+Team skills, agents and hooks live in the private plugin marketplace `salelinx/claude-plugins` (marketplace `salelinx-tools`, plugin `salelinx`, skills called as `/salelinx:<skill>`). `.claude/settings.json` registers it and enables the plugin, but each person installs it once with `claude plugin install salelinx@salelinx-tools`. Add or change skills in that repo, not here. See its README for updates.
+
 ## Git & Commits
 
 - **NEVER commit directly to `main`** without explicit permission from the user
