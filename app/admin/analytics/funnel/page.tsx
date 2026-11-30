@@ -6,7 +6,7 @@ import type { AdminFunnelAccount } from "@/lib/types/admin";
 
 // /admin/analytics/funnel - how far accounts get, from signup to paying,
 // split by where they came from, their device and the month they joined.
-// One read of admin_funnel_accounts() (migration 065, is_admin()-gated, no
+// One read of admin_funnel_accounts() (migration 069, is_admin()-gated, no
 // emails), folded by lib/admin/funnel.ts, plus the before-signup totals
 // (search, social, website, store) from lib/admin/before-signup.ts.
 //

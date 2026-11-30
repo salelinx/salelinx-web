@@ -1,5 +1,5 @@
 // Funnel math for /admin/analytics/funnel. Pure, like retention.ts: rows from
-// admin_funnel_accounts() (migration 065) in, plain numbers out, pinned by
+// admin_funnel_accounts() (migration 069) in, plain numbers out, pinned by
 // tests/funnel.test.ts.
 //
 // Counted the way standard funnel tools count (Mixpanel's default order,

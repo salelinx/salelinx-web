@@ -57,7 +57,7 @@ export type AdminUserRow = {
   followers: number | null;
 };
 
-// Row from admin_funnel_accounts() (migration 065): whether one account EVER
+// Row from admin_funnel_accounts() (migration 069): whether one account EVER
 // reached each funnel step. No email; admin accounts are left out.
 export type AdminFunnelAccount = {
   user_id: string;

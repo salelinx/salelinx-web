@@ -1,5 +1,5 @@
 -- =============================================================================
--- 065: Signup funnel for the admin console
+-- 069: Signup funnel for the admin console
 -- =============================================================================
 -- /admin/analytics/funnel follows accounts from signup to paying, grouped by
 -- when they signed up and where they came from. admin_list_users() only knows

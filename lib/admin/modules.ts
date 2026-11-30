@@ -147,7 +147,7 @@ export const ADMIN_MODULES: AdminModule[] = [
     exact: true,
     section: "Analytics",
   },
-  // Signup to paying, by source, device and month (migration 065).
+  // Signup to paying, by source, device and month (migration 069).
   {
     key: "funnel",
     label: "Funnel",
