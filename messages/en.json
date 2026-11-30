@@ -316,7 +316,7 @@
     "title": "Your account",
     "signOut": "Sign out",
     "currentPlanTitle": "Current plan",
-    "noSubscriptionBody": "You don't have an active plan. Start your free 14-day trial to use SaleLinx.",
+    "noSubscriptionBody": "You're on Basic: My Listings, 5 crosslists and 5 relists a month. Start your free 14-day Starter trial for more.",
     "startTrial": "Start free trial",
     "trialEndsInDays": "Your free trial ends in {days} days. After that you'll be billed for Starter.",
     "trialEndsTomorrow": "Your free trial ends tomorrow. After that you'll be billed for Starter.",
@@ -878,7 +878,7 @@
     "supportDays": "{value} days",
     "trial": {
       "name": "Free 14-day trial",
-      "tagline": "Starter features, lower limits.",
+      "tagline": "Everything in Starter, free for 14 days.",
       "priceSuffix": "for {days} days",
       "thenPrice": "Card required. Then {price} / month unless you cancel before the trial ends",
       "cta": "Start free trial"

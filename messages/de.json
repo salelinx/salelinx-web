@@ -316,7 +316,7 @@
     "title": "Dein Konto",
     "signOut": "Abmelden",
     "currentPlanTitle": "Aktuelles Paket",
-    "noSubscriptionBody": "Du hast kein aktives Paket. Starte deine kostenlose 14-tägige Testphase, um SaleLinx zu nutzen.",
+    "noSubscriptionBody": "Du nutzt Basic: Meine Anzeigen, 5 Crosslists und 5 Relists pro Monat. Starte deine kostenlose 14-tägige Starter-Testphase für mehr.",
     "startTrial": "Kostenlose Testphase starten",
     "trialEndsInDays": "Deine kostenlose Testphase endet in {days} Tagen. Danach wird das Starter-Paket berechnet.",
     "trialEndsTomorrow": "Deine kostenlose Testphase endet morgen. Danach wird das Starter-Paket berechnet.",
@@ -878,7 +878,7 @@
     "supportDays": "{value} Tage",
     "trial": {
       "name": "Kostenlose 14-Tage-Testphase",
-      "tagline": "Starter-Funktionen, geringere Limits.",
+      "tagline": "Alles aus Starter, 14 Tage kostenlos.",
       "priceSuffix": "für {days} Tage",
       "thenPrice": "Karte nötig. Danach {price} / Monat, sofern nicht vor Ende der Testphase gekündigt",
       "cta": "Kostenlose Testphase starten"

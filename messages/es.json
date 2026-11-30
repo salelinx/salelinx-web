@@ -316,7 +316,7 @@
     "title": "Tu cuenta",
     "signOut": "Cerrar sesión",
     "currentPlanTitle": "Plan actual",
-    "noSubscriptionBody": "No tienes un plan activo. Empieza tu prueba gratuita de 14 días para usar SaleLinx.",
+    "noSubscriptionBody": "Estás en Basic: Mis anuncios, 5 publicaciones cruzadas y 5 republicaciones al mes. Empieza tu prueba gratuita de 14 días de Starter para tener más.",
     "startTrial": "Empezar prueba gratuita",
     "trialEndsInDays": "Tu prueba gratuita termina en {days} días. Después se te cobrará el plan Starter.",
     "trialEndsTomorrow": "Tu prueba gratuita termina mañana. Después se te cobrará el plan Starter.",
@@ -878,7 +878,7 @@
     "supportDays": "{value} días",
     "trial": {
       "name": "Prueba gratuita de 14 días",
-      "tagline": "Funciones Starter, límites menores.",
+      "tagline": "Todo Starter, gratis durante 14 días.",
       "priceSuffix": "durante {days} días",
       "thenPrice": "Con tarjeta. Después {price} / mes salvo que canceles antes de que termine la prueba",
       "cta": "Empezar prueba gratuita"
