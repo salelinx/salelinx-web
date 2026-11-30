@@ -52,11 +52,13 @@ export const REVIEW_DEFAULT_QUESTION: AnnouncementText = {
   de: 'Wie würdest du SaleLinx bewerten?',
 };
 
+// Short, because the extension adds "Only the SaleLinx team reads this" under
+// the comment box itself.
 export const REVIEW_DEFAULT_NOTE: AnnouncementText = {
-  en: 'Pick 1 to 5 stars. A comment is optional, and only the SaleLinx team reads it.',
-  fr: 'Choisissez de 1 à 5 étoiles. Le commentaire est facultatif, et seule l’équipe SaleLinx le lit.',
-  es: 'Elige de 1 a 5 estrellas. El comentario es opcional y solo lo lee el equipo de SaleLinx.',
-  de: 'Wähle 1 bis 5 Sterne. Ein Kommentar ist freiwillig und wird nur vom SaleLinx-Team gelesen.',
+  en: 'It takes a few seconds, and it helps us decide what to improve next.',
+  fr: 'Cela prend quelques secondes et nous aide à décider quoi améliorer ensuite.',
+  es: 'Solo te llevará unos segundos y nos ayuda a decidir qué mejorar.',
+  de: 'Das dauert nur ein paar Sekunden und hilft uns zu entscheiden, was wir als Nächstes verbessern.',
 };
 
 // One answer, with the email of the person who gave it (null when the lookup

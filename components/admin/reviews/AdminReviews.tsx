@@ -491,8 +491,9 @@ function NewRequest({ onClose, onSent }: { onClose: () => void; onSent: (text: s
               onChange={(e) => setNote({ ...note, [lang]: e.target.value })}
             />
             <span className={hintClass}>
-              Starts filled in for all four languages. Keep the promise that only the team reads
-              the comment.
+              {
+                'Starts filled in for all four languages. The extension adds "Only the SaleLinx team reads this" under the comment box itself.'
+              }
             </span>
           </div>
         </div>
