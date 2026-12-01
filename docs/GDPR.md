@@ -15,6 +15,7 @@ a data flow, update this file, the policy, and the record below in the same PR.
 | Usage metering and feature activity | Per-feature integer counts per period. Originally tier-metered counters only; 002_billing_tiers.sql registers ~28 additional non-metered activity counters (offers, chat replies, labels, photo edits, cloud sync actions, ...) for the admin usage console, currently inert until the extension sends them | Users | Contract (plan limits); legitimate interest (product analytics, support debugging) for the non-metered counters | Supabase `usage_counters` | Rows untouched for 14 months purged nightly (002_billing_tiers.sql); the server-derived hour-bucket rows (016_usage_hour_buckets.sql) purged after 60 days; rest, life of account |
 | Usage events | One row per usage increment: feature, the call's delta, server timestamp (017_usage_events.sql), for the admin console's trailing-window views (last 5 minutes to 72 hours) | Users | Legitimate interest (product analytics, support debugging) | Supabase `usage_events` (no client policies; SECURITY DEFINER functions only) | 7 days, purged hourly; cascades on account deletion |
 | Cloud sync (opt-in) | Listing content: titles, descriptions, prices, attributes, photos, enriched marketplace payloads | Users | Contract | Supabase `listings` + `listing-images` bucket | Until user disables sync or deletes account |
+| Analytics entries | What the user types into the extension's Analytics tab: item costs, where items were bought, personal flags, expenses (amount, date, category, a short note, mileage). No buyer data | Users | Contract (backup of the user's own records across devices) | Supabase `analytics_entries` (072_analytics_entries.sql) | Life of account (FK cascades) |
 | Linked accounts | Marketplace user ID, username and the shop's public follower count | Users | Contract | Supabase `linked_accounts` | Life of account |
 | eBay connection | eBay user ID, site, OAuth access and refresh tokens | Users | Contract | Supabase `ebay_tokens` (no client policies; `ebay` edge function only) | Until unlinked, eBay account deletion notice, or account deletion (FK cascades) |
 | Shopify connection (in progress, no sellers yet) | Store ID, store address (`*.myshopify.com`), granted scopes, Admin API access and refresh tokens; the store name in `linked_accounts` | Users | Contract | Supabase `shopify_tokens` (no client policies; `shopify` and `shopify-public` edge functions only) | Until unlinked, the app is uninstalled (tokens; `shop/redact` then deletes the link and listings too), or account deletion (FK cascades). A store that opened the app but isn't connected to an account yet holds its tokens under no user, until it is uninstalled |
@@ -305,7 +306,7 @@ disappears from backups automatically within the backup retention window.
 On request from the account email:
 
 1. Auth profile: dashboard > Authentication > user (email, created, last sign-in).
-2. Rows for their `user_id` from: `listings`, `linked_accounts`, `user_settings`,
+2. Rows for their `user_id` from: `listings`, `linked_accounts`, `user_settings`, `analytics_entries`,
    `subscriptions`, `usage_counters`, `usage_events`, `user_storage`, `support_tickets`,
    `support_ticket_replies`, `device_sessions`, `trial_nudges` (marketing
    emails sent and any unsubscribe; their yes/no answer is in the auth
