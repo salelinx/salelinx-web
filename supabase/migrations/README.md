@@ -139,6 +139,16 @@ Supabase project. Caveats:
 - pg_cron scheduling is guarded: files that schedule a purge job print a
   NOTICE when pg_cron is off. Enable the extension (Database > Extensions)
   and see "Post-apply steps" below.
+- `068_revoke_start_trial.sql` only acts when `start_trial()` exists. Live has
+  it from `066_start_trial.sql` on the unmerged `feat/mobile-app-backend`
+  branch; nothing on `main` creates it, so a fresh build skips the revoke.
+- Checked 1 Dec 2026 against a fresh local Supabase stack: 001 to 071 apply in
+  order (with 068 guarded as above). What live has that the chain does not
+  create, so a new project needs it set up another way: the `listing-images`
+  bucket and its `storage.objects` policies, the pg_cron and pg_net
+  extensions (so the guarded prune jobs are not scheduled either), the
+  dashboard Cron jobs, the Database Webhooks for support email, and the Auth
+  Send Email hook.
 
 ## Conventions
 
