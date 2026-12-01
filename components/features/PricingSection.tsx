@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
-import { Link } from "@/i18n/navigation";
 import { createServerClient } from "@/lib/supabase/server";
 import { isDisposableEmail } from "@/lib/auth/disposable-domains";
 import { SubscribeButton } from "@/components/SubscribeButton";
@@ -9,10 +8,8 @@ import { ReferralPrice } from "@/components/ReferralPrice";
 import { Icon, type IconName } from "@/components/Icon";
 import type { TierConfig, TierId } from "@/lib/types/tiers";
 import {
-  CURRENCY_SYMBOL,
   resolveCurrency,
   TIER_PRICES,
-  TRIAL_DAYS,
 } from "@/lib/pricing";
 
 const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
@@ -222,10 +219,6 @@ export async function PricingSection({
 
   const starterTier = paidTiers.find((tier) => tier.tier_id === "starter");
 
-  // The trial's own row, so the card can never advertise more than the trial grants.
-  const trialTier =
-    tiers.find((tier) => tier.tier_id === "trial") ?? starterTier;
-  const starterPriceId = PRICE_IDS.starter;
 
   // Mirror ALL THREE gates create-checkout-session applies, not just the
   // subscription-history one. It also refuses a trial for disposable email
@@ -266,7 +259,8 @@ export async function PricingSection({
     }
   }
 
-  const showTrialCard = Boolean(starterTier) && trialEligible;
+  // The trial is Starter for free (066), so it rides on Starter's card.
+  const showTrial = Boolean(starterTier) && trialEligible;
 
   const Heading = standalone ? "h1" : "h2";
 
@@ -300,84 +294,10 @@ export async function PricingSection({
       </div>
       <ReferralDiscountBanner />
 
-      <div
-        className={`grid gap-6 md:grid-cols-2 ${
-          showTrialCard ? "lg:grid-cols-4" : "lg:grid-cols-3"
-        }`}
-      >
-        {showTrialCard && trialTier && (
-          <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-zinc-900">
-            <div className="flex items-baseline justify-between">
-              <h3 className="text-xl font-semibold">{t("trial.name")}</h3>
-            </div>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              {t("trial.tagline")}
-            </p>
-
-            <p className="mt-6 text-4xl font-bold">
-              {CURRENCY_SYMBOL[currency]}0
-              <span className="text-base font-normal text-zinc-500 dark:text-zinc-400">
-                {" "}
-                {t("trial.priceSuffix", { days: TRIAL_DAYS })}
-              </span>
-            </p>
-
-            {starterPriceId ? (
-              <SubscribeButton
-                priceId={starterPriceId}
-                label={t("trial.cta")}
-                withTrial
-              />
-            ) : (
-              <Link
-                href="/auth/signup"
-                className="mt-6 block w-full rounded-full border border-black/10 py-2.5 text-center text-sm font-medium dark:border-white/20"
-              >
-                {t("trial.cta")}
-              </Link>
-            )}
-
-            {/* Collapsed on mobile exactly like the paid cards below. It leads
-                the section, so leaving it expanded was tempting — but 18 rows
-                of limits and features is most of a phone screen before the
-                visitor has seen that there are other tiers at all. */}
-            <details className="disclosure group mt-6 md:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between rounded-full border border-black/10 px-4 py-2 text-sm font-medium dark:border-white/20">
-                {t("whatsIncluded")}
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden
-                  className="h-4 w-4 transition-transform group-open:rotate-180"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </summary>
-              <FeatureList tier={trialTier} formatLimit={formatLimit} t={t} />
-            </details>
-
-            <div className="hidden md:block">
-              <FeatureList tier={trialTier} formatLimit={formatLimit} t={t} />
-            </div>
-
-            {/* Last, so it adds no height ABOVE anything the other three cards
-                also render. This line is their only structural difference:
-                between price and button it knocked this card's CTA out of line,
-                and between button and features it knocked the feature rows out
-                of line. It stays on the card because "then you are billed" is a
-                material payment term, and it carries "card required" too. */}
-            <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
-              {t("trial.thenPrice", { price: TIER_PRICES.starter[currency] })}
-            </p>
-          </div>
-        )}
-
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {paidTiers.map((tier) => {
           const meta = TIER_META[tier.tier_id as Exclude<TierId, "trial">];
+          const trial = showTrial && tier.tier_id === "starter";
           return (
             <div
               key={tier.tier_id}
@@ -392,6 +312,11 @@ export async function PricingSection({
                 {meta.highlight && (
                   <span className="rounded-full bg-black px-2 py-0.5 text-xs text-white dark:bg-white dark:text-black">
                     {t("popular")}
+                  </span>
+                )}
+                {trial && (
+                  <span className="rounded-full border border-black/10 px-2 py-0.5 text-xs dark:border-white/20">
+                    {t("trial.name")}
                   </span>
                 )}
               </div>
@@ -418,10 +343,13 @@ export async function PricingSection({
                     ]
                   }
                   label={
-                    isTrialing && tier.tier_id === "starter"
-                      ? t("startStarterNow")
-                      : undefined
+                    trial
+                      ? t("trial.cta")
+                      : isTrialing && tier.tier_id === "starter"
+                        ? t("startStarterNow")
+                        : undefined
                   }
+                  withTrial={trial}
                 />
               ) : (
                 <button
@@ -466,6 +394,13 @@ export async function PricingSection({
               <div className="hidden md:block">
                 <FeatureList tier={tier} formatLimit={formatLimit} t={t} />
               </div>
+
+              {/* Last, so the buttons and feature rows stay in line across cards. */}
+              {trial && (
+                <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
+                  {t("trial.thenPrice", { price: TIER_PRICES.starter[currency] })}
+                </p>
+              )}
             </div>
           );
         })}

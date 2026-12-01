@@ -879,7 +879,6 @@
     "trial": {
       "name": "14 天免费试用",
       "tagline": "Starter 全部功能，免费 14 天。",
-      "priceSuffix": "共 {days} 天",
       "thenPrice": "需绑定支付卡。之后按 {price} / 月收费，除非你在试用结束前取消",
       "cta": "开始免费试用"
     },
@@ -908,7 +907,7 @@
       "auto_refresh": "自动刷新",
       "cloud_sync": "云端同步",
       "shop_designer": "店铺设计器",
-      "dead_stock": "滞销商品分析",
+      "dead_stock": "数据分析",
       "restocker": "库存同步",
       "auto_offer": "自动报价",
       "shipping_labels": "快递面单",

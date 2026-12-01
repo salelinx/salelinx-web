@@ -879,7 +879,6 @@
     "trial": {
       "name": "Essai gratuit de 14 jours",
       "tagline": "Tout Starter, gratuit pendant 14 jours.",
-      "priceSuffix": "pendant {days} jours",
       "thenPrice": "Carte requise. Puis {price} / mois sauf annulation avant la fin de l'essai",
       "cta": "Démarrer l'essai gratuit"
     },
@@ -908,7 +907,7 @@
       "auto_refresh": "Rafraîchissement automatique",
       "cloud_sync": "Synchronisation cloud",
       "shop_designer": "Shop designer",
-      "dead_stock": "Analyse des stocks dormants",
+      "dead_stock": "Analyses",
       "restocker": "Restocker",
       "auto_offer": "Offres automatiques",
       "shipping_labels": "Étiquettes d'expédition",
