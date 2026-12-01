@@ -879,7 +879,6 @@
     "trial": {
       "name": "Kostenlose 14-Tage-Testphase",
       "tagline": "Alles aus Starter, 14 Tage kostenlos.",
-      "priceSuffix": "für {days} Tage",
       "thenPrice": "Karte nötig. Danach {price} / Monat, sofern nicht vor Ende der Testphase gekündigt",
       "cta": "Kostenlose Testphase starten"
     },
@@ -908,7 +907,7 @@
       "auto_refresh": "Automatische Aktualisierung",
       "cloud_sync": "Cloud-Synchronisation",
       "shop_designer": "Shop Designer",
-      "dead_stock": "Analyse für Lagerhüter",
+      "dead_stock": "Analysen",
       "restocker": "Restocker",
       "auto_offer": "Automatische Angebote",
       "shipping_labels": "Versandetiketten",

@@ -879,7 +879,6 @@
     "trial": {
       "name": "Free 14-day trial",
       "tagline": "Everything in Starter, free for 14 days.",
-      "priceSuffix": "for {days} days",
       "thenPrice": "Card required. Then {price} / month unless you cancel before the trial ends",
       "cta": "Start free trial"
     },
@@ -908,7 +907,7 @@
       "auto_refresh": "Auto-refresh",
       "cloud_sync": "Cloud sync",
       "shop_designer": "Shop designer",
-      "dead_stock": "Dead stock analytics",
+      "dead_stock": "Analytics",
       "restocker": "Restocker",
       "auto_offer": "Auto-offers",
       "shipping_labels": "Shipping labels",
