@@ -26,7 +26,8 @@ docs/
 ├── SUPPORT.md          Support ticket -> email flow, Database Webhooks, threading
 ├── REFERRALS.md        Referral program: share links, claims, conversions, reward grants
 ├── SOCIAL.md           Admin Social group: planner, marketing-publish, experiments, deeper stats
-└── GDPR.md             Data inventory (ROPA), retention, deletion/export runbooks, breach process
+├── GDPR.md             Data inventory (ROPA), retention, deletion/export runbooks, breach process
+└── BACKUPS.md          Supabase backups + nightly encrypted off-site copy, restore runbook, drills
 ```
 
 ## After making changes

@@ -1,0 +1,153 @@
+# Nightly off-site backup of the production database and Storage files.
+#
+# Supabase's own daily backups (dashboard > Database > Backups) live in the
+# same account as the project, so a deleted project or a compromised
+# organisation takes them too, and they never include Storage files. This
+# copy goes to a bucket with another provider. See docs/BACKUPS.md for the
+# setup, the restore runbook and the drill.
+#
+# Both jobs are skipped until the BACKUP_BUCKET repository variable is set,
+# so merging this does nothing until the bucket and keys exist.
+
+name: Backup
+
+on:
+  schedule:
+    # Daily, off the contended :00 minute (see supabase-watchdog.yml for why).
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+# Reads no repository content and writes nothing back.
+permissions: {}
+
+env:
+  # Newer aws-cli versions send checksum headers that Cloudflare R2 rejects;
+  # asking for them only when required works with every provider.
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+
+jobs:
+  database:
+    if: vars.BACKUP_BUCKET != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+
+      # Roles, schema and data as three files, as in Supabase's own guide
+      # (docs/guides/deployment/ci/backups). The URL is the Session pooler
+      # string: GitHub runners are IPv4-only and the direct host is IPv6.
+      # data.sql holds auth.users password hashes and the eBay and Shopify
+      # tokens, so nothing here is ever printed, cached or uploaded unencrypted.
+      - name: Dump roles, schema and data
+        working-directory: ${{ runner.temp }}
+        env:
+          DB_URL: ${{ secrets.BACKUP_DB_URL }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir dump
+          supabase db dump --remote="$DB_URL" -f dump/roles.sql --role-only
+          supabase db dump --remote="$DB_URL" -f dump/schema.sql
+          supabase db dump --remote="$DB_URL" -f dump/data.sql --data-only --use-copy \
+            -x "storage.buckets_vectors" -x "storage.vector_indexes"
+
+      # A dump that does not restore is not a backup. Load it into a throwaway
+      # local database on this runner, in one transaction that stops at the
+      # first error, then check it is not empty: an empty data.sql restores
+      # cleanly too. Only row counts are printed.
+      - name: Check the dump restores
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          local_db='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          supabase init --workdir restore-check
+          supabase db start --workdir restore-check
+          psql --quiet --single-transaction --variable ON_ERROR_STOP=1 \
+            --file dump/roles.sql \
+            --file dump/schema.sql \
+            --command 'SET session_replication_role = replica' \
+            --file dump/data.sql \
+            --dbname "$local_db" > /dev/null
+          users=$(psql -tA --dbname "$local_db" -c 'select count(*) from auth.users')
+          tiers=$(psql -tA --dbname "$local_db" -c 'select count(*) from public.tier_limits')
+          echo "Restored: $users users, $tiers tier rows"
+          if [ "$users" -eq 0 ] || [ "$tiers" -eq 0 ]; then
+            echo "::error::The dump restored but is empty"
+            exit 1
+          fi
+
+      # Encrypted to public keys only (one per line in BACKUP_AGE_RECIPIENTS).
+      # The private keys never come near GitHub, so a leaked repository secret
+      # cannot read a backup.
+      - name: Encrypt and upload
+        working-directory: ${{ runner.temp }}
+        env:
+          AGE_RECIPIENTS: ${{ vars.BACKUP_AGE_RECIPIENTS }}
+          BUCKET: ${{ vars.BACKUP_BUCKET }}
+          ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+          AWS_DEFAULT_REGION: ${{ vars.BACKUP_S3_REGION || 'auto' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "$AGE_RECIPIENTS" ]; then
+            echo "::error::BACKUP_AGE_RECIPIENTS is not set; refusing to upload an unencrypted dump"
+            exit 1
+          fi
+          printf '%s\n' "$AGE_RECIPIENTS" > recipients.txt
+          file="salelinx-db-$(date -u +%Y-%m-%dT%H%MZ).tar.gz.age"
+          tar -C dump -czf - . | age --encrypt --recipients-file recipients.txt --output "$file"
+          echo "$file: $(du -h "$file" | cut -f1), sha256 $(sha256sum "$file" | cut -d' ' -f1)"
+          aws s3 cp "$file" "s3://$BUCKET/db/$file" --endpoint-url "$ENDPOINT" --only-show-errors
+
+  storage:
+    if: vars.BACKUP_BUCKET != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Install rclone
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+
+      # Mirrors each bucket into storage/current/. A file deleted or replaced
+      # in Supabase moves to storage/removed/<date>/ rather than vanishing,
+      # and a lifecycle rule on the backup bucket deletes those after 30 days
+      # (which is also how an erased account's photos leave the backup).
+      # social-public is left out: it only holds copies TikTok fetches once.
+      - name: Sync Storage buckets
+        env:
+          BUCKETS: listing-images announcement-images social-media
+          BUCKET: ${{ vars.BACKUP_BUCKET }}
+          RCLONE_CONFIG_SUPA_TYPE: s3
+          RCLONE_CONFIG_SUPA_PROVIDER: Other
+          RCLONE_CONFIG_SUPA_ENDPOINT: ${{ vars.BACKUP_STORAGE_ENDPOINT }}
+          RCLONE_CONFIG_SUPA_REGION: ${{ vars.BACKUP_STORAGE_REGION }}
+          RCLONE_CONFIG_SUPA_FORCE_PATH_STYLE: 'true'
+          RCLONE_CONFIG_SUPA_ACCESS_KEY_ID: ${{ secrets.BACKUP_STORAGE_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_SUPA_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_STORAGE_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_DEST_TYPE: s3
+          RCLONE_CONFIG_DEST_PROVIDER: Other
+          RCLONE_CONFIG_DEST_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+          RCLONE_CONFIG_DEST_REGION: ${{ vars.BACKUP_S3_REGION || 'auto' }}
+          RCLONE_CONFIG_DEST_NO_CHECK_BUCKET: 'true'
+          RCLONE_CONFIG_DEST_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_DEST_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          day=$(date -u +%Y-%m-%d)
+          for b in $BUCKETS; do
+            echo "Syncing $b"
+            rclone sync "supa:$b" "dest:$BUCKET/storage/current/$b" \
+              --backup-dir "dest:$BUCKET/storage/removed/$day/$b" \
+              --transfers 8 --stats-one-line --stats 60s
+          done

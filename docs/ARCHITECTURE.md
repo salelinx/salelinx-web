@@ -222,6 +222,11 @@ When going live, the moves are:
 A separate staging Supabase project would be nicer but costs more; we haven't
 split yet.
 
+**Backups:** Supabase's daily backups, plus a nightly encrypted copy of the
+database and Storage buckets with another provider
+(`.github/workflows/backup.yml`). Setup, restore runbook and drills are in
+`docs/BACKUPS.md`.
+
 ## Related docs
 
 - `docs/OVERVIEW.md` - web-repo stack, folder layout, env vars
@@ -229,4 +234,5 @@ split yet.
 - `docs/ENTITLEMENTS.md` - tier system, gating rules, period keys, grandfathering
 - `docs/STRIPE.md` - billing flow, webhook events, test cards
 - `docs/EDGE-FUNCTIONS.md` - Deno functions, deploy, secrets, gotchas
+- `docs/BACKUPS.md` - backups, restore runbook, drills
 - `../salelinx-app/docs/ARCHITECTURE.md` - deep dive on the extension itself (content scripts, bot runtime, linking flow)

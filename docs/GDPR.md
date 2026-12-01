@@ -189,6 +189,12 @@ separate controller, not buyer data on our behalf).
   `SELECT cron.schedule('prune-review-responses', '35 3 * * *', 'SELECT public.prune_review_responses()');`
   Deleting a request in `/admin/reviews` deletes its answers straight away.
 
+- Backups (`docs/BACKUPS.md`): Supabase's daily backups, 7 days on Pro. The
+  off-site copy (`.github/workflows/backup.yml`): database dumps, encrypted
+  with keys only people hold, 31 days (locked against deletion for the first
+  30); Storage files mirrored, with removed or replaced files kept 30 days. Both
+  expire by lifecycle rule, so an erasure reaches every backup within 31 days.
+
 The same reasoning covers `crash_health` (014_crash_health.sql): context, kind and
 error CONSTRUCTOR NAME only - never the message or stack, since either can
 embed whatever user data was being interpolated when the code threw. Prune
@@ -298,8 +304,12 @@ Trigger: user emails a deletion request from their account email address
    - If they emailed other addresses, purge those too.
 4. Confirm completion to the user by email.
 
-Supabase database backups age out on the platform's schedule; deleted data
-disappears from backups automatically within the backup retention window.
+Deleted data stays in backups until they expire, and then disappears without
+any action: Supabase's daily backups after 7 days, the off-site database dumps
+after 31 days, and the user's Storage files after 30 days in the off-site
+bucket's `storage/removed/` area (see `docs/BACKUPS.md`). Restoring any backup
+brings back accounts erased since it was taken; the restore runbook in
+`docs/BACKUPS.md` deletes them again.
 
 ## Export runbook (access / portability)
 
@@ -333,7 +343,8 @@ On request from the account email:
 ## Breach response
 
 If personal data may have been exposed (leaked service key, RLS bypass,
-compromised admin account, processor breach):
+compromised admin account, processor breach, a leaked backup key; for the last,
+see "Keys" in `docs/BACKUPS.md`):
 
 1. Contain: rotate the affected secret (Supabase service key, Resend or Stripe
    keys), revoke sessions, disable the affected function or route.

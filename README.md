@@ -210,4 +210,5 @@ See `docs/EDGE-FUNCTIONS.md` for the full deploy + secrets reference.
 | [`docs/SUPPORT.md`](docs/SUPPORT.md)               | Support ticket -> email flow, Database Webhooks, threading   |
 | [`docs/REFERRALS.md`](docs/REFERRALS.md)           | Referral program: share links, claims, conversions, rewards  |
 | [`docs/GDPR.md`](docs/GDPR.md)                     | Data inventory, retention, deletion/export runbooks          |
+| [`docs/BACKUPS.md`](docs/BACKUPS.md)               | Backups, off-site copy, restore runbook, drills              |
 | [`CLAUDE.md`](CLAUDE.md)                           | AI assistant guide - architecture constraints + gotchas      |
