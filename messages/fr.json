@@ -564,7 +564,7 @@
     }
   },
   "Partner": {
-    "banner": "Remise partenaire : {percent} % de réduction sur votre premier mois, appliquée automatiquement au paiement."
+    "banner": "Remise partenaire : {percent} % de réduction sur votre premier mois, appliquée automatiquement au paiement. Réservé aux nouveaux clients."
   },
   "Invited": {
     "priceNoteFirstMonth": "le premier mois",

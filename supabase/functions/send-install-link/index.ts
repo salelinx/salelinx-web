@@ -7,6 +7,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { CHROME_LOGO_ATTACHMENT, EMAIL_ASSETS } from "../_shared/email-theme.ts";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
+import { envSubject } from "../_shared/email-subject.ts";
 import { installLinkEmail, type Locale, SUPPORTED_LOCALES } from "./email.ts";
 
 const DAILY_CAP = 3;
@@ -29,7 +30,7 @@ async function sendEmail(to: string, locale: Locale): Promise<void> {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html, text, attachments: [...EMAIL_ASSETS, CHROME_LOGO_ATTACHMENT] }),
+    body: JSON.stringify({ from, to: [to], subject: envSubject(subject), html, text, attachments: [...EMAIL_ASSETS, CHROME_LOGO_ATTACHMENT] }),
   });
   if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
 }

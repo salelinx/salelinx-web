@@ -35,7 +35,7 @@ export async function generateMetadata({
   });
 }
 
-const LAST_UPDATED = "1 December 2026";
+const LAST_UPDATED = "2 December 2026";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -66,7 +66,7 @@ const SECTIONS: LegalSection[] = [
     heading: "Hold, payouts and statements",
     bullets: [
       `Commission on each payment is held for ${AFFILIATE_HOLD_DAYS} days after the customer pays. After that it is owed to you.`,
-      "We aim to pay what is owed once a month, in pounds sterling, by bank transfer or through Stripe, to the account details you give us. You are responsible for giving us correct details.",
+      "We aim to pay what is owed once a month, in pounds sterling, by bank transfer or through Stripe. To be paid through Stripe, you enter your bank details on a form Stripe emails you, and Stripe holds them; for a bank transfer, you give them to us directly. You are responsible for giving correct details.",
       "On request we will send you a statement listing each payment you earned on, the amount we received, your commission and anything taken back. Statements number your customers rather than naming them: we do not share who your customers are.",
     ],
   },
@@ -103,7 +103,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Data and privacy",
     paragraphs: [
-      "To run the program we keep your name, contact email, payout details and a record of the commission you earn and the payouts we make, for as long as accounting law requires. We record which customers subscribed with your code, but never share their identities with you. See our privacy policy for how we handle personal data.",
+      "To run the program we keep your name, contact email and a record of the commission you earn and the payouts we make (with each payout's date and reference), for as long as accounting law requires. We do not store your bank details in our own systems: Stripe holds them if we pay you through Stripe, and only our bank holds them if we pay you by bank transfer. We record which customers subscribed with your code, but never share their identities with you. See our privacy policy for how we handle personal data.",
     ],
   },
   {

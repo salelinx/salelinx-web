@@ -5,6 +5,7 @@
 import Stripe from "https://esm.sh/stripe@17.0.0?target=deno";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { timingSafeEqual } from "../_shared/security.ts";
+import { envSubject } from "../_shared/email-subject.ts";
 import {
   button,
   CHROME_LOGO_ATTACHMENT,
@@ -207,7 +208,7 @@ async function send(userId: string, email: string, step: Step, code?: string): P
     body: JSON.stringify({
       from: RESEND_FROM,
       to: [email],
-      subject: code ? "50% off your first month back at SaleLinx" : step.subject,
+      subject: envSubject(code ? "50% off your first month back at SaleLinx" : step.subject),
       html,
       text,
       headers: {

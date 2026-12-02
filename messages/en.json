@@ -564,7 +564,7 @@
     }
   },
   "Partner": {
-    "banner": "Partner discount: {percent}% off your first month, applied automatically at checkout."
+    "banner": "Partner discount: {percent}% off your first month, applied automatically at checkout. New customers only."
   },
   "Invited": {
     "priceNoteFirstMonth": "first month only",

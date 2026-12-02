@@ -10,6 +10,7 @@
 
 import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
 import { EMAIL_ASSETS } from "../_shared/email-theme.ts";
+import { envSubject } from "../_shared/email-subject.ts";
 import {
   type EmailActionType,
   type Locale,
@@ -105,7 +106,7 @@ async function sendViaResend(args: {
     body: JSON.stringify({
       from: RESEND_FROM,
       to: [args.to],
-      subject: args.subject,
+      subject: envSubject(args.subject),
       html: args.html,
       text: args.text,
       // Inline masthead logo. Referenced as cid: in the HTML, so it renders

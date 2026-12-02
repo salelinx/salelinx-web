@@ -564,7 +564,7 @@
     }
   },
   "Partner": {
-    "banner": "Descuento de socio: {percent} % de descuento en tu primer mes, aplicado automáticamente al pagar."
+    "banner": "Descuento de socio: {percent} % de descuento en tu primer mes, aplicado automáticamente al pagar. Solo para clientes nuevos."
   },
   "Invited": {
     "priceNoteFirstMonth": "el primer mes",
