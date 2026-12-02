@@ -1,0 +1,181 @@
+# Deploys database migrations and Edge Functions.
+#
+#   merge into dev   -> salelinx-dev, straight away
+#   PR into main     -> a comment on the PR listing what the release will run on the live project
+#   merge into main  -> the live project, after an Approve click (GitHub environment supabase-prod)
+#
+# The logic and the safety rule (never replay a migration that is not new in
+# this change) live in scripts/supabase-deploy.sh, which also runs locally.
+# "This change" means everything since the last successful deploy of the same
+# branch, so a failed or rejected deploy is picked up by the next one.
+# See docs/ENVIRONMENTS.md.
+
+name: Deploy Supabase
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [main]
+
+# One run per branch at a time, in order. Never cancel a deploy midway.
+concurrency:
+  group: deploy-supabase-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SUPABASE_CLI_VERSION: 3.5.0
+
+jobs:
+  plan-release:
+    name: Plan (release PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Last deployed commit of main
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-supabase.yml --branch main --event push \
+            --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          echo "sha=${sha:-$(git merge-base origin/main HEAD)}" >> "$GITHUB_OUTPUT"
+      - name: Comment the plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ steps.base.outputs.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          plan=$(scripts/supabase-deploy.sh files "$BASE" "$HEAD")
+          prs=$(git log --merges --format='%s' "$BASE..$HEAD" | sed -n 's/^Merge pull request \(#[0-9]*\).*/\1/p' | sort -u | tr '\n' ' ')
+          body=$(cat <<EOF
+          <!-- deploy-plan -->
+          ### What this release runs on the live project
+
+          After the merge and your Approve, from \`${BASE:0:7}\` to \`${HEAD:0:7}\`:
+
+          \`\`\`
+          $plan
+          \`\`\`
+
+          The deploy stops without changing anything if the live project has a pending migration that is not in this list.
+
+          **Before approving:** do the "Manual steps for prod" of each PR in this release: ${prs:-none found}
+          EOF
+          )
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '[.[] | select(.body | startswith("<!-- deploy-plan -->"))][0].id // empty' | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" --silent
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body"
+          fi
+
+  plan:
+    name: Plan
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Last deployed commit of this branch
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          sha=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-supabase.yml --branch "$GITHUB_REF_NAME" \
+            --event push --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          echo "sha=${sha:-$BEFORE}" >> "$GITHUB_OUTPUT"
+      - name: What will be deployed
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+        run: |
+          {
+            echo "### Deploy plan for \`$GITHUB_REF_NAME\` (\`${BASE:0:7}\` to \`${GITHUB_SHA:0:7}\`)"
+            echo '```'
+            scripts/supabase-deploy.sh files "$BASE" "$GITHUB_SHA"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  deploy-dev:
+    name: Deploy to salelinx-dev
+    needs: plan
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: supabase-dev
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: ${{ vars.DEPLOY_PROJECT_REF }}
+      LIVE_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Guard against pointing dev at the live project
+        run: |
+          [ -n "$REF" ] || { echo "::error::DEPLOY_PROJECT_REF is not set on the supabase-dev environment"; exit 1; }
+          [ "$REF" != "$LIVE_REF" ] || { echo "::error::supabase-dev points at the live project"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: supabase/setup-cli@v3
+        with:
+          version: ${{ env.SUPABASE_CLI_VERSION }}
+      - name: Migrations and Edge Functions
+        run: scripts/supabase-deploy.sh apply "$REF" "${{ needs.plan.outputs.base }}" "$GITHUB_SHA"
+
+  deploy-prod:
+    name: Deploy to the live project
+    needs: plan
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: supabase-prod
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: ${{ vars.DEPLOY_PROJECT_REF }}
+      DEV_REF: ${{ vars.DEPLOY_DEV_PROJECT_REF }}
+    steps:
+      - name: Check the environment
+        run: |
+          [ -n "$REF" ] && [ -n "$DEV_REF" ] || { echo "::error::DEPLOY_PROJECT_REF and DEPLOY_DEV_PROJECT_REF must be set on supabase-prod"; exit 1; }
+          [ "$REF" != "$DEV_REF" ] || { echo "::error::supabase-prod points at dev"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: supabase/setup-cli@v3
+        with:
+          version: ${{ env.SUPABASE_CLI_VERSION }}
+      - name: Every dev secret exists on the live project
+        run: scripts/supabase-deploy.sh secrets "$DEV_REF" "$REF"
+      - name: Migrations and Edge Functions
+        run: scripts/supabase-deploy.sh apply "$REF" "${{ needs.plan.outputs.base }}" "$GITHUB_SHA"
+      - name: Publish salelinx.com
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then
+            curl -fsS -X POST "$HOOK" > /dev/null
+            echo "Asked Vercel to publish main."
+          else
+            echo "::notice::No VERCEL_DEPLOY_HOOK secret: Vercel published main by itself when it was merged."
+          fi
