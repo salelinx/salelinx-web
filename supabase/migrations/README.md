@@ -5,26 +5,20 @@ extension repo reads the same database).
 
 ## How these files are applied
 
-With `supabase db push`: dev after a PR is merged into `dev`, the live project
-after the release PR is merged into `main`. Always look at the dry run first:
+By the deploy workflow (`.github/workflows/deploy-supabase.yml`): to dev when a
+PR merges into `dev`, to the live project when the release PR merges into
+`main` and the run is approved. It uses `supabase db push`, which reads each
+project's history table (`supabase_migrations.schema_migrations`) and runs the
+files not listed there, and it refuses to run a pending file that is not new
+since the branch's last deploy. See `docs/ENVIRONMENTS.md`.
 
-```sh
-supabase db push --dry-run --remote=<ref>
-supabase db push --remote=<ref>
-```
-
-Each project's history table (`supabase_migrations.schema_migrations`) lists
-the files here that have run on it, and `db push` runs the rest in order. A
-file numbered below the newest recorded one needs `--include-all`.
-
-Both tables were rebuilt on 2 Dec 2026 to list exactly the files here (the
-live one still held the pre-squash numbers and names plus entries added from
-the dashboard; dev had none). **Never apply a migration by hand** (dashboard
-SQL editor, `supabase db query`, an MCP `apply_migration`): it skips the
-history table, so the next `db push` tries to run it again. If it happened
-anyway, record it with
+Both history tables were rebuilt on 2 Dec 2026 to list exactly the files here
+(the live one still held the pre-squash numbers and names plus entries added
+from the dashboard; dev had none). **Never apply a migration by hand**
+(dashboard SQL editor, `supabase db query`, an MCP `apply_migration`): it
+skips the history table, so the next deploy either runs it again or stops. If
+it happened anyway, record it with
 `supabase migration repair --status applied <version> --remote=<ref>`.
-See `docs/ENVIRONMENTS.md`.
 
 ## Former extension-repo migrations
 

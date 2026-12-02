@@ -18,19 +18,29 @@ Two environments, dev and prod. There is no staging.
 
 ## How a change reaches prod
 
-1. Feature branch, then a PR into `dev`.
-2. Merge. Vercel rebuilds dev.salelinx.com. Migrations and Edge Functions go to `salelinx-dev`:
-   `supabase db push --remote=<dev ref>` and `supabase functions deploy --use-api --remote=<dev ref>`.
-3. Test on dev, including the extension version that is in the store today.
-4. Release PR from `dev` into `main`, merged with a merge commit (not squash). Then the same two commands against the live project, from `main`. Vercel publishes salelinx.com on the merge.
-5. Extension releases go last: the backend reaches prod first and must keep working for the extension version already in the store, because Chrome updates people over days. Expand first; remove old columns or code paths in a later release, once almost nobody runs the old version.
+The deploy workflow (`.github/workflows/deploy-supabase.yml`, logic in `scripts/supabase-deploy.sh`) applies migrations and deploys Edge Functions. Vercel builds the website.
 
-Steps 2 and 4 are run by hand until the deploy workflow exists; the workflow will run the same commands.
+1. Feature branch, then a PR into `dev`. Vercel makes a Preview build.
+2. Merge. The workflow applies the new migrations to `salelinx-dev` and deploys the Edge Functions that changed (all of them when `_shared/` or `config.toml` changed, plus any function that imports from a changed one). Vercel rebuilds dev.salelinx.com.
+3. Test on dev, including the extension version that is in the store today.
+4. Release PR from `dev` into `main`. The workflow comments on it with the migrations and functions the release will deploy to the live project, and the PRs whose "Manual steps for prod" need doing first.
+5. Merge with a merge commit (squash is turned off for `main`). The live deploy waits for an Approve in the workflow run (GitHub environment `supabase-prod`). After the Approve it checks that every dev secret name exists on the live project, applies the migrations, deploys the functions, and asks Vercel to publish salelinx.com when a `VERCEL_DEPLOY_HOOK` secret is set (otherwise Vercel publishes on the merge by itself).
+6. Extension releases go last: the backend reaches prod first and must keep working for the extension version already in the store, because Chrome updates people over days. Expand first; remove old columns or code paths in a later release, once almost nobody runs the old version.
+
+**The safety rule:** every migration a project lists as pending must be a file added since that branch's last successful deploy. Anything older means the history table is out of step with the repo, so the run stops before changing anything. A failed or rejected deploy is picked up by the next one.
+
+To see locally what a deploy would do (needs a Supabase CLI login):
+
+```sh
+scripts/supabase-deploy.sh files origin/main origin/dev                # no Supabase access needed
+scripts/supabase-deploy.sh check <live ref> origin/main origin/dev     # dry run against the project
+scripts/supabase-deploy.sh secrets <dev ref> <live ref>
+```
 
 ## Rules
 
 - **Nothing reaches prod by hand.** No dashboard SQL editor, `supabase db query` or MCP `apply_migration` for schema changes, and no Edge Function deployed from a branch that is not merged into `main`. Each project's migration history table (`supabase_migrations.schema_migrations`) lists exactly the files in `supabase/migrations/` that have run on it (both rebuilt on 2 Dec 2026). A change applied by hand is missing from that list, so the next `db push` tries to run it again. If it happened anyway, record it: `supabase migration repair --status applied <version> --remote=<ref>`.
-- **Run `--dry-run` before every `db push`** and check that the list is what you expect.
+- **Never run `db push` or `functions deploy` against the live project yourself**; the workflow does it after the Approve. Against dev, prefer merging; if you must, dry-run first.
 - **Dashboard settings are per project and are not deployed:** Cron jobs created in the dashboard, Database Webhooks, Auth settings and hooks, Edge Function secrets, vault secrets, Stripe webhook endpoints, products and prices. A PR that needs one lists it under "Manual steps for prod" so the release does not miss it.
 - **Edge Function secrets have the same names on both projects** and different values.
 
