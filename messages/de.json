@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "Bedingungen des Empfehlungsprogramms",
       "metaDescription": "Die Bedingungen des SaleLinx-Empfehlungsprogramms: Rabatt für Geworbene, Gratiszeit für Werbende, Haltefrist, Obergrenze für Prämien und Fair-Use-Regeln."
+    },
+    "affiliateTerms": {
+      "title": "Bedingungen des Partnerprogramms",
+      "metaDescription": "Die Bedingungen des SaleLinx-Partnerprogramms: Partnerrabatt, Anteil der Partner an jeder Zahlung, 30-tägige Haltefrist, Auszahlungen und Fair-Use-Regeln."
     }
+  },
+  "Partner": {
+    "banner": "Dein Partnerrabatt: {percent} % Rabatt auf deinen ersten Monat, wird beim Bezahlen automatisch angewendet."
   },
   "Invited": {
     "priceNoteFirstMonth": "im ersten Monat",

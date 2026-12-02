@@ -78,17 +78,18 @@ All in `supabase/functions/stripe-webhook/index.ts`. Priority:
 
 | Event                                               | What to do                                                                                                                                                                                                                                                                                             |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `checkout.session.completed` (mode: `subscription`) | Initial insert. `client_reference_id` → `user_id`. Retrieve the subscription (expand `items.data.price`) and read `tier_id` from price metadata. Upsert on `stripe_subscription_id`.                                                                                                                   |
+| `checkout.session.completed` (mode: `subscription`) | Initial insert. `client_reference_id` → `user_id`. Retrieve the subscription (expand `items.data.price`) and read `tier_id` from price metadata. Upsert on `stripe_subscription_id`. If an affiliate's promotion code was used, link the customer to the affiliate and record the commission on the checkout's own payment (`docs/AFFILIATES.md`). |
 | `customer.subscription.updated`                     | Update `tier_id`, `status`, `current_period_end` on the row matched by `stripe_subscription_id`. Handles plan changes + renewals.                                                                                                                                                                      |
 | `customer.subscription.deleted`                     | Set `status = 'canceled'`. Don't delete the row - keep history.                                                                                                                                                                                                                                        |
 | `invoice.payment_failed`                            | Set `status = 'past_due'` and `last_decline_reason` (the charge's issuer decline code, shown on the admin users roster; cleared on the next successful payment). Trigger payment-failed email via Resend.                                                                                                                                                                                                                                    |
-| `invoice.payment_succeeded`                         | Reset `status = 'active'` only if it was `past_due`. Also flips a pending referral to `converted` on the first invoice with `amount_paid > 0` (see `docs/REFERRALS.md`).                                                                                                                               |
-| `charge.refunded`                                   | Referral clawback. Map charge → invoice → subscription → referee; void any pre-payout referral (`pending`/`converted`/`rewarding`) so a refunded first payment cannot still mint a referrer reward. Already-`rewarded` rows are logged for manual review, not auto-reversed (see `docs/REFERRALS.md`). |
-| `charge.dispute.created`                            | Same clawback as `charge.refunded`, resolved via the dispute's charge id. A chargeback on the qualifying payment voids the pending referral.                                                                                                                                                           |
+| `invoice.payment_succeeded`                         | Reset `status = 'active'` only if it was `past_due`. Also flips a pending referral to `converted` on the first invoice with `amount_paid > 0` (see `docs/REFERRALS.md`), and writes an affiliate commission line when the customer is an affiliate's (`docs/AFFILIATES.md`).                                                                                                                               |
+| `charge.refunded`                                   | Referral clawback. Map charge → invoice → subscription → referee; void any pre-payout referral (`pending`/`converted`/`rewarding`) so a refunded first payment cannot still mint a referrer reward. Already-`rewarded` rows are logged for manual review, not auto-reversed (see `docs/REFERRALS.md`). Also takes back the refunded share of an affiliate commission. |
+| `charge.dispute.created`                            | Same clawback as `charge.refunded`, resolved via the dispute's charge id. A chargeback on the qualifying payment voids the pending referral, and takes back the affiliate commission on it.                                                                                                                                                           |
+| `charge.dispute.closed`                             | Affiliates only: a dispute we won puts the commission back, less anything refunded. A lost one stays taken back.                                                                                                                                                                                       |
 
 Any event not listed → respond 200 silently, don't 500.
 
-**Enabled events:** `charge.refunded` and `charge.dispute.created` must be added to the webhook endpoint's enabled-events list in the Stripe dashboard (both test and live). Without that, Stripe never delivers them and the clawback handler is dead code.
+**Enabled events:** `charge.refunded`, `charge.dispute.created` and `charge.dispute.closed` must be added to the webhook endpoint's enabled-events list in the Stripe dashboard (both test and live). Without that, Stripe never delivers them and the clawback handlers are dead code.
 
 **Why not `customer.subscription.created`?** `client_reference_id` only lives on the Checkout Session, not the Subscription object - so `checkout.session.completed` is the only event that carries the mapping back to our `user_id`. We use it for the initial insert and rely on `customer.subscription.updated` for subsequent lifecycle changes.
 
@@ -165,6 +166,28 @@ Two Stripe features back the referral program (`docs/REFERRALS.md`):
   subscription change is involved. The transaction carries
   `metadata.referral_id` and an idempotency key so retries can never
   double-credit.
+
+## Affiliates (coupon + promotion codes)
+
+The affiliate program (`docs/AFFILIATES.md`) uses one Coupon,
+`affiliate-20-first-month` (20% off, `duration: 'repeating'`,
+`duration_in_months: 1`), created by `admin-affiliates` on first use, and one
+Promotion Code per affiliate carrying their code (`JANE20`), with
+`metadata.affiliate_id`. `repeating` for a month rather than `once` so the
+discount lands on the first PAID invoice even after the 14-day trial's zero
+invoice; a monthly plan bills once inside that month.
+
+`create-checkout-session` applies an affiliate's code as
+`discounts: [{ promotion_code }]` when `my_affiliate_offer()` returns one (the
+account followed their `/p/CODE` link). Otherwise the promo code field stays
+open and a customer can type the code. Commission is computed from the paid
+invoice's charge's balance transaction, retrieved through the SDK with
+`expand: ['charge.balance_transaction']`, because webhook payloads at the
+account's API version no longer carry `invoice.charge`.
+
+Payouts to affiliates are not made through Stripe by this code: they are sent
+by hand (bank transfer from Treasury, or Global Payouts) and recorded in
+`/admin/finance/affiliates`.
 
 ## Pricing changes
 
