@@ -73,6 +73,8 @@ Payouts and totals are GBP only. A line in another settlement currency would onl
 
 ## Paying an affiliate
 
+Once per affiliate, before their first payout through Stripe: in the Stripe Dashboard, Treasury > Payouts > Recipients > Add recipient, with their email and country, and choose "Stripe collects payout details from your recipient". Stripe emails them its own form for their bank details (the link lasts 3 days), so we never see or store them (the privacy policy and affiliate terms say so). The recipient is ready when its page no longer says "Information needed". This step is in Stripe only; adding the affiliate in our console does not create the recipient.
+
 1. Open `/admin/finance/affiliates`. "Owed now" is what is due.
 2. Open the affiliate, send the amount shown under "Record a payout": a bank transfer from the Treasury business account, or Stripe Global Payouts (first 20 UK payouts a month are included with Treasury). Keep the reference.
 3. Record it with the date sent and the reference.

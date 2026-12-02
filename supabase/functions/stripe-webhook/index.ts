@@ -125,14 +125,26 @@ async function handleSubscriptionCheckout(
   );
   if (error) throw new Error(`subscriptions upsert failed: ${error.message}`);
 
-  // Referral conversion for instant (non-trial) purchases. This cannot be
-  // left to invoice.payment_succeeded alone: that event often arrives BEFORE
-  // this one, misses the subscriptions row we just upserted, and skips. Here
-  // we know the user directly (client_reference_id), so convert now if the
-  // first invoice was genuinely paid. The status='pending' guard makes this
-  // and the invoice path no-ops of each other, whichever runs second.
+  // An instant (non-trial) purchase pays its first invoice before this event
+  // arrives, and invoice.payment_succeeded usually comes FIRST: it finds no
+  // subscriptions row yet, so neither its first_paid_at stamp nor its referral
+  // conversion lands. Both are done here too, now the row exists. The guards
+  // (first_paid_at IS NULL, status = 'pending') make this and the invoice path
+  // no-ops of each other, whichever runs second.
   const firstInvoice = subscription.latest_invoice as Stripe.Invoice | null;
   if (firstInvoice && (firstInvoice.amount_paid ?? 0) > 0) {
+    // first_paid_at is what tells a returning customer from a new one
+    // (affiliates, referrals) and earns the grace period on a failed renewal.
+    const { error: paidErr } = await supabase
+      .from("subscriptions")
+      .update({
+        first_paid_at:
+          isoFromUnix(firstInvoice.status_transitions?.paid_at) ?? new Date().toISOString(),
+      })
+      .eq("stripe_subscription_id", subscription.id)
+      .is("first_paid_at", null);
+    if (paidErr) throw new Error(`first_paid_at stamp failed: ${paidErr.message}`);
+
     const { error: refError } = await supabase
       .from("referrals")
       .update({ status: "converted", converted_at: new Date().toISOString() })
@@ -495,6 +507,9 @@ async function handlePaymentSucceeded(invoice: Stripe.Invoice): Promise<void> {
   // Stamped only when absent so it records the FIRST payment, and cleared of
   // any past_due clock since the failure run is over.
   // A trial's £0 opening invoice also fires this; it is not money arriving.
+  // An instant purchase's first invoice usually lands before the checkout
+  // event has written the row, so this misses it; handleSubscriptionCheckout
+  // stamps that one.
   if (invoice.amount_paid > 0) {
     const { error: paidErr } = await supabase
       .from("subscriptions")
@@ -756,8 +771,16 @@ Deno.serve(async (req) => {
         }
         const subId = subscriptionIdFromInvoice(inv);
         // Only real money. A zero-value invoice is a trial opening, and
-        // checkout.session.completed has already said so.
-        if (subId && (inv.amount_paid ?? 0) > 0) {
+        // checkout.session.completed has already said so. An instant
+        // purchase's first invoice (subscription_create) is skipped too:
+        // "New subscription" carries its amount, so this would be a second
+        // email for one purchase. Checkout is the only thing that creates
+        // subscriptions, so nothing else reaches this branch.
+        if (
+          subId &&
+          (inv.amount_paid ?? 0) > 0 &&
+          inv.billing_reason !== "subscription_create"
+        ) {
           const who = await whoFor(subId);
           await notifyPayment({
             event: "Payment received",

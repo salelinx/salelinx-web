@@ -8,6 +8,8 @@
 // Body text is plain and short on purpose. This lands on a phone, and the
 // useful version answers "who, what tier, how much" without being opened.
 
+import { envSubject } from "./email-subject.ts";
+
 interface NotifyInput {
   /** Headline, e.g. "New trial" or "Payment failed". */
   event: string;
@@ -51,7 +53,7 @@ export async function notifyPayment(input: NotifyInput): Promise<void> {
       body: JSON.stringify({
         from,
         to,
-        subject: `[SaleLinx] ${input.event}${input.email ? ` - ${input.email}` : ""}`,
+        subject: envSubject(`[SaleLinx] ${input.event}${input.email ? ` - ${input.email}` : ""}`),
         text: `${input.event}\n\n${lines.join("\n")}\n`,
       }),
     });

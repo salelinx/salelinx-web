@@ -146,6 +146,11 @@ supabase secrets set SUPPORT_NOTIFY_TO='support@salelinx.com'
 # SUPPORT_NOTIFY_FROM if unset.
 supabase secrets set SUPPORT_NOTIFY_NOREPLY='SaleLinx (no reply) <no-reply@salelinx.com>'
 supabase secrets set SUPPORT_NOTIFY_HOOK_SECRET='<random-string>'
+# DEV PROJECT ONLY. Puts "[DEV]" in front of the subject of every email any
+# function sends through Resend (_shared/email-subject.ts), so a test email is
+# never mistaken for a real one. Never set it on prod: unset, subjects go out
+# unchanged.
+supabase secrets set SALELINX_ENV=dev
 # send-shipping-labels reuses RESEND_API_KEY and RESEND_FROM - no extra secrets.
 # resolve-category reads SUPABASE_URL / SUPABASE_ANON_KEY, which the runtime
 # injects, plus the EBAY_CLIENT_ID / EBAY_CLIENT_SECRET / EBAY_ENV set below for

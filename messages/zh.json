@@ -564,7 +564,7 @@
     }
   },
   "Partner": {
-    "banner": "合作伙伴折扣：首月立减 {percent}%，结账时自动应用。"
+    "banner": "合作伙伴折扣：首月立减 {percent}%，结账时自动应用。仅限新客户。"
   },
   "Invited": {
     "priceNoteFirstMonth": "仅限首月",

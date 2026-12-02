@@ -564,7 +564,7 @@
     }
   },
   "Partner": {
-    "banner": "Dein Partnerrabatt: {percent} % Rabatt auf deinen ersten Monat, wird beim Bezahlen automatisch angewendet."
+    "banner": "Dein Partnerrabatt: {percent} % Rabatt auf deinen ersten Monat, wird beim Bezahlen automatisch angewendet. Nur für Neukunden."
   },
   "Invited": {
     "priceNoteFirstMonth": "im ersten Monat",

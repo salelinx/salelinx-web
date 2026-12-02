@@ -52,6 +52,7 @@ import {
   theme,
 } from '../_shared/email-theme.ts';
 import { corsHeaders as sharedCorsHeaders } from '../_shared/security.ts';
+import { envSubject } from '../_shared/email-subject.ts';
 
 const CORS_HEADERS = sharedCorsHeaders();
 
@@ -352,7 +353,7 @@ async function handleRequest(req: Request): Promise<Response> {
       from: resendFrom,
       to: body.to,
       ...(supportTo ? { reply_to: supportTo } : {}),
-      subject,
+      subject: envSubject(subject),
       text,
       html,
       // The label PDF the user asked for, plus the inline masthead logo.
