@@ -5,19 +5,26 @@ extension repo reads the same database).
 
 ## How these files are applied
 
-By hand, in numeric order, via the Supabase dashboard SQL editor, or with the
-CLI against the linked project without touching its history table:
+With `supabase db push`: dev after a PR is merged into `dev`, the live project
+after the release PR is merged into `main`. Always look at the dry run first:
 
 ```sh
-supabase db query --linked -f supabase/migrations/016_usage_hour_buckets.sql
+supabase db push --dry-run --remote=<ref>
+supabase db push --remote=<ref>
 ```
 
-**Do not use `supabase db push`.** The live project's migration history table
-still records the PRE-squash version numbers (001 through 037 plus three
-timestamped entries), so `db push` would treat a post-squash `016` as already
-applied and skip it, or try to replay files the squash renumbered. Nothing
-verifies the live project against this folder: the numbered files here are
-assumed applied.
+Each project's history table (`supabase_migrations.schema_migrations`) lists
+the files here that have run on it, and `db push` runs the rest in order. A
+file numbered below the newest recorded one needs `--include-all`.
+
+Both tables were rebuilt on 2 Dec 2026 to list exactly the files here (the
+live one still held the pre-squash numbers and names plus entries added from
+the dashboard; dev had none). **Never apply a migration by hand** (dashboard
+SQL editor, `supabase db query`, an MCP `apply_migration`): it skips the
+history table, so the next `db push` tries to run it again. If it happened
+anyway, record it with
+`supabase migration repair --status applied <version> --remote=<ref>`.
+See `docs/ENVIRONMENTS.md`.
 
 ## Former extension-repo migrations
 

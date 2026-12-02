@@ -96,6 +96,8 @@ stripe listen --forward-to http://localhost:54321/functions/v1/stripe-webhook
 
 ## Deploy
 
+Deploy to `salelinx-dev` first (`--remote=<dev ref>`), and to the live project only from `main` after the release PR is merged. Never deploy a function to live from an unmerged branch. See `docs/ENVIRONMENTS.md`.
+
 ```bash
 supabase link --project-ref <your-project-ref>   # one-time per clone
 supabase functions deploy stripe-webhook
