@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "Referral Program Terms",
       "metaDescription": "The conditions of the SaleLinx referral program: the referee discount, how referrers earn free time on their plan, the reward hold and cap, and fair-use rules."
+    },
+    "affiliateTerms": {
+      "title": "Affiliate Program Terms",
+      "metaDescription": "The conditions of the SaleLinx affiliate program: the partner discount, how affiliates earn a share of each payment, the 30-day hold, payouts and fair-use rules."
     }
+  },
+  "Partner": {
+    "banner": "Partner discount: {percent}% off your first month, applied automatically at checkout."
   },
   "Invited": {
     "priceNoteFirstMonth": "first month only",

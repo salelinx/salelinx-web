@@ -8,6 +8,13 @@ import {
   isSubscriptionInvoice,
 } from "../_shared/stripe-invoice.ts";
 import { notifyPayment } from "../_shared/payment-notify.ts";
+import {
+  affiliateCommission,
+  affiliateReversal,
+  commissionBase,
+  invoiceTax,
+  promotionCodeIds,
+} from "../_shared/affiliates.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
   apiVersion: "2025-02-24.acacia",
@@ -135,6 +142,250 @@ async function handleSubscriptionCheckout(
       throw new Error(`referral convert failed: ${refError.message}`);
     }
   }
+
+  await attributeAffiliate(session, subscription, userId, customerId, tier_id);
+}
+
+// ---------------------------------------------------------------------------
+// Affiliates (docs/AFFILIATES.md, migration 074)
+// ---------------------------------------------------------------------------
+
+/**
+ * True for "the table is not there": PostgREST's schema-cache miss or
+ * Postgres's undefined_table. Lets this function be deployed before migration
+ * 074 is applied without failing every payment event; anything else throws so
+ * Stripe retries.
+ */
+function isMissingTable(error: { code?: string } | null): boolean {
+  return error?.code === "PGRST205" || error?.code === "42P01";
+}
+
+/**
+ * Links a new customer to the affiliate whose code their checkout used, then
+ * records the commission on the checkout's own payment if there was one.
+ *
+ * The code can arrive two ways and both end up here: applied for them because
+ * they followed the affiliate's link (create-checkout-session), or typed into
+ * Checkout's promotion code field. The first code wins: a customer already
+ * linked stays with that affiliate.
+ *
+ * Only new customers count: an account that has paid us on another
+ * subscription before is not linked, though Stripe will still have given
+ * them the discount.
+ */
+async function attributeAffiliate(
+  session: Stripe.Checkout.Session,
+  subscription: Stripe.Subscription,
+  userId: string,
+  customerId: string,
+  tierId: string,
+): Promise<void> {
+  // Retrieved through the SDK so the discount fields have the pinned API
+  // version's shape, with the breakdown expanded (it is not in the payload).
+  const full = await stripe.checkout.sessions.retrieve(session.id, {
+    expand: ["total_details.breakdown"],
+  });
+  const promoIds = promotionCodeIds(full, subscription);
+  if (promoIds.length === 0) return;
+
+  const { data: affiliate, error: affErr } = await supabase
+    .from("affiliates")
+    .select("id, active, contact_email")
+    .in("stripe_promotion_code_id", promoIds)
+    .limit(1)
+    .maybeSingle();
+  if (isMissingTable(affErr)) return;
+  if (affErr) throw new Error(`affiliate lookup failed: ${affErr.message}`);
+  // A promotion code that is not an affiliate's (a win-back code, say).
+  if (!affiliate) return;
+  if (!affiliate.active) {
+    console.log(`[stripe-webhook] affiliate ${affiliate.id} inactive; ${subscription.id} not linked`);
+    return;
+  }
+
+  const { data: paidBefore, error: paidErr } = await supabase
+    .from("subscriptions")
+    .select("id")
+    .eq("user_id", userId)
+    .neq("stripe_subscription_id", subscription.id)
+    .not("first_paid_at", "is", null)
+    .limit(1);
+  if (paidErr) throw new Error(`affiliate paid-before check failed: ${paidErr.message}`);
+  if ((paidBefore ?? []).length > 0) {
+    console.log(`[stripe-webhook] ${subscription.id}: returning customer, not linked to affiliate ${affiliate.id}`);
+    return;
+  }
+
+  // Using your own code is against the terms; the plain case is caught here.
+  // Compared, never logged.
+  if (affiliate.contact_email) {
+    const { data: u } = await supabase.auth.admin.getUserById(userId);
+    const email = u?.user?.email?.toLowerCase();
+    if (email && email === String(affiliate.contact_email).toLowerCase()) {
+      console.log(`[stripe-webhook] ${subscription.id}: affiliate ${affiliate.id} used their own code; not linked`);
+      return;
+    }
+  }
+
+  const { error: linkErr } = await supabase.from("affiliate_customers").upsert(
+    {
+      stripe_customer_id: customerId,
+      user_id: userId,
+      affiliate_id: affiliate.id,
+      stripe_subscription_id: subscription.id,
+    },
+    { onConflict: "stripe_customer_id", ignoreDuplicates: true },
+  );
+  if (linkErr) throw new Error(`affiliate link failed: ${linkErr.message}`);
+
+  // The link has done its job; the claim would otherwise sit until it expires.
+  const { error: claimErr } = await supabase
+    .from("affiliate_link_claims")
+    .delete()
+    .eq("user_id", userId);
+  if (claimErr) console.error(`[stripe-webhook] affiliate claim cleanup failed: ${claimErr.message}`);
+
+  // A purchase without a trial paid at checkout, and invoice.payment_succeeded
+  // for it may already have come and gone before the link above existed.
+  const first = subscription.latest_invoice;
+  const firstId = typeof first === "string" ? first : first?.id;
+  const firstPaid = typeof first === "object" && first ? (first.amount_paid ?? 0) : 0;
+  if (firstId && firstPaid > 0) {
+    await recordAffiliateCommission(firstId, customerId, tierId);
+  }
+}
+
+/**
+ * One commission line for a paid invoice of an affiliate's customer.
+ *
+ * Paid on what Stripe actually settled: the charge's balance transaction,
+ * already in GBP and after Stripe's fee. An invoice with no charge (paid
+ * entirely from account credit, or marked paid by hand) earns nothing,
+ * because no money came in. Unique on the invoice, so the checkout path and
+ * the invoice path can both call this for the same payment.
+ */
+async function recordAffiliateCommission(
+  invoiceId: string,
+  customerId: string | null,
+  tierId: string | null,
+): Promise<void> {
+  if (!customerId) return;
+  const { data: link, error: linkErr } = await supabase
+    .from("affiliate_customers")
+    .select("affiliate_id, user_id")
+    .eq("stripe_customer_id", customerId)
+    .maybeSingle();
+  if (isMissingTable(linkErr)) return;
+  if (linkErr) throw new Error(`affiliate customer lookup failed: ${linkErr.message}`);
+  if (!link) return;
+
+  const { data: existing, error: existErr } = await supabase
+    .from("affiliate_commissions")
+    .select("id")
+    .eq("stripe_invoice_id", invoiceId)
+    .maybeSingle();
+  if (existErr) throw new Error(`affiliate commission lookup failed: ${existErr.message}`);
+  if (existing) return;
+
+  // Line items carry their price (with metadata) at the pinned version, so
+  // only the charge needs expanding.
+  const invoice = await stripe.invoices.retrieve(invoiceId, {
+    expand: ["charge.balance_transaction"],
+  });
+  if ((invoice.amount_paid ?? 0) <= 0) return;
+  const charge = invoice.charge as Stripe.Charge | string | null;
+  if (!charge || typeof charge === "string") {
+    console.warn(`[stripe-webhook] invoice ${invoiceId}: paid with no charge; no affiliate commission`);
+    return;
+  }
+  const bt = charge.balance_transaction as Stripe.BalanceTransaction | string | null;
+  if (!bt || typeof bt === "string") {
+    // Every settled charge has one; without it the net is unknown. Throw so
+    // Stripe retries the event rather than recording a guess.
+    throw new Error(`invoice ${invoiceId}: charge has no balance transaction yet`);
+  }
+
+  const { data: affiliate, error: affErr } = await supabase
+    .from("affiliates")
+    .select("commission_bp")
+    .eq("id", link.affiliate_id)
+    .single();
+  if (affErr) throw new Error(`affiliate rate lookup failed: ${affErr.message}`);
+
+  const tax = invoiceTax(invoice);
+  const base = commissionBase(bt.net, invoice.amount_paid, tax);
+  const commission = affiliateCommission(base, affiliate.commission_bp);
+  // A refund or chargeback that landed before this ran.
+  const reversed = charge.disputed
+    ? commission
+    : affiliateReversal(commission, charge.amount, charge.amount_refunded ?? 0);
+  const paidAt = invoice.status_transitions?.paid_at ?? charge.created;
+  const lineTier =
+    (invoice.lines?.data?.[0]?.price as Stripe.Price | null | undefined)?.metadata?.tier_id ?? null;
+
+  const { error } = await supabase.from("affiliate_commissions").upsert(
+    {
+      affiliate_id: link.affiliate_id,
+      user_id: link.user_id,
+      stripe_customer_id: customerId,
+      stripe_invoice_id: invoice.id,
+      stripe_charge_id: charge.id,
+      tier_id: lineTier ?? tierId,
+      paid_at: isoFromUnix(paidAt) ?? new Date().toISOString(),
+      invoice_currency: invoice.currency,
+      amount_paid: invoice.amount_paid,
+      tax_amount: tax,
+      currency: bt.currency,
+      gross_amount: bt.amount,
+      fee_amount: bt.fee,
+      net_amount: bt.net,
+      base_amount: base,
+      commission_bp: affiliate.commission_bp,
+      commission_amount: commission,
+      reversed_amount: reversed,
+    },
+    { onConflict: "stripe_invoice_id", ignoreDuplicates: true },
+  );
+  if (error) throw new Error(`affiliate commission insert failed: ${error.message}`);
+  console.log(`[stripe-webhook] affiliate ${link.affiliate_id}: commission line for ${invoice.id}`);
+}
+
+/**
+ * Takes back the affiliate's share of a refund or chargeback. `reversedShare`
+ * is how much of the charge went back, in the charge's currency. Only ever
+ * raises the reversal (refund events carry the running total, and a dispute
+ * takes all it disputed), except when `allowLower` is set for a dispute the
+ * seller won.
+ *
+ * If the line was already paid out, the reversal leaves it owing a negative
+ * amount, which the next payout takes off (docs/AFFILIATES.md).
+ */
+async function reverseAffiliateCommission(
+  charge: Stripe.Charge,
+  reversedShare: number,
+  allowLower = false,
+): Promise<void> {
+  const { data: line, error } = await supabase
+    .from("affiliate_commissions")
+    .select("id, affiliate_id, commission_amount, reversed_amount")
+    .eq("stripe_charge_id", charge.id)
+    .maybeSingle();
+  if (isMissingTable(error)) return;
+  if (error) throw new Error(`affiliate reversal lookup failed: ${error.message}`);
+  if (!line) return;
+
+  const target = affiliateReversal(line.commission_amount, charge.amount, reversedShare);
+  const next = allowLower ? target : Math.max(line.reversed_amount, target);
+  if (next === line.reversed_amount) return;
+
+  const { error: updErr } = await supabase
+    .from("affiliate_commissions")
+    .update({ reversed_amount: next })
+    .eq("id", line.id);
+  if (updErr) throw new Error(`affiliate reversal failed: ${updErr.message}`);
+  console.log(
+    `[stripe-webhook] affiliate ${line.affiliate_id}: line ${line.id} reversed ${line.reversed_amount} -> ${next}`,
+  );
 }
 
 async function handleSubscriptionUpdated(
@@ -498,6 +749,11 @@ Deno.serve(async (req) => {
       case "invoice.payment_succeeded": {
         const inv = event.data.object as Stripe.Invoice;
         await handlePaymentSucceeded(inv);
+        if ((inv.amount_paid ?? 0) > 0) {
+          const invCustomer =
+            typeof inv.customer === "string" ? inv.customer : inv.customer?.id ?? null;
+          await recordAffiliateCommission(inv.id, invCustomer, null);
+        }
         const subId = subscriptionIdFromInvoice(inv);
         // Only real money. A zero-value invoice is a trial opening, and
         // checkout.session.completed has already said so.
@@ -517,6 +773,8 @@ Deno.serve(async (req) => {
       case "charge.refunded": {
         const charge = event.data.object as Stripe.Charge;
         await voidReferralForCharge(charge);
+        // amount_refunded is the running total across partial refunds.
+        await reverseAffiliateCommission(charge, charge.amount_refunded ?? 0);
         await notifyPayment({
           event: "Refund issued",
           email: charge.billing_details?.email ?? null,
@@ -535,6 +793,7 @@ Deno.serve(async (req) => {
         if (chargeId) {
           const charge = await stripe.charges.retrieve(chargeId);
           await voidReferralForCharge(charge);
+          await reverseAffiliateCommission(charge, dispute.amount);
           await notifyPayment({
             event: "Dispute opened",
             email: charge.billing_details?.email ?? null,
@@ -542,6 +801,19 @@ Deno.serve(async (req) => {
             currency: dispute.currency,
             note: dispute.reason ?? null,
           });
+        }
+        break;
+      }
+      case "charge.dispute.closed": {
+        // A dispute we won gives the money back, so the affiliate's share is
+        // owed again, less anything refunded. A lost one stays taken back.
+        // Needs the event enabled on the endpoint (docs/STRIPE.md).
+        const dispute = event.data.object as Stripe.Dispute;
+        const chargeId =
+          typeof dispute.charge === "string" ? dispute.charge : dispute.charge?.id;
+        if (chargeId && dispute.status === "won") {
+          const charge = await stripe.charges.retrieve(chargeId);
+          await reverseAffiliateCommission(charge, charge.amount_refunded ?? 0, true);
         }
         break;
       }

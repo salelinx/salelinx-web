@@ -4,7 +4,8 @@
 // Modules marked `enabled: false` render in the sidebar as disabled
 // placeholders so the planned shape of the console is visible while the
 // section is still being built. All registered modules are live: Support,
-// Users, Reviews, Finance (a dropdown of Overview and Cancellations), Search,
+// Users, Reviews, Finance (a dropdown of Overview, Cancellations and
+// Affiliates), Search,
 // Configuration (a dropdown of tier limits, feature flags, roadmap and
 // extension announcements), the Social group
 // (Stats as a dropdown of Overview, Totals, Posts, Compare, Timing,
@@ -50,7 +51,9 @@ export const ADMIN_MODULES: AdminModule[] = [
   { key: "reviews", label: "Reviews", href: "/admin/reviews", enabled: true },
   // A dropdown, read from Stripe. Overview: revenue, MRR and customer counts
   // (admin-finance-stats). Cancellations: why people leave, with the uninstall
-  // survey (admin-cancellation-stats). The key stays "finance" because the
+  // survey (admin-cancellation-stats). Affiliates: partner codes, commission
+  // owed and payouts recorded (migration 074, admin-affiliates). The key
+  // stays "finance" because the
   // phone tab bar (AdminTabBar) looks it up.
   {
     key: "finance",
@@ -69,6 +72,12 @@ export const ADMIN_MODULES: AdminModule[] = [
         key: "finance-cancellations",
         label: "Cancellations",
         href: "/admin/finance/cancellations",
+        enabled: true,
+      },
+      {
+        key: "finance-affiliates",
+        label: "Affiliates",
+        href: "/admin/finance/affiliates",
         enabled: true,
       },
     ],

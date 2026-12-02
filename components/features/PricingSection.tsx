@@ -4,6 +4,7 @@ import { createServerClient } from "@/lib/supabase/server";
 import { isDisposableEmail } from "@/lib/auth/disposable-domains";
 import { SubscribeButton } from "@/components/SubscribeButton";
 import { ReferralDiscountBanner } from "@/components/ReferralDiscountBanner";
+import { AffiliateDiscountBanner } from "@/components/AffiliateDiscountBanner";
 import { ReferralPrice } from "@/components/ReferralPrice";
 import { Icon, type IconName } from "@/components/Icon";
 import type { TierConfig, TierId } from "@/lib/types/tiers";
@@ -293,6 +294,7 @@ export async function PricingSection({
         </p>
       </div>
       <ReferralDiscountBanner />
+      <AffiliateDiscountBanner />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {paidTiers.map((tier) => {
