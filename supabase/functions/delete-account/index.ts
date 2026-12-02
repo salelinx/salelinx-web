@@ -45,6 +45,7 @@
 import Stripe from "https://esm.sh/stripe@17.0.0?target=deno";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cancelAccountStorePlans } from "../_shared/shopify-billing.ts";
+import { envSubject } from "../_shared/email-subject.ts";
 import {
   button,
   COMPANY_INFO,
@@ -236,7 +237,7 @@ async function sendConfirmationEmail(args: {
     body: JSON.stringify({
       from,
       to: [args.to],
-      subject: c.subject,
+      subject: envSubject(c.subject),
       html,
       text,
       attachments: EMAIL_ASSETS,

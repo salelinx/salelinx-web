@@ -42,14 +42,16 @@ export async function proxy(request: NextRequest) {
 
   // Paths that must NOT be locale-prefixed by intlMiddleware but STILL need the
   // Supabase cookie refresh below: auth route handlers (outside [locale]), the
-  // referral share-link handler, and the top-level, non-localized /admin
-  // console tree.
+  // referral and affiliate share-link handlers, and the top-level,
+  // non-localized /admin console tree.
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const skipIntl =
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/auth/signout") ||
     pathname === "/r" ||
     pathname.startsWith("/r/") ||
+    pathname === "/p" ||
+    pathname.startsWith("/p/") ||
     pathname.startsWith("/redeem/") ||
     pathname.startsWith("/embed/") ||
     isAdminPath;
@@ -132,6 +134,20 @@ export async function proxy(request: NextRequest) {
       // never fail the request over a referral
     }
     response.cookies.set("slx_ref", "", { maxAge: 0, path: "/" });
+  }
+
+  // Affiliate link claim, the same way: /p/CODE set the cookie, and the first
+  // signed-in request carrying it records the claim, which checkout then reads
+  // to apply the partner's code (docs/AFFILIATES.md). claim_affiliate returns
+  // false for a bad code or an account that has paid before, never raises.
+  const affCode = request.cookies.get("slx_aff")?.value;
+  if (claims && affCode) {
+    try {
+      await supabase.rpc("claim_affiliate", { p_code: affCode });
+    } catch {
+      // never fail the request over an affiliate link
+    }
+    response.cookies.set("slx_aff", "", { maxAge: 0, path: "/" });
   }
 
   // Admin roster country. The refresh re-mints the JWT with the new

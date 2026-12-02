@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "Conditions du programme de parrainage",
       "metaDescription": "Les conditions du parrainage SaleLinx : réduction du filleul, temps gratuit du parrain, période de blocage, plafond des récompenses et règles d'usage loyal."
+    },
+    "affiliateTerms": {
+      "title": "Conditions du programme d'affiliation",
+      "metaDescription": "Les conditions du programme d'affiliation SaleLinx : remise partenaire, part de chaque paiement reversée aux affiliés, délai de 30 jours, versements et règles d'usage loyal."
     }
+  },
+  "Partner": {
+    "banner": "Remise partenaire : {percent} % de réduction sur votre premier mois, appliquée automatiquement au paiement. Réservé aux nouveaux clients."
   },
   "Invited": {
     "priceNoteFirstMonth": "le premier mois",

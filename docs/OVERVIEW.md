@@ -94,6 +94,7 @@ Top-level (NOT localized - siblings of [locale]):
 app/auth/callback/           OAuth code exchange (route handler, not a page)
 app/auth/signout/            POST -> sign out + redirect
 app/r/[code]/                Referral share links; must stay in proxy.ts's skipIntl allowlist
+app/p/[code]/                Affiliate partner links; must stay in proxy.ts's skipIntl allowlist
 app/admin/                   Internal staff console. Owns its own <html>/theme/shell so it
                              escapes the marketing chrome. Gated to admin_users via is_admin()
                              (AAL2). See docs/ADMIN.md.

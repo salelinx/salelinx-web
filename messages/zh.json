@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "推荐计划条款",
       "metaDescription": "SaleLinx 推荐计划的条件：被推荐人的折扣、推荐人如何在其套餐上获得免费时长、奖励的锁定期和上限，以及合理使用规则。"
+    },
+    "affiliateTerms": {
+      "title": "联盟推广计划条款",
+      "metaDescription": "SaleLinx 联盟推广计划的条件：合作伙伴折扣、推广者如何从每笔付款中获得分成、30 天锁定期、付款方式以及合理使用规则。"
     }
+  },
+  "Partner": {
+    "banner": "合作伙伴折扣：首月立减 {percent}%，结账时自动应用。仅限新客户。"
   },
   "Invited": {
     "priceNoteFirstMonth": "仅限首月",

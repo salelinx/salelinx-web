@@ -4,7 +4,9 @@ import { NextResponse } from "next/server";
 // the invite landing page, which explains the deal the referred visitor was
 // promised. No DB lookup here - an unknown code fails silently at claim time
 // (claim_referral RPC), so this route is not an enumeration oracle.
-// Last-touch wins: a second link overwrites the cookie.
+// Last-touch wins: a second link overwrites the cookie, and following a
+// referral link forgets an affiliate link followed before it (slx_aff, see
+// app/p/[code]/route.ts), so the visitor is promised one discount, not two.
 //
 // Non-localized on purpose (sibling of app/auth/) - proxy.ts lists /r/ in
 // its skipIntl allowlist so next-intl does not rewrite it.
@@ -28,6 +30,7 @@ export async function GET(
       maxAge: COOKIE_MAX_AGE,
       secure: process.env.NODE_ENV === "production",
     });
+    response.cookies.set("slx_aff", "", { maxAge: 0, path: "/" });
   }
 
   return response;

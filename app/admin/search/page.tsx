@@ -34,6 +34,7 @@ const STATIC_TITLES: Record<string, string> = {
   "/legal/terms": "Terms of service",
   "/legal/dpa": "Data processing agreement",
   "/legal/referral-terms": "Referral terms",
+  "/legal/affiliate-terms": "Affiliate terms",
 };
 
 function pageTitles(): Map<string, string> {

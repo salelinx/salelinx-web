@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "Términos del programa de recomendación",
       "metaDescription": "Las condiciones del programa de recomendación de SaleLinx: descuento del invitado, tiempo gratis, periodo de retención, límite de recompensas y uso justo."
+    },
+    "affiliateTerms": {
+      "title": "Términos del programa de afiliados",
+      "metaDescription": "Las condiciones del programa de afiliados de SaleLinx: descuento de socio, la parte de cada pago que ganan los afiliados, retención de 30 días, pagos y uso justo."
     }
+  },
+  "Partner": {
+    "banner": "Descuento de socio: {percent} % de descuento en tu primer mes, aplicado automáticamente al pagar. Solo para clientes nuevos."
   },
   "Invited": {
     "priceNoteFirstMonth": "el primer mes",

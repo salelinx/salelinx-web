@@ -69,6 +69,7 @@ extension sees, and vice versa.
 - **The eBay server side** - the `ebay` function is the extension's only route to eBay (OAuth link, My Listings poll, edits, crosslisting into eBay) and owns `ebay_tokens`; `ebay-account-deletion` is eBay's required Marketplace Account Deletion endpoint. See `docs/EDGE-FUNCTIONS.md`
 - **The Shopify server side** (in progress) - the `shopify` function is the extension's only route to a seller's Shopify store and owns `shopify_tokens`; `shopify-public` serves the Shopify app's page in a store's admin (`app/embed/shopify`), its Connect address and the webhooks. See `docs/EDGE-FUNCTIONS.md` "Shopify"
 - **Referral program** - share links (`/r/CODE`), the account Referrals card, and the reward pipeline (see `docs/REFERRALS.md`)
+- **Affiliate program** - partner links (`/p/CODE`) and codes, commission lines written by `stripe-webhook`, and payouts recorded in `/admin/finance/affiliates` (see `docs/AFFILIATES.md`)
 
 ### Extension (`salelinx-app`) owns
 

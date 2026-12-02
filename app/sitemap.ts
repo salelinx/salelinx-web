@@ -74,6 +74,12 @@ const STATIC_PATHS: {
     changeFrequency: "yearly",
     locales: ["en"],
   },
+  {
+    path: "/legal/affiliate-terms",
+    priority: 0.3,
+    changeFrequency: "yearly",
+    locales: ["en"],
+  },
 ];
 
 function alternatesFor(
