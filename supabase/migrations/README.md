@@ -5,19 +5,20 @@ extension repo reads the same database).
 
 ## How these files are applied
 
-By hand, in numeric order, via the Supabase dashboard SQL editor, or with the
-CLI against the linked project without touching its history table:
+By the deploy workflow (`.github/workflows/deploy-supabase.yml`): to dev when a
+PR merges into `dev`, to the live project when the release PR merges into
+`main` and the run is approved. It uses `supabase db push`, which reads each
+project's history table (`supabase_migrations.schema_migrations`) and runs the
+files not listed there, and it refuses to run a pending file that is not new
+since the branch's last deploy. See `docs/ENVIRONMENTS.md`.
 
-```sh
-supabase db query --linked -f supabase/migrations/016_usage_hour_buckets.sql
-```
-
-**Do not use `supabase db push`.** The live project's migration history table
-still records the PRE-squash version numbers (001 through 037 plus three
-timestamped entries), so `db push` would treat a post-squash `016` as already
-applied and skip it, or try to replay files the squash renumbered. Nothing
-verifies the live project against this folder: the numbered files here are
-assumed applied.
+Both history tables were rebuilt on 2 Dec 2026 to list exactly the files here
+(the live one still held the pre-squash numbers and names plus entries added
+from the dashboard; dev had none). **Never apply a migration by hand**
+(dashboard SQL editor, `supabase db query`, an MCP `apply_migration`): it
+skips the history table, so the next deploy either runs it again or stops. If
+it happened anyway, record it with
+`supabase migration repair --status applied <version> --remote=<ref>`.
 
 ## Former extension-repo migrations
 
@@ -101,6 +102,7 @@ baseline, not part of the squash:
 | `070_review_requests.sql` | Rating requests for `/admin/reviews`: `announcements.kind` (`message` or `rating`, fixed at creation) with the `announcements_rating_shape` CHECK, `review_responses` (one answer per user per request: stars 1 to 5, optional comment up to 500 characters, version, language; cascades with the request and the user; admin-only read), `active_announcements(p_kinds)` (returns `kind`; rating requests only when asked for, so older extensions get messages only; leaves out a request the caller answered), `admin_save_announcement()` with kind (065's body plus the rating rules: recipients required, banner or popup only, never `always`, no buttons or image), `submit_review()` (authenticated only) and `prune_review_responses()` (24 months, nightly through pg_cron when available) | One transaction plus a guarded pg_cron schedule, re-runnable. Tested on a scratch Postgres 15 after 064 and 065, run twice (saves refused in each wrong shape, the old and new reads, answers from the recipient only and once, comment cleaning, non-admin reads, anon EXECUTE, the cascade on user deletion). Applied to live on 30 Nov 2026 with `supabase db query --linked -f`, after a ROLLBACK dry run (the 11 existing announcements read as `message`, and nothing stayed). Verified after: every object it creates is there, `submit_review` is executable by authenticated but not anon, `active_announcements()` with no arguments still answers anon, and the `prune-review-responses` job is scheduled. Run by hand, so not in `schema_migrations`. |
 | `071_custom_dashboards_feature.sql` | Adds the `custom_dashboards` boolean to `tier_limits.features` (true on pro/business, false everywhere else) via jsonb concatenation. Gates the extension's Analytics custom pages, panel side only | Data only, no schema change, one transaction, re-runnable. Applied to live on 26 Nov 2026 with `supabase db query --linked -f`, under its first number `066_custom_dashboards_feature.sql` (renumbered when `066_trial_matches_starter.sql` took 066), after a ROLLBACK dry run (verified: true on business/pro, false on free/starter/trial, every row went from 14 to 15 keys). Run by hand, so not in `schema_migrations` |
 | `074_affiliates.sql` | Affiliate program (`docs/AFFILIATES.md`): `affiliates` (partner, code, Stripe promotion code id, rate in basis points, active), `affiliate_link_claims` (an account that followed a `/p/CODE` link; cascades), `affiliate_customers` (Stripe customer to affiliate, first code wins; cascades), `affiliate_commissions` (one line per paid invoice from the balance transaction; `user_id` SET NULL as an accounting record), `affiliate_payouts` and `affiliate_payout_lines`. All RLS on with no policies. `affiliate_hold()` (30 days), `claim_affiliate()` and `my_affiliate_offer()` (authenticated), and the `is_admin()`-gated `admin_list_affiliates()`, `admin_affiliate_detail()`, `admin_record_affiliate_payout()`, `admin_delete_affiliate_payout()`, `admin_update_affiliate()` | One transaction, re-runnable. Apply before the web deploy (`proxy.ts` calls `claim_affiliate`) and the `stripe-webhook`, `create-checkout-session` and `admin-affiliates` deploys. Tested on a scratch Postgres 15 with stubs for `auth`, `subscriptions`, `referrals`, `is_admin()` and `log_admin_action()`, run twice (claims and the 30-day window, last click wins over a referral, refused for a paying account, non-admin reads, payouts with a stale amount, a bad date, twice, a chargeback after payout netting off, deleting a payout, editing, the cascade and SET NULL on user deletion, grants). Applied to dev (`salelinx-dev`) on 2 Dec 2026 with `supabase db query --remote=rkplmagftiiwzmbujyja -f`, then checked: 6 tables, 8 functions, `claim_affiliate` executable by authenticated but not anon, `affiliates` not readable by authenticated. Applied to live (`owaxopwpktmffqsxavsz`) on 2 Dec 2026 the same way and checked the same; not applied to live before then |
+| `075_match_live.sql` | Brings the chain in line with live (dev vs live comparison, 2 Dec 2026): drops the six unused `listings` engagement columns live had already dropped, drops live's hand-made `usage_counters_user_feature_idx` (a prefix of the primary key), restates `search_path` and the REVOKE on `referral_codes_display_name_guard()`, and schedules the `prune-endpoint-health`, `prune-crash-health` and `prune-action-health` jobs when pg_cron is on. No-op on live. |
 
 ## Known grant warts (preserved, not fixed)
 
@@ -140,6 +142,21 @@ Supabase project. Caveats:
 - pg_cron scheduling is guarded: files that schedule a purge job print a
   NOTICE when pg_cron is off. Enable the extension (Database > Extensions)
   and see "Post-apply steps" below.
+- `068_revoke_start_trial.sql` only acts when `start_trial()` exists. Live has
+  it from `066_start_trial.sql` on the unmerged `feat/mobile-app-backend`
+  branch; nothing on `main` creates it, so a fresh build skips the revoke.
+- `073_release_watch_cron.sql` reads the project's address and anon key from
+  vault (`project_url`, `anon_key`) and skips the job with a NOTICE until
+  both are set. Add them (Project Settings > Vault, or
+  `select vault.create_secret('<value>', '<name>')`) and re-run 073 to
+  schedule release-watch on that project.
+- Checked 1 Dec 2026 against a fresh local Supabase stack: 001 to 071 apply in
+  order (with 068 guarded as above). What live has that the chain does not
+  create, so a new project needs it set up another way: the `listing-images`
+  bucket and its `storage.objects` policies, the pg_cron and pg_net
+  extensions (so the guarded prune jobs are not scheduled either), the
+  dashboard Cron jobs, the Database Webhooks for support email, and the Auth
+  Send Email hook.
 
 ## Conventions
 
@@ -165,11 +182,9 @@ Supabase project. Caveats:
 
 Some migrations add a prune function but cannot schedule it themselves when
 pg_cron is not enabled on the project (Database > Extensions). With pg_cron
-on, 002 and 003 schedule their own jobs (usage counters, support tickets) and
-012 schedules the selftest prune; these two must still be scheduled by hand:
-
-- `010_endpoint_health.sql` - 90-day retention for the telemetry counters:
-  `SELECT cron.schedule('prune-endpoint-health', '23 3 * * *', 'SELECT public.prune_endpoint_health()');`
-  Without it the table grows without bound. See `docs/GDPR.md`.
-- `014_crash_health.sql` - 90-day retention for crash counters:
-  `SELECT cron.schedule('prune-crash-health', '29 3 * * *', 'SELECT public.prune_crash_health()');`
+on, 002 and 003 schedule their own jobs (usage counters, support tickets), 012
+the selftest prune, 043 and 070 theirs, and 075 the three telemetry prunes that
+010, 014 and 051 used to leave to be scheduled by hand. Without pg_cron, re-run
+those files once it is on. The telemetry prunes matter most: without them
+`endpoint_health`, `crash_health` and `action_health` grow without bound (90-day
+retention, see `docs/GDPR.md`).

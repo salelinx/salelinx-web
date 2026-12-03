@@ -25,7 +25,7 @@ Twelve Supabase Edge Functions live in `supabase/functions/`. They run on Supaba
 - **`process-referral-rewards`** - grants referral rewards (Stripe balance credits) on a daily schedule. Needs `STRIPE_SECRET_KEY` and the service role; invoked by a dashboard Cron job, never by browsers. See `docs/REFERRALS.md`.
 - **`ebay`** - the extension's only route to eBay. It has to be server-side: every token exchange and refresh needs the app's client secret, which cannot ship in a .crx, and each user's refresh token is a long-lived credential for their eBay account. Holds both. See "eBay" below.
 - **`ebay-account-deletion`** - eBay will not let a production keyset make calls until it has a public Marketplace Account Deletion endpoint to notify. See "eBay" below.
-- **`ebay-web`** - the `ebay` function's code under its own name (`ebay-web/index.ts` only imports `../ebay/index.ts`), for the website's eBay page. Deploying it reaches no one using the extension, which calls `ebay`. See "eBay" below.
+- **`ebay-web`** - the `ebay` function's code under its own name (`ebay-web/index.ts` only imports `../ebay/index.ts`), for the website's eBay page. Deploying it reaches no one using the extension, which calls `ebay`. The deploy workflow deploys it together with `ebay` whenever ebay's code changes, since it imports it. See "eBay" below.
 - **`shopify`** - the extension's only route to Shopify, server-side for the same reason as `ebay`: the token exchange and every refresh need the app's client secret. See "Shopify" below.
 - **`shopify-public`** - what the Shopify app's page in a store's admin calls (`/app`, with App Bridge's ID token), its Connect address (`/connect`) and the webhooks, none with a SaleLinx session. See "Shopify" below.
 
@@ -95,6 +95,8 @@ stripe listen --forward-to http://localhost:54321/functions/v1/stripe-webhook
 ```
 
 ## Deploy
+
+The deploy workflow deploys changed functions to `salelinx-dev` on a merge into `dev`, and to the live project after a release is merged into `main` and approved (`docs/ENVIRONMENTS.md`). Never deploy a function to live by hand or from an unmerged branch. The commands below are for a one-off deploy to dev (`--remote=<dev ref>`).
 
 ```bash
 supabase link --project-ref <your-project-ref>   # one-time per clone
@@ -511,7 +513,7 @@ eBay's Trading API (XML; parsing and building live in `trading.ts`, tested by
   (`app/[locale]/ebay/connect`, `components/EbayConnect.tsx`), which the Shopify app's page opens:
   it sends `client: 'web'`, which picks `EBAY_RUNAME_WEB`, whose accept URL is that page. The
   page calls `ebay-web`, the same code under its own name, so a deploy for the page never reaches
-  the extension's `ebay`; `ebay` gets the change only when it is deployed itself. The
+  the extension's `ebay`. The deploy workflow deploys both whenever ebay's code changes. The
   page starts and finishes the sign-in with the seller's own website login (the state it sends is
   kept in the tab's `sessionStorage` and checked on the way back), so an eBay account only ever
   joins the account signed in on that browser. A link someone else made can't attach a seller's
