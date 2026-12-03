@@ -7,6 +7,7 @@ The internal staff console at `/admin`. It is a dedicated, English-only tool, de
 | Module | Route | Status | Notes |
 | --- | --- | --- | --- |
 | Home (overview) | `/admin` | Live | Summary cards (open/needs-reply tickets, subscriber + per-tier counts), the latest successful payments (read from Stripe via `admin-list-payments`, see "Latest payments" below) and recent audit activity. |
+| Alerts | `/admin/alerts` | Live, read-only | Things that need someone to act, one card per check with what to do, and the checks that passed under "All clear". A check that cannot run counts as an alert, never as all clear. The nav entry shows an amber triangle while any check needs attention (on a phone, on More too). First check: the changelog against the Chrome Web Store. See "Alerts" below. |
 | Finance: Overview | `/admin/finance` | Live | Money (MRR, revenue this month against last, kept after fees, refunds) and customers (paying, trials, new, cancelled, net change, cancellation rate), a 12-month revenue chart and MRR by plan, all in GBP as Stripe settled it. Read via `admin-finance-stats`, see "Finance" below. |
 | Finance: Cancellations | `/admin/finance/cancellations` | Live, read-only (plus Remove comment) | Why people leave, as three tabs. Overview: trials that ended unpaid, paying customers who cancelled and failed payments (with the MRR they took), those set to cancel now, endings by month, the reasons picked in the Customer Portal, the next to leave, the uninstall survey and the latest comments; every figure opens its full list. Feedback: every reason and comment from Stripe and the uninstall survey, with filters and CSV. People: every subscription that ended or is set to cancel, with CSV. Read via `admin-cancellation-stats` and `uninstall_feedback` (063), see "Cancellations" below. |
 | Finance: Affiliates | `/admin/finance/affiliates` (+ `/[id]`) | Live: add, switch on or off, edit details, record and delete payouts | Partners who share a code or link and earn a share of every payment their customers make. List: owed now, in hold, paid and customers per affiliate. Affiliate page: code and link, Record a payout, every commission line with its status, payouts, details, Statement CSV (customers numbered, never named). Reads and the payout and edit writes are `admin_*` RPCs (migration 074, `is_admin()`), adding and switching need Stripe so go through `admin-affiliates`. See "Affiliates" below and `docs/AFFILIATES.md`. |
@@ -78,6 +79,10 @@ Consequences:
 | eBay quota module | `app/admin/ebay/page.tsx` |
 | Shared needs-reply predicate + open-ticket loader | `lib/admin/needs-reply.ts` (support table, dashboard, nav alert) |
 | Support nav alert triangle | `components/admin/NeedsReplyProvider.tsx`: a client read, not a layout prop, because the layout stays mounted across soft navigations. Re-checks on navigation and window focus, and after any ticket change. No polling |
+| Alerts module | `app/admin/alerts/page.tsx`; the badge count `app/admin/alerts/count/route.ts` |
+| Alert checks | rules in `lib/admin/alerts.ts` (pure, tested in `tests/admin-alerts.test.ts`), inputs and the list in `lib/admin/alerts-data.ts` |
+| Alerts nav triangle | `components/admin/AlertsProvider.tsx`: a client read of `/admin/alerts/count`, for the same reason as the Support one. Re-checks on navigation and window focus. No polling |
+| Warning triangle icon (Support, Alerts) | `components/admin/WarningTriangle.tsx` |
 | Per-request memoized gate lookups | `lib/admin/session.ts` (`getAdminUser`, `getIsAal2`) |
 | Module loading skeletons | `components/admin/AdminSkeleton.tsx` + `app/admin/**/loading.tsx` |
 | Table row windowing | `lib/admin/use-windowed-rows.ts` + `components/admin/AdminTableFooter.tsx` |
@@ -321,6 +326,16 @@ The Storage module's data source is the `user_storage` gauge from migration `004
 - `admin_list_storage()` - every `user_storage` row (`user_id`, `bytes_used`, `updated_at`), largest first. One row per user who has ever uploaded, so the read stays bounded without pagination.
 
 Emails come from `admin_user_emails`, tiers from `admin_list_users` / `admin_list_subscriptions`, and the `cloud_storage_bytes` cap from the public-read `tier_limits` table via `getTierConfigs()`. Cap semantics differ from the count caps: `null` means unlimited, while an **absent** `cloud_storage_bytes` key means the tier has no storage allowance at all (Free/Starter) - shown as `-` with no percent.
+
+## Alerts
+
+`/admin/alerts` lists checks that need someone to act, with what to do about each. The Alerts nav entry shows an amber triangle while any check needs attention, so an alert is seen from every page without opening this one.
+
+Each check returns `ok`, `alert` (someone should act; it says what to do) or `error` (the check itself could not run). `error` counts as an alert, so a broken check never reads as all clear.
+
+- **Changelog.** Compares the version the Chrome Web Store serves (its update check reply, the request `release-watch` makes, cached 15 minutes) with the newest version in this site's changelog. The changelog has no version field: each entry's summary starts "Version X.Y.Z", and `tests/admin-alerts.test.ts` fails on any English entry whose summary does not match its file name. The fix is to run `/salelinx:changelog` and merge its PR; the alert clears once the entry is live on the site that shows it (dev.salelinx.com checks dev's changelog, salelinx.com live's). A store version with nothing sellers would notice gets no entry of its own, so the alert stays until the next version's entry covers it.
+
+**Adding a check:** write its rule in `lib/admin/alerts.ts` as a pure function returning an `AlertCheck`, with tests; gather its inputs in `lib/admin/alerts-data.ts` and add it to the list in `loadAdminAlerts`. The page and the triangle read that list, so nothing else changes. `loadAdminAlerts` checks `is_admin()` itself, so a check may read private data; keep anything slow cached, since the triangle runs every check on each navigation.
 
 ## Roadmap
 
