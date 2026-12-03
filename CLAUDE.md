@@ -51,7 +51,7 @@ docs/
 - `proxy.ts` (Next.js 16's renamed middleware) refreshes auth cookies on every request - don't remove it. Must export `proxy`, not `middleware`.
 - Shared types (`lib/types/tiers.ts`) must stay in sync with the extension's `src/entitlements/types.ts`. Copy-paste for now.
 - Supabase migrations live in this repo under `supabase/migrations/`. The extension reads the same database but no longer owns schema.
-- **Nothing reaches the live project by hand.** The deploy workflow (`.github/workflows/deploy-supabase.yml`) applies migrations and deploys Edge Functions: to dev on a merge into `dev`, to live after a release is merged into `main` and approved. Never the SQL editor, `supabase db query`, an MCP `apply_migration` or a manual `functions deploy` against live. A hand-applied migration is missing from the history table and gets run again by the next push. See `docs/ENVIRONMENTS.md` and `supabase/migrations/README.md`.
+- **Nothing reaches the live project by hand.** The deploy workflow (`.github/workflows/deploy-supabase.yml`) applies migrations and deploys Edge Functions: to dev on a merge into `dev` (and after `sync-dev.yml` merges `main` back into `dev`), to live after a release is merged into `main` and approved. Never the SQL editor, `supabase db query`, an MCP `apply_migration` or a manual `functions deploy` against live. A hand-applied migration is missing from the history table and gets run again by the next push. See `docs/ENVIRONMENTS.md` and `supabase/migrations/README.md`.
 
 ## Edge Functions (Deno)
 
