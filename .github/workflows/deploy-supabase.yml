@@ -1,6 +1,8 @@
 # Deploys database migrations and Edge Functions.
 #
 #   merge into dev   -> salelinx-dev, straight away
+#   started by hand  -> salelinx-dev, for dev only (sync-dev.yml starts it: GitHub does not run
+#                       workflows for a merge its own token makes)
 #   PR into main     -> a comment on the PR listing what the release will run on the live project
 #   merge into main  -> the live project, after an Approve click (GitHub environment supabase-prod),
 #                       then salelinx.com: Vercel does not publish main by itself (vercel.json)
@@ -20,10 +22,12 @@ on:
     branches: [dev, main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
-# One run per branch at a time, in order. Never cancel a deploy midway.
+# One run per branch at a time, in order, whether a merge or a hand start began it. Never
+# cancel a deploy midway. (A PR's ref is refs/pull/<n>/merge, so its plan runs apart.)
 concurrency:
-  group: deploy-supabase-${{ github.event_name }}-${{ github.ref }}
+  group: deploy-supabase-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -89,7 +93,8 @@ jobs:
 
   plan:
     name: Plan
-    if: github.event_name == 'push'
+    # A hand start deploys dev only; the live project is only ever deployed by a merge into main.
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -107,9 +112,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
         run: |
+          # Merges and hand starts both deploy; a release PR's plan run (branch dev too) does not.
           sha=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-supabase.yml --branch "$GITHUB_REF_NAME" \
-            --event push --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
-          echo "sha=${sha:-$BEFORE}" >> "$GITHUB_OUTPUT"
+            --status success --limit 50 --json headSha,event \
+            --jq '[.[] | select(.event == "push" or .event == "workflow_dispatch")][0].headSha // empty')
+          sha=${sha:-$BEFORE}
+          [ -n "$sha" ] || { echo "::error::No earlier successful deploy of $GITHUB_REF_NAME to measure from."; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: What will be deployed
         env:
           BASE: ${{ steps.base.outputs.sha }}
@@ -151,7 +160,7 @@ jobs:
   deploy-prod:
     name: Deploy to the live project
     needs: plan
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: supabase-prod
