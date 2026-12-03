@@ -1,0 +1,69 @@
+export const metadata = {
+  title: "Un tutoriel pour le panneau, des alertes de SaleLinx, et le retour des commandes Vinted dans Étiquettes",
+  date: "2026-11-26",
+  summary:
+    "La version 1.2.8 ajoute un court tutoriel à relancer depuis les Paramètres, affiche les nouvelles de SaleLinx dans le panneau, ramène les commandes Vinted dans Étiquettes, et fait de nouveau vérifier une session Vinted en pause par Recharger.",
+  tags: ["release"],
+};
+
+# Version 1.2.8
+
+Un démarrage guidé dans le panneau, une place pour les nouvelles de
+SaleLinx, et des corrections pour Vinted.
+
+## Tutoriel
+
+- **Une carte de bienvenue** s'affiche une fois sur chaque compte, nouveau ou
+  existant, avec vos boutiques liées et l'indication que vos annonces se
+  synchronisent.
+- **Lancer le tutoriel** montre chaque onglet tour à tour et dit à quoi il
+  sert, puis les boutons du haut. Vous pouvez l'arrêter à tout moment.
+- **Relancez-le quand vous voulez** depuis Tutoriel dans les Paramètres.
+- Les nouveautés attendent une ouverture suivante, pour que les deux ne
+  s'affichent jamais ensemble.
+
+## Alertes de SaleLinx
+
+- **Les nouvelles et les informations de service de SaleLinx** s'affichent
+  en bannières en haut du panneau, et sur l'écran de connexion quand vous
+  êtes déconnecté.
+- **Deux bannières au plus.** Les autres attendent derrière une ligne Voir
+  toutes les alertes.
+- **Alertes dans les Paramètres** liste toutes les alertes en cours, y
+  compris celles que vous avez fermées, et les Paramètres affichent un
+  compteur quand il y a du nouveau.
+
+## Améliorations
+
+- **La fenêtre SaleLinx** ne liste que les plateformes que vous avez
+  activées, et Tout ouvrir ouvre celles qui ne le sont pas encore.
+- **Obtenir une étiquette Vinted** affiche une carte avec le transporteur, la
+  date limite d'envoi, le temps restant, et s'il s'agit d'un PDF ou d'un QR
+  code.
+- **Quand une vente retire vos annonces liées,** la notification indique
+  pour chaque plateforme Fait ou Toujours en ligne, et Ouvrir l'annonce
+  quand SaleLinx n'a pas pu la retirer et que c'est à vous de le faire.
+- **Si Chrome n'a pas mis SaleLinx à jour tout seul,** la bannière de mise à
+  jour explique comment le réinstaller, avec un bouton vers le Chrome Web
+  Store.
+- **Français, espagnol et allemand :** les noms des fonctions correspondent à
+  leurs onglets, les messages qui vous envoient dans les Paramètres nomment
+  la section Comptes de plateformes, et les accents manquants sont de
+  retour.
+- L'heure de synchronisation affiche « Maintenant » au lieu de « À
+  l'instant ».
+
+## Corrections
+
+- **Commandes Vinted dans Étiquettes.** Un changement côté Vinted avait vidé
+  Étiquettes de ses commandes Vinted et de sa liste des envois. Les deux se
+  chargent de nouveau.
+- **Recharger sur une session Vinted en pause.** Vinted pouvait rester bloqué
+  dans le panneau après un appui sur Recharger. Recharger lève maintenant la
+  pause et vérifie de nouveau la session.
+- **Étiquettes eBay dans un lot.** Sans onglet eBay ouvert, Imprimer les
+  étiquettes et Envoyer par e-mail pouvaient envoyer un lot sans ses
+  étiquettes eBay. Ils vous demandent maintenant d'ouvrir eBay d'abord.
+- Les fenêtres par-dessus un onglet ne coupent plus la bannière en haut du
+  panneau.
+- Le panneau ne redessine plus vos annonces plusieurs fois à l'ouverture.

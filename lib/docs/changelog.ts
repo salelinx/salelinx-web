@@ -74,6 +74,18 @@ import * as v127En from "@/content/changelog/en/2026-11-22-v1-2-7.mdx";
 import * as v127Fr from "@/content/changelog/fr/2026-11-22-v1-2-7.mdx";
 import * as v127Es from "@/content/changelog/es/2026-11-22-v1-2-7.mdx";
 import * as v127De from "@/content/changelog/de/2026-11-22-v1-2-7.mdx";
+import * as v128En from "@/content/changelog/en/2026-11-26-v1-2-8.mdx";
+import * as v128Fr from "@/content/changelog/fr/2026-11-26-v1-2-8.mdx";
+import * as v128Es from "@/content/changelog/es/2026-11-26-v1-2-8.mdx";
+import * as v128De from "@/content/changelog/de/2026-11-26-v1-2-8.mdx";
+import * as v129En from "@/content/changelog/en/2026-11-28-v1-2-9.mdx";
+import * as v129Fr from "@/content/changelog/fr/2026-11-28-v1-2-9.mdx";
+import * as v129Es from "@/content/changelog/es/2026-11-28-v1-2-9.mdx";
+import * as v129De from "@/content/changelog/de/2026-11-28-v1-2-9.mdx";
+import * as v130En from "@/content/changelog/en/2026-12-01-v1-3-0.mdx";
+import * as v130Fr from "@/content/changelog/fr/2026-12-01-v1-3-0.mdx";
+import * as v130Es from "@/content/changelog/es/2026-12-01-v1-3-0.mdx";
+import * as v130De from "@/content/changelog/de/2026-12-01-v1-3-0.mdx";
 // 1.1.4 was a Chrome Web Store listing update only; the 1.1.5 entry covers it.
 import * as v115En from "@/content/changelog/en/2026-08-29-v1-1-5.mdx";
 import * as v115Fr from "@/content/changelog/fr/2026-08-29-v1-1-5.mdx";
@@ -84,6 +96,9 @@ import * as v115De from "@/content/changelog/de/2026-08-29-v1-1-5.mdx";
 // metadata.date descending, so the order here does not matter.
 const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
   en: [
+    v130En as unknown as ChangelogModule,
+    v129En as unknown as ChangelogModule,
+    v128En as unknown as ChangelogModule,
     v127En as unknown as ChangelogModule,
     v126En as unknown as ChangelogModule,
     v124En as unknown as ChangelogModule,
@@ -105,6 +120,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEn as unknown as ChangelogModule,
   ],
   fr: [
+    v130Fr as unknown as ChangelogModule,
+    v129Fr as unknown as ChangelogModule,
+    v128Fr as unknown as ChangelogModule,
     v127Fr as unknown as ChangelogModule,
     v126Fr as unknown as ChangelogModule,
     v124Fr as unknown as ChangelogModule,
@@ -126,6 +144,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseFr as unknown as ChangelogModule,
   ],
   es: [
+    v130Es as unknown as ChangelogModule,
+    v129Es as unknown as ChangelogModule,
+    v128Es as unknown as ChangelogModule,
     v127Es as unknown as ChangelogModule,
     v126Es as unknown as ChangelogModule,
     v124Es as unknown as ChangelogModule,
@@ -147,6 +168,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEs as unknown as ChangelogModule,
   ],
   de: [
+    v130De as unknown as ChangelogModule,
+    v129De as unknown as ChangelogModule,
+    v128De as unknown as ChangelogModule,
     v127De as unknown as ChangelogModule,
     v126De as unknown as ChangelogModule,
     v124De as unknown as ChangelogModule,
@@ -171,6 +195,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
   // read the English ones. Add locale dirs under content/changelog to change
   // that, and add the locale to TRANSLATED_CHANGELOG_LOCALES below.
   ar: [
+    v130En as unknown as ChangelogModule,
+    v129En as unknown as ChangelogModule,
+    v128En as unknown as ChangelogModule,
     v127En as unknown as ChangelogModule,
     v126En as unknown as ChangelogModule,
     v124En as unknown as ChangelogModule,
@@ -192,6 +219,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEn as unknown as ChangelogModule,
   ],
   zh: [
+    v130En as unknown as ChangelogModule,
+    v129En as unknown as ChangelogModule,
+    v128En as unknown as ChangelogModule,
     v127En as unknown as ChangelogModule,
     v126En as unknown as ChangelogModule,
     v124En as unknown as ChangelogModule,
