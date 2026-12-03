@@ -298,9 +298,8 @@ See `docs/ENTITLEMENTS.md` for how `tier_limits` and `usage_counters` are used.
 
 ## Deployment
 
-- **Website** - push to `main` → Vercel auto-deploys
-- **Edge Functions** - `supabase functions deploy <name>` from this repo
-- **Migrations** - run from this repo (`supabase/migrations/`) via Dashboard SQL editor or Supabase CLI
+- **Website** - Vercel: dev.salelinx.com on each merge into `dev`; salelinx.com after a release's Approve, published by the deploy workflow
+- **Edge Functions** and **migrations** - the deploy workflow: dev on a merge into `dev`, live after a release is approved. See `docs/ENVIRONMENTS.md`
 
 ## Related docs
 
