@@ -1,0 +1,40 @@
+export const metadata = {
+  title: "More time between changes on Vinted, and jobs that pause when Vinted asks",
+  date: "2026-11-28",
+  summary:
+    "Version 1.2.9 spaces posts, relists and edits further apart, most of all on Vinted, pauses jobs when Vinted asks SaleLinx to slow down, and runs Hide and Unhide through the queue.",
+  tags: ["release"],
+};
+
+# Version 1.2.9
+
+SaleLinx now leaves more time between changes, most of all on Vinted.
+
+## More time between changes
+
+- **One Vinted change at a time.** Every change to a Vinted listing, from any
+  tab, waits at least 20 seconds after the last one.
+- **Relist waits longer:** at least 30 seconds between listings on Depop and
+  at least 90 on Vinted, whatever delay you set.
+- **Crosslist drafts wait on Vinted too,** at least 20 seconds apart. Drafts
+  on other marketplaces still don't wait.
+- While a job waits, its progress shows Waiting before the next one.
+
+## When Vinted asks SaleLinx to stop
+
+- **Slow down.** If Vinted asks SaleLinx to slow down, nothing is sent for a
+  few minutes, then your jobs carry on by themselves.
+- **Something to do on Vinted.** If Vinted wants you to accept its new terms,
+  add your taxpayer details or verify your email, the running job stops and
+  a popup says what to do. Do it on Vinted, then resume your jobs.
+
+## Improved
+
+- **Hide and Unhide** in My Listings run through the queue, like other jobs.
+- **A failed job says why** in the queue, for example that you are signed in
+  to a different account, or that every item failed.
+
+## Fixed
+
+- Job progress and the Relist step readout could show the wrong step.
+- The login screen's frame in dark mode.

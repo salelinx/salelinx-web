@@ -1,0 +1,58 @@
+export const metadata = {
+  title: "A tutorial for the panel, alerts from SaleLinx, and Vinted orders back in Labels",
+  date: "2026-11-26",
+  summary:
+    "Version 1.2.8 adds a short tutorial you can replay from Settings, shows news from SaleLinx in the panel, brings Vinted orders back to Labels, and makes Reload check a paused Vinted session again.",
+  tags: ["release"],
+};
+
+# Version 1.2.8
+
+A guided start for the panel, a place for news from SaleLinx, and fixes for
+Vinted.
+
+## Tutorial
+
+- **A welcome card** shows once on every account, new or existing, with your
+  linked shops and a note that your listings are syncing.
+- **Start tutorial** points at each tab in turn and says what it does, then
+  the buttons along the top. You can skip it at any step.
+- **Replay it any time** from Tutorial in Settings.
+- What's new waits for a later open, so the two never show together.
+
+## Alerts from SaleLinx
+
+- **News and service updates from SaleLinx** show as banners at the top of
+  the panel, and on the login screen when you are signed out.
+- **Two banners at most.** The rest wait behind a View all alerts row.
+- **Alerts in Settings** lists every current alert, including the ones you
+  closed, and Settings shows a count when something is new.
+
+## Improved
+
+- **The SaleLinx popup** lists only the marketplaces you have switched on,
+  and Open all opens the ones that are not open yet.
+- **Getting a Vinted label** shows a card with the carrier, the ship by date,
+  the time left, and whether it is a PDF or a QR code.
+- **When a sale takes your linked listings down,** the notice shows each
+  marketplace as Done or Still live, and Open listing when SaleLinx could not
+  end it and you need to.
+- **If Chrome has not updated SaleLinx by itself,** the update banner says
+  how to reinstall it, with a button to the Chrome Web Store.
+- **French, Spanish and German:** feature names match their tabs, messages
+  that send you to Settings name the Marketplace accounts section, and
+  missing accents are back.
+- Sync times read "Now" instead of "Just now".
+
+## Fixed
+
+- **Vinted orders in Labels.** A change on Vinted's side left Labels without
+  its Vinted orders and its Shipped list. Both load again.
+- **Reload on a paused Vinted session.** Vinted could stay blocked in the
+  panel after you pressed Reload. Reload now clears the pause and checks the
+  session again.
+- **eBay labels in a batch.** With no eBay tab open, Print and Email could
+  send a batch without its eBay labels. They now ask you to open eBay first.
+- Popups over a tab no longer cut through the banner at the top of the
+  panel.
+- The panel no longer redraws your listings several times as it opens.
