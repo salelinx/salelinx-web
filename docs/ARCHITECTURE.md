@@ -197,16 +197,16 @@ See `docs/STRIPE.md` + `docs/EDGE-FUNCTIONS.md`.
 | Language         | TypeScript strict                  | TypeScript strict                          |
 | Framework        | Next.js 16 App Router              | Chrome MV3 + Webpack                       |
 | UI               | React 19 + Tailwind 4              | Mostly vanilla DOM + React panels          |
-| Tests            | (not yet)                          | Vitest                                     |
+| Tests            | Vitest                             | Vitest                                     |
 | Auth client      | `@supabase/ssr`                    | `@supabase/supabase-js`                    |
 | Stripe           | Edge Functions only (no Node-side) | None (never calls Stripe)                  |
-| Deploy           | Vercel (`main` → prod)             | Chrome Web Store (manual upload of `dist/`)|
+| Deploy           | Vercel (`main` → prod, after the deploy's Approve) | Chrome Web Store (manual upload of `dist/`)|
 
 ## Deployment targets
 
-- **Website** - Vercel. Push to `main` → auto-deploy. Env vars set in Vercel dashboard.
-- **Edge Functions** - deployed to Supabase via Dashboard (paste) or CLI (`supabase functions deploy <name>`). Secrets set via `supabase secrets set`.
-- **Migrations** - applied by hand, in numeric order, via Dashboard SQL Editor or CLI (`supabase db query --linked -f <file>`). Never `supabase db push`: the live history table still holds pre-squash numbers (see `supabase/migrations/README.md`). Source of truth: `salelinx-web/supabase/migrations/` (this repo).
+- **Website** - Vercel. dev.salelinx.com updates on each merge into `dev`; salelinx.com is published by the deploy workflow after a release's Approve, once the database is updated. Env vars set in Vercel dashboard.
+- **Edge Functions** - deployed by the deploy workflow: to `salelinx-dev` on a merge into `dev`, to the live project after a release is approved. Secrets set via `supabase secrets set`.
+- **Migrations** - applied by the same workflow (`supabase db push`), dev first, live after the Approve. Never by hand. Source of truth: `salelinx-web/supabase/migrations/` (this repo). See `docs/ENVIRONMENTS.md`.
 - **Extension** - `npm run build` in the extension repo → zip `dist/` → upload to Chrome Web Store developer dashboard. Users get the new version via Chrome's auto-update.
 
 ## Environments

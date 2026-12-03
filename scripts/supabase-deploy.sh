@@ -13,6 +13,9 @@
 #       The same check, then db push and the function deploy.
 #   scripts/supabase-deploy.sh secrets <dev-ref> <prod-ref>
 #       Fails when prod lacks a secret name that dev has.
+#   scripts/supabase-deploy.sh newest  <branch> <sha>
+#       Fails unless <sha> is still the newest commit of <branch> on origin,
+#       so re-running an old deploy cannot put older code back.
 #
 # The safety rule: every migration the project still lists as pending must be
 # a file added between the two commits (the last successful deploy and this
@@ -126,6 +129,13 @@ secrets() {
   echo "Every dev secret name exists on prod."
 }
 
+newest() {
+  local tip
+  tip=$(git ls-remote --exit-code origin "refs/heads/$1" | cut -f1) || die "could not read $1 from origin"
+  [ "$tip" = "$2" ] || die "$1 has moved on to ${tip:0:7}. This run is for the older ${2:0:7}; deploying it would put older code back, so it stopped without changing anything. The run for the newest commit deploys everything since the last successful deploy."
+  echo "${2:0:7} is still the newest commit on $1."
+}
+
 case "${1:-}" in
   files)
     [ $# -eq 3 ] || die "usage: $0 files <base> <head>"
@@ -135,5 +145,6 @@ case "${1:-}" in
   check)   [ $# -eq 4 ] || die "usage: $0 check <ref> <base> <head>"; check "$2" "$3" "$4" ;;
   apply)   [ $# -eq 4 ] || die "usage: $0 apply <ref> <base> <head>"; apply "$2" "$3" "$4" ;;
   secrets) [ $# -eq 3 ] || die "usage: $0 secrets <dev-ref> <prod-ref>"; secrets "$2" "$3" ;;
-  *) die "usage: $0 files|check|apply|secrets ..." ;;
+  newest)  [ $# -eq 3 ] || die "usage: $0 newest <branch> <sha>"; newest "$2" "$3" ;;
+  *) die "usage: $0 files|check|apply|secrets|newest ..." ;;
 esac

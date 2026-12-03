@@ -58,7 +58,7 @@ function fakeAdmin(lapsed: SubscriptionRow[], stale: SubscriptionRow[]) {
   const all = [...lapsed, ...stale];
   const from = () => {
     const ops: Record<string, unknown[][]> = {};
-    // deno-lint-ignore no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const chain: any = {};
     for (const m of ['select', 'not', 'in', 'lt', 'order', 'limit', 'eq', 'upsert', 'update']) {
       chain[m] = (...args: unknown[]) => {

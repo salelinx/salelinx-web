@@ -2,12 +2,15 @@
 #
 #   merge into dev   -> salelinx-dev, straight away
 #   PR into main     -> a comment on the PR listing what the release will run on the live project
-#   merge into main  -> the live project, after an Approve click (GitHub environment supabase-prod)
+#   merge into main  -> the live project, after an Approve click (GitHub environment supabase-prod),
+#                       then salelinx.com: Vercel does not publish main by itself (vercel.json)
 #
 # The logic and the safety rule (never replay a migration that is not new in
 # this change) live in scripts/supabase-deploy.sh, which also runs locally.
 # "This change" means everything since the last successful deploy of the same
 # branch, so a failed or rejected deploy is picked up by the next one.
+# A deploy only runs for the newest commit of its branch: re-running an older
+# run would put older functions back, so it stops instead.
 # See docs/ENVIRONMENTS.md.
 
 name: Deploy Supabase
@@ -137,6 +140,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Still the newest commit on dev
+        run: scripts/supabase-deploy.sh newest "$GITHUB_REF_NAME" "$GITHUB_SHA"
       - uses: supabase/setup-cli@v3
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
@@ -150,18 +155,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: supabase-prod
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       REF: ${{ vars.DEPLOY_PROJECT_REF }}
       DEV_REF: ${{ vars.DEPLOY_DEV_PROJECT_REF }}
     steps:
       - name: Check the environment
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           [ -n "$REF" ] && [ -n "$DEV_REF" ] || { echo "::error::DEPLOY_PROJECT_REF and DEPLOY_DEV_PROJECT_REF must be set on supabase-prod"; exit 1; }
           [ "$REF" != "$DEV_REF" ] || { echo "::error::supabase-prod points at dev"; exit 1; }
+          # Without it salelinx.com never updates, so stop before the database moves ahead of the site.
+          [ -n "$HOOK" ] || { echo "::error::The VERCEL_DEPLOY_HOOK secret is missing on supabase-prod (docs/ENVIRONMENTS.md). Nothing was changed."; exit 1; }
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Still the newest commit on main
+        run: scripts/supabase-deploy.sh newest "$GITHUB_REF_NAME" "$GITHUB_SHA"
       - uses: supabase/setup-cli@v3
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
@@ -170,12 +183,40 @@ jobs:
       - name: Migrations and Edge Functions
         run: scripts/supabase-deploy.sh apply "$REF" "${{ needs.plan.outputs.base }}" "$GITHUB_SHA"
       - name: Publish salelinx.com
+        id: publish
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          if [ -n "$HOOK" ]; then
-            curl -fsS -X POST "$HOOK" > /dev/null
-            echo "Asked Vercel to publish main."
-          else
-            echo "::notice::No VERCEL_DEPLOY_HOOK secret: Vercel published main by itself when it was merged."
+          # The hook builds whatever main is now. If main moved on during this deploy, that newer
+          # commit's database changes are not live yet, so leave publishing to its own run.
+          if ! scripts/supabase-deploy.sh newest "$GITHUB_REF_NAME" "$GITHUB_SHA" 2>/dev/null; then
+            echo "::warning::main moved on during this deploy, so salelinx.com was not published. The run for the newer commit publishes it after its Approve."
+            exit 0
           fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "published=true" >> "$GITHUB_OUTPUT"
+          echo "Asked Vercel to publish ${GITHUB_SHA:0:7}."
+
+  confirm-site:
+    name: Confirm salelinx.com updated
+    needs: deploy-prod
+    if: needs.deploy-prod.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      # The database and functions are live by now and their deploy record says so; this only
+      # checks the website. If it fails, the next release deploys the same functions again, which
+      # is harmless.
+      - name: Wait for the new build
+        run: |
+          got=""
+          for i in $(seq 1 90); do
+            got=$(curl -fsS "https://salelinx.com/api/version?run=$GITHUB_RUN_ID-$i" 2>/dev/null | jq -r '.commit // empty' 2>/dev/null || true)
+            if [ "$got" = "$GITHUB_SHA" ]; then
+              echo "salelinx.com is serving ${GITHUB_SHA:0:7}."
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::salelinx.com is still not serving ${GITHUB_SHA:0:7} after 30 minutes. The database and functions are live. Open the project's Deployments in Vercel: a failed build shows its error there; if no build of this commit started, the deploy hook did not fire, so deploy main from there."
+          exit 1

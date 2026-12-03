@@ -8,7 +8,7 @@ Two environments, dev and prod. There is no staging.
 | Supabase | `salelinx-dev`, a separate project with test accounts only | the live project, shared with the extension (one user pool) |
 | Website | dev.salelinx.com (Vercel branch domain of `dev`), every Preview deployment, and local `npm run dev` | salelinx.com |
 | Stripe | Sandbox "SaleLinx Dev" (test cards) | live account |
-| Extension | a dev build pointed at `salelinx-dev` (not set up yet) | the Chrome Web Store build |
+| Extension | SaleLinx DEV, built with `npm run build:dev` in salelinx-app and loaded in its own Chrome profile | the Chrome Web Store build |
 
 ## Who can see dev
 
@@ -24,10 +24,14 @@ The deploy workflow (`.github/workflows/deploy-supabase.yml`, logic in `scripts/
 2. Merge. The workflow applies the new migrations to `salelinx-dev` and deploys the Edge Functions that changed (all of them when `_shared/` or `config.toml` changed, plus any function that imports from a changed one). Vercel rebuilds dev.salelinx.com.
 3. Test on dev, including the extension version that is in the store today.
 4. Release PR from `dev` into `main`. The workflow comments on it with the migrations and functions the release will deploy to the live project, and the PRs whose "Manual steps for prod" need doing first.
-5. Merge with a merge commit (squash is turned off for `main`). The live deploy waits for an Approve in the workflow run (GitHub environment `supabase-prod`). After the Approve it checks that every dev secret name exists on the live project, applies the migrations, deploys the functions, and asks Vercel to publish salelinx.com when a `VERCEL_DEPLOY_HOOK` secret is set (otherwise Vercel publishes on the merge by itself).
+5. Merge with a merge commit (squash is turned off for `main`). The live deploy waits for an Approve in the workflow run (GitHub environment `supabase-prod`). After the Approve it checks that every dev secret name exists on the live project, applies the migrations, deploys the functions, then publishes salelinx.com through a Vercel deploy hook and waits until `/api/version` names the release's commit. Vercel does not publish `main` by itself (`vercel.json`), so the site never runs ahead of its database. It also means every merge into `main`, a blog post included, reaches salelinx.com only after an Approve.
 6. Extension releases go last: the backend reaches prod first and must keep working for the extension version already in the store, because Chrome updates people over days. Expand first; remove old columns or code paths in a later release, once almost nobody runs the old version.
 
 **The safety rule:** every migration a project lists as pending must be a file added since that branch's last successful deploy. Anything older means the history table is out of step with the repo, so the run stops before changing anything. A failed or rejected deploy is picked up by the next one.
+
+**Older runs never deploy.** Each deploy first checks that its commit is still the newest on its branch, and stops without changing anything if not: re-running an old run would otherwise put older functions back. When two merges land close together, the first run stops this way and the newest deploys both.
+
+**Checks on every PR.** `.github/workflows/ci.yml` runs lint and the tests on each PR into `dev` or `main`, and the branch rules require its "Lint and test" check.
 
 To see locally what a deploy would do (needs a Supabase CLI login):
 
@@ -36,6 +40,12 @@ scripts/supabase-deploy.sh files origin/main origin/dev                # no Supa
 scripts/supabase-deploy.sh check <live ref> origin/main origin/dev     # dry run against the project
 scripts/supabase-deploy.sh secrets <dev ref> <live ref>
 ```
+
+## Publishing salelinx.com
+
+- **One-time setup:** in Vercel, the project's Settings, Git, Deploy Hooks: a hook for `main`. Its URL goes in the GitHub environment `supabase-prod` as the secret `VERCEL_DEPLOY_HOOK`. Anyone with the URL can start a build, so treat it as a password. Without the secret the live deploy stops before changing anything.
+- **If "Confirm salelinx.com updated" fails,** the database and functions are live but the site is not. Open the project's Deployments in Vercel: a failed build shows its error there, and if no build of that commit started, deploy `main` from there.
+- **Rolling the site back** is Vercel's Instant Rollback, as before. It does not undo database changes.
 
 ## Rules
 
