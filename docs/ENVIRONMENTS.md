@@ -33,6 +33,8 @@ The deploy workflow (`.github/workflows/deploy-supabase.yml`, logic in `scripts/
 
 **Checks on every PR.** `.github/workflows/ci.yml` runs lint and the tests on each PR into `dev` or `main`, and the branch rules require its "Lint and test" check.
 
+**Changes merged straight into `main` reach `dev` by themselves.** A small fix can go into `main` without `dev` (it still waits for the Approve). `.github/workflows/sync-dev.yml` then opens a "Sync dev with main" PR, merges it once lint and the tests pass, and starts the dev deploy, so a migration merged that way runs on `salelinx-dev` too. A release brings nothing new to `main`, so it does nothing then. If `main` and `dev` change the same lines, the run fails and leaves the PR open: resolve it there and merge it. The workflow starts the dev deploy itself because GitHub runs no workflows for a merge made with a workflow's own token; that hand start (`workflow_dispatch`) only ever deploys dev. It needs the repo setting **Settings, Actions, General, Allow GitHub Actions to create and approve pull requests**. Database and function changes still belong on `dev` first.
+
 To see locally what a deploy would do (needs a Supabase CLI login):
 
 ```sh
