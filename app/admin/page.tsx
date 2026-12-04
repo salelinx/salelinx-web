@@ -1,5 +1,6 @@
 import { createServerClient } from "@/lib/supabase/server";
-import type { AdminSubscriptionRow, AdminAuditRow } from "@/lib/types/admin";
+import type { AdminSubscriptionRow, AdminAuditRow, AdminUserRow } from "@/lib/types/admin";
+import { countAccountsByPlan } from "@/lib/admin/account-plan";
 import { loadOpenTicketCounts } from "@/lib/admin/needs-reply";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { loadHealthRows } from "@/lib/admin/health-data";
@@ -17,9 +18,10 @@ export default async function AdminHomePage() {
   // Independent reads: tickets, subscriptions and the audit log do not depend
   // on each other, so they resolve together instead of in series.
   const now = new Date();
-  const [ticketCounts, subsRes, auditRes, health, adoption] = await Promise.all([
+  const [ticketCounts, subsRes, usersRes, auditRes, health, adoption] = await Promise.all([
     loadOpenTicketCounts(supabase),
     supabase.rpc("admin_list_subscriptions"),
+    supabase.rpc("admin_list_users"),
     supabase
       .from("admin_audit_log")
       .select("*")
@@ -41,10 +43,13 @@ export default async function AdminHomePage() {
   // (the subscriptions table is own-row-only under RLS).
   const subs = (subsRes.data as AdminSubscriptionRow[] | null) ?? [];
   const activeSubs = subs.filter((s) => s.status === "active").length;
-  const tierCounts: Record<string, number> = {};
-  for (const s of subs) {
-    tierCounts[s.tier_id] = (tierCounts[s.tier_id] ?? 0) + 1;
-  }
+
+  // Accounts by the plan they are on now, one per account. Counting
+  // subscription rows instead left out everyone on Basic: an account that
+  // never trialed has no row, and an ended trial or plan kept counting under
+  // its old tier.
+  const users = (usersRes.data as AdminUserRow[] | null) ?? [];
+  const planCounts = countAccountsByPlan(users);
 
   // Recent audit entries (admin_audit_log has an is_admin() SELECT policy).
   const recentAudit = (auditRes.data as AdminAuditRow[] | null) ?? [];
@@ -74,7 +79,7 @@ export default async function AdminHomePage() {
       needsReply={needsReply}
       totalSubscriptions={subs.length}
       activeSubscriptions={activeSubs}
-      tierCounts={tierCounts}
+      planCounts={planCounts}
       recentAudit={recentAudit}
       actorEmails={actorEmails}
       features={health.features}

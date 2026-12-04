@@ -26,6 +26,7 @@ import {
 import { useClientNow } from "@/lib/admin/use-client-now";
 import { compareVersions, highestVersion } from "@/lib/admin/version";
 import { TIER_ORDER } from "@/lib/admin/tiers";
+import { accountPlan, BASIC_PLAN } from "@/lib/admin/account-plan";
 import { browserName } from "@/lib/admin/browser";
 import { platformLabel } from "@/lib/admin/platform-links";
 import dynamic from "next/dynamic";
@@ -379,6 +380,10 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
           // actually a customer" cut, which previously meant clicking Active
           // and Trialing separately and comparing two counts.
           if (!ENTITLED_STATUSES.includes(effectiveStatus)) return false;
+        } else if (status === "basic") {
+          // On the free plan now: never subscribed, or the plan or trial has
+          // ended. Same rule as the Overview's plan counts.
+          if (accountPlan(u) !== BASIC_PLAN) return false;
         } else if (effectiveStatus !== status) {
           return false;
         }
@@ -544,6 +549,7 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
           options={[
             ["all", "All"],
             ["using", "Active or trialing"],
+            ["basic", "Basic (free)"],
             ["active", "Active"],
             ["trialing", "Trialing"],
             ["past_due", "Past due"],
