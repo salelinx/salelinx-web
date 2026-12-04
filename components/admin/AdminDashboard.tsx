@@ -6,7 +6,7 @@ import { AdminSection } from "@/components/admin/AdminSection";
 import { AdminRefreshButton } from "@/components/admin/AdminRefreshButton";
 import { UserEmailLink } from "@/components/admin/UserEmailLink";
 import { LatestPayments } from "@/components/admin/LatestPayments";
-import { planLabel } from "@/lib/admin/account-plan";
+import { FREE_PLAN, NO_PLAN, planLabel } from "@/lib/admin/account-plan";
 
 // The /admin home dashboard. Pure presentation (server component): summary
 // cards that link into each live module, plus a recent-activity list from the
@@ -19,8 +19,8 @@ type Props = {
   needsReply: number;
   totalSubscriptions: number;
   activeSubscriptions: number;
-  // Every account by the plan it is on now, Basic (free) included, in ladder
-  // order (lib/admin/account-plan.ts).
+  // Every account by the plan it is on now, in ladder order: None, Free, then
+  // the tiers (lib/admin/account-plan.ts).
   planCounts: [string, number][];
   recentAudit: AdminAuditRow[];
   actorEmails: Record<string, string>;
@@ -35,6 +35,11 @@ type Props = {
     topFeatures: { label: string; users: number }[];
     unusedFeatures: number;
   };
+};
+
+const PLAN_HINTS: Record<string, string> = {
+  [FREE_PLAN]: "No plan, and has used the extension since having none",
+  [NO_PLAN]: "No plan, and has not used the extension since signing up or since the plan ended",
 };
 
 function formatWhen(iso: string): string {
@@ -147,7 +152,9 @@ export function AdminDashboard({
                       key={plan}
                       className="flex items-center justify-between text-sm"
                     >
-                      <span className="text-zinc-700">{planLabel(plan)}</span>
+                      <span className="text-zinc-700" title={PLAN_HINTS[plan]}>
+                        {planLabel(plan)}
+                      </span>
                       <span className="font-mono text-zinc-900">{count}</span>
                     </li>
                   ))}

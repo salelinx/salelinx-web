@@ -44,10 +44,10 @@ export default async function AdminHomePage() {
   const subs = (subsRes.data as AdminSubscriptionRow[] | null) ?? [];
   const activeSubs = subs.filter((s) => s.status === "active").length;
 
-  // Accounts by the plan they are on now, one per account. Counting
-  // subscription rows instead left out everyone on Basic: an account that
-  // never trialed has no row, and an ended trial or plan kept counting under
-  // its old tier.
+  // Accounts by the plan they are on now, one per account: a tier, Free (no
+  // plan but using the extension) or None. Counting subscription rows instead
+  // left out every account without a plan: one that never trialed has no
+  // row, and an ended trial or plan kept counting under its old tier.
   const users = (usersRes.data as AdminUserRow[] | null) ?? [];
   const planCounts = countAccountsByPlan(users);
 
