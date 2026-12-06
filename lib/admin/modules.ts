@@ -48,6 +48,8 @@ export const ADMIN_MODULES: AdminModule[] = [
   // (lib/admin/alerts.ts). Its nav entry shows a triangle while any does.
   { key: "alerts", label: "Alerts", href: "/admin/alerts", enabled: true },
   { key: "support", label: "Support", href: "/admin/support", enabled: true },
+  // Failed tasks users reported from the extension, grouped by error (migration 076).
+  { key: "reports", label: "Reports", href: "/admin/reports", enabled: true },
   { key: "users", label: "Users", href: "/admin/users", enabled: true },
   // Rating requests: ask specific users for stars and a comment in their
   // extension, and read the answers (migration 070_review_requests.sql).
