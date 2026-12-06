@@ -10,7 +10,7 @@ import {
 } from "npm:@apple/app-store-server-library@3.1.0";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
 
-const BUNDLE_ID = "com.salelinx.app";
+const BUNDLE_ID = "com.salelinx.ios";
 const TIERS: Record<string, string> = {
   "com.salelinx.app.starter.monthly": "starter",
   "com.salelinx.app.pro.monthly": "pro",
@@ -24,13 +24,12 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 
-const roots = await Promise.all(
-  ["AppleRootCA-G3", "AppleRootCA-G2", "AppleIncRootCertificate"].map(async (name) =>
-    Buffer.from(
-      await (await fetch(`https://www.apple.com/certificateauthority/${name}.cer`)).arrayBuffer(),
-    )
+// StoreKit signs with a chain ending at G3.
+const roots = [
+  Buffer.from(
+    await (await fetch("https://www.apple.com/certificateauthority/AppleRootCA-G3.cer")).arrayBuffer(),
   ),
-);
+];
 // No Xcode environment: the library skips verification for it, so it would accept anything.
 const verifiers: Record<string, SignedDataVerifier> = {
   Production: new SignedDataVerifier(
