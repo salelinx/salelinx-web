@@ -1,0 +1,66 @@
+export const metadata = {
+  title: "Ein Tutorial für das Panel, Meldungen von SaleLinx und Vinted-Bestellungen wieder in Etiketten",
+  date: "2026-11-26",
+  summary:
+    "Version 1.2.8 bringt ein kurzes Tutorial, das du in den Einstellungen wiederholen kannst, zeigt Neuigkeiten von SaleLinx im Panel, holt die Vinted-Bestellungen zurück in Etiketten und lässt Neu laden eine pausierte Vinted-Sitzung wieder prüfen.",
+  tags: ["release"],
+};
+
+# Version 1.2.8
+
+Ein geführter Einstieg ins Panel, ein Platz für Neuigkeiten von SaleLinx und
+Fehlerbehebungen für Vinted.
+
+## Tutorial
+
+- **Eine Willkommenskarte** erscheint einmal auf jedem Konto, neu oder
+  bestehend, mit deinen verknüpften Shops und dem Hinweis, dass deine
+  Anzeigen gerade synchronisiert werden.
+- **Tutorial starten** zeigt nacheinander auf jeden Tab und sagt, wofür er
+  da ist, danach auf die Buttons oben. Du kannst es bei jedem Schritt
+  überspringen.
+- **Jederzeit wiederholen** über Tutorial in den Einstellungen.
+- Die Neuigkeiten warten bis zum nächsten Öffnen, damit beides nie
+  gleichzeitig erscheint.
+
+## Meldungen von SaleLinx
+
+- **Neuigkeiten und Servicehinweise von SaleLinx** erscheinen als Banner oben
+  im Panel und auf dem Anmeldebildschirm, wenn du abgemeldet bist.
+- **Höchstens zwei Banner.** Der Rest wartet hinter einer Zeile Alle
+  Meldungen ansehen.
+- **Meldungen in den Einstellungen** listet alle aktuellen Meldungen, auch
+  die, die du geschlossen hast, und die Einstellungen zeigen einen Zähler,
+  wenn es etwas Neues gibt.
+
+## Verbessert
+
+- **Das SaleLinx-Fenster** zeigt nur die Marktplätze, die du eingeschaltet
+  hast, und Alle öffnen öffnet die, die noch nicht offen sind.
+- **Wenn du ein Vinted-Etikett holst,** erscheint eine Karte mit dem
+  Versanddienst, dem Versanddatum, der verbleibenden Zeit und ob es ein PDF
+  oder ein QR-Code ist.
+- **Wenn ein Verkauf deine verknüpften Anzeigen herunternimmt,** zeigt die
+  Meldung für jeden Marktplatz Erledigt oder Noch aktiv, und Anzeige öffnen,
+  wenn SaleLinx sie nicht beenden konnte und du das selbst tun musst.
+- **Wenn Chrome SaleLinx nicht von selbst aktualisiert hat,** erklärt das
+  Update-Banner, wie du es neu installierst, mit einem Button zum Chrome Web
+  Store.
+- **Französisch, Spanisch und Deutsch:** Funktionsnamen passen zu ihren Tabs,
+  Meldungen, die dich in die Einstellungen schicken, nennen den Bereich
+  Marktplatz-Konten, und fehlende Akzente sind zurück.
+- Die Synchronisierungszeit zeigt „Jetzt“ statt „Gerade eben“.
+
+## Behoben
+
+- **Vinted-Bestellungen in Etiketten.** Eine Änderung bei Vinted hatte
+  Etiketten ohne seine Vinted-Bestellungen und seine Liste der versendeten
+  Artikel gelassen. Beides lädt wieder.
+- **Neu laden bei einer pausierten Vinted-Sitzung.** Vinted konnte im Panel
+  blockiert bleiben, nachdem du Neu laden gedrückt hattest. Neu laden hebt
+  die Pause jetzt auf und prüft die Sitzung erneut.
+- **eBay-Etiketten in einem Stapel.** Ohne offenen eBay-Tab konnten Etiketten
+  drucken und Per E-Mail senden einen Stapel ohne seine eBay-Etiketten
+  verschicken. Jetzt bitten sie dich zuerst, eBay zu öffnen.
+- Fenster über einem Tab schneiden das Banner oben im Panel nicht mehr ab.
+- Das Panel zeichnet deine Anzeigen beim Öffnen nicht mehr mehrmals neu.

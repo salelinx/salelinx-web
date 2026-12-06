@@ -33,6 +33,10 @@ export default async function AdminPlannerPage({
     seen?: string;
     ig?: string;
     diag?: string;
+    attach?: string;
+    bytes?: string;
+    type?: string;
+    post?: string;
   }>;
 }) {
   const supabase = await createServerClient();

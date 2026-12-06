@@ -1,7 +1,7 @@
 {
   "Layout": {
     "metaTitle": "SaleLinx - Vinted、Depop 和 eBay 跨平台上架工具",
-    "metaDescription": "一键在 Vinted、Depop 和 eBay 之间跨平台上架。批量重新上架、自动报价、定时降价和运单打印，尽在一个 Chrome 扩展。免费试用 14 天。"
+    "metaDescription": "SaleLinx 是面向 Vinted、Depop 和 eBay 卖家的 Chrome 扩展：一键跨平台上架，批量重新上架，自动报价，定时降价，还能把运单合并成一个 PDF 打印。免费试用 14 天，可随时取消。"
   },
   "Header": {
     "navFeatures": "功能",
@@ -96,7 +96,7 @@
   "Home": {
     "introducing": "隆重推出 SaleLinx",
     "heroEyebrow": "已支持 <depop></depop> + <vinted></vinted>",
-    "heroTitle": "一个工具，搞定 <logos></logos>",
+    "heroTitle": "一个工具，搞定 <logos>Depop、Vinted 和 eBay</logos>",
     "heroSubtitle": "让你可以<word></word>",
     "heroWords": [
       "几秒内跨平台上架商品。",
@@ -238,7 +238,7 @@
     "orDivider": "或",
     "login": {
       "title": "登录",
-      "metaDescription": "登录你的 SaleLinx 账户，管理套餐、账单和推荐奖励。",
+      "metaDescription": "登录你的 SaleLinx 账户，管理套餐和账单，查看支持工单的进展和推荐奖励，选择你想接收的邮件，并保护账户安全。SaleLinx 是面向 Depop、Vinted 和 eBay 卖家的 Chrome 扩展。",
       "submitIdle": "登录",
       "submitSubmitting": "正在登录…",
       "createAccount": "创建账户",
@@ -316,7 +316,7 @@
     "title": "你的账户",
     "signOut": "退出登录",
     "currentPlanTitle": "当前套餐",
-    "noSubscriptionBody": "你还没有生效的套餐。开始 14 天免费试用即可使用 SaleLinx。",
+    "noSubscriptionBody": "你目前使用基础版：我的商品，每月 5 次跨平台发布和 5 次重新发布。开始 14 天 Starter 免费试用，获得更多额度。",
     "startTrial": "开始免费试用",
     "trialEndsInDays": "你的免费试用将在 {days} 天后结束。之后会按 Starter 套餐扣费。",
     "trialEndsTomorrow": "你的免费试用将在明天结束。之后会按 Starter 套餐扣费。",
@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "推荐计划条款",
       "metaDescription": "SaleLinx 推荐计划的条件：被推荐人的折扣、推荐人如何在其套餐上获得免费时长、奖励的锁定期和上限，以及合理使用规则。"
+    },
+    "affiliateTerms": {
+      "title": "联盟推广计划条款",
+      "metaDescription": "SaleLinx 联盟推广计划的条件：合作伙伴折扣、推广者如何从每笔付款中获得分成、30 天锁定期、付款方式以及合理使用规则。"
     }
+  },
+  "Partner": {
+    "banner": "合作伙伴折扣：首月立减 {percent}%，结账时自动应用。仅限新客户。"
   },
   "Invited": {
     "priceNoteFirstMonth": "仅限首月",
@@ -870,6 +877,7 @@
     "vatNote": "显示的价格就是你最终支付的金额，不额外收取增值税。可随时取消。在 14 天免费试用结束前取消，你无需支付任何费用。所有付款均不予退款。",
     "ebayNote": "大多数功能适用于 Depop、Vinted 和 eBay。关注、取消关注和库存同步仅适用于 Depop 和 Vinted，自动刷新和店铺设计器仅适用于 Depop。",
     "unlimited": "无限",
+    "notIncluded": "不包含",
     "cloudStorage": "云端存储",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -877,8 +885,7 @@
     "supportDays": "{value} 天",
     "trial": {
       "name": "14 天免费试用",
-      "tagline": "Starter 全部功能，额度较低。",
-      "priceSuffix": "共 {days} 天",
+      "tagline": "Starter 全部功能，免费 14 天。",
       "thenPrice": "需绑定支付卡。之后按 {price} / 月收费，除非你在试用结束前取消",
       "cta": "开始免费试用"
     },
@@ -907,7 +914,7 @@
       "auto_refresh": "自动刷新",
       "cloud_sync": "云端同步",
       "shop_designer": "店铺设计器",
-      "dead_stock": "滞销商品分析",
+      "dead_stock": "数据分析",
       "restocker": "库存同步",
       "auto_offer": "自动报价",
       "shipping_labels": "快递面单",
@@ -915,7 +922,8 @@
       "offers": "报价",
       "auto_markdown": "降价",
       "account_linking": "商品关联",
-      "preset_sync": "设置预设同步"
+      "preset_sync": "设置预设同步",
+      "custom_dashboards": "自定义数据分析页面"
     }
   },
   "Docs": {
@@ -1114,7 +1122,7 @@
     "step1Title": "固定扩展程序",
     "step1Text": "点击 Chrome 工具栏中的拼图图标，将 SaleLinx 固定，随时可用。",
     "step2Title": "打开 Depop、Vinted 或 eBay",
-    "step2Text": "前往你销售的平台，SaleLinx 启动器会自动出现在页面上。",
+    "step2Text": "前往你销售的平台，在 Depop 和 Vinted 上，SaleLinx 启动器会自动出现在页面上。如果是 eBay，请在 eBay 页面上点击工具栏中的 SaleLinx 图标。",
     "step3Title": "打开面板并关联店铺",
     "step3Text": "点击启动器，创建免费账户并关联店铺。之后一切都在这里操作。",
     "openDepop": "打开 Depop",

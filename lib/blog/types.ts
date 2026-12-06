@@ -2,6 +2,10 @@ import type { Marketplace } from '@/lib/docs/types';
 
 export type BlogCategory = 'guides';
 
+// The languages the blog has its own posts in: content/blog/<locale>/. The
+// other site locales serve the English posts.
+export type BlogLocale = 'en' | 'fr' | 'de';
+
 export type AuthorId = 'lewis' | 'matt';
 
 export type PostMetadata = {

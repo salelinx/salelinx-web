@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseFaq } from '@/lib/blog/faq';
+import { FAQ_HEADINGS, parseFaq } from '@/lib/blog/faq';
 
 // Static checks over content/blog/. The MDX modules themselves cannot load
 // under plain vitest (no MDX loader), so this reads the sources as text, the
@@ -9,11 +9,17 @@ import { parseFaq } from '@/lib/blog/faq';
 
 const ROOT = path.resolve(__dirname, '..');
 const BLOG_DIR = path.join(ROOT, 'content', 'blog', 'en');
+// content/blog/en plus the French and German trees (their own guides).
+const LOCALES = ['en', 'fr', 'de'] as const;
 const MANIFEST = readFileSync(path.join(ROOT, 'lib', 'blog', 'posts.ts'), 'utf8');
 const CATEGORIES = ['guides'];
 const WORDS_PER_MINUTE = 220;
 
 const files = readdirSync(BLOG_DIR).filter((f) => f.endsWith('.mdx'));
+const filesIn = (locale: string) => {
+  const dir = path.join(ROOT, 'content', 'blog', locale);
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.mdx')) : [];
+};
 
 function parse(source: string) {
   const match = source.match(/export\s+const\s+metadata\s*=\s*(\{[\s\S]*?\n\});/);
@@ -37,12 +43,17 @@ function parse(source: string) {
   };
 }
 
-function readingMinutes(body: string): number {
+function readingMinutes(body: string, locale: string): number {
   const text = body
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z]+;/g, ' ')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-  const words = text.match(/[A-Za-z0-9£%][\w'£%.,-]*/g) ?? [];
+  // English keeps its original ASCII word pattern so no existing post's
+  // stated time moves; French and German words start with accented letters.
+  const words =
+    (locale === 'en'
+      ? text.match(/[A-Za-z0-9£%][\w'£%.,-]*/g)
+      : text.match(/[\p{L}0-9€%][\p{L}\p{N}'’€%.,-]*/gu)) ?? [];
   return Math.max(1, Math.round(words.length / WORDS_PER_MINUTE));
 }
 
@@ -60,13 +71,13 @@ describe('blog posts', () => {
     for (const slug of slugs) expect(files).toContain(`${slug}.mdx`);
   });
 
-  for (const file of files) {
-    describe(file, () => {
-      const source = readFileSync(path.join(BLOG_DIR, file), 'utf8');
+  for (const locale of LOCALES) for (const file of filesIn(locale)) {
+    describe(`${locale}/${file}`, () => {
+      const source = readFileSync(path.join(ROOT, 'content', 'blog', locale, file), 'utf8');
       const { meta, body } = parse(source);
 
       it('is registered in lib/blog/posts.ts', () => {
-        expect(MANIFEST).toContain(`@/content/blog/en/${file}`);
+        expect(MANIFEST).toContain(`@/content/blog/${locale}/${file}`);
       });
 
       it('has complete metadata', () => {
@@ -84,7 +95,7 @@ describe('blog posts', () => {
       });
 
       it('has a Questions section that parses to plain-text FAQPage answers', () => {
-        const faq = parseFaq(source);
+        const faq = parseFaq(source, FAQ_HEADINGS[locale]);
         expect(faq.length).toBeGreaterThan(0);
         for (const { question, answer } of faq) {
           expect(question).toMatch(/\?$/);
@@ -93,7 +104,7 @@ describe('blog posts', () => {
       });
 
       it('states a reading time that matches the body', () => {
-        expect(meta.readingMinutes).toBe(readingMinutes(body));
+        expect(meta.readingMinutes).toBe(readingMinutes(body, locale));
       });
 
       it('has no em or en dashes', () => {
@@ -107,8 +118,10 @@ describe('blog posts', () => {
       });
 
       it('shows SaleLinx with a panel screenshot that exists', () => {
-        const shot = source.match(/<SaleLinxHelps shot="([a-z]+)">/)?.[1];
-        expect(existsSync(path.join(ROOT, 'public', 'blog', 'panel', `${shot}.webp`))).toBe(true);
+        const match = source.match(/<SaleLinxHelps shot="([a-z]+)"(?: lang="([a-z]+)")?>/);
+        expect(existsSync(path.join(ROOT, 'public', 'blog', 'panel', `${match?.[1]}.webp`))).toBe(true);
+        // French and German posts must say so, or the panel renders in English.
+        expect(match?.[2]).toBe(locale === 'en' ? undefined : locale);
       });
 
       it('leaves the h1 to the page', () => {

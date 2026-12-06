@@ -1,3 +1,6 @@
+import { LANDING_PAGES_DE } from './pages.de';
+import { LANDING_PAGES_FR } from './pages.fr';
+
 export type LandingPage = {
   slug: string;
   navLabel: string;
@@ -440,6 +443,86 @@ export const LANDING_PAGES: LandingPage[] = [
   },
 ];
 
-export function getLandingPage(slug: string): LandingPage | undefined {
-  return LANDING_PAGES.find((p) => p.slug === slug);
+// Languages a feature page can be in. A page exists in English always and in
+// French or German when lib/landing/pages.<locale>.ts has it; any other
+// locale, or an untranslated page, serves the English copy.
+export type LandingLocale = 'en' | 'fr' | 'de';
+
+const TRANSLATED: Record<Exclude<LandingLocale, 'en'>, LandingPage[]> = {
+  fr: LANDING_PAGES_FR,
+  de: LANDING_PAGES_DE,
+};
+
+// The language a page is read in under a site locale.
+export function landingLocaleFor(slug: string, siteLocale: string): LandingLocale {
+  if (siteLocale !== 'fr' && siteLocale !== 'de') return 'en';
+  return TRANSLATED[siteLocale].some((p) => p.slug === slug) ? siteLocale : 'en';
 }
+
+export function getLandingPage(slug: string, siteLocale: string = 'en'): LandingPage | undefined {
+  const locale = landingLocaleFor(slug, siteLocale);
+  const pages = locale === 'en' ? LANDING_PAGES : TRANSLATED[locale];
+  return pages.find((p) => p.slug === slug);
+}
+
+// For pageMetadata's contentLocales and the sitemap's alternates.
+export function landingContentLocales(slug: string): LandingLocale[] {
+  return [
+    'en',
+    ...(['fr', 'de'] as const).filter((l) => TRANSLATED[l].some((p) => p.slug === slug)),
+  ];
+}
+
+// The page's own labels, in the language its content is in.
+export const LANDING_COPY: Record<
+  LandingLocale,
+  {
+    features: string;
+    addToChrome: string;
+    trial: string;
+    pricing: string;
+    howItWorks: string;
+    why: string;
+    questions: string;
+    walkthrough: string;
+    related: string;
+    more: string;
+  }
+> = {
+  en: {
+    features: 'Features',
+    addToChrome: 'Add to Chrome',
+    trial: 'Start your free 14-day trial',
+    pricing: 'See pricing',
+    howItWorks: 'How it works',
+    why: 'Why sellers use it',
+    questions: 'Questions',
+    walkthrough: 'Full walkthrough:',
+    related: 'Related guides',
+    more: 'More SaleLinx tools',
+  },
+  fr: {
+    features: 'Fonctionnalités',
+    addToChrome: 'Ajouter à Chrome',
+    trial: "Commencer l'essai gratuit de 14 jours",
+    pricing: 'Voir les tarifs',
+    howItWorks: 'Comment ça marche',
+    why: "Pourquoi les vendeurs l'utilisent",
+    questions: 'Questions',
+    walkthrough: 'Guide complet :',
+    related: 'Guides liés',
+    more: 'Autres outils SaleLinx',
+  },
+  de: {
+    features: 'Funktionen',
+    addToChrome: 'Zu Chrome hinzufügen',
+    trial: '14 Tage kostenlos testen',
+    pricing: 'Preise ansehen',
+    howItWorks: "So funktioniert's",
+    why: 'Warum Verkäufer es nutzen',
+    questions: 'Fragen',
+    walkthrough: 'Vollständige Anleitung:',
+    related: 'Passende Ratgeber',
+    more: 'Weitere SaleLinx-Tools',
+  },
+};

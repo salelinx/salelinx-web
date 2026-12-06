@@ -132,7 +132,7 @@ export function AdminSearchTable({
         </p>
       ) : (
         <p className="border-b border-[var(--admin-border)] px-4 py-2 text-xs text-zinc-500">
-          {summary} Google&rsquo;s figures run about two days behind.
+          {summary}{' '}Google&rsquo;s figures run about two days behind.
         </p>
       )}
 

@@ -15,6 +15,13 @@ import { pageMetadata } from '@/lib/site';
 
 const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
 
+// Only the pages generateStaticParams lists exist. Rendering an unknown slug
+// on demand reached notFound() in a static route, and next-intl then read the
+// request headers, which Next refuses at runtime: every mistyped or retired
+// URL answered 500 instead of 404, and crawlers back off from a site that
+// returns server errors.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.slug }));
 }

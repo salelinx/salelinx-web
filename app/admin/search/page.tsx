@@ -11,7 +11,7 @@ import {
   type SearchTableRow,
 } from "@/components/admin/search/AdminSearchTable";
 import { routing } from "@/i18n/routing";
-import { listPosts } from "@/lib/blog/posts";
+import { BLOG_LOCALES, listPosts } from "@/lib/blog/posts";
 import { LANDING_PAGES } from "@/lib/landing/pages";
 import { CATEGORIES } from "@/lib/docs/categories";
 import { ARTICLE_MODULES_BY_LOCALE } from "@/lib/docs/manifest";
@@ -34,13 +34,17 @@ const STATIC_TITLES: Record<string, string> = {
   "/legal/terms": "Terms of service",
   "/legal/dpa": "Data processing agreement",
   "/legal/referral-terms": "Referral terms",
+  "/legal/affiliate-terms": "Affiliate terms",
 };
 
 function pageTitles(): Map<string, string> {
   const titles = new Map(Object.entries(STATIC_TITLES));
   for (const p of LANDING_PAGES) titles.set(`/features/${p.slug}`, p.title);
-  for (const { metadata } of listPosts())
-    titles.set(`/blog/${metadata.slug}`, metadata.title);
+  // French and German post slugs differ from the English ones, so one
+  // unprefixed map holds all three (titleFor strips the locale).
+  for (const locale of BLOG_LOCALES)
+    for (const { metadata } of listPosts(locale))
+      titles.set(`/blog/${metadata.slug}`, metadata.title);
   for (const { slug } of CATEGORIES)
     titles.set(`/docs/${slug}`, `Docs: ${slug.replace(/-/g, " ")}`);
   for (const { metadata } of ARTICLE_MODULES_BY_LOCALE[routing.defaultLocale])

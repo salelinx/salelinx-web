@@ -19,6 +19,37 @@ const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://salelinx.com").replace(
 );
 const RETURN_URL = `${SITE_URL}/account`;
 
+// Same price allowlist as checkout. A trial is left out: switching keeps its
+// trial_end, which would hand out a free Pro or Business trial.
+async function planSwitchFlow(
+  subscriptionId: string | undefined,
+  priceId: unknown,
+): Promise<
+  { flow_data?: Stripe.BillingPortal.SessionCreateParams.FlowData }
+> {
+  if (!subscriptionId || typeof priceId !== "string") return {};
+  try {
+    const price = await stripe.prices.retrieve(priceId);
+    if (!price.active || price.type !== "recurring" || !price.metadata?.tier_id) {
+      return {};
+    }
+    const sub = await stripe.subscriptions.retrieve(subscriptionId);
+    const item = sub.items.data[0];
+    if (sub.status !== "active" || !item || item.price.id === price.id) return {};
+    return {
+      flow_data: {
+        type: "subscription_update_confirm",
+        subscription_update_confirm: {
+          subscription: sub.id,
+          items: [{ id: item.id, price: price.id, quantity: 1 }],
+        },
+      },
+    };
+  } catch {
+    return {};
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
@@ -69,7 +100,7 @@ Deno.serve(async (req) => {
   // good. Take the newest row that actually carries a customer id.
   const { data: subs } = await supabase
     .from("subscriptions")
-    .select("stripe_customer_id")
+    .select("stripe_customer_id, stripe_subscription_id")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 
@@ -79,10 +110,22 @@ Deno.serve(async (req) => {
   if (!customerId)
     return new Response("No customer", { status: 404, headers: corsHeaders });
 
-  const session = await stripe.billingPortal.sessions.create({
-    customer: customerId,
-    return_url: RETURN_URL,
-  });
+  const { priceId } = await req.json().catch(() => ({}));
+  const subscriptionId = (subs ?? []).find((s) => s.stripe_subscription_id)
+    ?.stripe_subscription_id;
+  const session = await stripe.billingPortal.sessions
+    .create({
+      customer: customerId,
+      return_url: RETURN_URL,
+      ...(await planSwitchFlow(subscriptionId, priceId)),
+    })
+    // A plan the portal won't switch to still gets them the plain portal.
+    .catch(() =>
+      stripe.billingPortal.sessions.create({
+        customer: customerId,
+        return_url: RETURN_URL,
+      })
+    );
 
   return new Response(JSON.stringify({ url: session.url }), {
     headers: { ...corsHeaders, "Content-Type": "application/json" },

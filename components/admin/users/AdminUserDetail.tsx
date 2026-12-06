@@ -31,13 +31,16 @@
 //
 // The read-only observability sections (linked accounts, devices, listings +
 // storage) come from the same admin_user_detail() bundle, widened in migration
-// 009_admin_console.sql. They add no round-trips and no mutations.
+// 009_admin_console.sql. They add no round-trips and no mutations. Ratings
+// (070_review_requests.sql) is the exception: UserRatings reads
+// review_responses in its own query.
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { requireReauth } from "@/lib/admin/reauth";
 import { ReauthModal } from "@/components/admin/ReauthModal";
+import { UserRatings } from "@/components/admin/reviews/UserRatings";
 import type { TierConfig } from "@/lib/types/tiers";
 import type {
   AdminLinkedAccount,
@@ -866,6 +869,10 @@ export function AdminUserDetail({
                   })}
                 </ul>
               )}
+            </Section>
+
+            <Section title="Ratings">
+              <UserRatings userId={user.user_id} />
             </Section>
 
             <Section title="Support tickets">

@@ -96,7 +96,7 @@
   "Home": {
     "introducing": "Introducing SaleLinx",
     "heroEyebrow": "Live for <depop></depop> + <vinted></vinted>",
-    "heroTitle": "One tool for <logos></logos>",
+    "heroTitle": "One tool for <logos>Depop, Vinted and eBay</logos>",
     "heroSubtitle": "So you can <word></word>",
     "heroWords": [
       "crosslist items in seconds.",
@@ -238,7 +238,7 @@
     "orDivider": "or",
     "login": {
       "title": "Sign in",
-      "metaDescription": "Sign in to your SaleLinx account to manage your plan, billing, and referrals.",
+      "metaDescription": "Sign in to your SaleLinx account to manage your plan and billing, follow your support tickets and referral rewards, and choose which emails you get.",
       "submitIdle": "Sign in",
       "submitSubmitting": "Signing in…",
       "createAccount": "Create account",
@@ -316,7 +316,7 @@
     "title": "Your account",
     "signOut": "Sign out",
     "currentPlanTitle": "Current plan",
-    "noSubscriptionBody": "You don't have an active plan. Start your free 14-day trial to use SaleLinx.",
+    "noSubscriptionBody": "You're on Basic: My Listings, 5 crosslists and 5 relists a month. Start your free 14-day Starter trial for more.",
     "startTrial": "Start free trial",
     "trialEndsInDays": "Your free trial ends in {days} days. After that you'll be billed for Starter.",
     "trialEndsTomorrow": "Your free trial ends tomorrow. After that you'll be billed for Starter.",
@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "Referral Program Terms",
       "metaDescription": "The conditions of the SaleLinx referral program: the referee discount, how referrers earn free time on their plan, the reward hold and cap, and fair-use rules."
+    },
+    "affiliateTerms": {
+      "title": "Affiliate Program Terms",
+      "metaDescription": "The conditions of the SaleLinx affiliate program: the partner discount, how affiliates earn a share of each payment, the 30-day hold, payouts and fair-use rules."
     }
+  },
+  "Partner": {
+    "banner": "Partner discount: {percent}% off your first month, applied automatically at checkout. New customers only."
   },
   "Invited": {
     "priceNoteFirstMonth": "first month only",
@@ -870,6 +877,7 @@
     "vatNote": "Prices shown are the final price you pay. No VAT is added. Cancel any time. Cancel before your 14-day free trial ends and you pay nothing. Payments are non-refundable.",
     "ebayNote": "Most features work on Depop, Vinted and eBay. Follows, unfollows and the Restocker work on Depop and Vinted only, and Auto-refresh and Shop designer on Depop only.",
     "unlimited": "Unlimited",
+    "notIncluded": "not included",
     "cloudStorage": "Cloud storage",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -877,8 +885,7 @@
     "supportDays": "{value} days",
     "trial": {
       "name": "Free 14-day trial",
-      "tagline": "Starter features, lower limits.",
-      "priceSuffix": "for {days} days",
+      "tagline": "Everything in Starter, free for 14 days.",
       "thenPrice": "Card required. Then {price} / month unless you cancel before the trial ends",
       "cta": "Start free trial"
     },
@@ -907,7 +914,7 @@
       "auto_refresh": "Auto-refresh",
       "cloud_sync": "Cloud sync",
       "shop_designer": "Shop designer",
-      "dead_stock": "Dead stock analytics",
+      "dead_stock": "Analytics",
       "restocker": "Restocker",
       "auto_offer": "Auto-offers",
       "shipping_labels": "Shipping labels",
@@ -915,7 +922,8 @@
       "offers": "Offers",
       "auto_markdown": "Price drops",
       "account_linking": "Listing linking",
-      "preset_sync": "Settings presets sync"
+      "preset_sync": "Settings presets sync",
+      "custom_dashboards": "Custom Analytics pages"
     }
   },
   "Docs": {
@@ -1114,7 +1122,7 @@
     "step1Title": "Pin the extension",
     "step1Text": "Click the puzzle icon in the Chrome toolbar and pin SaleLinx so it is always in reach.",
     "step2Title": "Open Depop, Vinted or eBay",
-    "step2Text": "Go to the marketplace you sell on. The SaleLinx launcher appears on the page automatically.",
+    "step2Text": "Go to the marketplace you sell on. On Depop and Vinted the SaleLinx launcher appears on the page by itself. For eBay, click the SaleLinx icon in the toolbar while you're on eBay.",
     "step3Title": "Open the panel and link your shop",
     "step3Text": "Click the launcher, create your free account, and link your shop. Everything runs from there.",
     "openDepop": "Open Depop",

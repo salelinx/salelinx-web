@@ -18,6 +18,11 @@ export const CURRENCY_SYMBOL: Record<PriceCurrency, string> = {
   usd: "$",
 };
 
+// Display only (the pricing card and the /pricing JSON-LD). The trial actually
+// granted is decided by the create-checkout-session Edge Function; keep the
+// two in step.
+export const TRIAL_DAYS = 14;
+
 export const TIER_PRICES: Record<
   "starter" | "pro" | "business",
   Record<PriceCurrency, string>

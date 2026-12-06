@@ -56,7 +56,7 @@ extension sees, and vice versa.
 
 - Public marketing pages: the homepage (feature carousel, pricing, FAQ, then the public roadmap, whose cards live in `roadmap_items` and are edited in `/admin/roadmap`)
 - Legal pages (`/legal/*`)
-- Product content surfaces (`/docs`, `/docs/status`, `/docs/changelog`, `/faq`) and the English-only SEO blog (`/blog`)
+- Product content surfaces (`/docs`, `/docs/status`, `/docs/changelog`, `/faq`) and the SEO blog (`/blog`: UK guides in English, plus guides of their own for France and Germany at `/fr/blog` and `/de/blog`, and author pages)
 - Standalone `/features`, `/pricing` and `/roadmap` pages (Stripe `cancelUrl` points at `/pricing`)
 - Free fee and tax calculators (`/tools`), English-only and fully client-side: nothing typed is sent to us, apart from the item figures in a fee calculator share link when someone opens it. Income never goes in a link
 - Email/password auth UI (`/auth/*`) - Supabase Auth does the work
@@ -65,10 +65,11 @@ extension sees, and vice versa.
 - Server-rendered tier cards on `/pricing` (reads `tier_limits` from Supabase)
 - **Support** - user-facing: a login-gated contact form at `/help/support` (create a ticket, reached from the public `/help` hub) and the ticket history at `/account/tickets` (track + reply). The extension only files + reads.
 - **Admin console** (`/admin`) - internal staff tool, a top-level non-localized route subtree with its own shell (escapes the marketing chrome), gated to `admin_users`. First module is support management; built to grow. See `docs/ADMIN.md` for the routing and security model.
-- Edge Functions: `stripe-webhook`, `create-checkout-session`, `create-portal-session`, `change-plan`, `send-auth-email`, `send-support-email`, `send-shipping-labels`, `resolve-category`, `admin-change-plan`, `admin-delete-user`, `admin-list-payments`, `delete-account`, `process-referral-rewards`, `get-referral-discount`, `trial-nudge`, `report-telemetry`, `report-selftest`, `ebay`, `ebay-account-deletion`, `ebay-web`, `shopify`, `shopify-public`
+- Edge Functions: `stripe-webhook`, `create-checkout-session`, `create-portal-session`, `change-plan`, `send-auth-email`, `send-support-email`, `send-shipping-labels`, `resolve-category`, `admin-change-plan`, `admin-delete-user`, `admin-list-payments`, `delete-account`, `process-referral-rewards`, `get-referral-discount`, `trial-nudge`, `report-telemetry`, `report-selftest`, `ebay`, `ebay-account-deletion`, `ebay-web`, `shopify`, `shopify-public`, `release-watch`
 - **The eBay server side** - the `ebay` function is the extension's only route to eBay (OAuth link, My Listings poll, edits, crosslisting into eBay) and owns `ebay_tokens`; `ebay-account-deletion` is eBay's required Marketplace Account Deletion endpoint. See `docs/EDGE-FUNCTIONS.md`
 - **The Shopify server side** (in progress) - the `shopify` function is the extension's only route to a seller's Shopify store and owns `shopify_tokens`; `shopify-public` serves the Shopify app's page in a store's admin (`app/embed/shopify`), its Connect address and the webhooks. See `docs/EDGE-FUNCTIONS.md` "Shopify"
 - **Referral program** - share links (`/r/CODE`), the account Referrals card, and the reward pipeline (see `docs/REFERRALS.md`)
+- **Affiliate program** - partner links (`/p/CODE`) and codes, commission lines written by `stripe-webhook`, and payouts recorded in `/admin/finance/affiliates` (see `docs/AFFILIATES.md`)
 
 ### Extension (`salelinx-app`) owns
 
@@ -114,9 +115,10 @@ All in the shared Supabase project. Migrations live in this repo
 | `user_storage`           | both               | extension + storage triggers (`apply_storage_delta`) | Per-user cloud image storage usage, capped per tier              |
 | `release_notes`          | extension only     | SQL/dashboard only                            | Release notes shown in the extension's update banner                    |
 | `device_sessions`        | both               | `claim_device_session` RPC (extension heartbeat) | Concurrent-device cap; admin roster liveness. 30-day self-pruning    |
-| `announcements`          | web admin console; extension through `active_announcements()` | `admin_*_announcement` RPCs (`/admin/announcements`) | Messages shown in the extension, each with its own look, places (banner, popup, launcher card), how often, priority, audience (plan, marketplace, version, language, panel tab) and schedule; see `docs/ADMIN.md` "Announcements" |
+| `announcements`          | web admin console; extension through `active_announcements()` | `admin_*_announcement` RPCs (`/admin/announcements`, and `/admin/reviews` for rating requests, kind `rating`) | Messages shown in the extension, each with its own look, places (banner, popup, launcher card), how often, priority, audience (plan, marketplace, version, language, panel tab) and schedule; see `docs/ADMIN.md` "Announcements" |
 | `announcement_recipients` | web admin console (admin-only read) | `admin_save_announcement` | The specific users a targeted announcement is for; cascades with the announcement and with the user's account |
 | `announcement_signal`    | extension (Realtime) | triggers on `announcements` and `announcement_recipients` | One-row counter in the Realtime publication; the extension refetches announcements when it changes |
+| `review_responses`       | web admin console (admin-only read: `/admin/reviews`, the user drawer) | extension through `submit_review()` | Answers to rating requests (announcements of kind `rating`, 070): stars 1 to 5, optional comment, version, language. One per user per request; cascades with the user and the request; pruned at 24 months |
 
 See `docs/ENTITLEMENTS.md` for the entitlement model (features, limits,
 quotas, grandfathering via `tier_version`).
@@ -195,16 +197,16 @@ See `docs/STRIPE.md` + `docs/EDGE-FUNCTIONS.md`.
 | Language         | TypeScript strict                  | TypeScript strict                          |
 | Framework        | Next.js 16 App Router              | Chrome MV3 + Webpack                       |
 | UI               | React 19 + Tailwind 4              | Mostly vanilla DOM + React panels          |
-| Tests            | (not yet)                          | Vitest                                     |
+| Tests            | Vitest                             | Vitest                                     |
 | Auth client      | `@supabase/ssr`                    | `@supabase/supabase-js`                    |
 | Stripe           | Edge Functions only (no Node-side) | None (never calls Stripe)                  |
-| Deploy           | Vercel (`main` → prod)             | Chrome Web Store (manual upload of `dist/`)|
+| Deploy           | Vercel (`main` → prod, after the deploy's Approve) | Chrome Web Store (manual upload of `dist/`)|
 
 ## Deployment targets
 
-- **Website** - Vercel. Push to `main` → auto-deploy. Env vars set in Vercel dashboard.
-- **Edge Functions** - deployed to Supabase via Dashboard (paste) or CLI (`supabase functions deploy <name>`). Secrets set via `supabase secrets set`.
-- **Migrations** - applied by hand, in numeric order, via Dashboard SQL Editor or CLI (`supabase db query --linked -f <file>`). Never `supabase db push`: the live history table still holds pre-squash numbers (see `supabase/migrations/README.md`). Source of truth: `salelinx-web/supabase/migrations/` (this repo).
+- **Website** - Vercel. dev.salelinx.com updates on each merge into `dev`; salelinx.com is published by the deploy workflow after a release's Approve, once the database is updated. Env vars set in Vercel dashboard.
+- **Edge Functions** - deployed by the deploy workflow: to `salelinx-dev` on a merge into `dev`, to the live project after a release is approved. Secrets set via `supabase secrets set`.
+- **Migrations** - applied by the same workflow (`supabase db push`), dev first, live after the Approve. Never by hand. Source of truth: `salelinx-web/supabase/migrations/` (this repo). See `docs/ENVIRONMENTS.md`.
 - **Extension** - `npm run build` in the extension repo → zip `dist/` → upload to Chrome Web Store developer dashboard. Users get the new version via Chrome's auto-update.
 
 ## Environments

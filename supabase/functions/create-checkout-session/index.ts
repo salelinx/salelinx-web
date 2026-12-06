@@ -232,16 +232,35 @@ Deno.serve(async (req) => {
     applyReferralDiscount = hasReferral === true;
   }
 
-  const session = await stripe.checkout.sessions.create({
+  // Affiliate link (docs/AFFILIATES.md): an account that followed a partner's
+  // link gets that partner's promotion code applied, so they never have to
+  // type it. The RPC answers only for the caller, and only while the link is
+  // under 30 days old, the account has never paid, and no referral link was
+  // followed after it (last click wins, so it never coexists with a pending
+  // referral). A failure here must not block checkout.
+  let affiliatePromo: string | null = null;
+  const { data: offer, error: offerErr } = await supabase.rpc("my_affiliate_offer");
+  if (offerErr) {
+    console.error("[create-checkout-session] affiliate offer failed:", offerErr.message);
+  } else if (typeof offer === "string" && offer.startsWith("promo_")) {
+    affiliatePromo = offer;
+  }
+
+  const discountParams = (withAffiliate: boolean) =>
+    withAffiliate && affiliatePromo
+      ? { discounts: [{ promotion_code: affiliatePromo }] }
+      : applyReferralDiscount
+        ? { discounts: [{ coupon: referralCouponId }] }
+        : { allow_promotion_codes: true };
+
+  const createSession = (withAffiliate: boolean) => stripe.checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: price.id, quantity: 1 }],
     ...(customerId ? { customer: customerId } : { customer_email: user.email }),
     client_reference_id: user.id,
     success_url: SUCCESS_URL,
     cancel_url: CANCEL_URL,
-    ...(applyReferralDiscount
-      ? { discounts: [{ coupon: referralCouponId }] }
-      : { allow_promotion_codes: true }),
+    ...discountParams(withAffiliate),
     ...(trialEligible
       ? {
           // Card required up front (payment_method_collection defaults to
@@ -266,6 +285,24 @@ Deno.serve(async (req) => {
           },
         }),
   });
+
+  let session: Stripe.Checkout.Session;
+  if (affiliatePromo) {
+    try {
+      session = await createSession(true);
+    } catch (err) {
+      // Stripe refused the code (switched off in Stripe by hand, say). Check
+      // out without it rather than not at all; the field to type a code is
+      // still there.
+      console.error(
+        "[create-checkout-session] affiliate code refused, retrying without:",
+        (err as Error).message,
+      );
+      session = await createSession(false);
+    }
+  } else {
+    session = await createSession(false);
+  }
 
   return json({ url: session.url }, 200);
 });

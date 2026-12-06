@@ -11,6 +11,7 @@ import { getReferralSummary } from "@/lib/supabase/referrals";
 import { SITE_URL } from "@/lib/site";
 import { VerifyEmailBanner } from "@/components/VerifyEmailBanner";
 import { ReferralDiscountBanner } from "@/components/ReferralDiscountBanner";
+import { AffiliateDiscountBanner } from "@/components/AffiliateDiscountBanner";
 import { ManageSubscriptionButton } from "@/components/ManageSubscriptionButton";
 import { SubscribeButton } from "@/components/SubscribeButton";
 import { TIER_PRICES, resolveCurrency } from "@/lib/pricing";
@@ -136,6 +137,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <ReferralDiscountBanner />
+      <AffiliateDiscountBanner />
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">

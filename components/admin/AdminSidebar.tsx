@@ -13,6 +13,10 @@ import {
   NeedsReplyTriangle,
   useNeedsReply,
 } from "@/components/admin/NeedsReplyProvider";
+import {
+  AlertsTriangle,
+  useAlertCount,
+} from "@/components/admin/AlertsProvider";
 
 // Admin console sidebar. Driven entirely by ADMIN_MODULES so a new section is
 // "append to the registry" - no edit here. Uses plain next/link (admin is
@@ -101,6 +105,7 @@ export function AdminNavList({
 }) {
   const pathname = usePathname();
   const { count: needsReply } = useNeedsReply();
+  const alerts = useAlertCount();
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const row = touch ? "px-3 py-2.5 text-[15px]" : "px-3 py-1.5 text-sm";
   const childRow = touch ? "px-3 py-2 text-[15px]" : "px-2.5 py-1 text-[13px]";
@@ -200,15 +205,22 @@ export function AdminNavList({
               row={row}
               onNavigate={onNavigate}
               badge={
-                mod.key === "support" &&
-                needsReply > 0 && (
+                (mod.key === "support" && needsReply > 0 && (
                   <NeedsReplyTriangle
                     count={needsReply}
                     className={`ml-auto h-4 w-4 shrink-0 ${
                       active ? "text-amber-400" : "text-amber-600"
                     }`}
                   />
-                )
+                )) ||
+                (mod.key === "alerts" && alerts > 0 && (
+                  <AlertsTriangle
+                    count={alerts}
+                    className={`ml-auto h-4 w-4 shrink-0 ${
+                      active ? "text-amber-400" : "text-amber-600"
+                    }`}
+                  />
+                ))
               }
             />
           </li>

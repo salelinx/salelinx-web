@@ -1,7 +1,9 @@
 import { createServerClient } from '@/lib/supabase/server';
 import { ANNOUNCEMENTS_ENDED_SHOWN, type Announcement, type AnnouncementRow } from './types';
 
-// Loader for /admin/announcements (migration 064_announcements.sql). Reads the
+// Loader for /admin/announcements (migration 064_announcements.sql). Messages
+// only: rating requests (kind 'rating', 070_review_requests.sql) are the same
+// rows but belong to /admin/reviews, and the editor could not save one. Reads the
 // table with the admin's own session: its only policy is the is_admin() one,
 // so nobody else gets a row. Recipients come from
 // admin_announcement_recipients(), which is admin-only too. Uncached, so an
@@ -26,11 +28,13 @@ export async function getAnnouncementsForAdmin(): Promise<{
     supabase
       .from('announcements')
       .select('*')
+      .eq('kind', 'message')
       .or(`ends_at.is.null,ends_at.gt."${now}"`)
       .order('starts_at'),
     supabase
       .from('announcements')
       .select('*')
+      .eq('kind', 'message')
       .lte('ends_at', now)
       .order('ends_at', { ascending: false })
       .limit(ANNOUNCEMENTS_ENDED_SHOWN),

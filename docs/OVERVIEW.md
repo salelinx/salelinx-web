@@ -80,8 +80,9 @@ app/[locale]/                Every user-facing route is localized (next-intl).
 │   ├── faq/                 FAQ under the help hub
 │   └── support/             Login-gated contact form (create a ticket)
 ├── faq/                     Frequently asked questions - accordion Q&A
-├── blog/                    SEO blog, English-only: index + [slug]/ posts (MDX from content/blog/en,
-│                            registered in lib/blog/posts.ts) with a generated per-post OG image
+├── blog/                    SEO blog: index + [slug]/ posts (MDX from content/blog/<en|fr|de>,
+│                            registered in lib/blog/posts.ts) with a generated per-post OG image,
+│                            and authors/[author]/ (each author's posts)
 ├── tools/                   Free fee and tax calculators, English-only: /tools hub + [slug]/ pages
 │                            from lib/tools/pages.tsx, maths in lib/calculators/
 ├── invited/                 Referral invite landing (/r/CODE redirects here)
@@ -93,6 +94,7 @@ Top-level (NOT localized - siblings of [locale]):
 app/auth/callback/           OAuth code exchange (route handler, not a page)
 app/auth/signout/            POST -> sign out + redirect
 app/r/[code]/                Referral share links; must stay in proxy.ts's skipIntl allowlist
+app/p/[code]/                Affiliate partner links; must stay in proxy.ts's skipIntl allowlist
 app/admin/                   Internal staff console. Owns its own <html>/theme/shell so it
                              escapes the marketing chrome. Gated to admin_users via is_admin()
                              (AAL2). See docs/ADMIN.md.
@@ -106,12 +108,18 @@ components/features/         FeaturesSection (/features), PricingSection (/prici
 
 content/docs/                MDX article source, filed by <category>/<slug>.mdx
 content/changelog/           MDX release notes, filed by <date>-<slug>.mdx
-content/blog/en/             MDX blog posts, filed by <slug>.mdx (English only)
+content/blog/<en|fr|de>/     MDX blog posts, filed by <slug>.mdx. en is UK guides served under every
+                             locale; fr and de are their own guides, served only under /fr and /de
 
 assets/fonts/                Geist TTF instances for the generated Open Graph images
                              (next/og needs raw font data; see the README there)
 
 scripts/build-docs-index.mjs Builds public/docs/search-index.json (predev + prebuild)
+scripts/indexnow.mjs         Pings IndexNow (Bing, which ChatGPT search reads). `npm run indexnow`
+                             sends the whole sitemap; `.github/workflows/indexnow.yml` runs it with
+                             --changed after each production deploy, sending only the pages whose
+                             content files (content/, lib/landing, lib/tools, lib/faq, lib/pricing,
+                             legal pages) changed since the previous production deploy
 
 lib/
 ├── supabase/
@@ -122,7 +130,8 @@ lib/
 │   ├── referrals.ts         Referral RPC wrappers
 │   └── tier-config.ts       Reads tier_limits rows (cached + uncached variants)
 ├── docs/                    Article manifest, helpers, marketplace status, changelog
-├── blog/                    Blog post manifest, categories, JSON-LD
+├── blog/                    Blog post manifest per language, interface text (copy.ts), JSON-LD
+├── landing/                 /features/<slug> pages: English (pages.ts) and French and German translations
 ├── calculators/             Marketplace fee and UK tax maths for /tools (pure, tested in tests/calculators/)
 ├── tools/                   /tools page config: titles, copy, FAQ, which calculator each page shows
 ├── og/article-card.tsx      Open Graph card shared by docs articles and blog posts
@@ -169,8 +178,12 @@ All defined in `.env.example`. Public-only by design - the website has no server
 | `HEALTH_CHECK_TOKEN`                 | server          | Optional shared secret for `/api/health/supabase`. Unset leaves the endpoint open; when set, the monitor must send it as `x-health-token`. Not `NEXT_PUBLIC_` — it must never reach the client |
 | `WATCHDOG_TRIGGER_SECRET`            | server          | Required by `/api/watchdog/trigger`. cron-job.org sends it as `Authorization: Bearer …`. Unset makes the route refuse: it fails closed, unlike the health endpoint          |
 | `WATCHDOG_DISPATCH_TOKEN`            | server          | Fine-grained GitHub PAT, **Actions: write on `salelinx/salelinx-web` only**. Lets the trigger route call `workflow_dispatch`. Deliberately not the Supabase PAT, which has full org access      |
-| `GOOGLE_SERVICE_ACCOUNT_JSON`        | server          | The whole JSON key of a Google Cloud service account with the Search Console API enabled, added as a user on the Search Console property. Read by `/admin/search`. Unset shows the sitemap with no figures |
+| `GOOGLE_SERVICE_ACCOUNT_JSON`        | server          | The whole JSON key of a Google Cloud service account with the Search Console API enabled, added as a user on the Search Console property. Read by `/admin/search`, and by the Funnel page for Search totals and, once its email is added in the Chrome Web Store Developer Dashboard (Account), Chrome Web Store metrics. Unset shows the sitemap with no figures |
 | `GSC_SITE_URL`                       | server          | Search Console property, `sc-domain:salelinx.com` (the default) for a domain property or `https://salelinx.com/` for a URL-prefix one |
+| `CWS_PUBLISHER_ID`                   | server          | Chrome Web Store publisher ID (Developer Dashboard, Publisher > Settings). With `GOOGLE_SERVICE_ACCOUNT_JSON` and `NEXT_PUBLIC_EXTENSION_ID`, the Funnel page reads installs, uninstalls, listing views and impressions from the store's v2 `queryMetrics`. Unset shows that box as not set up |
+| `VERCEL_ANALYTICS_TOKEN`             | server          | Vercel access token for the Web Analytics query API (`/v1/query/web-analytics/visits/count`): website visitors and page views on the Funnel page. Unset shows that box as not set up |
+| `VERCEL_ANALYTICS_PROJECT`           | server          | Vercel project ID or name for the same query |
+| `VERCEL_ANALYTICS_TEAM`              | server          | Vercel team ID, when the project belongs to a team. Optional |
 
 ## Health endpoint (`/api/health/supabase`)
 
@@ -285,9 +298,8 @@ See `docs/ENTITLEMENTS.md` for how `tier_limits` and `usage_counters` are used.
 
 ## Deployment
 
-- **Website** - push to `main` → Vercel auto-deploys
-- **Edge Functions** - `supabase functions deploy <name>` from this repo
-- **Migrations** - run from this repo (`supabase/migrations/`) via Dashboard SQL editor or Supabase CLI
+- **Website** - Vercel: dev.salelinx.com on each merge into `dev`; salelinx.com after a release's Approve, published by the deploy workflow
+- **Edge Functions** and **migrations** - the deploy workflow: dev on a merge into `dev`, live after a release is approved. See `docs/ENVIRONMENTS.md`
 
 ## Related docs
 

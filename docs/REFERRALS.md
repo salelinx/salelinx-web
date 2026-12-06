@@ -6,6 +6,8 @@ per referral that converts to a paid subscription. How much time depends on
 the tier the REFEREE bought (see Reward rules): Starter = 1 week, Pro =
 2 weeks, Business = 1 month.
 
+**Referral links and affiliate links never stack.** Affiliates (`docs/AFFILIATES.md`) have their own links, `/p/CODE`, and the last link a visitor followed wins: `/r/CODE` deletes the `slx_aff` cookie and `/p/CODE` deletes `slx_ref`; once signed in, `claim_affiliate()` deletes a pending referral, and `my_affiliate_offer()` steps aside when a referral was claimed after the affiliate link. So a checkout carries either the referral coupon or the affiliate's promotion code, never both.
+
 ## The flow
 
 ```

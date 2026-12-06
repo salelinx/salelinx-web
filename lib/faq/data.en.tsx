@@ -88,7 +88,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             <Link href="/account" className="underline underline-offset-4">
               account page
             </Link>
-            , click <strong>Manage subscription</strong> and choose the new
+            , click <strong>Manage subscription</strong>{' '}and choose the new
             plan in Stripe&rsquo;s billing portal. During your free trial, pick
             a plan on the{' '}
             <Link href="/pricing" className="underline underline-offset-4">
@@ -164,7 +164,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
           <p>
             It&rsquo;s almost always a failed-then-retried charge rather than a
             true duplicate. Check your invoices first:{' '}
-            <strong>Manage subscription</strong> on your account page opens
+            <strong>Manage subscription</strong>{' '}on your account page opens
             them in Stripe&rsquo;s billing portal. If you see two successful
             charges, email{' '}
             <a
@@ -256,7 +256,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
           <p>
             Chrome updates SaleLinx by itself. When a new version has
             downloaded, the panel shows a banner saying it is available: click{' '}
-            <strong>Reload to update</strong> and the page refreshes on the new
+            <strong>Reload to update</strong>{' '}and the page refreshes on the new
             version. If the panel says you are one or more versions behind,
             Chrome hasn&rsquo;t fetched the update yet. Click{' '}
             <strong>Open extensions page</strong> (or go to
@@ -275,7 +275,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             You can be signed in on several devices, but only one can use
             SaleLinx at a time. If the panel shows{' '}
             <strong>In use on another device</strong>, click{' '}
-            <strong>Use here instead</strong> to carry on here; the other
+            <strong>Use here instead</strong>{' '}to carry on here; the other
             device is signed out of SaleLinx. If you&rsquo;ve just closed your
             marketplace tabs on the other device, it also frees up by
             itself within about 10 minutes. If you don&rsquo;t recognise the
@@ -335,7 +335,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             sessions, so a Depop or Vinted feature needs a tab for its
             marketplace open somewhere in Chrome. Any window will do, and it
             doesn&rsquo;t have to be the tab you&rsquo;re looking at. Click{' '}
-            <strong>Open Depop</strong> or <strong>Open Vinted</strong> in the
+            <strong>Open Depop</strong> or <strong>Open Vinted</strong>{' '}in the
             message, or open the site yourself; crosslisting between Depop and
             Vinted needs both. eBay never needs a tab, because it connects
             through eBay&rsquo;s own sign-in, so crosslisting to or from eBay
@@ -363,7 +363,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             you want SaleLinx to use the other account instead, open{' '}
             <strong>Settings</strong> in the panel, click{' '}
             <strong>Unlink</strong> under <strong>Marketplace accounts</strong>,
-            then click <strong>Link</strong> for the account you&rsquo;re
+            then click <strong>Link</strong>{' '}for the account you&rsquo;re
             signed in with. eBay works differently: SaleLinx always uses the
             eBay account linked in <strong>Settings</strong>, whichever account
             the eBay site is signed in to. More in{' '}
@@ -445,7 +445,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
                 which one is missing.
               </li>
               <li>
-                Look at the <Link href="/docs/getting-started/queue" className="underline underline-offset-4">queue</Link> at the bottom of the panel&rsquo;s sidebar.
+                Look at the <Link href="/docs/getting-started/queue" className="underline underline-offset-4">queue</Link>{' '}at the bottom of the panel&rsquo;s sidebar.
                 SaleLinx runs one job at a time, so a crosslist shows{' '}
                 <strong>Queued</strong> until the job ahead of it finishes. If
                 it shows <strong>Paused</strong>, click{' '}
@@ -651,7 +651,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             The permission eBay gives SaleLinx runs out after a while, and it
             also ends if you remove SaleLinx&rsquo;s access in your eBay
             account. Open <strong>Settings</strong> in the panel and click{' '}
-            <strong>Link</strong> on the eBay row to approve it again. Your
+            <strong>Link</strong>{' '}on the eBay row to approve it again. Your
             eBay listings aren&rsquo;t affected.
           </p>
         ),

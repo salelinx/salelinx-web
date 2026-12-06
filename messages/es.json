@@ -96,7 +96,7 @@
   "Home": {
     "introducing": "Presentamos SaleLinx",
     "heroEyebrow": "Disponible para <depop></depop> + <vinted></vinted>",
-    "heroTitle": "Una sola herramienta para <logos></logos>",
+    "heroTitle": "Una sola herramienta para <logos>Depop, Vinted y eBay</logos>",
     "heroSubtitle": "Para que puedas <word></word>",
     "heroWords": [
       "crosslistar en segundos.",
@@ -238,7 +238,7 @@
     "orDivider": "o",
     "login": {
       "title": "Iniciar sesión",
-      "metaDescription": "Inicia sesión en tu cuenta de SaleLinx para gestionar tu plan, la facturación y tus referidos.",
+      "metaDescription": "Inicia sesión en tu cuenta de SaleLinx para gestionar tu plan y la facturación, seguir tus tickets de soporte y tus referidos, y elegir qué correos recibes.",
       "submitIdle": "Iniciar sesión",
       "submitSubmitting": "Iniciando sesión…",
       "createAccount": "Crear cuenta",
@@ -316,7 +316,7 @@
     "title": "Tu cuenta",
     "signOut": "Cerrar sesión",
     "currentPlanTitle": "Plan actual",
-    "noSubscriptionBody": "No tienes un plan activo. Empieza tu prueba gratuita de 14 días para usar SaleLinx.",
+    "noSubscriptionBody": "Estás en Básico: Mis anuncios, 5 publicaciones cruzadas y 5 republicaciones al mes. Empieza tu prueba gratuita de 14 días de Starter para tener más.",
     "startTrial": "Empezar prueba gratuita",
     "trialEndsInDays": "Tu prueba gratuita termina en {days} días. Después se te cobrará el plan Starter.",
     "trialEndsTomorrow": "Tu prueba gratuita termina mañana. Después se te cobrará el plan Starter.",
@@ -557,7 +557,14 @@
     "referralTerms": {
       "title": "Términos del programa de recomendación",
       "metaDescription": "Las condiciones del programa de recomendación de SaleLinx: descuento del invitado, tiempo gratis, periodo de retención, límite de recompensas y uso justo."
+    },
+    "affiliateTerms": {
+      "title": "Términos del programa de afiliados",
+      "metaDescription": "Las condiciones del programa de afiliados de SaleLinx: descuento de socio, la parte de cada pago que ganan los afiliados, retención de 30 días, pagos y uso justo."
     }
+  },
+  "Partner": {
+    "banner": "Descuento de socio: {percent} % de descuento en tu primer mes, aplicado automáticamente al pagar. Solo para clientes nuevos."
   },
   "Invited": {
     "priceNoteFirstMonth": "el primer mes",
@@ -870,6 +877,7 @@
     "vatNote": "Los precios mostrados son el precio final que pagas. No se añade IVA. Cancela cuando quieras. Si cancelas antes de que termine tu prueba gratuita de 14 días, no pagas nada. Los pagos no son reembolsables.",
     "ebayNote": "La mayoría de las funciones están disponibles en Depop, Vinted y eBay. Seguir, dejar de seguir y el Restocker solo funcionan en Depop y Vinted, y la Actualización automática y el Shop designer solo en Depop.",
     "unlimited": "Ilimitado",
+    "notIncluded": "no incluido",
     "cloudStorage": "Almacenamiento en la nube",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -877,8 +885,7 @@
     "supportDays": "{value} días",
     "trial": {
       "name": "Prueba gratuita de 14 días",
-      "tagline": "Funciones Starter, límites menores.",
-      "priceSuffix": "durante {days} días",
+      "tagline": "Todo Starter, gratis durante 14 días.",
       "thenPrice": "Con tarjeta. Después {price} / mes salvo que canceles antes de que termine la prueba",
       "cta": "Empezar prueba gratuita"
     },
@@ -907,7 +914,7 @@
       "auto_refresh": "Actualización automática",
       "cloud_sync": "Sincronización en la nube",
       "shop_designer": "Shop designer",
-      "dead_stock": "Analítica de stock muerto",
+      "dead_stock": "Analíticas",
       "restocker": "Restocker",
       "auto_offer": "Ofertas automáticas",
       "shipping_labels": "Etiquetas de envío",
@@ -915,7 +922,8 @@
       "offers": "Ofertas",
       "auto_markdown": "Bajadas de precio",
       "account_linking": "Vinculación de anuncios",
-      "preset_sync": "Sincronización de ajustes guardados"
+      "preset_sync": "Sincronización de ajustes guardados",
+      "custom_dashboards": "Páginas de Estadísticas personalizadas"
     }
   },
   "Docs": {
@@ -1114,7 +1122,7 @@
     "step1Title": "Fija la extensión",
     "step1Text": "Haz clic en el icono del puzle de la barra de Chrome y fija SaleLinx para tenerlo siempre a mano.",
     "step2Title": "Abre Depop, Vinted o eBay",
-    "step2Text": "Ve al marketplace donde vendes. El lanzador de SaleLinx aparece en la página automáticamente.",
+    "step2Text": "Ve al marketplace donde vendes. En Depop y Vinted, el lanzador de SaleLinx aparece en la página por sí solo. Para eBay, haz clic en el icono de SaleLinx en la barra de herramientas mientras estás en eBay.",
     "step3Title": "Abre el panel y vincula tu tienda",
     "step3Text": "Haz clic en el lanzador, crea tu cuenta gratuita y vincula tu tienda. Todo funciona desde ahí.",
     "openDepop": "Abrir Depop",

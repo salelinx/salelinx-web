@@ -1,0 +1,54 @@
+# Pings IndexNow (Bing, and through Bing, ChatGPT search) with the pages a
+# production deploy changed, once Vercel reports that deploy live.
+#
+# Vercel's GitHub integration creates a GitHub deployment per build and marks
+# it success when it is serving, which is the deployment_status event below.
+# Waiting for that, rather than running on push, matters: IndexNow engines
+# fetch the page straight away, and a ping that lands before the deploy is
+# live gets them the old copy.
+#
+# What counts as changed is the diff from the previous production deployment
+# to this one, mapped to pages by scripts/indexnow.mjs. A deploy that touches
+# no content files sends nothing. For a full push, run `npm run indexnow`.
+
+name: IndexNow
+
+on: deployment_status
+
+jobs:
+  ping:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    # Reads the deployment list to find the previous production deploy.
+    # Nothing else, and nothing writes.
+    permissions:
+      contents: read
+      deployments: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          # Full history, so the previous deploy's commit is there to diff.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Submit changed pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.deployment.sha }}
+          CREATED: ${{ github.event.deployment.created_at }}
+        run: |
+          # The newest production deployment created before this one (the
+          # list is newest first). Falls back to the first parent, which for
+          # a merged PR is the whole PR.
+          PREV=$(gh api "repos/${{ github.repository }}/deployments?environment=Production&per_page=20" \
+            --jq "[.[] | select(.sha != \"$SHA\" and .created_at < \"$CREATED\")][0].sha // empty")
+          if [ -z "$PREV" ] || ! git cat-file -e "$PREV^{commit}" 2>/dev/null; then
+            PREV="$SHA^1"
+          fi
+          echo "Diffing $PREV..$SHA"
+          git diff --name-only "$PREV" "$SHA" | node scripts/indexnow.mjs --changed

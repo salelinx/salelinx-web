@@ -140,7 +140,7 @@ see "Former extension-repo migrations" in `supabase/migrations/README.md`.
 
 ## Seed data (v1)
 
-See migration `002_billing_tiers.sql` (creates `subscriptions`, `tier_limits`, `usage_counters`, plus the `increment_usage_counter` RPC and seeds tier v1 with the full feature set: `account_linking` Pro+, `auto_markdown` Business, `dead_stock` / `shop_designer` / `messages` / `offers` Starter+, `auto_accept_offers` Pro+, `shipping_label_email` Business). Auto-offers (`auto_offer`) stays Pro+. `preset_sync` (the cloud copy of the extension's settings presets; on every live plan including the trial row, off only on the retired free row) was added afterwards by `022_preset_sync_feature.sql`; the extension gates it silently and has no fallback for the key, so this seed alone decides who syncs. Summary:
+See migration `002_billing_tiers.sql` (creates `subscriptions`, `tier_limits`, `usage_counters`, plus the `increment_usage_counter` RPC and seeds tier v1 with the full feature set: `account_linking` Pro+, `auto_markdown` Business, `dead_stock` / `shop_designer` / `messages` / `offers` Starter+, `auto_accept_offers` Pro+, `shipping_label_email` Business). Auto-offers (`auto_offer`) stays Pro+. `preset_sync` (the cloud copy of the extension's settings presets; on every live plan including the trial row, off only on the retired free row) was added afterwards by `022_preset_sync_feature.sql`; the extension gates it silently and has no fallback for the key, so this seed alone decides who syncs. `custom_dashboards` (the extension's Analytics custom pages, Pro+) was added by `071_custom_dashboards_feature.sql` (live since 26 Nov 2026, run under its first number 066); the panel gates it with the Pro padlock and the built-in Analytics pages stay on every plan. Summary:
 
 | Label                       | JSON key                 | Free | Starter | Pro       | Business  |
 | --------------------------- | ------------------------ | ---- | ------- | --------- | --------- |
@@ -156,6 +156,7 @@ See migration `002_billing_tiers.sql` (creates `subscriptions`, `tier_limits`, `
 | Cloud sync                  | `cloud_sync`             | ✗    | ✗       | ✓         | ✓         |
 | Shipping labels             | `shipping_labels`        | ✗    | ✗       | ✓         | ✓         |
 | Account linking             | `account_linking`        | ✗    | ✗       | ✓         | ✓         |
+| Custom Analytics pages      | `custom_dashboards`      | ✗    | ✗       | ✓         | ✓         |
 | Auto-offers                 | `auto_offer`             | ✗    | ✗       | ✓         | ✓         |
 | Offers (incoming)           | `offers`                 | ✗    | ✓       | ✓         | ✓         |
 | Messages                    | `messages`               | ✗    | ✓       | ✓         | ✓         |
@@ -170,7 +171,9 @@ The trial row has Starter's features with lower caps: 50 crosslists, 100 relists
 
 **Note:** the JSON feature key for auto-offers is `auto_offer` (singular), not `auto_offers`. Match the key exactly when reading - typos silently fail as "feature absent" = disabled.
 
-**There is no free plan, and no fallback tier row.** The product model is a 14-day trial (card required) followed by a paid plan. A signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - resolves to no tier at all: the extension builds a locked-out blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features and no limits.
+Live caps have moved on from this seed: read `tier_limits`. Migration 066 gives the `trial` row Starter's features and limits, and 067 caps Business at 2,000 crosslists and relists a month and 1,000 follows and unfollows a day.
+
+**There is no free plan, and no fallback tier row.** The product model is a 14-day trial of Starter (card required) followed by a paid plan. A signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - is on Basic, which has no tier row: the extension builds its blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features, and 5 crosslists and 5 relists a month. `_shared/crosslist-gate.ts` grants the same 5 server-side (`BASIC_CROSSLISTS_PER_MONTH`); change both together.
 
 This used to be a zero-limit `free` row in `tier_limits`, and the indirection was a trap. An absent limit key reads as **unlimited** in `preflightMetered`, so if that row had ever gone missing or been renamed, every metered cap would have silently un-gated for exactly the users who had stopped paying. A constant cannot go missing. `entitled: false` is checked before the limits map is trusted, in both `checkFeature` and `preflightMetered`.
 

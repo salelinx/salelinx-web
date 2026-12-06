@@ -3,14 +3,15 @@
 //
 // Modules marked `enabled: false` render in the sidebar as disabled
 // placeholders so the planned shape of the console is visible while the
-// section is still being built. All registered modules are live: Support,
-// Users, Finance (a dropdown of Overview and Cancellations), Search,
+// section is still being built. All registered modules are live: Alerts, Support,
+// Users, Reviews, Finance (a dropdown of Overview, Cancellations and
+// Affiliates), Search,
 // Configuration (a dropdown of tier limits, feature flags, roadmap and
 // extension announcements), the Social group
 // (Stats as a dropdown of Overview, Totals, Posts, Compare, Timing,
 // Engagement, Growth and Lifecycle; Planner; Experiments), the Analytics group
-// (Feature adoption, Extension usage, Web usage, Endpoint health, Storage),
-// Audit log.
+// (Dashboard, Funnel, Feature adoption, Extension usage, Web usage, Endpoint
+// health, Storage), Audit log.
 
 export type AdminModule = {
   key: string;
@@ -43,11 +44,21 @@ export const ADMIN_MODULES: AdminModule[] = [
     enabled: true,
     exact: true,
   },
+  // Checks that need someone to act, such as a changelog behind the store
+  // (lib/admin/alerts.ts). Its nav entry shows a triangle while any does.
+  { key: "alerts", label: "Alerts", href: "/admin/alerts", enabled: true },
   { key: "support", label: "Support", href: "/admin/support", enabled: true },
+  // Failed tasks users reported from the extension, grouped by error (migration 076).
+  { key: "reports", label: "Reports", href: "/admin/reports", enabled: true },
   { key: "users", label: "Users", href: "/admin/users", enabled: true },
+  // Rating requests: ask specific users for stars and a comment in their
+  // extension, and read the answers (migration 070_review_requests.sql).
+  { key: "reviews", label: "Reviews", href: "/admin/reviews", enabled: true },
   // A dropdown, read from Stripe. Overview: revenue, MRR and customer counts
   // (admin-finance-stats). Cancellations: why people leave, with the uninstall
-  // survey (admin-cancellation-stats). The key stays "finance" because the
+  // survey (admin-cancellation-stats). Affiliates: partner codes, commission
+  // owed and payouts recorded (migration 074, admin-affiliates). The key
+  // stays "finance" because the
   // phone tab bar (AdminTabBar) looks it up.
   {
     key: "finance",
@@ -66,6 +77,12 @@ export const ADMIN_MODULES: AdminModule[] = [
         key: "finance-cancellations",
         label: "Cancellations",
         href: "/admin/finance/cancellations",
+        enabled: true,
+      },
+      {
+        key: "finance-affiliates",
+        label: "Affiliates",
+        href: "/admin/finance/affiliates",
         enabled: true,
       },
     ],
@@ -147,6 +164,14 @@ export const ADMIN_MODULES: AdminModule[] = [
     exact: true,
     section: "Analytics",
   },
+  // Signup to paying, by source, device and month (migration 069).
+  {
+    key: "funnel",
+    label: "Funnel",
+    href: "/admin/analytics/funnel",
+    enabled: true,
+    section: "Analytics",
+  },
   {
     key: "usage-features",
     label: "Feature adoption",
@@ -180,6 +205,13 @@ export const ADMIN_MODULES: AdminModule[] = [
     key: "storage",
     label: "Storage",
     href: "/admin/storage",
+    enabled: true,
+    section: "Analytics",
+  },
+  {
+    key: "ebay-quota",
+    label: "eBay quota",
+    href: "/admin/ebay",
     enabled: true,
     section: "Analytics",
   },
