@@ -42,6 +42,7 @@ a data flow, update this file, the policy, and the record below in the same PR.
 | Extension announcements | Admin ID of the author (`created_by`), the message copy, image, audience and schedule (064_announcements.sql) | Admins | Legitimate interest (telling users about outages, updates and the product) | Supabase `announcements` (admin-only read; the extension's read, `active_announcements()`, leaves `created_by` out), images in the public `announcement-images` bucket | Until an admin deletes the row (its image goes with it when no other message uses it). `created_by` is `ON DELETE SET NULL`, like `set_by` above, so deleting an admin anonymises the row without taking down a live notice |
 | Announcement recipients | User ID of each user a targeted announcement is sent to (`announcement_recipients`, 064_announcements.sql) | Users an admin picked by email | Legitimate interest (telling a specific user or group about something that concerns them) | Supabase `announcement_recipients` (admin-only read; the extension's read only tells a user that a message is meant for them, never who else it is for). Audit entries record how many recipients a message had, never who | Until the announcement is deleted; cascades on account deletion |
 | Rating requests and answers | Stars from 1 to 5, an optional free-text comment, the extension version and display language, the time, and which rating request it answers, against the user ID (`review_responses`, 070_review_requests.sql); who each request was sent to is in `announcement_recipients` | Users an admin picked by email who choose to answer | Legitimate interest (understanding how satisfied users are and what to improve; answering is optional and the request can be closed with Not now) | Supabase `review_responses`, read by admins only in `/admin/reviews` and the user drawer; never published | 24 months, then pruned nightly by `prune_review_responses()`; deleted with the account or with the request |
+| Failed task reports | The task, its error, its items' marketplaces and errors (never listing titles), the extension version and the time, against the user ID (`task_reports`, 076_task_reports.sql) | Users who press Report on a failed task's card in the extension | Legitimate interest (finding and fixing failures early; reporting is optional) | Supabase `task_reports`, read by admins only in `/admin/reports` | 90 days, then pruned nightly by `prune_task_reports()`; deleted with the account |
 | Endpoint self-test runs | Admin ID (`run_by`), extension version, marketplace, per-endpoint outcomes (012_endpoint_selftest.sql; see the dedicated section below) | Admins | Legitimate interest (operating and debugging the service) | Supabase `endpoint_selftest_runs` / `endpoint_selftest_results` | 180 days via `prune_endpoint_selftest()`; cascades on account deletion |
 
 Anti-abuse tombstones: `trial_history` and `link_history` store a SHA-256 hash
@@ -205,6 +206,10 @@ separate controller, not buyer data on our behalf).
   A customer's account deletion sets their `user_id` to NULL; the partner's
   name and email can be anonymised once they stop being a partner (deletion
   runbook).
+- Failed task reports (`task_reports`, migration `076_task_reports.sql`): 90
+  days from the report, via `prune_task_reports()`. Scheduled by the migration
+  when pg_cron is available; otherwise
+  `SELECT cron.schedule('prune-task-reports', '37 3 * * *', 'SELECT public.prune_task_reports()');`
 - Rating answers (`review_responses`, migration `070_review_requests.sql`):
   24 months from the answer, via `prune_review_responses()`. Scheduled by the
   migration when pg_cron is available; otherwise
@@ -302,6 +307,7 @@ Trigger: user emails a deletion request from their account email address
    of the user's stores, cancelled through Shopify's Partner API, then the auth
    user, which cascades all
    user-owned rows including tickets, rating answers (`review_responses`),
+   failed task reports (`task_reports`),
    `ebay_tokens` and `shopify_tokens`; the
    grant on eBay's or Shopify's side is useless without the tokens, and the user
    can revoke it in their eBay account or by uninstalling the app in Shopify):
@@ -352,7 +358,8 @@ On request from the account email:
    For any data subject, also include the `announcement_recipients` rows for
    their `user_id`, with each announcement's copy (what was sent to them),
    and their `review_responses` rows (the stars, comment, version, language
-   and time of each rating they gave), each with the question it answered.
+   and time of each rating they gave), each with the question it answered,
+   and their `task_reports` rows.
    If they came through an affiliate partner, their `affiliate_customers`
    and `affiliate_link_claims` rows and the `affiliate_commissions` rows for
    their `user_id`; name the partner by code only (the partner's name and
