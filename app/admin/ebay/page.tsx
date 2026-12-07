@@ -1,7 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { createBrowserClient } from "@/lib/supabase/client";
+import { createServerClient } from "@/lib/supabase/server";
 
 type Rate = { limit: number; remaining: number; reset: string; timeWindow: number };
 type Api = {
@@ -16,47 +13,47 @@ function windowLabel(seconds: number): string {
   return seconds % 3600 === 0 ? `${seconds / 3600}h` : `${Math.round(seconds / 60)}m`;
 }
 
-export default function AdminEbayQuotaPage() {
-  const [state, setState] = useState<{ rows: Row[] } | { error: string } | null>(null);
+// Fetched here, not in the browser, so a blocker matching "ebay" in the URL cannot stop it.
+async function loadQuota(): Promise<{ rows: Row[] } | { error: string }> {
+  const supabase = await createServerClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (!session) return { error: "Sign in again to load the eBay quota." };
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/ebay`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ action: "rateLimits" }),
+      cache: "no-store",
+    });
+    const body = (await res.json().catch(() => null)) as { rateLimits?: Api[] } | null;
+    if (!res.ok || !body?.rateLimits) return { error: "Could not load the quota from eBay." };
+    const rows = body.rateLimits.flatMap((a) =>
+      a.resources.flatMap((r) =>
+        r.rates.map((rate) => {
+          const used = rate.limit - rate.remaining;
+          return {
+            ...rate,
+            api: `${a.apiContext} ${a.apiName} ${a.apiVersion}`,
+            resource: r.name,
+            used,
+            percent: rate.limit ? (used / rate.limit) * 100 : 0,
+          };
+        }),
+      ),
+    );
+    return { rows: rows.sort((x, y) => y.percent - x.percent) };
+  } catch {
+    return { error: "Could not reach the ebay function." };
+  }
+}
 
-  useEffect(() => {
-    (async () => {
-      const supabase = createBrowserClient();
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (!session) return setState({ error: "Sign in again to load the eBay quota." });
-      try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/ebay`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${session.access_token}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ action: "rateLimits" }),
-        });
-        const body = (await res.json().catch(() => null)) as { rateLimits?: Api[] } | null;
-        if (!res.ok || !body?.rateLimits) return setState({ error: "Could not load the quota from eBay." });
-        const rows = body.rateLimits.flatMap((a) =>
-          a.resources.flatMap((r) =>
-            r.rates.map((rate) => {
-              const used = rate.limit - rate.remaining;
-              return {
-                ...rate,
-                api: `${a.apiContext} ${a.apiName} ${a.apiVersion}`,
-                resource: r.name,
-                used,
-                percent: rate.limit ? (used / rate.limit) * 100 : 0,
-              };
-            }),
-          ),
-        );
-        setState({ rows: rows.sort((x, y) => y.percent - x.percent) });
-      } catch {
-        setState({ error: "Could not reach the ebay function." });
-      }
-    })();
-  }, []);
+export default async function AdminEbayQuotaPage() {
+  const state = await loadQuota();
 
   return (
     <div className="flex h-full flex-col">
@@ -67,9 +64,7 @@ export default function AdminEbayQuotaPage() {
         </h1>
       </header>
       <div className="min-h-0 flex-1 overflow-auto">
-        {state === null ? (
-          <p className="px-4 py-8 text-sm text-zinc-500">Loading from eBay...</p>
-        ) : "error" in state ? (
+        {"error" in state ? (
           <p className="px-4 py-8 text-sm text-red-600">{state.error}</p>
         ) : (
           <table className="w-full border-collapse text-sm">
@@ -92,9 +87,9 @@ export default function AdminEbayQuotaPage() {
                 >
                   <td className="whitespace-nowrap px-3 py-2 text-zinc-600">{r.api}</td>
                   <td className="px-3 py-2 font-mono text-xs text-zinc-800">{r.resource}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono tabular-nums">{r.used.toLocaleString()}</td>
+                  <td className="whitespace-nowrap px-3 py-2 font-mono tabular-nums">{r.used.toLocaleString("en-GB")}</td>
                   <td className="whitespace-nowrap px-3 py-2 font-mono tabular-nums text-zinc-500">
-                    {r.limit.toLocaleString()}
+                    {r.limit.toLocaleString("en-GB")}
                   </td>
                   <td
                     className={
@@ -106,7 +101,7 @@ export default function AdminEbayQuotaPage() {
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-zinc-500">{windowLabel(r.timeWindow)}</td>
                   <td className="whitespace-nowrap px-3 py-2 text-xs text-zinc-500">
-                    {new Date(r.reset).toLocaleString()}
+                    {new Date(r.reset).toLocaleString("en-GB", { timeZone: "Europe/London" })}
                   </td>
                 </tr>
               ))}
