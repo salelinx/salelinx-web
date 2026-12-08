@@ -48,6 +48,7 @@ export async function proxy(request: NextRequest) {
   const skipIntl =
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/auth/signout") ||
+    pathname.startsWith("/auth/start") ||
     pathname === "/r" ||
     pathname.startsWith("/r/") ||
     pathname === "/p" ||
