@@ -149,9 +149,17 @@ Deno.serve(async (req) => {
       409,
     );
   }
-  if (live.length > 0) {
+  const apple = live.find((r) => r.apple_original_transaction_id);
+  if (apple && !apple.cancel_at_period_end) {
+    return json(
+      { error: "Your plan is billed through Apple", code: "apple_billed" },
+      409,
+    );
+  }
+  if (live.some((r) => r !== apple)) {
     return json({ error: "You already have an active subscription" }, 409);
   }
+  const appleEnd = Math.floor(Date.parse(apple?.current_period_end) / 1000);
 
   // An account that holds a Shopify store pays through Shopify: App Store requirement 1.2.1
   // lets no charge a Shopify merchant makes for the app go round Shopify's billing. A seller
@@ -277,6 +285,10 @@ Deno.serve(async (req) => {
           },
         }
       : {
+          // The first charge waits for the Apple period to end, so the switch never bills twice.
+          ...(appleEnd > Date.now() / 1000 && {
+            subscription_data: { billing_cycle_anchor: appleEnd, proration_behavior: "none" },
+          }),
           consent_collection: { terms_of_service: "required" },
           custom_text: {
             terms_of_service_acceptance: {

@@ -116,3 +116,6 @@ verify_jwt = false
 # checked against X-Shopify-Hmac-Sha256).
 [functions.shopify-public]
 verify_jwt = false
+
+[functions.apple-subscription]
+verify_jwt = false
