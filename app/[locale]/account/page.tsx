@@ -273,9 +273,14 @@ export default async function AccountPage({ params, searchParams }: Props) {
             {subscription.cancel_at_period_end &&
               subscription.status !== "canceled" && (
                 <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-                  {t(subscription.shopify_shop_id ? "scheduledCancelShopify" : "scheduledCancel", {
-                    date: formatDate(subscription.current_period_end),
-                  })}
+                  {t(
+                    subscription.shopify_shop_id
+                      ? "scheduledCancelShopify"
+                      : subscription.apple_original_transaction_id
+                        ? "scheduledCancelApple"
+                        : "scheduledCancel",
+                    { date: formatDate(subscription.current_period_end) },
+                  )}
                 </p>
               )}
 
@@ -318,6 +323,31 @@ export default async function AccountPage({ params, searchParams }: Props) {
                     {t("manageInShopify")}
                   </a>
                 )}
+              </div>
+            )}
+            {subscription.apple_original_transaction_id && (
+              <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  {t("appleBilledBody")}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="https://apps.apple.com/account/subscriptions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+                  >
+                    {t("manageInApple")}
+                  </a>
+                  {subscription.cancel_at_period_end && (
+                    <Link
+                      href="/pricing"
+                      className="mt-4 inline-block rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium dark:border-white/20"
+                    >
+                      {t("seePricing")}
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
           </>
