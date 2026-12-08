@@ -59,6 +59,7 @@ import type { UsageRangePreset } from "@/lib/admin/usage-range";
 import { capForFeature, percentOfCap } from "@/lib/admin/usage-caps";
 import { platformLabel, platformProfileUrl } from "@/lib/admin/platform-links";
 import { formatBytes } from "@/lib/admin/format-bytes";
+import { accountPlan, FREE_PLAN, isPlanless, planLabel } from "@/lib/admin/account-plan";
 import {
   relativeAge,
   staleness,
@@ -667,7 +668,7 @@ export function AdminUserDetail({
                         v{sub.tier_version} ({sub.status})
                       </>
                     ) : (
-                      "no subscription (free tier); saving creates a comp row"
+                      "no subscription; saving creates a comp row"
                     )}
                     . Audit-logged.
                   </p>
@@ -739,6 +740,9 @@ export function AdminUserDetail({
                     <span className="text-zinc-400">v{sub.tier_version}</span>
                   </Meta>
                   <Meta label="Status">{sub.status}</Meta>
+                  {isPlanless(accountPlan(user)) && (
+                    <Meta label="Plan now">{planLabel(accountPlan(user))}</Meta>
+                  )}
                   <Meta label="Renews">
                     {formatWhen(sub.current_period_end)}
                     {sub.cancel_at_period_end && (
@@ -757,7 +761,10 @@ export function AdminUserDetail({
                 </dl>
               ) : (
                 <p className="text-sm text-zinc-500">
-                  No subscription (free tier).
+                  No subscription. Plan now: {planLabel(accountPlan(user))}
+                  {accountPlan(user) === FREE_PLAN
+                    ? " (has used the extension)."
+                    : " (has not used the extension)."}
                 </p>
               )}
             </Section>

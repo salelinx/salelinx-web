@@ -6,6 +6,7 @@ import { AdminSection } from "@/components/admin/AdminSection";
 import { AdminRefreshButton } from "@/components/admin/AdminRefreshButton";
 import { UserEmailLink } from "@/components/admin/UserEmailLink";
 import { LatestPayments } from "@/components/admin/LatestPayments";
+import { FREE_PLAN, NO_PLAN, planLabel } from "@/lib/admin/account-plan";
 
 // The /admin home dashboard. Pure presentation (server component): summary
 // cards that link into each live module, plus a recent-activity list from the
@@ -18,7 +19,9 @@ type Props = {
   needsReply: number;
   totalSubscriptions: number;
   activeSubscriptions: number;
-  tierCounts: Record<string, number>;
+  // Every account by the plan it is on now, in ladder order: None, Free, then
+  // the tiers (lib/admin/account-plan.ts).
+  planCounts: [string, number][];
   recentAudit: AdminAuditRow[];
   actorEmails: Record<string, string>;
   features: FeatureStatus[];
@@ -32,6 +35,11 @@ type Props = {
     topFeatures: { label: string; users: number }[];
     unusedFeatures: number;
   };
+};
+
+const PLAN_HINTS: Record<string, string> = {
+  [FREE_PLAN]: "No plan, and has used the extension since having none",
+  [NO_PLAN]: "No plan, and has not used the extension since signing up or since the plan ended",
 };
 
 function formatWhen(iso: string): string {
@@ -49,16 +57,13 @@ export function AdminDashboard({
   needsReply,
   totalSubscriptions,
   activeSubscriptions,
-  tierCounts,
+  planCounts,
   recentAudit,
   actorEmails,
   features,
   healthReporting,
   adoption,
 }: Props) {
-  const tierEntries = Object.entries(tierCounts).sort((a, b) =>
-    a[0].localeCompare(b[0]),
-  );
   // Shown in the collapsed header, so a breakage is visible without opening it.
   const healthBroken = features.filter((f) => f.status === "broken").length;
   const healthDegraded = features.filter((f) => f.status === "warn").length;
@@ -137,17 +142,19 @@ export function AdminDashboard({
               value={activeSubscriptions}
               hint={`${totalSubscriptions} total`}
             />
-            <Card href="/admin/users" label="By tier">
-              {tierEntries.length === 0 ? (
-                <p className="text-sm text-zinc-500">No subscriptions yet.</p>
+            <Card href="/admin/users" label="Accounts by plan">
+              {planCounts.length === 0 ? (
+                <p className="text-sm text-zinc-500">No accounts yet.</p>
               ) : (
                 <ul className="space-y-1">
-                  {tierEntries.map(([tier, count]) => (
+                  {planCounts.map(([plan, count]) => (
                     <li
-                      key={tier}
+                      key={plan}
                       className="flex items-center justify-between text-sm"
                     >
-                      <span className="capitalize text-zinc-700">{tier}</span>
+                      <span className="text-zinc-700" title={PLAN_HINTS[plan]}>
+                        {planLabel(plan)}
+                      </span>
                       <span className="font-mono text-zinc-900">{count}</span>
                     </li>
                   ))}
