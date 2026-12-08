@@ -8,6 +8,7 @@ export type SubscriptionRow = {
   stripe_subscription_id: string | null;
   /** The store's id when Shopify bills this row rather than Stripe (migration 058). */
   shopify_shop_id: string | null;
+  apple_original_transaction_id: string | null;
   tier_id: string;
   tier_version: number;
   status: "active" | "past_due" | "canceled" | "incomplete" | "trialing";

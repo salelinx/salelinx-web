@@ -97,7 +97,8 @@ export function SubscribeButton({
         } | null;
         if (
           refusal?.code === "shopify_billed" ||
-          refusal?.code === "shopify_store"
+          refusal?.code === "shopify_store" ||
+          refusal?.code === "apple_billed"
         ) {
           router.push("/account");
           return;
