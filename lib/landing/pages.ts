@@ -441,6 +441,64 @@ export const LANDING_PAGES: LandingPage[] = [
     doc: { label: 'Labels guide', path: '/docs/buyers/labels' },
     guides: ['vinted-parcel-lost-or-damaged', 'vinted-fees-uk'],
   },
+  {
+    slug: 'profit-tracker',
+    navLabel: 'Vinted, Depop and eBay profit tracker',
+    metaTitle: 'Profit tracker for Vinted, Depop and eBay sellers',
+    metaDescription:
+      'See your Vinted, Depop and eBay sales in one place, with net profit after item costs and expenses, a tax year ledger and a CSV export for your accountant.',
+    title: 'A profit tracker for your Vinted, Depop and eBay sales',
+    intro:
+      'A spreadsheet only knows what you type into it. SaleLinx reads your sales from Depop, Vinted and eBay into one Analytics tab, so you can see what you sold, what you kept after item costs and expenses, and which marketplaces and brands earn you the most, without copying a single order by hand.',
+    steps: [
+      'Install the SaleLinx Chrome extension and sign in to Depop and Vinted. For eBay, connect your account once in Settings.',
+      'Open the Analytics tab. SaleLinx reads your sales from each marketplace, newest first, and a large history fills in over a few visits.',
+      'Click Costs to add what you paid for the items you have sold and the items still in stock, then pick a period and a marketplace.',
+      'At the end of the year, open Ledger to check your expenses and reporting limits, and click Export CSV for your accountant.',
+    ],
+    points: [
+      {
+        title: 'Net profit, not just sales',
+        body: 'Overview shows revenue, net profit and margin for the last 7 days, 30 days, 90 days, 12 months or dates you pick, against the period before. Until every sale has a cost, it says how many still need one, so the profit never looks better than it is. Worth knowing adds plain sentences on what stands out, such as a brand selling faster on one marketplace or stock priced under its cost, and a monthly goal shows your pace.',
+      },
+      {
+        title: 'Costs that follow the item',
+        body: 'Add a cost while an item is still listed and it goes with the sale, on whichever marketplace it sells. A crosslisted item is one row. Bought a bundle? Tick the items and split the price across them to the penny, and note where you bought it to see which sources pay best.',
+      },
+      {
+        title: 'Depop, Vinted and eBay side by side',
+        body: 'Compare puts your marketplaces next to each other: revenue, items listed and sold, views, likes and offers per listing, and where your crosslisted items actually sold.',
+      },
+      {
+        title: 'A ledger for the tax year',
+        body: 'Ledger sets out the year month by month, in the UK tax year or the calendar year. It logs expenses, including mileage at HMRC\'s rate, compares claiming your real costs with taking the trading allowance, tracks each marketplace\'s reporting limit of 30 sales or 2,000 euros, and sums the year up the way the Self Assessment self-employment pages ask for it.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Do I need a paid plan?',
+        a: 'No. The Analytics tab comes with every SaleLinx account, including the free Basic plan. Custom Analytics pages, built from your own charts and tables, come with Pro and Business, and the Dead stock view with Starter and up. The pricing page lists what each plan includes.',
+      },
+      {
+        q: 'How far back does it go?',
+        a: 'On Depop and Vinted, SaleLinx reads back through your sales history a few pages at a time, so a large shop fills in over a few visits. eBay only shares the last 30 days of orders, so SaleLinx keeps every eBay order from the first time it sees it, and your eBay history builds up from the day you start.',
+      },
+      {
+        q: 'Where is my sales data kept?',
+        a: 'Your sales are read into Chrome on your computer and stay there. The costs and expenses you type in are also backed up to your SaleLinx account, so you keep them on another computer.',
+      },
+      {
+        q: 'Does it work out my tax?',
+        a: 'No. Ledger helps you get ready: it totals your income, costs and expenses for the year, shows how close each marketplace is to reporting you, and exports a CSV for you or your accountant. It is a guide, not tax advice.',
+      },
+    ],
+    doc: { label: 'Analytics guide', path: '/docs/inventory/analytics' },
+    guides: [
+      'tax-on-vinted-and-depop-sales',
+      'does-vinted-report-to-hmrc',
+      'side-hustle-tax-3000-trading-allowance',
+    ],
+  },
 ];
 
 // Languages a feature page can be in. A page exists in English always and in

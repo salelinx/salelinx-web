@@ -9,13 +9,17 @@ type Feature = {
   href: string;
 };
 
-// The 14 panel tabs, most wanted first: in-app usage, then reseller search interest.
+// The panel's tabs, most wanted first: in-app usage, then reseller search
+// interest. Analytics is new in 1.3.0, so it has no usage yet; it sits after
+// My Listings for its search interest. Dead Stock is a view inside Analytics
+// now but keeps its own card.
 const FEATURES: Feature[] = [
   { id: "crosslist", href: "/features/crosslist" },
   { id: "relist", href: "/features/relist-depop-vinted" },
   { id: "refresh", href: "/features/depop-auto-refresh" },
   { id: "grow", href: "/features/depop-vinted-follow-bot" },
   { id: "listings", href: "/docs/inventory/listings" },
+  { id: "analytics", href: "/features/profit-tracker" },
   { id: "restocker", href: "/docs/automate/restocker" },
   { id: "offers", href: "/features/auto-accept-offers" },
   { id: "autoOffers", href: "/docs/automate/send-offers" },

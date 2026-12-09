@@ -201,6 +201,7 @@
         "listings": "Deine Depop-, Vinted- und eBay-Inserate in einer Liste. Änderungen und Neueinstellungen landen direkt bei eBay.",
         "bulkEdit": "Wähle beliebig viele Inserate und ändere Preise und Fotos, starte einen Depop-Sale oder kopiere sie als Entwürfe.",
         "restocker": "Auf einer App verkauft, auf den anderen automatisch entfernt.",
+        "analytics": "Deine Verkäufe auf Depop, Vinted und eBay in einem Tab, mit dem, was nach Einkaufskosten und Ausgaben übrig bleibt.",
         "deadStock": "Jedes Angebot nach Alter, Aufrufen und Likes bewertet, mit einer Lösung für alles, was sich nicht verkauft.",
         "priceDrops": "Preise sinken nach deinem Zeitplan und nie unter deine Untergrenze.",
         "refresher": "Dein Shop wird von unten nach oben neu gespeichert und steht wieder ganz oben, in derselben Reihenfolge.",
@@ -592,7 +593,7 @@
   },
   "Features": {
     "metaTitle": "Funktionen: Depop, Vinted und eBay crosslisten und automatisieren",
-    "metaDescription": "Jede SaleLinx-Funktion für Vinted-, Depop- und eBay-Verkäufer: Crosslisting, Neu listen, Aktualisieren, Auffüllen, Angebote, Versandetiketten und mehr.",
+    "metaDescription": "Jede SaleLinx-Funktion für Vinted-, Depop- und eBay-Verkäufer: Crosslisting, Neu listen, Aktualisieren, Auffüllen, Angebote, Versandetiketten, Verkaufsstatistiken und mehr.",
     "hero": {
       "title": "Alles, was SaleLinx für dich tut."
     },
@@ -793,6 +794,11 @@
             "sceneTitle": "Restocker hält den Bestand synchron",
             "label": "Nie mehr doppelt verkaufen",
             "detail": "Verkaufst du einen Artikel auf einem Marktplatz, entfernt SaleLinx das passende Inserat auf dem anderen automatisch."
+          },
+          "analytics": {
+            "name": "Statistiken",
+            "label": "Sieh, was du wirklich verdienst",
+            "detail": "Verkäufe von Depop, Vinted und eBay an einem Ort, mit dem Nettogewinn nach Einkaufskosten und Ausgaben."
           }
         }
       }
@@ -801,6 +807,10 @@
       "listings": {
         "name": "Meine Inserate",
         "detail": "Alle Vinted-, Depop- und eBay-Inserate nebeneinander. Sortiere und filtere nach Preis, Datum oder Status, bearbeite jeden Artikel schnell oder ändere einen ganzen Stapel auf einmal, bring Fotos mit dem integrierten Editor in Form, plane Entwürfe für später und exportiere alles als CSV."
+      },
+      "analytics": {
+        "name": "Statistiken",
+        "detail": "Deine Verkäufe auf Depop, Vinted und eBay in einem Tab: Nettogewinn nach Einkaufskosten und Ausgaben, deine Marktplätze im Vergleich und eine Buchhaltung mit CSV-Export für die Steuer."
       },
       "grow": {
         "name": "Wachstum",
@@ -917,7 +927,8 @@
       "auto_refresh": "Automatische Aktualisierung",
       "cloud_sync": "Cloud-Synchronisation",
       "shop_designer": "Shop Designer",
-      "dead_stock": "Analysen",
+      "analytics": "Statistiken",
+      "dead_stock": "Lagerhüter",
       "restocker": "Restocker",
       "auto_offer": "Automatische Angebote",
       "shipping_labels": "Versandetiketten",
@@ -948,8 +959,8 @@
       },
       "inventory": {
         "title": "Bestand und Veröffentlichung",
-        "blurb": "Inserate, Bots, Repost, Aktualisieren, Crosslist, Shop Designer, CSV-Import, Cloud-Synchronisation.",
-        "metaDescription": "Verwalte deinen Bestand mit SaleLinx: Inserate, Grow, Repost, Aktualisieren, Crosslist, Shop Designer, CSV-Import, Massenbearbeitung und Cloud-Synchronisation."
+        "blurb": "Inserate, Statistiken, Bots, Repost, Aktualisieren, Crosslist, Shop Designer, CSV-Import, Cloud-Synchronisation.",
+        "metaDescription": "Verwalte deinen Bestand mit SaleLinx: Inserate, Statistiken, Grow, Repost, Aktualisieren, Crosslist, Shop Designer, CSV-Import, Massenbearbeitung und Cloud-Synchronisation."
       },
       "automate": {
         "title": "Automatisierung",

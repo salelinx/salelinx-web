@@ -35,6 +35,7 @@ const TIER_META: Record<
 };
 
 const FEATURE_ICONS: Record<string, IconName> = {
+  analytics: "chart",
   auto_refresh: "clock",
   cloud_sync: "lock",
   shop_designer: "layout",
@@ -61,10 +62,17 @@ const LIMIT_ORDER = [
   "support_response_hours",
 ] as const;
 
+// The Analytics tab is on every plan, Basic included, so it has no key in
+// tier_limits.features and the extension never gates it. It is listed so the
+// cards don't suggest it is paid: the row under it, dead_stock, is the Dead
+// stock view inside Analytics, which is Starter and up.
+const ALWAYS_INCLUDED = new Set<string>(["analytics"]);
+
 const FEATURE_ORDER = [
   "messages",
   "offers",
   "preset_sync",
+  "analytics",
   "dead_stock",
   "shop_designer",
   "auto_offer",
@@ -154,7 +162,7 @@ function FeatureList({
       })()}
 
       {FEATURE_ORDER.map((key) => {
-        const included = Boolean(tier.features[key]);
+        const included = ALWAYS_INCLUDED.has(key) || Boolean(tier.features[key]);
         return (
           <li
             key={key}
