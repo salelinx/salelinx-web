@@ -429,7 +429,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "¿Eliminar tu cuenta?",
-    "body": "Este es el último paso. Al confirmar, se elimina permanentemente <email></email> y todo su contenido: publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte. Cualquier suscripción activa se cancela de inmediato, sin reembolso por el tiempo restante del período de facturación. Esta acción no se puede deshacer.",
+    "body": "Este es el último paso. Al confirmar, se elimina permanentemente tu cuenta de SaleLinx y todo su contenido: publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte. Cualquier suscripción activa se cancela de inmediato, sin reembolso por el tiempo restante del período de facturación. Esta acción no se puede deshacer.",
     "confirm": "Eliminar mi cuenta permanentemente",
     "deleting": "Eliminando...",
     "keepAccount": "Conservar mi cuenta",

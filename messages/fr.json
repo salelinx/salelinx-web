@@ -429,7 +429,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Supprimer votre compte ?",
-    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement <email></email> et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
+    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement votre compte SaleLinx et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
     "confirm": "Supprimer définitivement mon compte",
     "deleting": "Suppression...",
     "keepAccount": "Conserver mon compte",
