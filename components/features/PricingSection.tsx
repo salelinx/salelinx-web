@@ -12,6 +12,7 @@ import {
   resolveCurrency,
   TIER_PRICES,
 } from "@/lib/pricing";
+import { BASIC_LIMITS } from "@/lib/basic-plan";
 
 const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
 
@@ -416,9 +417,23 @@ export async function PricingSection({
         })}
       </div>
 
+      {/* Basic, the free plan, gets a line rather than a card: the cards are
+          the plans you can buy, and Basic is what an account has without one.
+          Its allowances are not in tier_limits, so they come from
+          lib/basic-plan.ts. */}
+      <p className="mt-8 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300">
+        {t.rich("basicNote", {
+          strong: (chunks) => (
+            <strong className="font-semibold text-zinc-900 dark:text-zinc-50">{chunks}</strong>
+          ),
+          crosslists: BASIC_LIMITS.crosslists_per_month,
+          relists: BASIC_LIMITS.relists_per_month,
+        })}
+      </p>
+
       {/* The cards list every feature, and a few of them don't work on
           eBay. Said once here rather than on each card. */}
-      <p className="mt-8 max-w-2xl text-xs text-zinc-500 dark:text-zinc-400">
+      <p className="mt-4 max-w-2xl text-xs text-zinc-500 dark:text-zinc-400">
         {t("ebayNote")}
       </p>
       <p className="mt-2 max-w-2xl text-xs text-zinc-500 dark:text-zinc-400">
