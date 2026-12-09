@@ -201,6 +201,7 @@
         "listings": "Depop, Vinted and eBay listings in one list. Edits and relists save straight to eBay.",
         "bulkEdit": "Select any number of listings, then change prices and photos, start a Depop sale or copy them as drafts.",
         "restocker": "Sell it on one app and it comes down from the others, automatically.",
+        "analytics": "Depop, Vinted and eBay sales in one tab, with the profit you kept after item costs and expenses.",
         "deadStock": "Every listing scored on age, views and likes, with a fix for each one that isn't selling.",
         "priceDrops": "Prices step down on a schedule you set, and never below your floor.",
         "refresher": "Your shop re-saved from the bottom up, so it jumps back to the top in the same order.",
@@ -592,7 +593,7 @@
   },
   "Features": {
     "metaTitle": "Features: crosslist, relist and automate Depop, Vinted and eBay",
-    "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels and more.",
+    "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels, sales analytics and more.",
     "hero": {
       "title": "Everything SaleLinx does for you."
     },
@@ -793,6 +794,11 @@
             "sceneTitle": "Restocker keeps stock in sync",
             "label": "Never oversell across shops",
             "detail": "Sell an item on one marketplace and SaleLinx pulls the matching listing from the other, automatically."
+          },
+          "analytics": {
+            "name": "Analytics",
+            "label": "See what you actually made",
+            "detail": "Sales from Depop, Vinted and eBay in one place, with net profit after your item costs and expenses."
           }
         }
       }
@@ -801,6 +807,10 @@
       "listings": {
         "name": "My Listings",
         "detail": "Every Depop, Vinted and eBay listing side by side. Sort and filter by price, date or status, quick-edit any item or change a whole batch at once, tidy photos with the built-in editor, schedule drafts to post later, and export everything to CSV."
+      },
+      "analytics": {
+        "name": "Analytics",
+        "detail": "Your Depop, Vinted and eBay sales in one tab: net profit after item costs and expenses, marketplaces side by side, and a ledger with a CSV export for tax time."
       },
       "grow": {
         "name": "Grow",
@@ -917,7 +927,8 @@
       "auto_refresh": "Auto-refresh",
       "cloud_sync": "Cloud sync",
       "shop_designer": "Shop designer",
-      "dead_stock": "Analytics",
+      "analytics": "Analytics",
+      "dead_stock": "Dead stock",
       "restocker": "Restocker",
       "auto_offer": "Auto-offers",
       "shipping_labels": "Shipping labels",
@@ -948,8 +959,8 @@
       },
       "inventory": {
         "title": "Inventory & posting",
-        "blurb": "Listings, bots, relist, refresh, crosslist, shop designer, CSV import, cloud sync.",
-        "metaDescription": "Manage your stock with SaleLinx: My Listings, Grow, relist, refresh, crosslist, Shop Designer, CSV import, bulk editing and cloud sync."
+        "blurb": "Listings, analytics, bots, relist, refresh, crosslist, shop designer, CSV import, cloud sync.",
+        "metaDescription": "Manage your stock with SaleLinx: My Listings, Analytics, Grow, relist, refresh, crosslist, Shop Designer, CSV import, bulk editing and cloud sync."
       },
       "automate": {
         "title": "Automate",

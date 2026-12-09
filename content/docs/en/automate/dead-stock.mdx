@@ -5,7 +5,7 @@ export const metadata = {
   category: 'automate',
   slug: 'dead-stock',
   order: 1,
-  updated: '2026-11-17',
+  updated: '2026-12-09',
   tags: ['dead stock', 'analytics', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -13,11 +13,16 @@ export const metadata = {
 
 # Dead Stock
 
-The Dead Stock tab scores every active listing in your shop against
-its age, view count, and like count, then sorts the ones that
-aren&rsquo;t selling onto a board. It surfaces the items that are
-tying up capital without producing sales, so you can decide whether
-to drop the price, relist, or delete them.
+Dead Stock scores every active listing in your shop against its age,
+view count, and like count, then sorts the ones that aren&rsquo;t
+selling onto a board. It surfaces the items that are tying up capital
+without producing sales, so you can decide whether to drop the price,
+relist, or delete them.
+
+Dead Stock is a view inside [Analytics](/docs/inventory/analytics).
+Open **Analytics** in the panel&rsquo;s sidebar, then **Dead stock** in
+the row of views at the top. The **Stock age** card on Analytics&rsquo;
+Overview links here too.
 
 Dead Stock works on Depop, Vinted and eBay listings.
 
@@ -87,7 +92,7 @@ Vinted the OR catches both failure modes. You can change this for
 each marketplace in Dead Stock settings.
 </Callout>
 
-## Reading the tab
+## Reading the board
 
 At the top, a headline says how many listings aren&rsquo;t selling,
 for example &ldquo;18 listings aren&rsquo;t selling&rdquo;, with how
@@ -211,9 +216,10 @@ like.
 
 ## Recommended workflow
 
-A weekly triage that uses the tab to drive other tools:
+A weekly triage that uses Dead Stock to drive other tools:
 
-1. Open the Dead Stock tab and check how much money is stuck.
+1. Open **Analytics**, then **Dead stock**, and check how much money
+   is stuck.
 2. Start with the **Dead** column. For each:
    - If you still want to sell at the current price, **Relist** it to
      give it a fresh listing date.
@@ -230,11 +236,16 @@ A weekly triage that uses the tab to drive other tools:
 ## Plan and access
 
 Dead Stock is included on **Starter, Pro and Business**, and on the
-free trial, which has the same features as Starter. Without an active
-plan the whole tab is locked.
+free trial, which has the same features as Starter. Without one of
+those plans, the Dead stock view still shows how many listings
+aren&rsquo;t selling and the money they tie up, but the cards are
+blurred and any button opens the plans. The rest of Analytics is on
+every plan.
 
 ## Next steps
 
+- [Analytics](/docs/inventory/analytics) - your sales, profit and
+  stock across marketplaces, with Dead Stock as one of its views.
 - [Price Drops](/docs/automate/price-drops) - schedule markdowns on
   the items you flag here.
 - [Refresh](/docs/inventory/refresh) - a lighter visibility bump for

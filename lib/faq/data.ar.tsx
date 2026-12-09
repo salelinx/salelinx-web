@@ -660,6 +660,113 @@ export const FAQ_GROUPS_AR: FAQGroup[] = [
     ],
   },
   {
+    slug: 'analytics',
+    title: 'التحليلات',
+    blurb: 'مبيعاتك وأرباحك وأرقامك الضريبية في تبويب Analytics، وأين أصبح Dead Stock.',
+    items: [
+      {
+        id: 'analytics-sales-and-profit',
+        q: 'هل يعرض SaleLinx مبيعاتي وأرباحي؟',
+        a: (
+          <p>
+            نعم. يجمع تبويب <strong>Analytics</strong> في اللوحة مبيعاتك على
+            Depop و Vinted و eBay في مكان واحد. يعرض{' '}
+            <strong>Overview</strong> الإيرادات وصافي الربح وما يُباع، ويضع{' '}
+            <strong>Compare</strong> منصاتك جنباً إلى جنب، ويجهّز{' '}
+            <strong>Ledger</strong> سنتك للضرائب. أضف ما دفعته في كل قطعة،
+            وأي مصروفات، لترى ربحك الحقيقي. يتوفر Analytics في كل الخطط، بما
+            فيها الخطة الأساسية المجانية، ويمكنك أيضاً في Pro و Business إنشاء
+            صفحات Analytics خاصة بك. يبقى سجل مبيعاتك في متصفحك، أما التكاليف
+            والمصروفات التي تكتبها فتُحفظ نسخة منها في حسابك على SaleLinx.
+            التفاصيل في{' '}
+            <Link
+              href="/docs/inventory/analytics"
+              className="underline underline-offset-4"
+            >
+              دليل Analytics
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['analytics', 'تحليلات', 'مبيعات', 'أرباح', 'إيرادات', 'تكاليف', 'مصروفات', 'إحصاءات'],
+      },
+      {
+        id: 'analytics-missing-sales',
+        q: 'لماذا لا تظهر بعض مبيعاتي في Analytics؟',
+        a: (
+          <div className="space-y-2">
+            <p>
+              يقرأ SaleLinx مبيعاتك من كل منصة ما دامت اللوحة مفتوحة، ويحتفظ
+              بكل عملية بيع منذ أول مرة يراها. ولا تُحتسب المبيعات الملغاة.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Depop و Vinted:</strong> يُقرأ سجلك بضع صفحات في كل مرة،
+                لذا يكتمل سجل المتجر الكبير على مدى بضع زيارات. أبقِ المنصة
+                مفتوحة في تبويب، مع تسجيل الدخول إلى الحساب الذي ربطته. يوضح
+                السطر الموجود أسفل رأس Analytics ما الذي ينقص، ويعيد{' '}
+                <strong>Refresh</strong> القراءة.
+              </li>
+              <li>
+                <strong>eBay:</strong> لا يسمح eBay لـ SaleLinx إلا برؤية طلبات
+                آخر 30 يوماً التي ما زالت تنتظر الشحن، أو التي في الطريق مع
+                رقم تتبع. لذا لا يمكن قراءة عملية بيع على eBay شُحنت قبل أن
+                تفتح SaleLinx، أو تمت قبل أن تبدأ استخدامه. يكفي أن تفتح اللوحة
+                وعندك طلبات eBay تنتظر الإرسال، مثلاً لطباعة الملصقات.
+              </li>
+            </ul>
+          </div>
+        ),
+        keywords: ['analytics', 'مبيعات ناقصة', 'ebay', 'depop', 'vinted', 'سجل', 'refresh'],
+      },
+      {
+        id: 'analytics-tax',
+        q: 'هل يساعدني SaleLinx في الضرائب؟',
+        a: (
+          <div className="space-y-2">
+            <p>
+              يجهّز لك أرقامك. يعرض <strong>Ledger</strong> داخل Analytics
+              سنتك شهراً بشهر، ومصروفاتك بما فيها المسافات المقطوعة بالسيارة،
+              ومدى اقتراب كل منصة من إبلاغ السلطات الضريبية بمبيعاتك: في
+              المملكة المتحدة والاتحاد الأوروبي عند 30 عملية بيع أو 2,000 يورو
+              في السنة الميلادية.
+            </p>
+            <p>
+              يعطي <strong>Export CSV</strong> محاسبك كل عملية بيع وكل مصروف
+              في السنة. تتبع أدوات الضرائب عملتك، أو يمكنك اختيارها من{' '}
+              <strong>Settings</strong>. ويتوفر ملخص الإقرار الضريبي للمملكة
+              المتحدة والولايات المتحدة.
+            </p>
+            <p>هذا دليل إرشادي، وليس استشارة ضريبية.</p>
+          </div>
+        ),
+        keywords: ['ضرائب', 'ضريبة', 'إقرار ضريبي', 'dac7', 'ledger', 'مصروفات', 'csv', 'محاسب'],
+      },
+      {
+        id: 'where-is-dead-stock',
+        q: 'أين أصبح Dead Stock؟',
+        a: (
+          <p>
+            أصبح Dead Stock عرضاً داخل Analytics، فلم يعد له مكان خاص في
+            الشريط الجانبي. افتح <strong>Analytics</strong> واختر{' '}
+            <strong>Dead stock</strong> من صف العروض، بجانب Overview و Compare
+            و Ledger. ويعمل كما كان: يُقيَّم كل إعلان نشط حسب عمره ومشاهداته
+            وإعجاباته، مع خفض السعر أو إعادة النشر أو الحذف للإعلانات التي لا
+            تُباع. Dead Stock متاح ابتداءً من خطة Starter. التفاصيل في{' '}
+            <Link
+              href="/docs/automate/dead-stock"
+              className="underline underline-offset-4"
+            >
+              دليل Dead Stock
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['dead stock', 'مخزون راكد', 'analytics', 'الشريط الجانبي', 'اختفى'],
+      },
+    ],
+  },
+  {
     slug: 'privacy',
     title: 'الخصوصية والبيانات',
     blurb: 'ما نخزّنه، وأين يوجد، وكيف تحذفه.',

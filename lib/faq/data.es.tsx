@@ -685,6 +685,122 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
     ],
   },
   {
+    slug: 'analytics',
+    title: 'Estadísticas',
+    blurb: 'Tus ventas, tus beneficios y tus cifras para los impuestos en la pestaña Estadísticas, y dónde está ahora Stock muerto.',
+    items: [
+      {
+        id: 'analytics-sales-and-profit',
+        q: '¿SaleLinx muestra mis ventas y mis beneficios?',
+        a: (
+          <p>
+            Sí. La pestaña <strong>Estadísticas</strong> del panel reúne tus
+            ventas de Depop, Vinted y eBay. <strong>Resumen</strong> muestra
+            los ingresos, el beneficio neto y lo que se vende,{' '}
+            <strong>Comparar</strong> pone tus marketplaces lado a lado, y{' '}
+            <strong>Cuentas</strong> deja tu año listo para los impuestos.
+            Añade lo que pagaste por cada artículo, y tus gastos, para ver tu
+            beneficio real. Estadísticas está en todos los planes, también en
+            el plan Básico gratuito, y con Pro y Business puedes además crear
+            tus propias páginas de Estadísticas. Tu historial de ventas se
+            queda en tu navegador; los costes y gastos que escribes se guardan
+            como copia en tu cuenta de SaleLinx. Más detalles en la{' '}
+            <Link
+              href="/docs/inventory/analytics"
+              className="underline underline-offset-4"
+            >
+              guía de Estadísticas
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['estadísticas', 'analytics', 'ventas', 'beneficio', 'ingresos', 'costes', 'gastos', 'panel de control'],
+      },
+      {
+        id: 'analytics-missing-sales',
+        q: '¿Por qué faltan algunas de mis ventas en Estadísticas?',
+        a: (
+          <div className="space-y-2">
+            <p>
+              SaleLinx lee tus ventas de cada marketplace mientras el panel
+              está abierto, y guarda cada venta desde la primera vez que la
+              ve. Las ventas canceladas no se cuentan.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Depop y Vinted:</strong> tu historial se lee unas pocas
+                páginas cada vez, así que una tienda grande se completa en
+                unas cuantas visitas. Mantén la marketplace abierta en una
+                pestaña, con la sesión iniciada en la cuenta que vinculaste.
+                La línea bajo la cabecera de Estadísticas dice qué falta, y{' '}
+                <strong>Actualizar</strong> vuelve a leer.
+              </li>
+              <li>
+                <strong>eBay:</strong> eBay solo deja que SaleLinx vea los
+                pedidos de los últimos 30 días que aún esperan envío, o que
+                van de camino con seguimiento. Una venta de eBay enviada antes
+                de que abrieras SaleLinx, o hecha antes de que empezaras a
+                usarlo, no se puede leer. Basta con abrir el panel cuando
+                tengas pedidos de eBay por enviar, por ejemplo para imprimir
+                las etiquetas.
+              </li>
+            </ul>
+          </div>
+        ),
+        keywords: ['estadísticas', 'faltan', 'ventas', 'ebay', 'depop', 'vinted', 'historial', 'actualizar'],
+      },
+      {
+        id: 'analytics-tax',
+        q: '¿Puede SaleLinx ayudarme con los impuestos?',
+        a: (
+          <div className="space-y-2">
+            <p>
+              Puede dejar tus cifras listas. <strong>Cuentas</strong>, en
+              Estadísticas, muestra tu año mes a mes, tus gastos (kilómetros
+              en coche incluidos) y lo cerca que está cada marketplace de
+              declarar tus ventas a Hacienda: en la UE y en el Reino Unido, a
+              partir de 30 ventas o 2000 € en un año natural.
+            </p>
+            <p>
+              <strong>Exportar CSV</strong> le da a tu gestor cada venta y cada
+              gasto del año. Las ayudas fiscales siguen tu moneda, o puedes
+              elegirlas en <strong>Ajustes</strong>. El resumen para la
+              declaración de la renta existe para el Reino Unido y Estados
+              Unidos.
+            </p>
+            <p>Es una guía, no asesoramiento fiscal.</p>
+          </div>
+        ),
+        keywords: ['impuestos', 'hacienda', 'declaración', 'dac7', 'cuentas', 'gastos', 'csv', 'gestor'],
+      },
+      {
+        id: 'where-is-dead-stock',
+        q: '¿Dónde está ahora Stock muerto?',
+        a: (
+          <p>
+            Stock muerto es ahora una vista dentro de Estadísticas, así que ya
+            no tiene su propio sitio en la barra lateral. Abre{' '}
+            <strong>Estadísticas</strong> y elige{' '}
+            <strong>Stock muerto</strong> en la fila de vistas, junto a
+            Resumen, Comparar y Cuentas. Funciona como antes: cada anuncio
+            activo recibe una puntuación según su antigüedad, sus visitas y
+            sus me gusta, con una bajada de precio, una nueva publicación o
+            un borrado para los que no se venden. Stock muerto está incluido
+            a partir del plan Starter. Más detalles en la{' '}
+            <Link
+              href="/docs/automate/dead-stock"
+              className="underline underline-offset-4"
+            >
+              guía de Stock muerto
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['stock muerto', 'sin vender', 'estadísticas', 'barra lateral', 'desaparecido'],
+      },
+    ],
+  },
+  {
     slug: 'privacy',
     title: 'Privacidad y datos',
     blurb: 'Qué guardamos, dónde está y cómo eliminarlo.',

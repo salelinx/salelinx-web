@@ -201,6 +201,7 @@
         "listings": "Depop、Vinted 和 eBay 的商品集中在一个列表。修改和重新上架会直接保存到 eBay。",
         "bulkEdit": "选中任意数量的商品，批量修改价格和照片、开启 Depop 折扣，或复制为草稿。",
         "restocker": "在一个平台售出，其他平台自动下架。",
+        "analytics": "Depop、Vinted 和 eBay 的销售集中在一个标签页，显示扣除商品成本和支出后你真正留下的利润。",
         "deadStock": "按上架时长、浏览量和点赞数为每件商品打分，并为滞销商品给出处理建议。",
         "priceDrops": "价格按你设定的周期自动下调，绝不低于你的底价。",
         "refresher": "从下往上重新保存你的店铺，按原有顺序重回顶部。",
@@ -592,7 +593,7 @@
   },
   "Features": {
     "metaTitle": "功能：Depop、Vinted 和 eBay 的跨平台上架、重新上架与自动化",
-    "metaDescription": "SaleLinx 为 Depop、Vinted 和 eBay 卖家提供的全部功能：跨平台上架、重新上架、刷新、库存同步、报价、消息、快递面单等，都在一个浏览器面板里完成。",
+    "metaDescription": "SaleLinx 为 Depop、Vinted 和 eBay 卖家提供的全部功能：跨平台上架、重新上架、刷新、库存同步、报价、消息、快递面单、销售数据分析等，都在一个浏览器面板里完成。",
     "hero": {
       "title": "SaleLinx 能为你做的一切。"
     },
@@ -793,6 +794,11 @@
             "sceneTitle": "Restocker 保持库存同步",
             "label": "两个店铺都不会超卖",
             "detail": "在一个平台卖出商品后，SaleLinx 会自动把另一个平台上对应的商品下架。"
+          },
+          "analytics": {
+            "name": "数据分析",
+            "label": "看清你真正赚了多少",
+            "detail": "Depop、Vinted 和 eBay 的销售集中在一处，显示扣除商品成本和支出后的净利润。"
           }
         }
       }
@@ -801,6 +807,10 @@
       "listings": {
         "name": "我的商品",
         "detail": "Depop、Vinted 和 eBay 的所有商品并排显示。按价格、日期或状态排序和筛选，快速编辑单件商品或一次批量修改，用内置编辑器整理照片，安排草稿稍后发布，还能把全部商品导出为 CSV。"
+      },
+      "analytics": {
+        "name": "数据分析",
+        "detail": "Depop、Vinted 和 eBay 的销售汇总在一个标签页里：扣除商品成本和支出后的净利润、各平台并排对比，以及可导出 CSV、方便报税的账目。"
       },
       "grow": {
         "name": "涨粉",
@@ -917,7 +927,8 @@
       "auto_refresh": "自动刷新",
       "cloud_sync": "云端同步",
       "shop_designer": "店铺设计器",
-      "dead_stock": "数据分析",
+      "analytics": "数据分析",
+      "dead_stock": "滞销库存",
       "restocker": "库存同步",
       "auto_offer": "自动报价",
       "shipping_labels": "快递面单",
@@ -948,8 +959,8 @@
       },
       "inventory": {
         "title": "库存与发布",
-        "blurb": "商品、机器人、重新上架、刷新、跨平台上架、店铺设计器、CSV 导入、云端同步。",
-        "metaDescription": "用 SaleLinx 管理库存：商品、Grow、重新上架、刷新、跨平台上架、店铺设计器、CSV 导入、批量编辑和云端同步。"
+        "blurb": "商品、数据分析、机器人、重新上架、刷新、跨平台上架、店铺设计器、CSV 导入、云端同步。",
+        "metaDescription": "用 SaleLinx 管理库存：商品、数据分析、Grow、重新上架、刷新、跨平台上架、店铺设计器、CSV 导入、批量编辑和云端同步。"
       },
       "automate": {
         "title": "自动化",
