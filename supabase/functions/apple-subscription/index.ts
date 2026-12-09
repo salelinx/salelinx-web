@@ -1,13 +1,12 @@
 // Called by the iOS app with { jws } and by App Store Server Notifications V2 with { signedPayload }.
 
-import { Buffer } from "node:buffer";
+import "npm:reflect-metadata@0.2.2";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import {
-  Environment,
-  type JWSRenewalInfoDecodedPayload,
-  type JWSTransactionDecodedPayload,
-  SignedDataVerifier,
+import type {
+  JWSRenewalInfoDecodedPayload,
+  JWSTransactionDecodedPayload,
 } from "npm:@apple/app-store-server-library@3.1.0";
+import { X509Certificate } from "npm:@peculiar/x509@3.1.0";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
 
 const BUNDLE_ID = "com.salelinx.ios";
@@ -24,30 +23,35 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 
-// StoreKit signs with a chain ending at G3.
-const roots = [
-  Buffer.from(
+const ROOT = new X509Certificate(
+  new Uint8Array(
     await (await fetch("https://www.apple.com/certificateauthority/AppleRootCA-G3.cer")).arrayBuffer(),
   ),
-];
-// No Xcode environment: the library skips verification for it, so it would accept anything.
-const verifiers: Record<string, SignedDataVerifier> = {
-  Production: new SignedDataVerifier(
-    roots,
-    true,
-    Environment.PRODUCTION,
-    BUNDLE_ID,
-    Number(Deno.env.get("APPLE_APP_ID")),
-  ),
-  Sandbox: new SignedDataVerifier(roots, true, Environment.SANDBOX, BUNDLE_ID),
-};
+);
 
-function verifierFor(jws: string): SignedDataVerifier {
-  const b64 = jws.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-  const payload = JSON.parse(atob(b64));
-  const verifier = verifiers[payload.environment ?? payload.data?.environment];
-  if (!verifier) throw new Error("unsupported environment");
-  return verifier;
+const b64url = (s: string) =>
+  Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+
+// Apple's library needs node:crypto X509Certificate methods Supabase's Deno lacks.
+async function verify<T>(jws: string): Promise<T> {
+  const [h, p, s] = jws.split(".");
+  const { alg, x5c } = JSON.parse(new TextDecoder().decode(b64url(h)));
+  const [leaf, mid] = (x5c ?? []).map((c: string) => new X509Certificate(c));
+  const date = new Date();
+  if (
+    alg !== "ES256" || !leaf || !mid ||
+    !(await mid.verify({ publicKey: ROOT, date })) ||
+    !(await leaf.verify({ publicKey: mid, date })) ||
+    !mid.getExtension("1.2.840.113635.100.6.2.1") ||
+    !leaf.getExtension("1.2.840.113635.100.6.11.1") ||
+    !(await crypto.subtle.verify(
+      { name: "ECDSA", hash: "SHA-256" },
+      await leaf.publicKey.export({ name: "ECDSA", namedCurve: "P-256" }, ["verify"]),
+      b64url(s),
+      new TextEncoder().encode(`${h}.${p}`),
+    ))
+  ) throw new Error("invalid signature");
+  return JSON.parse(new TextDecoder().decode(b64url(p)));
 }
 
 const admin = createClient(
@@ -60,7 +64,7 @@ async function write(
   renewal?: JWSRenewalInfoDecodedPayload,
 ): Promise<void> {
   const tierId = TIERS[tx.productId ?? ""];
-  if (!tierId || !tx.appAccountToken || !tx.originalTransactionId) {
+  if (tx.bundleId !== BUNDLE_ID || !tierId || !tx.appAccountToken || !tx.originalTransactionId) {
     throw new Error("not a SaleLinx subscription");
   }
   const { data: tier } = await admin
@@ -94,12 +98,13 @@ Deno.serve(async (req) => {
 
   if (typeof body.signedPayload === "string") {
     try {
-      const verifier = verifierFor(body.signedPayload);
-      const { data } = await verifier.verifyAndDecodeNotification(body.signedPayload);
+      const { data } = await verify<{
+        data?: { signedTransactionInfo?: string; signedRenewalInfo?: string };
+      }>(body.signedPayload);
       if (!data?.signedTransactionInfo) return json({ ok: true });
-      const tx = await verifier.verifyAndDecodeTransaction(data.signedTransactionInfo);
+      const tx = await verify<JWSTransactionDecodedPayload>(data.signedTransactionInfo);
       const renewal = data.signedRenewalInfo
-        ? await verifier.verifyAndDecodeRenewalInfo(data.signedRenewalInfo)
+        ? await verify<JWSRenewalInfoDecodedPayload>(data.signedRenewalInfo)
         : undefined;
       await write(tx, renewal);
       return json({ ok: true });
@@ -119,7 +124,7 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: "unauthorized" }, 401);
 
   try {
-    const tx = await verifierFor(body.jws).verifyAndDecodeTransaction(body.jws);
+    const tx = await verify<JWSTransactionDecodedPayload>(body.jws);
     if (tx.appAccountToken !== user.id) return json({ error: "forbidden" }, 403);
     await write(tx);
     return json({ ok: true });

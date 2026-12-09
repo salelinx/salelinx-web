@@ -1,18 +1,16 @@
 // deno-lint-ignore-file
 // delete-account: self-serve account deletion from the account page
 // (/account Danger zone), with an email confirmation step in the middle so a
-// hijacked session cannot erase an account on its own. Two stages, both
-// requiring a valid session:
+// hijacked session cannot erase an account on its own. Two stages:
 //
-//   { stage: "request", locale? }
+//   { stage: "request", locale? }  (requires a valid session)
 //     Emails the account address a confirmation link (Resend, shared email
 //     theme). The link carries an HMAC-signed token (user id + expiry, 60
 //     minutes, DELETE_ACCOUNT_TOKEN_SECRET) and points at
 //     {SITE_URL}/{locale}/account/delete-confirm?token=...
 //
-//   { stage: "confirm", token }
-//     Verifies the token (signature, expiry, and that it was minted for the
-//     CALLER), then runs the same GDPR erasure steps as admin-delete-user
+//   { stage: "confirm", token }  (no session: the app has none on the web)
+//     Verifies the token (signature and expiry), then runs the same GDPR erasure steps as admin-delete-user
 //     (scripts/delete-user-account.mjs, docs/GDPR.md):
 //       1. Storage objects under listing-images/{userId}/ (DB cascade does
 //          not touch Storage)
@@ -38,7 +36,7 @@
 // admin first, then use the admin console or the script).
 //
 // Auth: verify_jwt = false at the gateway (ES256, same as the other authed
-// functions); the handler validates the caller via getUser(). The UI adds a
+// functions); the request stage validates the caller via getUser(). The UI adds a
 // client-side password recheck before the request stage, same pattern as the
 // admin console's step-up reauth.
 
@@ -159,7 +157,7 @@ const EMAIL_COPY: Record<
     heading: "Confirm account deletion",
     body: "You asked us to delete your SaleLinx account. This will permanently remove your listings, images, linked marketplace accounts, usage history, and support tickets, and cancel any active subscription. To continue, open the confirmation page below.",
     cta: "Review and confirm",
-    expiry: "This link expires in 60 minutes and only works while you are signed in to the account it was requested for.",
+    expiry: "This link expires in 60 minutes.",
     ignore:
       "If you did not request this, no action is needed and nothing will be deleted, but we recommend reviewing your account security: change your password, or check your Google account if you sign in with Google.",
     fallback: "Or copy this link into your browser:",
@@ -172,7 +170,7 @@ const EMAIL_COPY: Record<
     body: "Vous avez demandé la suppression de votre compte SaleLinx. Cela supprimera définitivement vos annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance, et annulera tout abonnement actif. Pour continuer, ouvrez la page de confirmation ci-dessous.",
     cta: "Vérifier et confirmer",
     expiry:
-      "Ce lien expire dans 60 minutes et ne fonctionne que si vous êtes connecté au compte concerné.",
+      "Ce lien expire dans 60 minutes.",
     ignore:
       "Si vous n'êtes pas à l'origine de cette demande, aucune action n'est nécessaire et rien ne sera supprimé, mais nous vous recommandons de vérifier la sécurité de votre compte : changez votre mot de passe, ou vérifiez votre compte Google si vous vous connectez avec Google.",
     fallback: "Ou copiez ce lien dans votre navigateur :",
@@ -185,7 +183,7 @@ const EMAIL_COPY: Record<
     body: "Has pedido que eliminemos tu cuenta de SaleLinx. Esto eliminará permanentemente tus publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte, y cancelará cualquier suscripción activa. Para continuar, abre la página de confirmación de abajo.",
     cta: "Revisar y confirmar",
     expiry:
-      "Este enlace caduca en 60 minutos y solo funciona con la sesión iniciada en la cuenta para la que se solicitó.",
+      "Este enlace caduca en 60 minutos.",
     ignore:
       "Si no solicitaste esto, no hace falta hacer nada y no se eliminará nada, pero te recomendamos revisar la seguridad de tu cuenta: cambia tu contraseña o revisa tu cuenta de Google si inicias sesión con Google.",
     fallback: "O copia este enlace en tu navegador:",
@@ -198,7 +196,7 @@ const EMAIL_COPY: Record<
     body: "Du hast die Löschung deines SaleLinx-Kontos angefordert. Dabei werden deine Angebote, Bilder, verknüpften Marktplatz-Konten, dein Nutzungsverlauf und deine Support-Tickets dauerhaft gelöscht und ein aktives Abo gekündigt. Öffne zum Fortfahren die Bestätigungsseite unten.",
     cta: "Prüfen und bestätigen",
     expiry:
-      "Dieser Link läuft in 60 Minuten ab und funktioniert nur, solange du im betreffenden Konto angemeldet bist.",
+      "Dieser Link läuft in 60 Minuten ab.",
     ignore:
       "Falls du das nicht angefordert hast, musst du nichts tun und es wird nichts gelöscht. Wir empfehlen dir aber, die Sicherheit deines Kontos zu prüfen: Ändere dein Passwort oder prüfe dein Google-Konto, falls du dich mit Google anmeldest.",
     fallback: "Oder kopiere diesen Link in deinen Browser:",
@@ -258,29 +256,33 @@ Deno.serve(async (req) => {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
 
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader)
-    return new Response("Unauthorized", { status: 401, headers: corsHeaders });
-
-  const authClient = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_ANON_KEY")!,
-    { global: { headers: { Authorization: authHeader } } },
-  );
-
-  const {
-    data: { user },
-  } = await authClient.auth.getUser();
-  if (!user)
-    return new Response("Unauthorized", { status: 401, headers: corsHeaders });
-
-  const userId = user.id;
-
   let body: { stage?: string; locale?: string; token?: string };
   try {
     body = await req.json();
   } catch {
     return json({ error: "missing_params" }, 400);
+  }
+
+  const authClient = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_ANON_KEY")!,
+    { global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } } },
+  );
+
+  let userId: string;
+  let email: string | undefined;
+  if (body.stage === "confirm") {
+    const tokenUserId = typeof body.token === "string" ? await verifyToken(body.token) : null;
+    if (!tokenUserId) return json({ error: "invalid_token" }, 400);
+    userId = tokenUserId;
+  } else {
+    const {
+      data: { user },
+    } = await authClient.auth.getUser();
+    if (!user)
+      return new Response("Unauthorized", { status: 401, headers: corsHeaders });
+    userId = user.id;
+    email = user.email;
   }
 
   const admin = createClient(
@@ -301,7 +303,7 @@ Deno.serve(async (req) => {
   // Stage 1: email the confirmation link
   // -------------------------------------------------------------------------
   if (body.stage === "request") {
-    if (!user.email) return json({ error: "no_email" }, 400);
+    if (!email) return json({ error: "no_email" }, 400);
 
     // Rate limit: the counter RPC is auth.uid()-scoped, so counting through
     // the user's own client charges the right user and needs no new table.
@@ -328,7 +330,7 @@ Deno.serve(async (req) => {
     const confirmUrl = `${siteUrl}/${locale}/account/delete-confirm?token=${encodeURIComponent(token)}`;
 
     try {
-      await sendConfirmationEmail({ to: user.email, confirmUrl, locale });
+      await sendConfirmationEmail({ to: email, confirmUrl, locale });
     } catch (err) {
       console.error(`[delete-account] email failed for user=${userId}:`, err);
       return json({ error: "email_failed" }, 502);
@@ -342,13 +344,6 @@ Deno.serve(async (req) => {
   // Stage 2: verify the token, then run the erasure
   // -------------------------------------------------------------------------
   if (body.stage !== "confirm") return json({ error: "missing_params" }, 400);
-  if (typeof body.token !== "string" || !body.token) {
-    return json({ error: "invalid_token" }, 400);
-  }
-  const tokenUserId = await verifyToken(body.token);
-  if (!tokenUserId || tokenUserId !== userId) {
-    return json({ error: "invalid_token" }, 400);
-  }
 
   // 1. Storage objects (mirrors admin-delete-user: the usual layout is
   // {userId}/{listingId}/{file}, with a fallback for files directly under the

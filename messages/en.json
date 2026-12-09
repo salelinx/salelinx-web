@@ -429,7 +429,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Delete your account?",
-    "body": "This is the final step. Confirming permanently deletes <email></email> and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
     "confirm": "Permanently delete my account",
     "deleting": "Deleting...",
     "keepAccount": "Keep my account",

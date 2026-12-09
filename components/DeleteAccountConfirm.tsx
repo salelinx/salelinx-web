@@ -2,10 +2,9 @@
 
 // Final step of self-serve account deletion: the emailed link lands on
 // /account/delete-confirm, which renders this. One last explicit click calls
-// the delete-account Edge Function with the signed token; the function
-// verifies it was minted for the current session's user and runs the erasure.
-// On success we drop the local session (the server side is gone with the
-// user) and hard-navigate home.
+// the delete-account Edge Function with the signed token, which alone names
+// the account. On success we drop the local session if it was that account's
+// and hard-navigate home.
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -14,13 +13,7 @@ import { createBrowserClient } from "@/lib/supabase/client";
 
 type Status = "idle" | "deleting";
 
-export function DeleteAccountConfirm({
-  token,
-  email,
-}: {
-  token: string;
-  email: string;
-}) {
+export function DeleteAccountConfirm({ token }: { token: string }) {
   const t = useTranslations("DeleteAccountConfirm");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -30,16 +23,6 @@ export function DeleteAccountConfirm({
     setError(null);
     setStatus("deleting");
 
-    const supabase = createBrowserClient();
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-    if (!session) {
-      setStatus("idle");
-      setError(t("errorGeneric"));
-      return;
-    }
-
     let res: Response;
     try {
       res = await fetch(
@@ -48,7 +31,7 @@ export function DeleteAccountConfirm({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${session.access_token}`,
+            Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
           },
           body: JSON.stringify({ stage: "confirm", token }),
         },
@@ -73,18 +56,21 @@ export function DeleteAccountConfirm({
       return;
     }
 
-    // The auth user is gone; clear the local session only (a server signOut
-    // would 403) and leave the account area entirely.
-    await supabase.auth.signOut({ scope: "local" });
+    // Local only: a server signOut would 403 now the user is gone.
+    const supabase = createBrowserClient();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    if (session?.user.id === token.split(".")[0]) {
+      await supabase.auth.signOut({ scope: "local" });
+    }
     window.location.assign("/");
   }
 
   return (
     <div className="mt-8 rounded-2xl border border-red-500/30 bg-red-50 p-6 dark:bg-red-950/30">
       <p className="text-sm text-red-900 dark:text-red-200">
-        {t.rich("body", {
-          email: () => <strong>{email}</strong>,
-        })}
+        {t("body")}
       </p>
       {error && (
         <p className="mt-3 text-sm text-red-700 dark:text-red-300">{error}</p>
