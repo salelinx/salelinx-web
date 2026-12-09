@@ -455,7 +455,7 @@ export const SCENES: Scene[] = [
     icon: "chart",
     titleKey: "chapter.sales.items.analytics.label",
     shortKey: "chapter.sales.items.analytics.name",
-    href: "/features/profit-tracker",
+    href: "/features/analytics",
     render: () => <AnalyticsScene />,
   },
   {

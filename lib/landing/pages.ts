@@ -442,7 +442,7 @@ export const LANDING_PAGES: LandingPage[] = [
     guides: ['vinted-parcel-lost-or-damaged', 'vinted-fees-uk'],
   },
   {
-    slug: 'profit-tracker',
+    slug: 'analytics',
     navLabel: 'Vinted, Depop and eBay profit tracker',
     metaTitle: 'Profit tracker for Vinted, Depop and eBay sellers',
     metaDescription:

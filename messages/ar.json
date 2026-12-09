@@ -123,6 +123,7 @@
     "preview": {
       "tabs": {
         "listings": "الإعلانات",
+        "analytics": "التحليلات",
         "crosslist": "النشر المتقاطع",
         "shopDesigner": "مصمم المتجر",
         "restocker": "إعادة التخزين",
