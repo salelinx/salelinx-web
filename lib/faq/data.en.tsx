@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_EN: FAQGroup[] = [
@@ -57,20 +58,30 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
         id: 'free-trial',
         q: 'Do I need to pay to try it?',
         a: (
-          <p>
-            No. You get a 14-day free trial of the Starter plan, with the same
-            features as Starter and lower allowances (see{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              pricing
-            </Link>
-            ). A card is required to start it, but nothing is charged during
-            the trial and you can cancel any time from your account page.
-            There is one trial per SaleLinx account and per Depop, Vinted or
-            eBay shop. If you don&rsquo;t cancel, your Starter subscription starts
-            automatically when the trial ends.
-          </p>
+          <div className="space-y-2">
+            <p>
+              No. You get a 14-day free trial of the Starter plan, with the same
+              features as Starter and lower allowances (see{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                pricing
+              </Link>
+              ). A card is required to start it, but nothing is charged during
+              the trial and you can cancel any time from your account page.
+              There is one trial per SaleLinx account and per Depop, Vinted or
+              eBay shop. If you don&rsquo;t cancel, your Starter subscription starts
+              automatically when the trial ends.
+            </p>
+            <p>
+              Without a trial or a paid plan you are on Basic, which is free
+              and needs no card: My Listings, Analytics,{' '}
+              {BASIC_LIMITS.crosslists_per_month} crosslists and{' '}
+              {BASIC_LIMITS.relists_per_month} relists a month. A trial or
+              plan that ends drops you back to Basic, with your listings and
+              settings kept.
+            </p>
+          </div>
         ),
-        keywords: ['free', 'trial', 'pricing', 'tier', 'starter', 'card'],
+        keywords: ['free', 'trial', 'pricing', 'tier', 'starter', 'card', 'basic'],
       },
     ],
   },

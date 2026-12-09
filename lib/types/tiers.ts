@@ -1,5 +1,6 @@
-// No free plan: every user trials or pays. "trial" is a real tier row;
-// users with no live plan carry no tier at all (see getCurrentSubscription).
+// "trial" is a real tier row. Users with no live plan are on Basic, the free
+// plan, which has no tier row and so no TierId: they carry no tier at all
+// (see getCurrentSubscription), and its caps live in lib/basic-plan.ts.
 export type TierId = "trial" | "starter" | "pro" | "business";
 
 export type FeatureKind = "boolean" | "metered" | "quota";

@@ -5,6 +5,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_FR: FAQGroup[] = [
@@ -60,21 +61,31 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
         id: 'free-trial',
         q: "Faut-il payer pour l'essayer ?",
         a: (
-          <p>
-            Non. Vous bénéficiez d'un essai gratuit de 14 jours du forfait
-            Starter, avec les mêmes fonctionnalités que Starter mais des
-            quotas plus bas (voir{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              les tarifs
-            </Link>
-            ). Une carte bancaire est requise pour le démarrer, mais rien
-            n'est débité pendant l'essai et vous pouvez annuler à tout moment
-            depuis votre page de compte. Il y a un essai par compte SaleLinx
-            et par boutique Depop, Vinted ou eBay. Sans annulation, votre abonnement
-            Starter démarre automatiquement à la fin de l'essai.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Non. Vous bénéficiez d'un essai gratuit de 14 jours du forfait
+              Starter, avec les mêmes fonctionnalités que Starter mais des
+              quotas plus bas (voir{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                les tarifs
+              </Link>
+              ). Une carte bancaire est requise pour le démarrer, mais rien
+              n'est débité pendant l'essai et vous pouvez annuler à tout moment
+              depuis votre page de compte. Il y a un essai par compte SaleLinx
+              et par boutique Depop, Vinted ou eBay. Sans annulation, votre abonnement
+              Starter démarre automatiquement à la fin de l'essai.
+            </p>
+            <p>
+              Sans essai ni forfait payant, vous êtes sur Basique, gratuit et
+              sans carte&nbsp;: Mes annonces, Statistiques,{' '}
+              {BASIC_LIMITS.crosslists_per_month} crosslists et{' '}
+              {BASIC_LIMITS.relists_per_month} republications par mois. À la
+              fin d'un essai ou d'un forfait, vous revenez sur Basique, et vos
+              annonces et réglages sont conservés.
+            </p>
+          </div>
         ),
-        keywords: ['gratuit', 'essai', 'tarifs', 'forfait', 'carte'],
+        keywords: ['gratuit', 'essai', 'tarifs', 'forfait', 'carte', 'basique'],
       },
     ],
   },

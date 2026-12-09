@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_DE: FAQGroup[] = [
@@ -55,21 +56,31 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
         id: 'free-trial',
         q: 'Muss ich bezahlen, um es auszuprobieren?',
         a: (
-          <p>
-            Nein. Du bekommst eine kostenlose 14-Tage-Testphase des
-            Starter-Pakets, mit denselben Funktionen wie Starter, aber
-            niedrigeren Kontingenten (siehe{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              Preise
-            </Link>
-            ). Zum Start ist eine Karte erforderlich, während der Testphase
-            wird aber nichts abgebucht, und du kannst jederzeit über deine
-            Kontoseite kündigen. Es gibt eine Testphase pro SaleLinx-Konto und
-            pro Depop-, Vinted- oder eBay-Shop. Ohne Kündigung startet dein
-            Starter-Abo automatisch am Ende der Testphase.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Nein. Du bekommst eine kostenlose 14-Tage-Testphase des
+              Starter-Pakets, mit denselben Funktionen wie Starter, aber
+              niedrigeren Kontingenten (siehe{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                Preise
+              </Link>
+              ). Zum Start ist eine Karte erforderlich, während der Testphase
+              wird aber nichts abgebucht, und du kannst jederzeit über deine
+              Kontoseite kündigen. Es gibt eine Testphase pro SaleLinx-Konto und
+              pro Depop-, Vinted- oder eBay-Shop. Ohne Kündigung startet dein
+              Starter-Abo automatisch am Ende der Testphase.
+            </p>
+            <p>
+              Ohne Testphase oder bezahlten Tarif nutzt du Basis, kostenlos
+              und ohne Karte: Meine Anzeigen, Statistiken,{' '}
+              {BASIC_LIMITS.crosslists_per_month} Crosslists und{' '}
+              {BASIC_LIMITS.relists_per_month} Relists pro Monat. Endet eine
+              Testphase oder ein Tarif, bist du wieder auf Basis, und deine
+              Anzeigen und Einstellungen bleiben erhalten.
+            </p>
+          </div>
         ),
-        keywords: ['kostenlos', 'test', 'preise', 'paket', 'karte'],
+        keywords: ['kostenlos', 'test', 'preise', 'paket', 'karte', 'basis'],
       },
     ],
   },

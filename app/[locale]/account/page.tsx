@@ -23,6 +23,7 @@ import { marketingChoice } from "@/lib/marketing-choice";
 import { ReferralsCard } from "@/components/ReferralsCard";
 import { isAuthUnreachable } from "@/lib/supabase/auth-errors";
 import { shopifyAppAdminUrl } from "@/lib/shopify-app";
+import { BASIC_LIMITS } from "@/lib/basic-plan";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -187,7 +188,10 @@ export default async function AccountPage({ params, searchParams }: Props) {
           ) : (
             <>
               <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-                {t("noSubscriptionBody")}
+                {t("noSubscriptionBody", {
+                  crosslists: BASIC_LIMITS.crosslists_per_month,
+                  relists: BASIC_LIMITS.relists_per_month,
+                })}
               </p>
               <Link
                 href="/pricing"

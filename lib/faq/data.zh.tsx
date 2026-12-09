@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_ZH: FAQGroup[] = [
@@ -56,18 +57,26 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
         id: 'free-trial',
         q: '试用需要付费吗？',
         a: (
-          <p>
-            不需要。你可以免费试用 Starter 套餐 14 天，功能和 Starter 相同，但
-            用量额度更低（见{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              价格页面
-            </Link>
-            ）。开始试用需要绑定支付卡，但试用期内不会扣款，你也可以随时在
-            账户页面取消。每个 SaleLinx 账户、每个 Depop、Vinted 或 eBay 店铺
-            都只能试用一次。如果你没有取消，试用结束后会自动开始 Starter 订阅。
-          </p>
+          <div className="space-y-2">
+            <p>
+              不需要。你可以免费试用 Starter 套餐 14 天，功能和 Starter 相同，但
+              用量额度更低（见{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                价格页面
+              </Link>
+              ）。开始试用需要绑定支付卡，但试用期内不会扣款，你也可以随时在
+              账户页面取消。每个 SaleLinx 账户、每个 Depop、Vinted 或 eBay 店铺
+              都只能试用一次。如果你没有取消，试用结束后会自动开始 Starter 订阅。
+            </p>
+            <p>
+              没有试用或付费套餐时，你使用的是基础版，免费且无需绑卡：我的商品和数据分析，每月{' '}
+              {BASIC_LIMITS.crosslists_per_month} 次跨平台发布和{' '}
+              {BASIC_LIMITS.relists_per_month}{' '}
+              次重新发布。试用或套餐结束后会回到基础版，你的商品和设置都会保留。
+            </p>
+          </div>
         ),
-        keywords: ['免费', '试用', '价格', '套餐', 'starter', '支付卡'],
+        keywords: ['免费', '试用', '价格', '套餐', 'starter', '支付卡', '基础版'],
       },
     ],
   },

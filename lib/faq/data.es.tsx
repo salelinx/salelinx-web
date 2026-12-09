@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_ES: FAQGroup[] = [
@@ -55,20 +56,30 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
         id: 'free-trial',
         q: '¿Hace falta pagar para probarlo?',
         a: (
-          <p>
-            No. Tienes una prueba gratuita de 14 días del plan Starter, con las
-            mismas funciones que Starter y límites más bajos (consulta{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              los precios
-            </Link>
-            ). Se requiere una tarjeta para empezarla, pero no se cobra nada
-            durante la prueba y puedes cancelar en cualquier momento desde tu
-            página de cuenta. Hay una prueba por cuenta de SaleLinx y por
-            tienda de Depop, Vinted o eBay. Si no cancelas, tu suscripción Starter
-            empieza automáticamente al terminar la prueba.
-          </p>
+          <div className="space-y-2">
+            <p>
+              No. Tienes una prueba gratuita de 14 días del plan Starter, con las
+              mismas funciones que Starter y límites más bajos (consulta{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                los precios
+              </Link>
+              ). Se requiere una tarjeta para empezarla, pero no se cobra nada
+              durante la prueba y puedes cancelar en cualquier momento desde tu
+              página de cuenta. Hay una prueba por cuenta de SaleLinx y por
+              tienda de Depop, Vinted o eBay. Si no cancelas, tu suscripción Starter
+              empieza automáticamente al terminar la prueba.
+            </p>
+            <p>
+              Sin prueba ni plan de pago estás en Básico, que es gratis y no
+              necesita tarjeta: Mis anuncios, Estadísticas,{' '}
+              {BASIC_LIMITS.crosslists_per_month} publicaciones cruzadas y{' '}
+              {BASIC_LIMITS.relists_per_month} republicaciones al mes. Cuando
+              una prueba o un plan termina, vuelves a Básico y conservas tus
+              anuncios y ajustes.
+            </p>
+          </div>
         ),
-        keywords: ['gratis', 'prueba', 'precios', 'plan', 'tarjeta'],
+        keywords: ['gratis', 'prueba', 'precios', 'plan', 'tarjeta', 'básico'],
       },
     ],
   },

@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_AR: FAQGroup[] = [
@@ -56,19 +57,29 @@ export const FAQ_GROUPS_AR: FAQGroup[] = [
         id: 'free-trial',
         q: 'هل يجب أن أدفع لتجربته؟',
         a: (
-          <p>
-            لا. تحصل على تجربة مجانية لمدة 14 يوماً من خطة Starter، بالميزات
-            نفسها لكن بحصص استخدام أقل (اطلع على{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              الأسعار
-            </Link>
-            ). البطاقة مطلوبة لبدئها، لكن لا يُخصم أي مبلغ خلال فترة التجربة
-            ويمكنك الإلغاء في أي وقت من صفحة حسابك. هناك تجربة واحدة لكل حساب
-            SaleLinx ولكل متجر على Depop أو Vinted أو eBay. إن لم تُلغِ، يبدأ اشتراك
-            Starter تلقائياً عند انتهاء التجربة.
-          </p>
+          <div className="space-y-2">
+            <p>
+              لا. تحصل على تجربة مجانية لمدة 14 يوماً من خطة Starter، بالميزات
+              نفسها لكن بحصص استخدام أقل (اطلع على{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                الأسعار
+              </Link>
+              ). البطاقة مطلوبة لبدئها، لكن لا يُخصم أي مبلغ خلال فترة التجربة
+              ويمكنك الإلغاء في أي وقت من صفحة حسابك. هناك تجربة واحدة لكل حساب
+              SaleLinx ولكل متجر على Depop أو Vinted أو eBay. إن لم تُلغِ، يبدأ اشتراك
+              Starter تلقائياً عند انتهاء التجربة.
+            </p>
+            <p>
+              بدون تجربة أو خطة مدفوعة تكون على الخطة الأساسية، وهي مجانية ولا
+              تحتاج إلى بطاقة: إعلاناتي والتحليلات و
+              {BASIC_LIMITS.crosslists_per_month} عمليات نشر متقاطع و
+              {BASIC_LIMITS.relists_per_month} عمليات إعادة نشر شهرياً. عند
+              انتهاء التجربة أو الخطة تعود إلى الخطة الأساسية، مع الاحتفاظ
+              بإعلاناتك وإعداداتك.
+            </p>
+          </div>
         ),
-        keywords: ['مجاني', 'تجربة', 'الأسعار', 'مستوى', 'starter', 'بطاقة'],
+        keywords: ['مجاني', 'تجربة', 'الأسعار', 'مستوى', 'starter', 'بطاقة', 'الأساسية'],
       },
     ],
   },
