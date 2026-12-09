@@ -19,7 +19,7 @@ const FEATURES: Feature[] = [
   { id: "refresh", href: "/features/depop-auto-refresh" },
   { id: "grow", href: "/features/depop-vinted-follow-bot" },
   { id: "listings", href: "/docs/inventory/listings" },
-  { id: "analytics", href: "/features/profit-tracker" },
+  { id: "analytics", href: "/features/analytics" },
   { id: "restocker", href: "/docs/automate/restocker" },
   { id: "offers", href: "/features/auto-accept-offers" },
   { id: "autoOffers", href: "/docs/automate/send-offers" },

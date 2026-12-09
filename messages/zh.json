@@ -123,6 +123,7 @@
     "preview": {
       "tabs": {
         "listings": "商品",
+        "analytics": "数据分析",
         "crosslist": "跨平台上架",
         "shopDesigner": "店铺设计器",
         "restocker": "库存同步",

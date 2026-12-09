@@ -123,6 +123,7 @@
     "preview": {
       "tabs": {
         "listings": "Anuncios",
+        "analytics": "Estadísticas",
         "crosslist": "Crosslist",
         "shopDesigner": "Diseñador de tienda",
         "restocker": "Restocker",
