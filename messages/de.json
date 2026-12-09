@@ -429,7 +429,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Konto löschen?",
-    "body": "Das ist der letzte Schritt. Mit der Bestätigung werden <email></email> und alles darin dauerhaft gelöscht: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Das lässt sich nicht rückgängig machen.",
+    "body": "Das ist der letzte Schritt. Mit der Bestätigung werden dein SaleLinx-Konto und alles darin dauerhaft gelöscht: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Das lässt sich nicht rückgängig machen.",
     "confirm": "Mein Konto dauerhaft löschen",
     "deleting": "Wird gelöscht...",
     "keepAccount": "Konto behalten",
