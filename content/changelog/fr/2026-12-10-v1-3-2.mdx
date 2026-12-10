@@ -1,0 +1,28 @@
+export const metadata = {
+  title: "Plus de pays Vinted et une correction du champ prix",
+  date: "2026-12-10",
+  summary:
+    "La version 1.3.2 ajoute SaleLinx sur Vinted Australie, Luxembourg, Grèce, Croatie, Slovénie, Lettonie et Estonie, et corrige les prix saisis avec une virgule dans Créer une annonce.",
+  tags: ["release"],
+};
+
+# Version 1.3.2
+
+SaleLinx fonctionne désormais sur sept sites Vinted de plus, avec une
+correction pour les prix saisis avec une virgule.
+
+## Plus de pays Vinted
+
+- **Vinted Australie, Luxembourg, Grèce, Croatie, Slovénie, Lettonie et
+  Estonie.** Cliquez sur l'icône SaleLinx dans la barre d'outils de Chrome sur
+  l'un de ces sites et Chrome vous demande d'autoriser SaleLinx à y
+  fonctionner. Autorisez-le et le panneau s'ouvre, pour que vous puissiez
+  connecter votre compte. L'Australie affiche les prix en AUD, les autres en
+  EUR.
+
+## Correctifs
+
+- Un prix saisi avec une virgule dans Créer une annonce, comme 12,99, est
+  désormais lu comme 12.99 et non 1299.
+- Un prix avec plus de deux décimales, comme 12.345, affiche maintenant un
+  message demandant un prix du type 12.50 au lieu d'être arrondi.

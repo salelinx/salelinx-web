@@ -82,6 +82,10 @@ import * as v129En from "@/content/changelog/en/2026-11-28-v1-2-9.mdx";
 import * as v129Fr from "@/content/changelog/fr/2026-11-28-v1-2-9.mdx";
 import * as v129Es from "@/content/changelog/es/2026-11-28-v1-2-9.mdx";
 import * as v129De from "@/content/changelog/de/2026-11-28-v1-2-9.mdx";
+import * as v132En from "@/content/changelog/en/2026-12-10-v1-3-2.mdx";
+import * as v132Fr from "@/content/changelog/fr/2026-12-10-v1-3-2.mdx";
+import * as v132Es from "@/content/changelog/es/2026-12-10-v1-3-2.mdx";
+import * as v132De from "@/content/changelog/de/2026-12-10-v1-3-2.mdx";
 import * as v131En from "@/content/changelog/en/2026-12-07-v1-3-1.mdx";
 import * as v131Fr from "@/content/changelog/fr/2026-12-07-v1-3-1.mdx";
 import * as v131Es from "@/content/changelog/es/2026-12-07-v1-3-1.mdx";
@@ -100,6 +104,7 @@ import * as v115De from "@/content/changelog/de/2026-08-29-v1-1-5.mdx";
 // metadata.date descending, so the order here does not matter.
 const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
   en: [
+    v132En as unknown as ChangelogModule,
     v131En as unknown as ChangelogModule,
     v130En as unknown as ChangelogModule,
     v129En as unknown as ChangelogModule,
@@ -125,6 +130,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEn as unknown as ChangelogModule,
   ],
   fr: [
+    v132Fr as unknown as ChangelogModule,
     v131Fr as unknown as ChangelogModule,
     v130Fr as unknown as ChangelogModule,
     v129Fr as unknown as ChangelogModule,
@@ -150,6 +156,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseFr as unknown as ChangelogModule,
   ],
   es: [
+    v132Es as unknown as ChangelogModule,
     v131Es as unknown as ChangelogModule,
     v130Es as unknown as ChangelogModule,
     v129Es as unknown as ChangelogModule,
@@ -175,6 +182,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEs as unknown as ChangelogModule,
   ],
   de: [
+    v132De as unknown as ChangelogModule,
     v131De as unknown as ChangelogModule,
     v130De as unknown as ChangelogModule,
     v129De as unknown as ChangelogModule,
