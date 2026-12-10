@@ -105,6 +105,7 @@ baseline, not part of the squash:
 | `075_match_live.sql` | Brings the chain in line with live (dev vs live comparison, 2 Dec 2026): drops the six unused `listings` engagement columns live had already dropped, drops live's hand-made `usage_counters_user_feature_idx` (a prefix of the primary key), restates `search_path` and the REVOKE on `referral_codes_display_name_guard()`, and schedules the `prune-endpoint-health`, `prune-crash-health` and `prune-action-health` jobs when pg_cron is on. No-op on live. |
 | `077_phone_device_slot.sql` | `claim_device_session()` gives the mobile app its own slot: one computer and one phone active at once, by the self-reported user agent | Applied to live on 28 Nov 2026 as `phone_device_slot`, under its first numbers `031` and `067`. |
 | `078_apple_subscriptions.sql` | `subscriptions.apple_original_transaction_id` (unique), the key the `apple-subscription` function upserts iOS App Store subscriptions on | Not applied to live yet. |
+| `079_installed_from_usage.sql` | `extension_installed()`: a `device_sessions` row or any extension usage counter. `trial_nudge_due()` and `admin_funnel_accounts()` use it, and accounts with extension counters but no device row get a `backfill` device row | Not applied to live yet. |
 
 ## Known grant warts (preserved, not fixed)
 

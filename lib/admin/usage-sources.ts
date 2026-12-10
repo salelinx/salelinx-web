@@ -24,7 +24,7 @@ export type UsageSource = "extension" | "web";
 // `limit` is the value the calling code compares against; the check is
 // `count > limit`, so `limit` is the last allowed value.
 //
-// Keep this in step with the call sites - there is no runtime link between
+// Keep this in step with the call sites and extension_installed() (migration 079) - there is no runtime link between
 // them, so a cap changed in an Edge Function must be changed here too.
 export const WEB_COUNTERS: Record<
   string,
