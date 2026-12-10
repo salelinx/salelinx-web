@@ -13,9 +13,8 @@
 //
 // Reads go through the caller's user-scoped client on purpose, so the "own
 // read" RLS policies apply and this can only ever see the caller's own rows.
-// The one exception is the Shopify app's page (ebay function, shopifyListing),
-// which has no SaleLinx login and passes the service role: so every read also
-// names the user itself.
+// Every read also names the user, so a caller that passed the service role
+// would still see only that user's rows.
 
 import { isSubscriptionEntitled } from './entitlement.ts';
 
@@ -47,12 +46,10 @@ export async function checkCrosslistAllowed(userScoped: any, userId: string, tag
     // stripe_subscription_id and current_period_end are what let
     // isSubscriptionEntitled expire a comp row. Without both, a comped month
     // would keep crosslisting working after the website said it had ended.
-    // shopify_shop_id keeps a Shopify-billed row from reading as a comp. Every
-    // column rather than a list, so this works before and after migration 058
-    // adds it: a list naming a missing column fails the whole read.
+    // Every column rather than a list: a list naming a missing column fails
+    // the whole read.
     .select('*')
-    // RLS already limits a user-scoped client to the caller's rows; the service
-    // role (the Shopify app's page) is limited by this alone.
+    // RLS already limits a user-scoped client to the caller's rows.
     .eq('user_id', userId)
     .in('status', ENTITLED_STATUSES)
     .order('created_at', { ascending: false })

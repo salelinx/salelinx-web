@@ -1,6 +1,4 @@
-// The ebay function's way into eBay: each user's OAuth tokens and the Trading API. Its own file so
-// shopify-public can end a listing when a Shopify variant sells out (an inventory webhook, with no
-// extension or page open), with the same tokens and calls as the ebay function.
+// The ebay function's way into eBay: each user's OAuth tokens and the Trading API.
 
 // @ts-nocheck - this file runs under Deno, not the website's TS config.
 

@@ -4,8 +4,8 @@
 //
 // Reads go through the caller's user-scoped client on purpose, so the "own read"
 // RLS policies apply and this can only ever see the caller's own rows. Every read
-// also names the user, as shopify-public's sold-out webhook has no caller and
-// passes the service role.
+// also names the user, so a caller that passed the service role would still see
+// only that user's rows.
 
 import { isSubscriptionEntitled } from './entitlement.ts';
 
@@ -39,11 +39,10 @@ export async function checkFeatureAllowed(
 ): Promise<FeatureGate> {
   const { data: sub, error: subErr } = await userScoped
     .from('subscriptions')
-    // Every column: stripe_subscription_id, shopify_shop_id and
-    // current_period_end are what let isSubscriptionEntitled expire a comp row
-    // and never a billed one. `*` rather than a list, so this works before and
-    // after migration 058 adds shopify_shop_id: a list naming a missing column
-    // fails the whole read, and with it every gated action.
+    // Every column: stripe_subscription_id and current_period_end are what let
+    // isSubscriptionEntitled expire a comp row and never a billed one. `*`
+    // rather than a list, as a list naming a missing column fails the whole
+    // read, and with it every gated action.
     .select('*')
     .eq('user_id', userId)
     .in('status', ENTITLED_STATUSES)
