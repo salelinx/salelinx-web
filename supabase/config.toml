@@ -9,8 +9,9 @@ project_id = "salelinx-web"
 # Auth is still enforced: `create-checkout-session`, `create-portal-session`,
 # `send-shipping-labels`, `delete-account`, and `admin-change-plan` call
 # supabase.auth.getUser() inside the handler and return 401 if null
-# (`admin-change-plan`, `admin-delete-user`, `admin-list-payments`, `admin-finance-stats` and
-# `admin-cancellation-stats` additionally require AAL2 and admin_users membership).
+# (`admin-change-plan`, `admin-delete-user`, `admin-list-payments`, `admin-finance-stats`,
+# `admin-cancellation-stats` and `admin-affiliates` additionally require AAL2 and admin_users
+# membership).
 # `stripe-webhook` is signed by Stripe, not by user JWT.
 # `send-auth-email` is signed by Supabase Auth (Standard Webhooks).
 # `send-support-email` is gated by a shared secret in the x-support-webhook-secret
@@ -65,6 +66,9 @@ verify_jwt = false
 [functions.admin-cancellation-stats]
 verify_jwt = false
 
+[functions.admin-affiliates]
+verify_jwt = false
+
 [functions.marketing-sync]
 verify_jwt = false
 
@@ -102,13 +106,5 @@ verify_jwt = false
 [functions.ebay-account-deletion]
 verify_jwt = false
 
-[functions.ebay-web]
-verify_jwt = false
-
-[functions.shopify]
-verify_jwt = false
-
-# Shopify calls this unauthenticated: the App URL (GET) and webhooks (POST,
-# checked against X-Shopify-Hmac-Sha256).
-[functions.shopify-public]
+[functions.apple-subscription]
 verify_jwt = false

@@ -42,7 +42,8 @@ export type IconName =
   | 'truck'
   | 'cookie'
   | 'pencil'
-  | 'send';
+  | 'send'
+  | 'chart';
 
 const ICON_PATHS: Record<IconName, ReactNode> = {
   grid: (
@@ -291,6 +292,12 @@ const ICON_PATHS: Record<IconName, ReactNode> = {
     <>
       <path d="m22 2-7 20-4-9-9-4Z" />
       <path d="M22 2 11 13" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M3 3v18h18" />
+      <path d="M8 17v-5M12.5 17V8M17 17v-8" />
     </>
   ),
 };

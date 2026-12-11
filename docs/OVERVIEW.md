@@ -94,6 +94,7 @@ Top-level (NOT localized - siblings of [locale]):
 app/auth/callback/           OAuth code exchange (route handler, not a page)
 app/auth/signout/            POST -> sign out + redirect
 app/r/[code]/                Referral share links; must stay in proxy.ts's skipIntl allowlist
+app/p/[code]/                Affiliate partner links; must stay in proxy.ts's skipIntl allowlist
 app/admin/                   Internal staff console. Owns its own <html>/theme/shell so it
                              escapes the marketing chrome. Gated to admin_users via is_admin()
                              (AAL2). See docs/ADMIN.md.
@@ -297,9 +298,8 @@ See `docs/ENTITLEMENTS.md` for how `tier_limits` and `usage_counters` are used.
 
 ## Deployment
 
-- **Website** - push to `main` → Vercel auto-deploys
-- **Edge Functions** - `supabase functions deploy <name>` from this repo
-- **Migrations** - run from this repo (`supabase/migrations/`) via Dashboard SQL editor or Supabase CLI
+- **Website** - Vercel: dev.salelinx.com on each merge into `dev`; salelinx.com after a release's Approve, published by the deploy workflow
+- **Edge Functions** and **migrations** - the deploy workflow: dev on a merge into `dev`, live after a release is approved. See `docs/ENVIRONMENTS.md`
 
 ## Related docs
 

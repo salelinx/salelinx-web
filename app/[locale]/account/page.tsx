@@ -11,6 +11,7 @@ import { getReferralSummary } from "@/lib/supabase/referrals";
 import { SITE_URL } from "@/lib/site";
 import { VerifyEmailBanner } from "@/components/VerifyEmailBanner";
 import { ReferralDiscountBanner } from "@/components/ReferralDiscountBanner";
+import { AffiliateDiscountBanner } from "@/components/AffiliateDiscountBanner";
 import { ManageSubscriptionButton } from "@/components/ManageSubscriptionButton";
 import { SubscribeButton } from "@/components/SubscribeButton";
 import { TIER_PRICES, resolveCurrency } from "@/lib/pricing";
@@ -21,7 +22,7 @@ import { EmailPreferencesCard } from "@/components/EmailPreferencesCard";
 import { marketingChoice } from "@/lib/marketing-choice";
 import { ReferralsCard } from "@/components/ReferralsCard";
 import { isAuthUnreachable } from "@/lib/supabase/auth-errors";
-import { shopifyAppAdminUrl } from "@/lib/shopify-app";
+import { BASIC_LIMITS } from "@/lib/basic-plan";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -87,16 +88,6 @@ export default async function AccountPage({ params, searchParams }: Props) {
         .eq("user_id", user.id)
         .maybeSingle(),
     ]);
-  // The app's page in the admin of the store this account holds (migration 058),
-  // or null when it holds none (or the app is uninstalled). A plan Shopify bills is
-  // managed there, and an account that holds a store but has no plan picks one
-  // there too: App Store requirement 1.2.1 keeps a store's merchant on Shopify's
-  // billing, so it is never offered Stripe (create-checkout-session refuses it).
-  // A seller already paying on Stripe keeps it.
-  const { data: domain } = await supabase.rpc("my_shopify_store_domain");
-  const shopifyAppUrl = shopifyAppAdminUrl(
-    typeof domain === "string" ? domain : null,
-  );
   const entitled = isEntitled(subscription);
   const emailChoice = marketingChoice(user.user_metadata);
   const trialDaysLeft = trialDaysRemaining(subscription);
@@ -136,6 +127,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <ReferralDiscountBanner />
+      <AffiliateDiscountBanner />
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">
@@ -168,33 +160,20 @@ export default async function AccountPage({ params, searchParams }: Props) {
         <h2 className="text-xl font-semibold">{t("currentPlanTitle")}</h2>
 
         {!subscription ? (
-          shopifyAppUrl ? (
-            <>
-              <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-                {t("shopifyNoPlanBody")}
-              </p>
-              <a
-                href={shopifyAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
-              >
-                {t("choosePlanInShopify")}
-              </a>
-            </>
-          ) : (
-            <>
-              <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-                {t("noSubscriptionBody")}
-              </p>
-              <Link
-                href="/pricing"
-                className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
-              >
-                {t("startTrial")}
-              </Link>
-            </>
-          )
+          <>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+              {t("noSubscriptionBody", {
+                crosslists: BASIC_LIMITS.crosslists_per_month,
+                relists: BASIC_LIMITS.relists_per_month,
+              })}
+            </p>
+            <Link
+              href="/pricing"
+              className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+            >
+              {t("startTrial")}
+            </Link>
+          </>
         ) : (
           <>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
@@ -249,31 +228,23 @@ export default async function AccountPage({ params, searchParams }: Props) {
               subscription.status !== "trialing" && (
                 <div className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
                   <p>{t("lockedNote")}</p>
-                  {shopifyAppUrl ? (
-                    <a
-                      href={shopifyAppUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-block rounded-full bg-amber-900 px-4 py-2 text-xs font-medium text-amber-50 dark:bg-amber-200 dark:text-amber-950"
-                    >
-                      {t("choosePlanInShopify")}
-                    </a>
-                  ) : (
-                    <Link
-                      href="/pricing"
-                      className="mt-3 inline-block rounded-full bg-amber-900 px-4 py-2 text-xs font-medium text-amber-50 dark:bg-amber-200 dark:text-amber-950"
-                    >
-                      {t("seePricing")}
-                    </Link>
-                  )}
+                  <Link
+                    href="/pricing"
+                    className="mt-3 inline-block rounded-full bg-amber-900 px-4 py-2 text-xs font-medium text-amber-50 dark:bg-amber-200 dark:text-amber-950"
+                  >
+                    {t("seePricing")}
+                  </Link>
                 </div>
               )}
             {subscription.cancel_at_period_end &&
               subscription.status !== "canceled" && (
                 <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-                  {t(subscription.shopify_shop_id ? "scheduledCancelShopify" : "scheduledCancel", {
-                    date: formatDate(subscription.current_period_end),
-                  })}
+                  {t(
+                    subscription.apple_original_transaction_id
+                      ? "scheduledCancelApple"
+                      : "scheduledCancel",
+                    { date: formatDate(subscription.current_period_end) },
+                  )}
                 </p>
               )}
 
@@ -301,21 +272,29 @@ export default async function AccountPage({ params, searchParams }: Props) {
                 </div>
               </div>
             )}
-            {subscription.shopify_shop_id && (
+            {subscription.apple_original_transaction_id && (
               <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10">
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {t("shopifyBilledBody")}
+                  {t("appleBilledBody")}
                 </p>
-                {shopifyAppUrl && (
+                <div className="flex flex-wrap gap-3">
                   <a
-                    href={shopifyAppUrl}
+                    href="https://apps.apple.com/account/subscriptions"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
                   >
-                    {t("manageInShopify")}
+                    {t("manageInApple")}
                   </a>
-                )}
+                  {subscription.cancel_at_period_end && (
+                    <Link
+                      href="/pricing"
+                      className="mt-4 inline-block rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium dark:border-white/20"
+                    >
+                      {t("seePricing")}
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
           </>

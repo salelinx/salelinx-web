@@ -32,6 +32,7 @@ export type SceneId =
   | "crosslist"
   | "shopDesigner"
   | "deadStock"
+  | "analytics"
   | "autoOffers"
   | "linking"
   | "restocker"
@@ -378,6 +379,59 @@ const SCENES: Record<SceneId, () => ReactNode> = {
       </text>
     </>
   ),
+
+  analytics: () => {
+    // Revenue by month, stacked Depop, Vinted, eBay from the baseline up, as
+    // the Analytics tab's Overview chart draws it, with net profit above.
+    // Heights are out of 100; the shares wander a little month to month.
+    const months: [number, number, number][] = [
+      [24, 18, 8],
+      [28, 22, 10],
+      [26, 20, 12],
+      [34, 26, 12],
+      [30, 26, 16],
+      [40, 30, 14],
+      [36, 32, 18],
+      [44, 36, 20],
+    ];
+    const BASE = 182;
+    const W = 20;
+    const x0 = 46;
+    const gap = 12;
+    const colX = (i: number) => x0 + i * (W + gap);
+    const top = (i: number) => BASE - months[i].reduce((s, v) => s + v, 0) * 1.05;
+    const trend = months.map((_, i) => `${i ? "L" : "M"}${colX(i) + W / 2} ${top(i) - 12}`).join("");
+    return (
+      <>
+        <text x={x0} y={24} fontSize={9} fill={MID} fontFamily="ui-monospace, monospace" letterSpacing={0.5}>
+          NET PROFIT
+        </text>
+        <text x={x0} y={48} fontSize={22} fontWeight={700} fill={INK} fontFamily="ui-sans-serif, system-ui" style={a("fa-pop", 6, 1.6)}>
+          £3,980
+        </text>
+        <Pill x={128} y={33} text="+18%" w={42} fill={GREEN} style={a("fa-pop", 6, 1.9)} />
+        <Marks x={280} y={30} />
+        <line x1={x0 - 6} y1={BASE} x2={colX(months.length - 1) + W + 6} y2={BASE} stroke={INK} strokeWidth={1.5} />
+        {months.map(([d, v, e], i) => (
+          <g key={i} style={a("fa-grow", 6, i * 0.12, { transformOrigin: "bottom center" })}>
+            <rect x={colX(i)} y={BASE - d * 1.05} width={W} height={d * 1.05} fill={DEPOP} />
+            <rect x={colX(i)} y={BASE - (d + v) * 1.05} width={W} height={v * 1.05} fill={VINTED} />
+            <rect x={colX(i)} y={top(i)} width={W} height={e * 1.05} rx={3} fill={BRAND_COLOR.ebay} />
+          </g>
+        ))}
+        <path
+          d={trend}
+          fill="none"
+          stroke={INK}
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray="260"
+          style={a("fa-draw", 6, 1, { "--len": "260" } as CSSProperties)}
+        />
+      </>
+    );
+  },
 
   autoOffers: () => (
     <>

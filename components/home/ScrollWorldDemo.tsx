@@ -21,6 +21,7 @@ import {
 } from "./HeroPreview";
 import { RestockerScene } from "./RestockerScene";
 import { DeadStockScene } from "./DeadStockScene";
+import { AnalyticsScene } from "./AnalyticsScene";
 import { PriceDropScene } from "./PriceDropScene";
 import { RefresherScene } from "./RefresherScene";
 import { AutoOffersScene } from "./AutoOffersScene";
@@ -279,13 +280,13 @@ function SceneCarousel() {
           scroll from the true start when it does not. justify-center on an
           overflowing row clips the first tabs off the left edge with no way
           to scroll back to them. From lg up the row wraps instead, and its
-          max width is set so eleven tabs break into two even rows rather
-          than a full row and a stray two. */}
+          max width is set so the thirteen tabs break into two rows (seven
+          and six, in English) rather than two full rows and a stray one. */}
       <div
         ref={tabsRef}
         role="tablist"
         onKeyDown={onTabKey}
-        className="relative flex gap-2 overflow-x-auto px-6 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>:first-child]:ms-auto [&>:last-child]:me-auto lg:mx-auto lg:max-w-[50rem] lg:flex-wrap lg:justify-center lg:overflow-visible lg:pb-8 lg:[&>:first-child]:ms-0 lg:[&>:last-child]:me-0"
+        className="relative flex gap-2 overflow-x-auto px-6 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>:first-child]:ms-auto [&>:last-child]:me-auto lg:mx-auto lg:max-w-[56rem] lg:flex-wrap lg:justify-center lg:overflow-visible lg:pb-8 lg:[&>:first-child]:ms-0 lg:[&>:last-child]:me-0"
       >
         {SCENES.map((s, i) => (
           <button
@@ -446,6 +447,16 @@ export const SCENES: Scene[] = [
     shortKey: "chapter.sales.items.restocker.name",
     href: "/docs/automate/restocker",
     render: () => <RestockerScene />,
+  },
+  {
+    // Before Dead Stock, which is a view inside the Analytics tab: see how
+    // the shop is doing, then deal with what is not selling.
+    id: "analytics",
+    icon: "chart",
+    titleKey: "chapter.sales.items.analytics.label",
+    shortKey: "chapter.sales.items.analytics.name",
+    href: "/features/analytics",
+    render: () => <AnalyticsScene />,
   },
   {
     id: "deadStock",

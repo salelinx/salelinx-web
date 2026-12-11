@@ -7,6 +7,7 @@ import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTabBar } from "@/components/admin/AdminTabBar";
 import { UserDrawerProvider } from "@/components/admin/UserDrawerProvider";
 import { NeedsReplyProvider } from "@/components/admin/NeedsReplyProvider";
+import { AlertsProvider } from "@/components/admin/AlertsProvider";
 import { ADMIN_THEME_SCRIPT } from "@/lib/admin/theme";
 import "./admin.css";
 
@@ -97,11 +98,13 @@ export default async function AdminLayout({
               toolbar never hides the bottom of the page. The sidebar shows
               from md up, the tab bar below it. */}
           <NeedsReplyProvider>
-            <div className="flex h-dvh flex-col md:flex-row">
-              <AdminSidebar adminEmail={adminEmail} />
-              <main className="min-h-0 min-w-0 flex-1">{children}</main>
-              <AdminTabBar adminEmail={adminEmail} />
-            </div>
+            <AlertsProvider>
+              <div className="flex h-dvh flex-col md:flex-row">
+                <AdminSidebar adminEmail={adminEmail} />
+                <main className="min-h-0 min-w-0 flex-1">{children}</main>
+                <AdminTabBar adminEmail={adminEmail} />
+              </div>
+            </AlertsProvider>
           </NeedsReplyProvider>
         </UserDrawerProvider>
       </body>

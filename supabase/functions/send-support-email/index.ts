@@ -50,6 +50,7 @@ import {
   button,
 } from "../_shared/email-theme.ts";
 import { timingSafeEqual } from "../_shared/security.ts";
+import { envSubject } from "../_shared/email-subject.ts";
 
 // ============================================================================
 // Email rendering (subject + HTML + plaintext). Kept inline so the Supabase
@@ -375,7 +376,7 @@ async function sendViaResend(args: ResendSendArgs): Promise<ResendSendResult> {
       from: SUPPORT_NOTIFY_FROM,
       to: [args.to],
       reply_to: args.replyTo,
-      subject: args.subject,
+      subject: envSubject(args.subject),
       html: args.html,
       // Companies Act disclosure on the plain-text variant; the HTML variant
       // carries it via the shared emailLayout footer.

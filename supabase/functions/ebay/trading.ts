@@ -3,7 +3,7 @@
 
 // @ts-nocheck - this file runs under Deno, not the website's TS config.
 
-import { XMLParser } from 'https://esm.sh/fast-xml-parser@4.5.0';
+import { XMLParser } from 'https://esm.sh/fast-xml-parser@4.5.7';
 
 const ARRAY_PATHS = new Set([
   'GetMyeBaySellingResponse.ActiveList.ItemArray.Item',

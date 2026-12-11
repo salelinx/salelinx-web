@@ -59,9 +59,9 @@ Since migration `016_usage_hour_buckets.sql` the same call also upserts an hour 
 ### `increment_usage_counter_for(user_id, feature, period_key, delta)`
 
 The same counting for a named user, for the server only (`057_increment_usage_for.sql`: only
-`service_role` may run it). The ebay function's `shopifyListing` counts a crosslist with it, as the
-Shopify app's page that asks for one has no SaleLinx login, so no `auth.uid()`. Same checks, hour
-bucket and event row as the call above.
+`service_role` may run it). Same checks, hour bucket and event row as the call above. Nothing
+calls it now: its only caller was the ebay function's `shopifyListing`, for the Shopify app's page,
+removed on 2026-12-10. A later migration drops it.
 
 Since migration `017_usage_events.sql` the call also inserts one row into `usage_events` (user, feature, delta, server timestamp), the source for the admin console's trailing-window presets (last 5 minutes to last 72 hours). Rows live 7 days, at most 2000 per user per rolling hour are recorded, and nothing gates on them. See `docs/ADMIN.md` "Usage events".
 
@@ -173,7 +173,7 @@ The trial row has Starter's features with lower caps: 50 crosslists, 100 relists
 
 Live caps have moved on from this seed: read `tier_limits`. Migration 066 gives the `trial` row Starter's features and limits, and 067 caps Business at 2,000 crosslists and relists a month and 1,000 follows and unfollows a day.
 
-**There is no free plan, and no fallback tier row.** The product model is a 14-day trial of Starter (card required) followed by a paid plan. A signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - is on Basic, which has no tier row: the extension builds its blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features, and 5 crosslists and 5 relists a month. `_shared/crosslist-gate.ts` grants the same 5 server-side (`BASIC_CROSSLISTS_PER_MONTH`); change both together.
+**Basic, the free plan, has no tier row.** Since extension 1.3.0 a signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - is on Basic: My Listings and Analytics, plus 5 crosslists and 5 relists a month. The paid route is still a 14-day trial of Starter (card required) followed by a paid plan. The extension builds Basic's blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features, and the two caps. `_shared/crosslist-gate.ts` grants the same 5 crosslists server-side (`BASIC_CROSSLISTS_PER_MONTH`), and the website shows the caps (pricing page, FAQ, account page) from `lib/basic-plan.ts`. Change all three together; `tests/crosslist-gate.test.ts` fails if the website's crosslist figure and the gate disagree. The docs and blog posts that mention Basic state the numbers in prose, so search them for "Basic" too.
 
 This used to be a zero-limit `free` row in `tier_limits`, and the indirection was a trap. An absent limit key reads as **unlimited** in `preflightMetered`, so if that row had ever gone missing or been renamed, every metered cap would have silently un-gated for exactly the users who had stopped paying. A constant cannot go missing. `entitled: false` is checked before the limits map is trusted, in both `checkFeature` and `preflightMetered`.
 
@@ -212,7 +212,7 @@ This only applies to comp rows. On a Stripe-managed row the period end is a rene
 
 Any caller that wants the rule must select **both** `stripe_subscription_id` and `current_period_end`. A caller that selects neither keeps the old behaviour rather than reading an absent field as "comp row"; that is why `resolve-category` and the extension's `utils/cloud/subscription.ts` both had their selects widened in the same change. The extension caches its subscription blob for up to an hour, so a comp can outlive its end date there by that much.
 
-**Shopify-billed rows** (`058_shopify_billing.sql`) have no Stripe id either, so `shopify_shop_id` is the other half of the test: a comp is a row with neither id. A caller that selects `stripe_subscription_id` for the rule must select `shopify_shop_id` too, or a Shopify row past its billing cycle's end reads as an expired comp. `feature-gate`, `crosslist-gate`, `lib/supabase/subscription.ts` and the extension's `utils/cloud/subscription.ts` all select `*`, which also keeps them working before the migration is applied. How those rows are written is in `EDGE-FUNCTIONS.md` "Shopify billing".
+**Shopify billing is gone.** The Shopify app billed a store's plan through Shopify, in a row marked by `subscriptions.shopify_shop_id` (`058_shopify_billing.sql`). The app was removed on 2026-12-10 and nothing writes those rows any more, so the rule no longer reads the column: a leftover Shopify row has no Stripe id and reads as a comp, ending at its period end. A later migration drops the column.
 
 ## Creator codes (021_creator_codes.sql)
 

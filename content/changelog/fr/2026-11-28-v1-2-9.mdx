@@ -1,0 +1,48 @@
+export const metadata = {
+  title: "Plus de temps entre les modifications sur Vinted, et des tâches qui se mettent en pause quand Vinted le demande",
+  date: "2026-11-28",
+  summary:
+    "La version 1.2.9 espace davantage les publications, republications et modifications, surtout sur Vinted, met les tâches en pause quand Vinted demande à SaleLinx de ralentir, et fait passer Masquer et Afficher par la file d'attente.",
+  tags: ["release"],
+};
+
+# Version 1.2.9
+
+SaleLinx laisse maintenant plus de temps entre les modifications, surtout
+sur Vinted.
+
+## Plus de temps entre les modifications
+
+- **Une modification Vinted à la fois.** Chaque modification d'une annonce
+  Vinted, depuis n'importe quel onglet, attend au moins 20 secondes après la
+  précédente.
+- **Republier attend plus longtemps :** au moins 30 secondes entre deux
+  annonces sur Depop et au moins 90 sur Vinted, quel que soit le délai que
+  vous avez choisi.
+- **Les brouillons du crosslist attendent aussi sur Vinted,** au moins 20
+  secondes d'écart. Sur les autres plateformes, les brouillons n'attendent
+  toujours pas.
+- Pendant qu'une tâche attend, sa progression affiche Attente avant la
+  suivante.
+
+## Quand Vinted demande à SaleLinx de s'arrêter
+
+- **Ralentir.** Si Vinted demande à SaleLinx de ralentir, rien n'est envoyé
+  pendant quelques minutes, puis vos tâches reprennent toutes seules.
+- **Une action à faire sur Vinted.** Si Vinted veut que vous acceptiez ses
+  nouvelles conditions, que vous ajoutiez vos informations fiscales ou que
+  vous vérifiiez votre e-mail, la tâche en cours s'arrête et une fenêtre
+  vous dit quoi faire. Faites-le sur Vinted, puis relancez vos tâches.
+
+## Améliorations
+
+- **Masquer et Afficher** dans Mes annonces passent par la file d'attente,
+  comme les autres tâches.
+- **Une tâche échouée dit pourquoi** dans la file d'attente, par exemple que
+  vous êtes connecté à un autre compte, ou que tous les articles ont échoué.
+
+## Corrections
+
+- La progression des tâches et l'étape affichée par Republier pouvaient
+  indiquer la mauvaise étape.
+- Le cadre de l'écran de connexion en mode sombre.

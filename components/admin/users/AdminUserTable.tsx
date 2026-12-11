@@ -26,6 +26,14 @@ import {
 import { useClientNow } from "@/lib/admin/use-client-now";
 import { compareVersions, highestVersion } from "@/lib/admin/version";
 import { TIER_ORDER } from "@/lib/admin/tiers";
+import {
+  accountPlan,
+  FREE_PLAN,
+  isPlanless,
+  NO_PLAN,
+  planLabel,
+  planRank,
+} from "@/lib/admin/account-plan";
 import { browserName } from "@/lib/admin/browser";
 import { platformLabel } from "@/lib/admin/platform-links";
 import dynamic from "next/dynamic";
@@ -166,7 +174,8 @@ const STATUS_TONE: Record<string, string> = {
 
 // Pro and Business match the extension's tier lock colours.
 const TIER_TONE: Record<string, string> = {
-  none: "bg-zinc-100 text-zinc-500",
+  [NO_PLAN]: "bg-zinc-100 text-zinc-400",
+  [FREE_PLAN]: "bg-zinc-200 text-zinc-700",
   trial: "bg-sky-50 text-sky-700",
   starter: "bg-orange-50 text-orange-700",
   pro: "bg-blue-50 text-blue-700",
@@ -263,26 +272,31 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
   // so relative ages cannot cause a mismatch. See lib/admin/use-client-now.ts.
   const now = useClientNow();
 
-  // "any" and "none" are the two cuts that were missing: the filter logic
-  // below has always understood a tier of "none" (never subscribed), but the
-  // options were built only from tier ids that exist on a row, so there was no
-  // way to select it - and no way to say "anyone with a tier" either.
+  // The Tier filter, column and sort all use the plan the account is on now
+  // (lib/admin/account-plan.ts, the same rule as the Overview's plan counts):
+  // a tier while a subscription is live, Free once the extension has been
+  // used with no plan, None otherwise. "any" is everyone on a trial or paid
+  // tier.
   //
   // Real tiers are listed in the canonical order from lib/admin/tiers.ts
   // (trial, starter, pro, business) rather than alphabetically, so the buttons
   // read as a ladder. Custom tier ids sort after them.
   const tierOptions = useMemo(() => {
     const set = new Set<string>();
-    for (const u of users) if (u.tier_id) set.add(u.tier_id);
+    for (const u of users) {
+      const plan = accountPlan(u);
+      if (!isPlanless(plan)) set.add(plan);
+    }
     const known = TIER_ORDER.filter((t) => set.has(t));
     const custom = Array.from(set)
       .filter((t) => !TIER_ORDER.includes(t))
       .sort();
     return [
       ["all", "All"],
-      ["any", "Any tier"],
-      ...[...known, ...custom].map((t) => [t, t] as [string, string]),
-      ["none", "No tier"],
+      ["any", "Trial or paid"],
+      ...[...known, ...custom].map((t) => [t, planLabel(t)] as [string, string]),
+      [FREE_PLAN, planLabel(FREE_PLAN)],
+      [NO_PLAN, planLabel(NO_PLAN)],
     ] as [string, string][];
   }, [users]);
 
@@ -357,10 +371,10 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
       if (hiddenFilter !== "all" && hiddenIds.has(u.user_id) !== (hiddenFilter === "hidden")) {
         return false;
       }
-      const effectiveTier = u.tier_id ?? "none";
+      const plan = accountPlan(u);
       if (tier === "any") {
-        if (effectiveTier === "none") return false;
-      } else if (tier !== "all" && effectiveTier !== tier) {
+        if (isPlanless(plan)) return false;
+      } else if (tier !== "all" && plan !== tier) {
         return false;
       }
       if (cancelling === "leaving" && !u.cancel_at_period_end) return false;
@@ -431,11 +445,9 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
           return (a.email ?? "").localeCompare(b.email ?? "");
         case "tier_id": {
           // Alphabetical order put business first and trial last, the reverse
-          // of the ladder. Rank by TIER_ORDER instead, highest tier first,
-          // with no-tier accounts at the bottom.
-          const rank = (t: string | null) =>
-            t === null ? -1 : TIER_ORDER.length - TIER_ORDER.indexOf(t);
-          const d = rank(b.tier_id) - rank(a.tier_id);
+          // of the ladder. Rank by the plan ladder instead, highest tier
+          // first, then Free, then None.
+          const d = planRank(accountPlan(b)) - planRank(accountPlan(a));
           return d !== 0 ? d : (a.email ?? "").localeCompare(b.email ?? "");
         }
         case "status": {
@@ -676,7 +688,7 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
                     <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       {/* Unlike the table, no "-" placeholders: there is no
                           column for a blank to hold open. */}
-                      <TierBadge tierId={u.tier_id} />
+                      <PlanBadge user={u} />
                       {u.status && (
                         <>
                           <StatusBadge status={u.status} />
@@ -779,7 +791,7 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
                       )}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2">
-                      <TierBadge tierId={u.tier_id} />
+                      <PlanBadge user={u} />
                     </td>
                     <td className="whitespace-nowrap px-3 py-2">
                       {u.status ? (
@@ -948,17 +960,37 @@ function DeletedAccounts({
   );
 }
 
-function TierBadge({ tierId }: { tierId: string | null }) {
+function TierBadge({ tierId, title }: { tierId: string; title?: string }) {
   return (
     <span
       className={
-        "rounded-full px-2 py-0.5 text-xs font-medium capitalize " +
-        (TIER_TONE[tierId ?? "none"] ?? "bg-zinc-100 text-zinc-700")
+        "rounded-full px-2 py-0.5 text-xs font-medium " +
+        (TIER_TONE[tierId] ?? "bg-zinc-100 text-zinc-700")
       }
+      title={title}
     >
-      {tierId ?? "none"}
+      {planLabel(tierId)}
     </span>
   );
+}
+
+// The plan the account is on now. Free and None say why on hover, and which
+// plan an ended subscription was.
+function PlanBadge({ user }: { user: AdminUserRow }) {
+  const plan = accountPlan(user);
+  let title: string | undefined;
+  if (isPlanless(plan)) {
+    const why =
+      plan === FREE_PLAN
+        ? "Has used the extension with no plan"
+        : user.tier_id
+          ? "Has not used the extension since the plan ended"
+          : "Has not used the extension";
+    title = user.tier_id
+      ? `${why}. Was ${planLabel(user.tier_id)} (${user.status ?? "no status"})`
+      : why;
+  }
+  return <TierBadge tierId={plan} title={title} />;
 }
 
 function StatusBadge({ status }: { status: string }) {

@@ -38,7 +38,7 @@ export async function GET() {
   const body = [
     '# SaleLinx',
     '',
-    '> SaleLinx is a Chrome extension for people who sell on Depop, Vinted and eBay. It crosslists listings between all three in any direction, and automates relisting, Depop refreshing, price drops, offers to likers, shipping labels and eBay bulk editing. Paid monthly plans with a 14-day free trial; prices in GBP, EUR and USD. The site is in English, French, Spanish, German, Arabic and Chinese.',
+    '> SaleLinx is a Chrome extension for people who sell on Depop, Vinted and eBay. It crosslists listings between all three in any direction, and automates relisting, Depop refreshing, price drops, offers to likers, shipping labels and eBay bulk editing. Its Analytics tab tracks sales and net profit across all three, with a tax year ledger and CSV export. A free Basic plan, and paid monthly plans with a 14-day free trial; prices in GBP, EUR and USD. The site is in English, French, Spanish, German, Arabic and Chinese.',
     '',
     'SaleLinx runs in a desktop Chrome browser, not on phones. It covers Depop, Vinted and eBay only, not Etsy, Poshmark, Mercari or Facebook Marketplace. Copies to Depop and Vinted are saved as drafts; copies to eBay go live after SaleLinx shows the eBay fee.',
     '',

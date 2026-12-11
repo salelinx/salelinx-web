@@ -21,7 +21,7 @@ import { useTranslations } from 'next-intl';
  * opening view lopsided. Rather than build a looping carousel, the track is
  * bookended with two decorative clones so both edges have something to peek
  * at. They are aria-hidden, are not snap targets, and are never navigation
- * destinations, so the real slides stay six and the indices stay honest.
+ * destinations, so the real slides keep their count and the indices stay honest.
  *
  * Tab labels reuse `Home.preview.tabs`, already translated in all six locales.
  */
@@ -31,6 +31,9 @@ type Slide = { file: string; labelKey: string };
 const SLIDES: Slide[] = [
   { file: '01-crosslist.webp', labelKey: 'crosslist' },
   { file: '02-my-listings.webp', labelKey: 'listings' },
+  // Captured from the real panel fed the extension's made-up Analytics test
+  // shop (tests/fixtures/analytics-sample-shop.ts), not a seller's figures.
+  { file: '07-analytics.webp', labelKey: 'analytics' },
   { file: '03-restocker.png', labelKey: 'restocker' },
   { file: '04-shop-designer.png', labelKey: 'shopDesigner' },
   { file: '05-grow.png', labelKey: 'followBot' },

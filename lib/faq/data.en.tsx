@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_EN: FAQGroup[] = [
@@ -57,20 +58,30 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
         id: 'free-trial',
         q: 'Do I need to pay to try it?',
         a: (
-          <p>
-            No. You get a 14-day free trial of the Starter plan, with the same
-            features as Starter and lower allowances (see{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              pricing
-            </Link>
-            ). A card is required to start it, but nothing is charged during
-            the trial and you can cancel any time from your account page.
-            There is one trial per SaleLinx account and per Depop, Vinted or
-            eBay shop. If you don&rsquo;t cancel, your Starter subscription starts
-            automatically when the trial ends.
-          </p>
+          <div className="space-y-2">
+            <p>
+              No. You get a 14-day free trial of the Starter plan, with the same
+              features as Starter and lower allowances (see{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                pricing
+              </Link>
+              ). A card is required to start it, but nothing is charged during
+              the trial and you can cancel any time from your account page.
+              There is one trial per SaleLinx account and per Depop, Vinted or
+              eBay shop. If you don&rsquo;t cancel, your Starter subscription starts
+              automatically when the trial ends.
+            </p>
+            <p>
+              Without a trial or a paid plan you are on Basic, which is free
+              and needs no card: My Listings, Analytics,{' '}
+              {BASIC_LIMITS.crosslists_per_month} crosslists and{' '}
+              {BASIC_LIMITS.relists_per_month} relists a month. A trial or
+              plan that ends drops you back to Basic, with your listings and
+              settings kept.
+            </p>
+          </div>
         ),
-        keywords: ['free', 'trial', 'pricing', 'tier', 'starter', 'card'],
+        keywords: ['free', 'trial', 'pricing', 'tier', 'starter', 'card', 'basic'],
       },
     ],
   },
@@ -668,6 +679,130 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
           </p>
         ),
         keywords: ['ebay', 'disconnect', 'unlink', 'remove'],
+      },
+    ],
+  },
+  {
+    slug: 'analytics',
+    title: 'Analytics',
+    blurb: 'Your sales, profit and tax figures in the Analytics tab, and where Dead Stock went.',
+    items: [
+      {
+        id: 'analytics-sales-and-profit',
+        q: 'Does SaleLinx show my sales and profit?',
+        a: (
+          <p>
+            Yes. The <strong>Analytics</strong> tab in the panel puts your
+            Depop, Vinted and eBay sales together. <strong>Overview</strong>{' '}
+            shows revenue, net profit and what is selling,{' '}
+            <strong>Compare</strong> puts your marketplaces side by side, and{' '}
+            <strong>Ledger</strong> gets your year ready for tax. Add what you
+            paid for each item, and any expenses, to see your real profit.
+            Analytics is on every plan, including the free Basic plan, and Pro
+            and Business can also build their own Analytics pages. Your sales
+            history stays in your browser; the costs and expenses you type in
+            are backed up to your SaleLinx account. More in the{' '}
+            <Link
+              href="/docs/inventory/analytics"
+              className="underline underline-offset-4"
+            >
+              Analytics guide
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['analytics', 'sales', 'profit', 'revenue', 'stats', 'dashboard', 'costs', 'expenses'],
+      },
+      {
+        id: 'analytics-missing-sales',
+        q: 'Why are some of my sales missing from Analytics?',
+        a: (
+          <div className="space-y-2">
+            <p>
+              SaleLinx reads your sales from each marketplace while the panel
+              is open, and keeps every sale from the first time it sees it.
+              Cancelled sales are left out.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Depop and Vinted:</strong> your history is read a few
+                pages at a time, so a large shop fills in over a few visits.
+                Keep the marketplace open in a tab, signed in to the account
+                you linked. The line under the Analytics header says what is
+                missing, and <strong>Refresh</strong> reads again.
+              </li>
+              <li>
+                <strong>eBay:</strong> eBay only lets SaleLinx see orders from
+                the last 30 days that are still waiting to be posted, or on
+                their way with tracking. An eBay sale posted before you opened
+                SaleLinx, or made before you started using it, cannot be read.
+                Opening the panel while you have eBay orders to send, for
+                example to print labels, is enough to catch them.
+              </li>
+            </ul>
+          </div>
+        ),
+        keywords: ['analytics', 'missing', 'sales', 'ebay', 'depop', 'vinted', 'history', 'sync', 'refresh'],
+      },
+      {
+        id: 'analytics-tax',
+        q: 'Can SaleLinx help with my tax?',
+        a: (
+          <div className="space-y-2">
+            <p>
+              It can get your figures ready. <strong>Ledger</strong>, in
+              Analytics, shows your year month by month (the UK tax year or
+              the calendar year), your expenses including mileage, and how
+              close each marketplace is to reporting your sales to the tax
+              authority: in the UK and EU, at 30 sales or €2,000 (about
+              £1,700) in a calendar year.
+            </p>
+            <p>
+              With the UK tax helpers on, it compares claiming your real costs
+              with taking the trading allowance, and sets out your figures the
+              way the Self Assessment self-employment pages ask for them. US
+              sellers get the Schedule C lines instead. The helpers follow
+              your currency, or you can choose them in{' '}
+              <strong>Settings</strong>, under Analytics settings.{' '}
+              <strong>Export CSV</strong> gives your accountant every sale and
+              expense in the year.
+            </p>
+            <p>
+              It is a guide, not tax advice. For the rules themselves, read our{' '}
+              <Link
+                href="/blog/tax-on-vinted-and-depop-sales"
+                className="underline underline-offset-4"
+              >
+                UK guide to tax on Depop and Vinted sales
+              </Link>
+              .
+            </p>
+          </div>
+        ),
+        keywords: ['tax', 'hmrc', 'self assessment', 'trading allowance', 'ledger', 'expenses', 'mileage', 'csv', 'accountant', 'dac7'],
+      },
+      {
+        id: 'where-is-dead-stock',
+        q: 'Where has Dead Stock gone?',
+        a: (
+          <p>
+            Dead Stock is now a view inside Analytics, so it no longer has its
+            own place in the sidebar. Open <strong>Analytics</strong> and
+            choose <strong>Dead stock</strong> in the row of views next to
+            Overview, Compare and Ledger. It works as before: every live
+            listing is scored on age, views and likes, with a price cut,
+            relist or delete for the ones that are not selling. Dead Stock is
+            included from the Starter plan up. More in the{' '}
+            <Link
+              href="/docs/automate/dead-stock"
+              className="underline underline-offset-4"
+            >
+              Dead Stock guide
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['dead stock', 'stale', 'analytics', 'sidebar', 'missing', 'moved'],
       },
     ],
   },
