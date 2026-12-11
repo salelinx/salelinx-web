@@ -9,6 +9,7 @@ Two environments, dev and prod. There is no staging.
 | Website | dev.salelinx.com (Vercel branch domain of `dev`), every Preview deployment, and local `npm run dev` | salelinx.com |
 | Stripe | Sandbox "SaleLinx Dev" (test cards) | live account |
 | Extension | SaleLinx DEV, built with `npm run build:dev` in salelinx-app and loaded in its own Chrome profile | the Chrome Web Store build |
+| Backups | none (test accounts only) | Supabase's daily backups, plus a nightly encrypted off-site copy (`docs/BACKUPS.md`) |
 
 ## Who can see dev
 

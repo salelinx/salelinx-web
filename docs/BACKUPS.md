@@ -13,6 +13,11 @@ works. Two layers, because each covers what the other cannot:
 | Includes Storage files | **No**, only their metadata rows | Yes |
 | Restore | Dashboard, in place (downtime, loses writes since) or to a new project | By hand, see "Restore runbook" |
 
+Point-in-time recovery is a paid add-on and is off, so a Supabase restore goes
+back to the last daily backup (taken around 05:50 UTC), not to any minute.
+Only the live project is backed up: `salelinx-dev` holds test accounts only
+(`docs/ENVIRONMENTS.md`).
+
 Stripe is the record for billing: `subscriptions` can be re-synced from it, so
 a lost subscription row is recoverable even past both windows.
 
@@ -71,26 +76,36 @@ last.
    new key pair. These keys bypass RLS and can read and write every bucket;
    they live only in GitHub secrets. The endpoint and region are on the same
    page (`https://<ref>.storage.supabase.co/storage/v1/s3`).
-6. **GitHub** (Settings > Secrets and variables > Actions):
+6. **GitHub environment.** Settings > Environments > New environment
+   `backup`. Deployment branches: selected branches, only `dev` (the default
+   branch, where scheduled runs start). No required reviewers, or every
+   nightly run waits for a click. The secrets below go in this environment,
+   so a workflow pushed on any other branch cannot read them.
+   `BACKUP_DB_URL` carries the database password and can write to
+   production, which is why it is not a repository secret.
+7. **GitHub secrets and variables.** Secrets in the `backup` environment;
+   variables under Settings > Secrets and variables > Actions > Variables, at
+   repository level (the workflow reads `BACKUP_BUCKET` before the
+   environment loads):
 
    | Name | Kind | Value |
    | --- | --- | --- |
-   | `BACKUP_DB_URL` | Secret | Session pooler string from step 4 |
+   | `BACKUP_DB_URL` | Environment secret | Session pooler string from step 4 |
+   | `BACKUP_S3_ACCESS_KEY_ID` | Environment secret | Backup bucket token |
+   | `BACKUP_S3_SECRET_ACCESS_KEY` | Environment secret | Backup bucket token |
+   | `BACKUP_STORAGE_ACCESS_KEY_ID` | Environment secret | Supabase S3 access key |
+   | `BACKUP_STORAGE_SECRET_ACCESS_KEY` | Environment secret | Supabase S3 access key |
    | `BACKUP_AGE_RECIPIENTS` | Variable | The `age1...` public keys, one per line |
    | `BACKUP_S3_ENDPOINT` | Variable | Backup bucket's S3 endpoint |
    | `BACKUP_S3_REGION` | Variable | Optional, defaults to `auto` (R2) |
-   | `BACKUP_S3_ACCESS_KEY_ID` | Secret | Backup bucket token |
-   | `BACKUP_S3_SECRET_ACCESS_KEY` | Secret | Backup bucket token |
    | `BACKUP_STORAGE_ENDPOINT` | Variable | Supabase Storage S3 endpoint |
    | `BACKUP_STORAGE_REGION` | Variable | Supabase project region, from the same page |
-   | `BACKUP_STORAGE_ACCESS_KEY_ID` | Secret | Supabase S3 access key |
-   | `BACKUP_STORAGE_SECRET_ACCESS_KEY` | Secret | Supabase S3 access key |
    | `BACKUP_BUCKET` | Variable | Bucket name. Set last: it switches the workflow on |
 
-   `BACKUP_DB_URL` carries the database password, so it can write to
-   production. If the organisation's GitHub plan offers environments on private
-   repositories, move the secrets into one limited to `main`.
-7. **First run.** Actions > Backup > Run workflow. Both jobs should pass and
+   The repository is public, and so are its Actions logs: the workflow prints
+   nothing about the data (no row counts, sizes or Storage file names), and
+   changes to it must keep it that way.
+8. **First run.** Actions > Backup > Run workflow, on `dev`. Both jobs should pass and
    `db/salelinx-db-<timestamp>.tar.gz.age` and `storage/current/...` should
    appear in the bucket. Then do a drill (below) with the new keys.
 
@@ -98,6 +113,9 @@ If the database password is reset, update `BACKUP_DB_URL` or the next run
 fails.
 
 ## Knowing it ran
+
+Scheduled runs use the workflow file on the default branch, `dev`; the copy
+that reaches `main` with each release never runs on its own.
 
 GitHub emails a failed scheduled run to whoever last edited the `cron:` line.
 A run that never starts sends nothing (scheduled runs are best-effort, see
@@ -145,12 +163,17 @@ project has a new URL, so everything that points at the old one moves too:
 - Vercel env vars, and an **extension release**, since `SUPABASE_URL` is baked
   into the build
 - Edge Function deploys and every secret (`docs/EDGE-FUNCTIONS.md`)
+- The vault secrets `project_url` and `anon_key`, which release-watch's
+  schedule reads (migration 073); a new project cannot decrypt the old ones
+- GitHub: `DEPLOY_PROJECT_REF` on the `supabase-prod` environment, the
+  repository's `SUPABASE_PROJECT_REF`, and this workflow's `BACKUP_DB_URL` and
+  Storage endpoint and keys (`docs/ENVIRONMENTS.md`)
 - Auth settings: site URL, redirect URLs, the Send Email hook, MFA
-- Database Webhooks (`docs/SUPPORT.md`) and the dashboard Cron jobs
-  (trial-nudge, referral rewards, marketing-sync, marketing-publish, Shopify
-  sync), which are not in the migrations
+- Database Webhooks (`docs/SUPPORT.md`) and the dashboard Cron jobs listed in
+  `docs/ENVIRONMENTS.md` "Known differences between dev and prod", which
+  are not in the migrations
 - External endpoints: the Stripe webhook, eBay's account-deletion endpoint,
-  the Shopify app URLs, the marketing OAuth redirect address
+  the marketing OAuth redirect address
 - Admins re-enroll MFA if factors did not carry over (`docs/ADMIN.md`)
 
 ### Erasures made after the backup
