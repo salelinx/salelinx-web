@@ -139,17 +139,20 @@ Deno.serve(async (req) => {
 
   const rows = existing ?? [];
   const live = rows.filter((r) => LIVE_STATUSES.includes(r.status));
-  const apple = live.find((r) => r.apple_original_transaction_id);
-  if (apple && !apple.cancel_at_period_end) {
+  // A plan a phone's store bills (Apple, or Google Play) is changed there, until its renewal is off.
+  const store = live.find((r) => r.apple_original_transaction_id || r.google_purchase_token);
+  if (store && !store.cancel_at_period_end) {
     return json(
-      { error: "Your plan is billed through Apple", code: "apple_billed" },
+      store.google_purchase_token
+        ? { error: "Your plan is billed through Google Play", code: "google_billed" }
+        : { error: "Your plan is billed through Apple", code: "apple_billed" },
       409,
     );
   }
-  if (live.some((r) => r !== apple)) {
+  if (live.some((r) => r !== store)) {
     return json({ error: "You already have an active subscription" }, 409);
   }
-  const appleEnd = Math.floor(Date.parse(apple?.current_period_end) / 1000);
+  const storeEnd = Math.floor(Date.parse(store?.current_period_end) / 1000);
 
   // The trial is OPT-IN. The trial card and the Starter card post the same
   // Starter price, so without this flag the server could not tell them apart
@@ -252,8 +255,8 @@ Deno.serve(async (req) => {
         }
       : {
           // The first charge waits for the Apple period to end, so the switch never bills twice.
-          ...(appleEnd > Date.now() / 1000 && {
-            subscription_data: { billing_cycle_anchor: appleEnd, proration_behavior: "none" },
+          ...(storeEnd > Date.now() / 1000 && {
+            subscription_data: { billing_cycle_anchor: storeEnd, proration_behavior: "none" },
           }),
           consent_collection: { terms_of_service: "required" },
           custom_text: {

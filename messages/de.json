@@ -334,9 +334,12 @@
     "pastDueNote": "Eine kürzliche Zahlung ist fehlgeschlagen. Aktualisiere unten deine Zahlungsmethode, um den Zugriff nicht zu verlieren.",
     "scheduledCancel": "Kündigung geplant am {date}. Du kannst jederzeit vorher über Abonnement verwalten wieder fortfahren.",
     "scheduledCancelApple": "Dein Paket endet am {date}. Um es zu behalten, schalte die Verlängerung in den Einstellungen deines iPhones wieder ein, oder wähle hier ein Paket – die Abrechnung beginnt, wenn es endet.",
+    "scheduledCancelGoogle": "Dein Paket endet am {date}. Um es zu behalten, schalte die Verlängerung in Google Play wieder ein, oder wähle hier ein Paket. Die Abrechnung beginnt, wenn es endet.",
     "managePortalBody": "Aktualisiere dein Paket, ändere deine Zahlungsmethode, lade Rechnungen herunter oder kündige im Stripe-Abrechnungsportal.",
     "appleBilledBody": "Dein Paket wird über Apple abgerechnet. Ändere oder kündige es auf deinem iPhone. Um stattdessen hier zu bezahlen, schalte dort zuerst die Verlängerung aus.",
     "manageInApple": "Bei Apple verwalten",
+    "googleBilledBody": "Dein Paket wird über Google Play abgerechnet. Ändere oder kündige es in Google Play auf deinem Android-Handy. Um stattdessen hier zu bezahlen, schalte dort zuerst die Verlängerung aus.",
+    "manageInGoogle": "In Google Play verwalten",
     "dateFallback": "-",
     "tierLabel": {
       "trial": "Testphase",

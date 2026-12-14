@@ -334,9 +334,12 @@
     "pastDueNote": "Un pago reciente falló. Actualiza tu método de pago abajo para no perder el acceso.",
     "scheduledCancel": "Cancelación programada para el {date}. Puedes reanudarla en cualquier momento antes de esa fecha desde Gestionar suscripción.",
     "scheduledCancelApple": "Tu plan termina el {date}. Para mantenerlo, vuelve a activar la renovación en los ajustes de tu iPhone, o elige un plan aquí y el cobro empezará cuando termine.",
+    "scheduledCancelGoogle": "Tu plan termina el {date}. Para mantenerlo, vuelve a activar la renovación en Google Play, o elige un plan aquí y el cobro empezará cuando termine.",
     "managePortalBody": "Actualiza tu plan, cambia tu método de pago, descarga facturas o cancela desde el portal de facturación de Stripe.",
     "appleBilledBody": "Tu plan se factura a través de Apple. Cámbialo o cancélalo en tu iPhone. Para pagar aquí, desactiva primero la renovación allí.",
     "manageInApple": "Gestionar en Apple",
+    "googleBilledBody": "Tu plan se factura a través de Google Play. Cámbialo o cancélalo en Google Play en tu teléfono Android. Para pagar aquí, desactiva primero la renovación allí.",
+    "manageInGoogle": "Gestionar en Google Play",
     "dateFallback": "-",
     "tierLabel": {
       "trial": "Prueba",

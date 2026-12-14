@@ -334,9 +334,12 @@
     "pastDueNote": "A recent payment failed. Update your payment method below to avoid losing access.",
     "scheduledCancel": "Scheduled to cancel on {date}. You can resume any time before then via Manage subscription.",
     "scheduledCancelApple": "Your plan ends on {date}. To keep it, turn renewal back on in your iPhone settings, or choose a plan here and billing starts when it ends.",
+    "scheduledCancelGoogle": "Your plan ends on {date}. To keep it, turn renewal back on in Google Play, or choose a plan here and billing starts when it ends.",
     "managePortalBody": "Update your plan, change your payment method, download invoices, or cancel in Stripe's billing portal.",
     "appleBilledBody": "Your plan is billed through Apple. Change or cancel it on your iPhone. To pay here instead, turn off renewal there first.",
     "manageInApple": "Manage in Apple",
+    "googleBilledBody": "Your plan is billed through Google Play. Change or cancel it in Google Play on your Android phone. To pay here instead, turn off renewal there first.",
+    "manageInGoogle": "Manage in Google Play",
     "dateFallback": "-",
     "tierLabel": {
       "trial": "Trial",

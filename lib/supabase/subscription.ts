@@ -7,6 +7,8 @@ export type SubscriptionRow = {
   stripe_customer_id: string | null;
   stripe_subscription_id: string | null;
   apple_original_transaction_id: string | null;
+  /** Google Play's purchase token when the Android app bills this row (migration 081). */
+  google_purchase_token: string | null;
   tier_id: string;
   tier_version: number;
   status: "active" | "past_due" | "canceled" | "incomplete" | "trialing";
