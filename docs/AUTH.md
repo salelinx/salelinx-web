@@ -177,7 +177,7 @@ asked) plus `marketing_choice_at` in auth user metadata; helpers are in
 `marketing_opt_out = true` and anyone with `trial_nudges.unsubscribed_at` set,
 except the day-1 and day-4 install emails for accounts with no
 `device_sessions` row or extension counter, which are service emails and only
-skip an unsubscribe (049, 079).
+skip an unsubscribe (049, 080).
 Saying yes again calls the `clear_marketing_unsubscribe()` RPC (migration 029)
 so an earlier email-link unsubscribe does not silently keep blocking.
 
