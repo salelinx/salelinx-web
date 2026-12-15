@@ -108,3 +108,6 @@ verify_jwt = false
 
 [functions.apple-subscription]
 verify_jwt = false
+
+[functions.google-subscription]
+verify_jwt = false

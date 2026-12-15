@@ -107,6 +107,7 @@ baseline, not part of the squash:
 | `078_apple_subscriptions.sql` | `subscriptions.apple_original_transaction_id` (unique), the key the `apple-subscription` function upserts iOS App Store subscriptions on | Not applied to live yet. |
 | `079_function_search_path.sql` | Empty `search_path` on `referral_display_name_problem()` and `affiliate_hold()`, the two functions the security advisor flagged as "Function Search Path Mutable". Both use only `pg_catalog` built-ins, so their results do not change | Tested on the Supabase Postgres 17.12 image: same answers before and after for every display-name rule and the 30-day hold. Not applied to live yet. |
 | `080_installed_from_usage.sql` | `extension_installed()`: a `device_sessions` row or any extension usage counter. `trial_nudge_due()` and `admin_funnel_accounts()` use it, and accounts with extension counters but no device row get a `backfill` device row | Not applied to live yet. Its backfill insert was run on live by hand on 10 Dec 2026 (2 rows), so on deploy it adds none. |
+| `081_google_subscriptions.sql` | `subscriptions.google_purchase_token` (unique), the key the `google-subscription` function upserts the Android app's Google Play subscriptions on | Not applied to live yet. |
 
 ## Known grant warts (preserved, not fixed)
 
