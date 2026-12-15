@@ -242,7 +242,9 @@ export default async function AccountPage({ params, searchParams }: Props) {
                   {t(
                     subscription.apple_original_transaction_id
                       ? "scheduledCancelApple"
-                      : "scheduledCancel",
+                      : subscription.google_purchase_token
+                        ? "scheduledCancelGoogle"
+                        : "scheduledCancel",
                     { date: formatDate(subscription.current_period_end) },
                   )}
                 </p>
@@ -272,19 +274,24 @@ export default async function AccountPage({ params, searchParams }: Props) {
                 </div>
               </div>
             )}
-            {subscription.apple_original_transaction_id && (
+            {(subscription.apple_original_transaction_id ||
+              subscription.google_purchase_token) && (
               <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10">
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {t("appleBilledBody")}
+                  {t(subscription.google_purchase_token ? "googleBilledBody" : "appleBilledBody")}
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <a
-                    href="https://apps.apple.com/account/subscriptions"
+                    href={
+                      subscription.google_purchase_token
+                        ? "https://play.google.com/store/account/subscriptions?package=com.salelinx.app"
+                        : "https://apps.apple.com/account/subscriptions"
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
                   >
-                    {t("manageInApple")}
+                    {t(subscription.google_purchase_token ? "manageInGoogle" : "manageInApple")}
                   </a>
                   {subscription.cancel_at_period_end && (
                     <Link

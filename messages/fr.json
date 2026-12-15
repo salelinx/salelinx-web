@@ -334,9 +334,12 @@
     "pastDueNote": "Un paiement récent a échoué. Mettez à jour votre moyen de paiement ci-dessous pour ne pas perdre l'accès.",
     "scheduledCancel": "Annulation prévue le {date}. Vous pouvez reprendre à tout moment avant cette date via Gérer l'abonnement.",
     "scheduledCancelApple": "Votre forfait se termine le {date}. Pour le garder, réactivez le renouvellement dans les réglages de votre iPhone, ou choisissez un forfait ici : la facturation commencera à sa fin.",
+    "scheduledCancelGoogle": "Votre forfait se termine le {date}. Pour le garder, réactivez le renouvellement dans Google Play, ou choisissez un forfait ici : la facturation commencera à sa fin.",
     "managePortalBody": "Mettez à jour votre forfait, changez de moyen de paiement, téléchargez vos factures ou annulez depuis le portail de facturation Stripe.",
     "appleBilledBody": "Votre forfait est facturé via Apple. Modifiez-le ou annulez-le sur votre iPhone. Pour payer ici, désactivez d'abord le renouvellement là-bas.",
     "manageInApple": "Gérer chez Apple",
+    "googleBilledBody": "Votre forfait est facturé via Google Play. Modifiez-le ou annulez-le dans Google Play sur votre téléphone Android. Pour payer ici, désactivez d'abord le renouvellement là-bas.",
+    "manageInGoogle": "Gérer dans Google Play",
     "dateFallback": "-",
     "tierLabel": {
       "trial": "Essai",

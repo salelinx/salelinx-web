@@ -94,7 +94,7 @@ export function SubscribeButton({
         const refusal = (await res.json().catch(() => null)) as {
           code?: string;
         } | null;
-        if (refusal?.code === "apple_billed") {
+        if (refusal?.code === "apple_billed" || refusal?.code === "google_billed") {
           router.push("/account");
           return;
         }
