@@ -106,6 +106,7 @@ baseline, not part of the squash:
 | `077_phone_device_slot.sql` | `claim_device_session()` gives the mobile app its own slot: one computer and one phone active at once, by the self-reported user agent | Applied to live on 28 Nov 2026 as `phone_device_slot`, under its first numbers `031` and `067`. |
 | `078_apple_subscriptions.sql` | `subscriptions.apple_original_transaction_id` (unique), the key the `apple-subscription` function upserts iOS App Store subscriptions on | Not applied to live yet. |
 | `079_function_search_path.sql` | Empty `search_path` on `referral_display_name_problem()` and `affiliate_hold()`, the two functions the security advisor flagged as "Function Search Path Mutable". Both use only `pg_catalog` built-ins, so their results do not change | Tested on the Supabase Postgres 17.12 image: same answers before and after for every display-name rule and the 30-day hold. Not applied to live yet. |
+| `080_installed_from_usage.sql` | `extension_installed()`: a `device_sessions` row or any extension usage counter. `trial_nudge_due()` and `admin_funnel_accounts()` use it, and accounts with extension counters but no device row get a `backfill` device row | Not applied to live yet. Its backfill insert was run on live by hand on 10 Dec 2026 (2 rows), so on deploy it adds none. |
 
 ## Known grant warts (preserved, not fixed)
 
