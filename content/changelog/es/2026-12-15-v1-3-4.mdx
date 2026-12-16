@@ -1,0 +1,38 @@
+export const metadata = {
+  title: "Mensajes y ofertas de Vinted de vuelta, marcas de Depop y borradores de eBay corregidos",
+  date: "2026-12-15",
+  summary:
+    "La versión 1.3.4 vuelve a hacer funcionar los mensajes, ofertas y etiquetas de envío de Vinted tras el cambio de su bandeja de entrada, mantiene las marcas de Depop al hacer crosslist y permite hacer crosslist desde borradores de eBay.",
+  tags: ["release"],
+};
+
+# Versión 1.3.4
+
+Vinted cambió cómo funciona su bandeja de entrada, y esta versión recupera
+Mensajes, Ofertas y Etiquetas de envío. También incluye las correcciones de la
+1.3.3 para las marcas de Depop y los borradores de eBay.
+
+## Mensajes y ofertas de Vinted
+
+- **Mensajes, Ofertas y Etiquetas de envío vuelven a leer de Vinted.** Vinted
+  cambió su bandeja de entrada el 15 de diciembre, y esas pestañas quedaron
+  vacías o con errores. Funcionan como antes.
+
+## Crosslist
+
+- **Haz crosslist desde tus borradores de eBay.** Elegir un borrador de eBay
+  como origen decía que no se pudo obtener el anuncio. Ahora el borrador se lee
+  desde tu pestaña de eBay abierta y se publica en otros sitios como cualquier
+  anuncio.
+- **Las marcas de Depop se mantienen en tus artículos.** Las marcas ya no se
+  pierden al hacer crosslist a Depop, así que los artículos dejan de
+  publicarse como "Otra". El selector de marca y la comprobación de marca de
+  la edición rápida también ignoran los acentos, y las marcas populares van
+  primero.
+
+## Correcciones
+
+- Mis anuncios ya no muestra eBay como "Iniciar sesión" durante un minuto tras
+  un corte breve de red cuando tienes la sesión iniciada en eBay.
+- La tarjeta de envío de eBay ya no aparece cuando eBay es el marketplace de
+  origen en Crosslist. Solo se aplica cuando eBay es el destino.
