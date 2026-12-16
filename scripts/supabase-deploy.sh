@@ -38,8 +38,8 @@ added_migrations() {
 
 # Edge Functions to deploy for the changes between two commits: "ALL" when
 # shared code or config changed, else the changed functions plus every function
-# that imports from them (ebay-web, shopify-public and resolve-category import
-# ebay's files, for example). Functions that no longer exist are dropped.
+# that imports from them (resolve-category imports ebay's files, for example).
+# Functions that no longer exist are dropped.
 functions_to_deploy() {
   local changed names prev dir dep
   changed=$(git diff --name-only "$1" "$2" -- supabase/functions supabase/config.toml)

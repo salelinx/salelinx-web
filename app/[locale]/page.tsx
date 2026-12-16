@@ -127,6 +127,7 @@ export default async function Home({
           'Manage and edit eBay listings',
           'Bulk relist and refresh listings',
           'Scheduled price drops',
+          'Sales and profit analytics across Depop, Vinted and eBay',
           'Dead stock detection',
           'Restock tracking across Depop, Vinted and eBay',
           'Send offers to likers and auto-accept offers',

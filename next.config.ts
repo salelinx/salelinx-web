@@ -126,9 +126,8 @@ const nextConfig: NextConfig = {
     // captures full of 11px text, where 75 is visibly soft. 60 is the blog hero photos.
     qualities: [60, 75, 90],
   },
-  experimental: {
-    viewTransition: true,
-  },
+  // No experimental.viewTransition: since Next 16.5 the bundled React (19.3)
+  // ships <ViewTransition> (components/PageTransition.tsx), and the flag is gone.
   async headers() {
     return [
       {

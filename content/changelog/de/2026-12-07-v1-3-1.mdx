@@ -1,0 +1,53 @@
+export const metadata = {
+  title: "eBay Simple Delivery, ein Melden-Button bei fehlgeschlagenen Aufgaben und Fehlerbehebungen",
+  date: "2026-12-07",
+  summary:
+    "Version 1.3.1 bringt eBay Simple Delivery für Crosslists zu eBay UK, erlaubt die Änderung der Lieferung bei aktiven eBay-UK-Angeboten, fügt den Meldungen zu fehlgeschlagenen Aufgaben einen Melden-Button hinzu und behebt eine Reihe von Fehlern im Panel.",
+  tags: ["release"],
+};
+
+# Version 1.3.1
+
+Besserer eBay-Versand, Meldungen zu fehlgeschlagenen Aufgaben mit einem Klick
+und eine Runde Fehlerbehebungen.
+
+## eBay-Versand
+
+- **Simple Delivery für Crosslists zu eBay UK.** Wähle eBay Simple Delivery
+  (Käufer zahlt oder Verkäufer zahlt) oder deinen eigenen Versand, wenn du zu
+  eBay crosslistest.
+- **Lieferung und Paketgröße bei aktiven eBay-UK-Angeboten.** Ändere sie im
+  Editor, oder wähle Unverändert lassen, um ein Angebot nicht anzufassen. eBay
+  lehnt eine Änderung der Lieferung bei einem Angebot ohne Paketgröße ab.
+- **In den Einstellungen festlegen.** Deine eBay-Versandwahl kannst du jetzt
+  auch in den Einstellungen festlegen, nicht nur beim ersten Crosslist.
+
+## Fehlgeschlagene Aufgabe melden
+
+- **Melden und Schließen bei Meldungen zu fehlgeschlagenen Aufgaben.** Ein
+  Klick schickt uns den Fehler, damit wir ihn beheben, und die Karte bedankt
+  sich, sobald er gesendet ist.
+
+## Verbessert
+
+- **Meldungen öffnen sich eingeklappt,** und eine sich schließende Meldung
+  blendet ihre Buttons aus, statt zu blinken.
+- **Etiketten per E-Mail senden und Etiketten drucken** nutzen jetzt neutrale
+  Farben, damit die Werkzeugleiste neben einem roten Button nicht mehr grün
+  aufleuchtet.
+- **Kürzere Beschreibungen** im Tarif-Popup und in der Einführung jedes Tabs.
+
+## Behoben
+
+- Ein Doppelklick auf Melden sendet nicht mehr zwei Meldungen.
+- Verkäufer, die nur Vinted nutzen, werden nicht mehr durch eine eBay-Prüfung
+  blockiert.
+- Manche Texte erschienen als rohe Schlüssel oder blieben englisch. Sie folgen
+  jetzt deiner Sprache.
+- Die Zahlen der Massenbearbeitung stimmen jetzt mit der Vorschau überein, und
+  eine gespeicherte Änderung nennt, wie viele Angebote aktualisiert wurden.
+- Fokus und Escape-Taste bleiben im Editor korrekt erhalten.
+- Der eBay-Editor gibt Lieferung und Paket jeweils eine eigene Zeile, damit
+  daneben nichts leer bleibt.
+- Weniger unnötige Prüfungen für Verkäufer, die eBay nicht verknüpft haben,
+  und Depop-Vorschaubilder laden schneller.

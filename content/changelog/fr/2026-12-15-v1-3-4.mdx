@@ -1,0 +1,39 @@
+export const metadata = {
+  title: "Messages et offres Vinted de retour, marques Depop et brouillons eBay corrigés",
+  date: "2026-12-15",
+  summary:
+    "La version 1.3.4 rétablit les messages, offres et étiquettes d'expédition Vinted après le changement de messagerie de Vinted, garde les marques Depop lors du crosslist et permet de crossliste depuis les brouillons eBay.",
+  tags: ["release"],
+};
+
+# Version 1.3.4
+
+Vinted a changé le fonctionnement de sa messagerie, et cette version rétablit
+Messages, Offres et Étiquettes d'expédition. Elle intègre aussi les correctifs
+de la 1.3.3 pour les marques Depop et les brouillons eBay.
+
+## Messages et offres Vinted
+
+- **Messages, Offres et Étiquettes d'expédition lisent à nouveau Vinted.**
+  Vinted a déplacé sa messagerie le 15 décembre, ce qui laissait ces onglets
+  vides ou en erreur. Ils fonctionnent comme avant.
+
+## Crosslist
+
+- **Crosslistez depuis vos brouillons eBay.** Choisir un brouillon eBay comme
+  source affichait un échec de récupération de l'annonce. Le brouillon est
+  désormais lu depuis votre onglet eBay ouvert, et se crossliste comme
+  n'importe quelle annonce.
+- **Les marques Depop restent sur vos articles.** Les marques ne se perdent
+  plus lors du crosslist vers Depop, donc les articles ne passent plus en
+  ligne en « Autre ». Le sélecteur de marque et la vérification de marque de
+  l'édition rapide ignorent aussi les accents, et les marques populaires
+  arrivent en premier.
+
+## Correctifs
+
+- Mes annonces n'affiche plus eBay en « Se connecter » pendant une minute après
+  une courte coupure réseau lorsque vous êtes connecté à eBay.
+- La carte des frais de port eBay n'apparaît plus lorsque eBay est la
+  marketplace de départ dans Crosslist. Elle ne concerne que eBay comme
+  destination.

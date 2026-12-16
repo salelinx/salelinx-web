@@ -12,6 +12,7 @@ import * as settingsEn from '@/content/docs/en/getting-started/settings.mdx';
 
 // Inventory & posting (sidebar group 1)
 import * as listingsEn from '@/content/docs/en/inventory/listings.mdx';
+import * as analyticsEn from '@/content/docs/en/inventory/analytics.mdx';
 import * as bulkEditorEn from '@/content/docs/en/inventory/bulk-editor.mdx';
 import * as botsEn from '@/content/docs/en/inventory/bots.mdx';
 import * as relistEn from '@/content/docs/en/inventory/relist.mdx';
@@ -43,6 +44,7 @@ import * as queueFr from '@/content/docs/fr/getting-started/queue.mdx';
 import * as settingsFr from '@/content/docs/fr/getting-started/settings.mdx';
 
 import * as listingsFr from '@/content/docs/fr/inventory/listings.mdx';
+import * as analyticsFr from '@/content/docs/fr/inventory/analytics.mdx';
 import * as bulkEditorFr from '@/content/docs/fr/inventory/bulk-editor.mdx';
 import * as botsFr from '@/content/docs/fr/inventory/bots.mdx';
 import * as relistFr from '@/content/docs/fr/inventory/relist.mdx';
@@ -72,6 +74,7 @@ import * as queueEs from '@/content/docs/es/getting-started/queue.mdx';
 import * as settingsEs from '@/content/docs/es/getting-started/settings.mdx';
 
 import * as listingsEs from '@/content/docs/es/inventory/listings.mdx';
+import * as analyticsEs from '@/content/docs/es/inventory/analytics.mdx';
 import * as bulkEditorEs from '@/content/docs/es/inventory/bulk-editor.mdx';
 import * as botsEs from '@/content/docs/es/inventory/bots.mdx';
 import * as relistEs from '@/content/docs/es/inventory/relist.mdx';
@@ -101,6 +104,7 @@ import * as queueDe from '@/content/docs/de/getting-started/queue.mdx';
 import * as settingsDe from '@/content/docs/de/getting-started/settings.mdx';
 
 import * as listingsDe from '@/content/docs/de/inventory/listings.mdx';
+import * as analyticsDe from '@/content/docs/de/inventory/analytics.mdx';
 import * as bulkEditorDe from '@/content/docs/de/inventory/bulk-editor.mdx';
 import * as botsDe from '@/content/docs/de/inventory/bots.mdx';
 import * as relistDe from '@/content/docs/de/inventory/relist.mdx';
@@ -128,6 +132,7 @@ const ARTICLE_MODULES_EN: ArticleModule[] = [
   queueEn as unknown as ArticleModule,
   settingsEn as unknown as ArticleModule,
   listingsEn as unknown as ArticleModule,
+  analyticsEn as unknown as ArticleModule,
   bulkEditorEn as unknown as ArticleModule,
   botsEn as unknown as ArticleModule,
   relistEn as unknown as ArticleModule,
@@ -156,6 +161,7 @@ export const ARTICLE_MODULES_BY_LOCALE: Record<Locale, ArticleModule[]> = {
     queueFr as unknown as ArticleModule,
     settingsFr as unknown as ArticleModule,
     listingsFr as unknown as ArticleModule,
+    analyticsFr as unknown as ArticleModule,
     bulkEditorFr as unknown as ArticleModule,
     botsFr as unknown as ArticleModule,
     relistFr as unknown as ArticleModule,
@@ -181,6 +187,7 @@ export const ARTICLE_MODULES_BY_LOCALE: Record<Locale, ArticleModule[]> = {
     queueEs as unknown as ArticleModule,
     settingsEs as unknown as ArticleModule,
     listingsEs as unknown as ArticleModule,
+    analyticsEs as unknown as ArticleModule,
     bulkEditorEs as unknown as ArticleModule,
     botsEs as unknown as ArticleModule,
     relistEs as unknown as ArticleModule,
@@ -206,6 +213,7 @@ export const ARTICLE_MODULES_BY_LOCALE: Record<Locale, ArticleModule[]> = {
     queueDe as unknown as ArticleModule,
     settingsDe as unknown as ArticleModule,
     listingsDe as unknown as ArticleModule,
+    analyticsDe as unknown as ArticleModule,
     bulkEditorDe as unknown as ArticleModule,
     botsDe as unknown as ArticleModule,
     relistDe as unknown as ArticleModule,

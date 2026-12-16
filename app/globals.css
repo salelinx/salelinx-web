@@ -1192,6 +1192,13 @@ span.restock-at-risk {
   82%, 95% { transform: scaleX(1); }
   100% { transform: scaleX(0); }
 }
+/* Columns growing up from their baseline: set transform-origin to the bottom
+   inline, since `.fa *` centres it. */
+@keyframes fa-grow {
+  0%, 6% { transform: scaleY(0); }
+  28%, 86% { transform: scaleY(1); }
+  96%, 100% { transform: scaleY(0); }
+}
 @keyframes fa-swap {
   0%, 20% { transform: none; }
   45%, 70% { transform: translate(var(--dx), var(--dy)); }

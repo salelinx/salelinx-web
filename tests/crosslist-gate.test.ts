@@ -4,6 +4,7 @@
 // can check which tier and month were asked for.
 
 import { describe, expect, it } from 'vitest';
+import { BASIC_LIMITS } from '../lib/basic-plan';
 
 const { checkCrosslistAllowed, monthKey } = await import('../supabase/functions/_shared/crosslist-gate');
 
@@ -44,10 +45,13 @@ const activePro = {
 };
 
 describe('checkCrosslistAllowed', () => {
-  it("holds a user with no plan to Basic's 5 a month", async () => {
-    const under = fakeClient({ usage_counters: { data: { count: 4 } } });
+  // BASIC_LIMITS is what the website tells people Basic includes (pricing,
+  // FAQ, account page), so this also keeps that figure honest.
+  it("holds a user with no plan to Basic's monthly allowance", async () => {
+    const cap = BASIC_LIMITS.crosslists_per_month;
+    const under = fakeClient({ usage_counters: { data: { count: cap - 1 } } });
     expect(await checkCrosslistAllowed(under, 'u1', 'test')).toEqual({ ok: true });
-    const used = fakeClient({ usage_counters: { data: { count: 5 } } });
+    const used = fakeClient({ usage_counters: { data: { count: cap } } });
     expect(await checkCrosslistAllowed(used, 'u1', 'test')).toMatchObject({ ok: false, body: { code: 'limit_reached' } });
   });
 

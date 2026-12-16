@@ -1,0 +1,56 @@
+export const metadata = {
+  title: "eBay Simple Delivery, un bouton Signaler sur les tâches échouées et des corrections",
+  date: "2026-12-07",
+  summary:
+    "La version 1.3.1 ajoute eBay Simple Delivery pour les crosslists vers eBay UK, permet de changer la livraison des annonces eBay UK en ligne, ajoute un bouton Signaler aux alertes de tâches échouées et corrige une série de bugs dans le panneau.",
+  tags: ["release"],
+};
+
+# Version 1.3.1
+
+Un meilleur support des frais de port eBay, un signalement en un clic pour les
+tâches échouées et une série de corrections.
+
+## Frais de port eBay
+
+- **Simple Delivery pour les crosslists vers eBay UK.** Choisissez eBay Simple
+  Delivery (à la charge de l'acheteur ou du vendeur) ou vos propres frais de
+  port quand vous faites un crosslist vers eBay.
+- **Livraison et Taille du colis sur les annonces eBay UK en ligne.**
+  Modifiez-les dans l'éditeur, ou choisissez Garder tel quel pour ne pas
+  toucher à une annonce. eBay refuse de changer la livraison d'une annonce sans
+  taille de colis.
+- **À régler dans Paramètres.** Votre choix de frais de port eBay se définit
+  désormais aussi dans Paramètres, et plus seulement lors de votre premier
+  crosslist.
+
+## Signaler une tâche échouée
+
+- **Signaler et Fermer sur les alertes de tâches échouées.** Un clic nous
+  envoie l'échec pour que nous le corrigions, et la carte vous remercie une
+  fois le signalement envoyé.
+
+## Améliorations
+
+- **Les alertes s'ouvrent repliées,** et une alerte qui se ferme fait
+  disparaître ses boutons en fondu au lieu de clignoter.
+- **Envoyer les étiquettes par e-mail et Imprimer les étiquettes** utilisent
+  maintenant des couleurs neutres, pour que la barre d'outils ne passe plus au
+  vert à côté d'un bouton rouge.
+- **Descriptions plus courtes** dans la fenêtre des abonnements et dans
+  l'introduction de chaque onglet.
+
+## Corrections
+
+- Un double clic sur Signaler n'envoie plus deux signalements.
+- Les vendeurs qui n'utilisent que Vinted ne sont plus bloqués par une
+  vérification eBay.
+- Certains textes s'affichaient sous forme de clés brutes ou restaient en
+  anglais. Ils suivent maintenant votre langue.
+- Les totaux de la modification groupée correspondent maintenant à l'aperçu, et
+  une modification enregistrée indique combien d'annonces ont été mises à jour.
+- Le focus et la touche Échap fonctionnent correctement dans l'éditeur.
+- L'éditeur eBay place Livraison et Colis sur leur propre ligne, pour ne
+  laisser aucun vide à côté.
+- Moins de vérifications inutiles pour les vendeurs qui n'ont pas lié eBay, et
+  les miniatures Depop se chargent plus vite.

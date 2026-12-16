@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_ZH: FAQGroup[] = [
@@ -56,18 +57,26 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
         id: 'free-trial',
         q: '试用需要付费吗？',
         a: (
-          <p>
-            不需要。你可以免费试用 Starter 套餐 14 天，功能和 Starter 相同，但
-            用量额度更低（见{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              价格页面
-            </Link>
-            ）。开始试用需要绑定支付卡，但试用期内不会扣款，你也可以随时在
-            账户页面取消。每个 SaleLinx 账户、每个 Depop、Vinted 或 eBay 店铺
-            都只能试用一次。如果你没有取消，试用结束后会自动开始 Starter 订阅。
-          </p>
+          <div className="space-y-2">
+            <p>
+              不需要。你可以免费试用 Starter 套餐 14 天，功能和 Starter 相同，但
+              用量额度更低（见{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                价格页面
+              </Link>
+              ）。开始试用需要绑定支付卡，但试用期内不会扣款，你也可以随时在
+              账户页面取消。每个 SaleLinx 账户、每个 Depop、Vinted 或 eBay 店铺
+              都只能试用一次。如果你没有取消，试用结束后会自动开始 Starter 订阅。
+            </p>
+            <p>
+              没有试用或付费套餐时，你使用的是基础版，免费且无需绑卡：我的商品和数据分析，每月{' '}
+              {BASIC_LIMITS.crosslists_per_month} 次跨平台发布和{' '}
+              {BASIC_LIMITS.relists_per_month}{' '}
+              次重新发布。试用或套餐结束后会回到基础版，你的商品和设置都会保留。
+            </p>
+          </div>
         ),
-        keywords: ['免费', '试用', '价格', '套餐', 'starter', '支付卡'],
+        keywords: ['免费', '试用', '价格', '套餐', 'starter', '支付卡', '基础版'],
       },
     ],
   },
@@ -620,6 +629,105 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
           </p>
         ),
         keywords: ['ebay', '断开', '取消关联', 'unlink', '移除'],
+      },
+    ],
+  },
+  {
+    slug: 'analytics',
+    title: '数据分析',
+    blurb: 'Analytics 标签页里的销售、利润和报税数据，以及 Dead Stock 去了哪里。',
+    items: [
+      {
+        id: 'analytics-sales-and-profit',
+        q: 'SaleLinx 能显示我的销售和利润吗？',
+        a: (
+          <p>
+            可以。面板里的 <strong>Analytics</strong>{' '}
+            标签页会把你在 Depop、Vinted 和 eBay 上的销售汇总在一起。<strong>Overview</strong>{' '}
+            显示收入、净利润和哪些东西卖得好，<strong>Compare</strong>{' '}
+            把各个平台放在一起对比，<strong>Ledger</strong>{' '}
+            帮你把一年的账整理好用来报税。填上每件商品的进价和其他开支，就能看到真实利润。所有套餐都能用
+            Analytics，包括免费的基础版；Pro 和 Business 还可以自己搭建 Analytics
+            页面。你的销售记录只保存在你的浏览器里，你填写的成本和开支会备份到你的
+            SaleLinx 账户。详见{' '}
+            <Link
+              href="/docs/inventory/analytics"
+              className="underline underline-offset-4"
+            >
+              Analytics 指南
+            </Link>
+            。
+          </p>
+        ),
+        keywords: ['analytics', '数据分析', '销售', '利润', '收入', '成本', '开支', '统计'],
+      },
+      {
+        id: 'analytics-missing-sales',
+        q: '为什么 Analytics 里少了一些销售记录？',
+        a: (
+          <div className="space-y-2">
+            <p>
+              面板打开时，SaleLinx 会读取每个平台上的销售，并且从第一次看到某笔销售起就一直保留它。已取消的销售不计入。
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Depop 和 Vinted：</strong>
+                历史记录每次只读几页，所以大店铺需要打开几次才能读全。请在一个标签页里保持该平台打开，并登录你绑定的账户。Analytics
+                顶部下方的那一行会告诉你缺了什么，点 <strong>Refresh</strong>{' '}
+                可以重新读取。
+              </li>
+              <li>
+                <strong>eBay：</strong>
+                eBay 只让 SaleLinx 看到最近 30
+                天内还在等待发货、或者已发货并带物流追踪还在路上的订单。所以在你打开
+                SaleLinx 之前就已发货的 eBay 销售，或者在你开始使用 SaleLinx
+                之前的销售，都读取不到。只要在还有 eBay 订单要发的时候打开面板（比如打印面单时），就能记录下来。
+              </li>
+            </ul>
+          </div>
+        ),
+        keywords: ['analytics', '缺少', '销售', 'ebay', 'depop', 'vinted', '历史记录', 'refresh'],
+      },
+      {
+        id: 'analytics-tax',
+        q: 'SaleLinx 能帮我报税吗？',
+        a: (
+          <div className="space-y-2">
+            <p>
+              它可以帮你把数字准备好。Analytics 里的 <strong>Ledger</strong>{' '}
+              按月显示你的一年、你的开支（包括开车的里程），以及每个平台离向税务机关申报你的销售还有多远：在英国和欧盟，一个自然年内达到
+              30 笔销售或 2,000 欧元就会被申报。
+            </p>
+            <p>
+              <strong>Export CSV</strong>{' '}
+              会把这一年的每笔销售和每项开支导出给你的会计。报税辅助功能默认跟随你的货币，也可以在{' '}
+              <strong>Settings</strong> 里选择。报税汇总目前支持英国和美国。
+            </p>
+            <p>这只是参考，不构成税务建议。</p>
+          </div>
+        ),
+        keywords: ['报税', '税务', '纳税申报', 'dac7', 'ledger', '开支', 'csv', '会计'],
+      },
+      {
+        id: 'where-is-dead-stock',
+        q: 'Dead Stock 去哪儿了？',
+        a: (
+          <p>
+            Dead Stock 现在是 Analytics 里的一个视图，所以侧边栏里不再单独显示它。打开{' '}
+            <strong>Analytics</strong>，在 Overview、Compare 和 Ledger
+            旁边的视图栏里选择 <strong>Dead stock</strong>{' '}
+            即可。用法和以前一样：每件在售商品都会按上架时长、浏览量和点赞数打分，卖不动的商品可以一键降价、重新上架或删除。Dead
+            Stock 从 Starter 套餐起提供。详见{' '}
+            <Link
+              href="/docs/automate/dead-stock"
+              className="underline underline-offset-4"
+            >
+              Dead Stock 指南
+            </Link>
+            。
+          </p>
+        ),
+        keywords: ['dead stock', '滞销', 'analytics', '侧边栏', '不见了'],
       },
     ],
   },

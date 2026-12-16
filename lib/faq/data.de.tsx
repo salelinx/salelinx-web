@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
 export const FAQ_GROUPS_DE: FAQGroup[] = [
@@ -55,21 +56,31 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
         id: 'free-trial',
         q: 'Muss ich bezahlen, um es auszuprobieren?',
         a: (
-          <p>
-            Nein. Du bekommst eine kostenlose 14-Tage-Testphase des
-            Starter-Pakets, mit denselben Funktionen wie Starter, aber
-            niedrigeren Kontingenten (siehe{' '}
-            <Link href="/pricing" className="underline underline-offset-4">
-              Preise
-            </Link>
-            ). Zum Start ist eine Karte erforderlich, während der Testphase
-            wird aber nichts abgebucht, und du kannst jederzeit über deine
-            Kontoseite kündigen. Es gibt eine Testphase pro SaleLinx-Konto und
-            pro Depop-, Vinted- oder eBay-Shop. Ohne Kündigung startet dein
-            Starter-Abo automatisch am Ende der Testphase.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Nein. Du bekommst eine kostenlose 14-Tage-Testphase des
+              Starter-Pakets, mit denselben Funktionen wie Starter, aber
+              niedrigeren Kontingenten (siehe{' '}
+              <Link href="/pricing" className="underline underline-offset-4">
+                Preise
+              </Link>
+              ). Zum Start ist eine Karte erforderlich, während der Testphase
+              wird aber nichts abgebucht, und du kannst jederzeit über deine
+              Kontoseite kündigen. Es gibt eine Testphase pro SaleLinx-Konto und
+              pro Depop-, Vinted- oder eBay-Shop. Ohne Kündigung startet dein
+              Starter-Abo automatisch am Ende der Testphase.
+            </p>
+            <p>
+              Ohne Testphase oder bezahlten Tarif nutzt du Basis, kostenlos
+              und ohne Karte: Meine Anzeigen, Statistiken,{' '}
+              {BASIC_LIMITS.crosslists_per_month} Crosslists und{' '}
+              {BASIC_LIMITS.relists_per_month} Relists pro Monat. Endet eine
+              Testphase oder ein Tarif, bist du wieder auf Basis, und deine
+              Anzeigen und Einstellungen bleiben erhalten.
+            </p>
+          </div>
         ),
-        keywords: ['kostenlos', 'test', 'preise', 'paket', 'karte'],
+        keywords: ['kostenlos', 'test', 'preise', 'paket', 'karte', 'basis'],
       },
     ],
   },
@@ -693,6 +704,125 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
           </p>
         ),
         keywords: ['ebay', 'trennen', 'verbindung lösen', 'entfernen'],
+      },
+    ],
+  },
+  {
+    slug: 'analytics',
+    title: 'Statistiken',
+    blurb: 'Deine Verkäufe, dein Gewinn und deine Zahlen für die Steuer im Tab Statistiken, und wo Lagerhüter jetzt ist.',
+    items: [
+      {
+        id: 'analytics-sales-and-profit',
+        q: 'Zeigt SaleLinx meine Verkäufe und meinen Gewinn?',
+        a: (
+          <p>
+            Ja. Der Tab <strong>Statistiken</strong> im Panel bringt deine
+            Verkäufe auf Depop, Vinted und eBay zusammen.{' '}
+            <strong>Übersicht</strong> zeigt Umsatz, Nettogewinn und was sich
+            verkauft, <strong>Vergleich</strong> stellt deine Marktplätze
+            nebeneinander, und <strong>Buchhaltung</strong> bereitet dein Jahr
+            für die Steuer vor. Trag ein, was du für jeden Artikel bezahlt
+            hast, und deine Ausgaben, um deinen echten Gewinn zu sehen.
+            Statistiken ist in jedem Paket enthalten, auch im kostenlosen
+            Paket Basis, und mit Pro und Business kannst du dir außerdem
+            eigene Statistik-Seiten bauen. Dein Verkaufsverlauf bleibt in
+            deinem Browser; die Kosten und Ausgaben, die du einträgst, werden
+            in deinem SaleLinx-Konto gesichert. Mehr dazu in der{' '}
+            <Link
+              href="/docs/inventory/analytics"
+              className="underline underline-offset-4"
+            >
+              Anleitung zu Statistiken
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['statistiken', 'analytics', 'verkäufe', 'gewinn', 'umsatz', 'kosten', 'ausgaben', 'dashboard'],
+      },
+      {
+        id: 'analytics-missing-sales',
+        q: 'Warum fehlen einige meiner Verkäufe in Statistiken?',
+        a: (
+          <div className="space-y-2">
+            <p>
+              SaleLinx liest deine Verkäufe auf jedem Marktplatz, während das
+              Panel offen ist, und behält jeden Verkauf ab dem ersten Mal, dass
+              es ihn sieht. Stornierte Verkäufe werden nicht mitgezählt.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Depop und Vinted:</strong> Dein Verlauf wird ein paar
+                Seiten auf einmal gelesen, daher füllt sich ein großer Shop
+                über ein paar Besuche. Lass den Marktplatz in einem Tab offen
+                und bleib mit dem verknüpften Konto angemeldet. Die Zeile unter
+                der Kopfzeile von Statistiken sagt dir, was fehlt, und{' '}
+                <strong>Aktualisieren</strong> liest erneut.
+              </li>
+              <li>
+                <strong>eBay:</strong> eBay lässt SaleLinx nur Bestellungen der
+                letzten 30 Tage sehen, die noch auf den Versand warten oder mit
+                Sendungsverfolgung unterwegs sind. Ein eBay-Verkauf, den du
+                verschickt hast, bevor du SaleLinx geöffnet hast, oder aus der
+                Zeit, bevor du SaleLinx genutzt hast, kann nicht gelesen
+                werden. Es reicht, das Panel zu öffnen, solange du
+                eBay-Bestellungen zu verschicken hast, zum Beispiel zum Drucken
+                der Etiketten.
+              </li>
+            </ul>
+          </div>
+        ),
+        keywords: ['statistiken', 'fehlen', 'verkäufe', 'ebay', 'depop', 'vinted', 'verlauf', 'aktualisieren'],
+      },
+      {
+        id: 'analytics-tax',
+        q: 'Hilft mir SaleLinx bei der Steuer?',
+        a: (
+          <div className="space-y-2">
+            <p>
+              Es bereitet deine Zahlen vor. <strong>Buchhaltung</strong> in
+              Statistiken zeigt dein Jahr Monat für Monat, deine Ausgaben
+              (Fahrten mit dem Auto inklusive) und wie nah jeder Marktplatz
+              daran ist, deine Verkäufe an die Steuerbehörden zu melden: in der
+              EU und in Großbritannien ab 30 Verkäufen oder 2.000 € in einem
+              Kalenderjahr.
+            </p>
+            <p>
+              <strong>CSV exportieren</strong> gibt deinem Steuerberater jeden
+              Verkauf und jede Ausgabe des Jahres. Die Steuerhilfen richten
+              sich nach deiner Währung, oder du wählst sie in den{' '}
+              <strong>Einstellungen</strong>. Die Übersicht für die
+              Steuererklärung gibt es für Großbritannien und die USA.
+            </p>
+            <p>Es ist eine Orientierung, keine Steuerberatung.</p>
+          </div>
+        ),
+        keywords: ['steuer', 'finanzamt', 'steuererklärung', 'dac7', 'buchhaltung', 'ausgaben', 'csv', 'steuerberater'],
+      },
+      {
+        id: 'where-is-dead-stock',
+        q: 'Wo ist Lagerhüter hin?',
+        a: (
+          <p>
+            Lagerhüter ist jetzt eine Ansicht in Statistiken und hat keinen
+            eigenen Platz mehr in der Seitenleiste. Öffne{' '}
+            <strong>Statistiken</strong> und wähle{' '}
+            <strong>Lagerhüter</strong> in der Reihe der Ansichten, neben
+            Übersicht, Vergleich und Buchhaltung. Es funktioniert wie vorher:
+            Jede aktive Anzeige wird nach Alter, Aufrufen und Likes bewertet,
+            mit Preissenkung, neu Einstellen oder Löschen für die, die sich
+            nicht verkaufen. Lagerhüter ist ab dem Paket Starter enthalten.
+            Mehr dazu in der{' '}
+            <Link
+              href="/docs/automate/dead-stock"
+              className="underline underline-offset-4"
+            >
+              Anleitung zu Lagerhüter
+            </Link>
+            .
+          </p>
+        ),
+        keywords: ['lagerhüter', 'ladenhüter', 'statistiken', 'seitenleiste', 'verschwunden'],
       },
     ],
   },

@@ -65,6 +65,7 @@ import * as v124En from "@/content/changelog/en/2026-11-10-v1-2-4.mdx";
 import * as v124Fr from "@/content/changelog/fr/2026-11-10-v1-2-4.mdx";
 import * as v124Es from "@/content/changelog/es/2026-11-10-v1-2-4.mdx";
 import * as v124De from "@/content/changelog/de/2026-11-10-v1-2-4.mdx";
+// 1.3.3 was never released on its own; the 1.3.4 entry covers its changes.
 // 1.2.5 was never released on its own; the 1.2.6 entry covers its changes.
 import * as v126En from "@/content/changelog/en/2026-11-20-v1-2-6.mdx";
 import * as v126Fr from "@/content/changelog/fr/2026-11-20-v1-2-6.mdx";
@@ -82,6 +83,18 @@ import * as v129En from "@/content/changelog/en/2026-11-28-v1-2-9.mdx";
 import * as v129Fr from "@/content/changelog/fr/2026-11-28-v1-2-9.mdx";
 import * as v129Es from "@/content/changelog/es/2026-11-28-v1-2-9.mdx";
 import * as v129De from "@/content/changelog/de/2026-11-28-v1-2-9.mdx";
+import * as v134En from "@/content/changelog/en/2026-12-15-v1-3-4.mdx";
+import * as v134Fr from "@/content/changelog/fr/2026-12-15-v1-3-4.mdx";
+import * as v134Es from "@/content/changelog/es/2026-12-15-v1-3-4.mdx";
+import * as v134De from "@/content/changelog/de/2026-12-15-v1-3-4.mdx";
+import * as v132En from "@/content/changelog/en/2026-12-10-v1-3-2.mdx";
+import * as v132Fr from "@/content/changelog/fr/2026-12-10-v1-3-2.mdx";
+import * as v132Es from "@/content/changelog/es/2026-12-10-v1-3-2.mdx";
+import * as v132De from "@/content/changelog/de/2026-12-10-v1-3-2.mdx";
+import * as v131En from "@/content/changelog/en/2026-12-07-v1-3-1.mdx";
+import * as v131Fr from "@/content/changelog/fr/2026-12-07-v1-3-1.mdx";
+import * as v131Es from "@/content/changelog/es/2026-12-07-v1-3-1.mdx";
+import * as v131De from "@/content/changelog/de/2026-12-07-v1-3-1.mdx";
 import * as v130En from "@/content/changelog/en/2026-12-01-v1-3-0.mdx";
 import * as v130Fr from "@/content/changelog/fr/2026-12-01-v1-3-0.mdx";
 import * as v130Es from "@/content/changelog/es/2026-12-01-v1-3-0.mdx";
@@ -96,6 +109,9 @@ import * as v115De from "@/content/changelog/de/2026-08-29-v1-1-5.mdx";
 // metadata.date descending, so the order here does not matter.
 const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
   en: [
+    v134En as unknown as ChangelogModule,
+    v132En as unknown as ChangelogModule,
+    v131En as unknown as ChangelogModule,
     v130En as unknown as ChangelogModule,
     v129En as unknown as ChangelogModule,
     v128En as unknown as ChangelogModule,
@@ -120,6 +136,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEn as unknown as ChangelogModule,
   ],
   fr: [
+    v134Fr as unknown as ChangelogModule,
+    v132Fr as unknown as ChangelogModule,
+    v131Fr as unknown as ChangelogModule,
     v130Fr as unknown as ChangelogModule,
     v129Fr as unknown as ChangelogModule,
     v128Fr as unknown as ChangelogModule,
@@ -144,6 +163,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseFr as unknown as ChangelogModule,
   ],
   es: [
+    v134Es as unknown as ChangelogModule,
+    v132Es as unknown as ChangelogModule,
+    v131Es as unknown as ChangelogModule,
     v130Es as unknown as ChangelogModule,
     v129Es as unknown as ChangelogModule,
     v128Es as unknown as ChangelogModule,
@@ -168,6 +190,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEs as unknown as ChangelogModule,
   ],
   de: [
+    v134De as unknown as ChangelogModule,
+    v132De as unknown as ChangelogModule,
+    v131De as unknown as ChangelogModule,
     v130De as unknown as ChangelogModule,
     v129De as unknown as ChangelogModule,
     v128De as unknown as ChangelogModule,
@@ -195,6 +220,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
   // read the English ones. Add locale dirs under content/changelog to change
   // that, and add the locale to TRANSLATED_CHANGELOG_LOCALES below.
   ar: [
+    v134En as unknown as ChangelogModule,
+    v132En as unknown as ChangelogModule,
+    v131En as unknown as ChangelogModule,
     v130En as unknown as ChangelogModule,
     v129En as unknown as ChangelogModule,
     v128En as unknown as ChangelogModule,
@@ -219,6 +247,9 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEn as unknown as ChangelogModule,
   ],
   zh: [
+    v134En as unknown as ChangelogModule,
+    v132En as unknown as ChangelogModule,
+    v131En as unknown as ChangelogModule,
     v130En as unknown as ChangelogModule,
     v129En as unknown as ChangelogModule,
     v128En as unknown as ChangelogModule,
