@@ -1,0 +1,36 @@
+export const metadata = {
+  title: "Vinted messages and offers work again, Depop brands and eBay drafts fixed",
+  date: "2026-12-15",
+  summary:
+    "Version 1.3.4 gets Vinted messages, offers and shipping labels working again after Vinted changed its inbox, keeps Depop brands when you crosslist, and lets you crosslist from eBay drafts.",
+  tags: ["release"],
+};
+
+# Version 1.3.4
+
+Vinted changed how its inbox works, and this release brings Messages, Offers and
+Shipping Labels back. It also carries the 1.3.3 fixes for Depop brands and eBay
+drafts.
+
+## Vinted messages and offers
+
+- **Messages, Offers and Shipping Labels read from Vinted again.** Vinted moved
+  its inbox on 15 December, which left these tabs empty or failing. They work
+  as before.
+
+## Crosslisting
+
+- **Crosslist from your eBay drafts.** Picking an eBay draft as the source used
+  to say it failed to fetch the listing. The draft is now read from your open
+  eBay tab, and crosslists like any other listing.
+- **Depop brands stay on your items.** Brands are no longer lost when you
+  crosslist to Depop, so items stop going live as "Other". The brand picker and
+  Quick Edit's brand check also ignore accents now, and popular brands come
+  first.
+
+## Fixed
+
+- My Listings no longer shows eBay as "Log in" for a minute after a short
+  network drop when you are signed in to eBay.
+- The eBay postage card no longer appears when eBay is the From marketplace in
+  Crosslist. It only applies when eBay is the To.
