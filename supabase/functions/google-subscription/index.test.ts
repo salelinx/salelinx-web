@@ -162,9 +162,18 @@ Deno.test("notifications re-read the purchase from Google", async () => {
   assertEquals(upserts[0].status, "active");
   assertEquals(upserts[0].cancel_at_period_end, true);
 
+  // As Google sends a cancelled plan: autoRenewEnabled left out, not false.
+  purchases.set("tok-3", sub({ subscriptionState: "SUBSCRIPTION_STATE_CANCELED", acknowledgementState: "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED" }, {
+    autoRenewingPlan: {},
+    offerPhase: { basePrice: {} },
+  }));
+  await push({ packageName: "com.salelinx.app", subscriptionNotification: { notificationType: 3, purchaseToken: "tok-3" } });
+  assertEquals(upserts[1].status, "active");
+  assertEquals(upserts[1].cancel_at_period_end, true);
+
   purchases.set("tok-3", sub({ subscriptionState: "SUBSCRIPTION_STATE_EXPIRED" }, { expiryTime: at(-day) }));
   await push({ packageName: "com.salelinx.app", voidedPurchaseNotification: { purchaseToken: "tok-3" } });
-  assertEquals(upserts[1].status, "canceled");
+  assertEquals(upserts[2].status, "canceled");
   assertEquals(acks, []);
 });
 
