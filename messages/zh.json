@@ -478,6 +478,7 @@
     "authorSupport": "SaleLinx 支持团队",
     "replyPlaceholder": "添加回复...",
     "replyReopensNote": "这条请求已关闭。发送回复会重新打开它。",
+    "autoCloseNote": "如果在 {date} 前没有收到你的回复，我们将关闭这条请求。在这里回复即可让它保持开启。",
     "replySend": "发送回复",
     "replyError": "回复发送失败。请重试。",
     "replyRateLimited": "你今天已经发送了很多回复。请等团队回复后再继续发送。",

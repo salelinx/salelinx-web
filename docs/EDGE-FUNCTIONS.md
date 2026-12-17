@@ -328,12 +328,14 @@ Database Webhook POSTs to send-support-email
   ▼
 Function: verify header
   ▼
-SELECT id, type, message, user_id, notification_message_id FROM support_tickets WHERE id = ticket_id
+SELECT * FROM support_tickets WHERE id = ticket_id
   ▼
 if record.is_admin = true  (admin reply):
    look up the OWNER's email (ticket.user_id, NOT record.user_id)
    POST to Resend (To: owner, From: SUPPORT_NOTIFY_FROM, Reply-To: SUPPORT_NOTIFY_NOREPLY)
    presented as "SaleLinx Support"; NOT threaded (owner never saw the staff thread)
+   if record.auto_close and ticket.auto_close_at: adds "we'll close this ticket
+   if we don't hear back within 48 hours" (docs/SUPPORT.md "Auto-close countdown")
 else  (user reply):
    POST staff notif (To: SUPPORT_NOTIFY_TO, Reply-To: user)
    In-Reply-To + References = parent notification_message_id -> Gmail threads it
