@@ -205,7 +205,21 @@ type AdminReplyToUserInput = {
   ticketSubjectPreview: string;
   replyBody: string;
   createdAt: string;
+  // Set when this reply started the admin console's "Send and close in 48h"
+  // countdown (migration 082_support_auto_close.sql).
+  autoCloseHours: number | null;
 };
+
+// How long "Send and close in 48h" gives the user. Must match the INTERVAL in
+// 082's support_ticket_replies_touch_parent() and AUTO_CLOSE_HOURS in
+// lib/admin/auto-close.ts (tests/support-auto-close.test.ts checks all three).
+const AUTO_CLOSE_HOURS = 48;
+
+// Said in hours, not as a date and time: the email cannot know the reader's
+// time zone, and "within 48 hours" is true wherever they are.
+function autoCloseNote(hours: number): string {
+  return `If we don't hear back from you within ${hours} hours, we'll close this ticket. Replying on your ticket keeps it open, and you can still reply after it closes to reopen it.`;
+}
 
 // Auto-acknowledgement sent to the ticket author when they file. Friendly,
 // no internal metadata (no user id), points them at the web hub.
@@ -265,6 +279,7 @@ function renderAdminReplyToUser(input: AdminReplyToUserInput): Rendered {
     bodyHtml: `
       ${heading("SaleLinx Support replied")}
       ${panel(formatBody(input.replyBody))}
+      ${input.autoCloseHours ? paragraph(escapeHtml(autoCloseNote(input.autoCloseHours))) : ""}
       ${button(TICKETS_URL, "Reply on your ticket")}
     `,
     footerNote: `${NO_REPLY_NOTE} Open it at <a href="${TICKETS_URL}" style="color:${theme.muted};">salelinx.com/account/tickets</a> (Ticket ${escapeHtml(input.ticketId)}). It's also in the SaleLinx extension, under Support.`,
@@ -275,6 +290,7 @@ function renderAdminReplyToUser(input: AdminReplyToUserInput): Rendered {
     ``,
     input.replyBody,
     ``,
+    ...(input.autoCloseHours ? [autoCloseNote(input.autoCloseHours), ``] : []),
     `---`,
     NO_REPLY_NOTE,
     `Reply on your ticket: ${TICKETS_URL}`,
@@ -308,6 +324,8 @@ type SupportTicketReplyRow = {
   user_id: string;
   body: string;
   is_admin: boolean;
+  // Absent on rows from before migration 082.
+  auto_close?: boolean;
   created_at: string;
 };
 
@@ -504,10 +522,12 @@ async function handleNewReply(
   record: SupportTicketReplyRow,
 ): Promise<Response> {
   // Load the parent ticket up front. We need its user_id to email the OWNER
-  // on admin replies (record.user_id is the admin, NOT the owner).
+  // on admin replies (record.user_id is the admin, NOT the owner). "*" rather
+  // than a column list so auto_close_at (082) missing on a project can never
+  // break reply emails; it just reads as no countdown.
   const { data: ticket, error: ticketErr } = await supabase
     .from("support_tickets")
-    .select("id, type, message, user_id, notification_message_id")
+    .select("*")
     .eq("id", record.ticket_id)
     .single();
 
@@ -522,12 +542,18 @@ async function handleNewReply(
     // admin who authored it. Presented as "SaleLinx Support".
     const ownerEmail = await fetchUserEmail(supabase, ticket.user_id as string);
 
+    // Mention the countdown only if this reply started it AND the ticket
+    // still carries it: the trigger drops it on a closed ticket, and the user
+    // may already have answered by the time this webhook runs.
+    const autoClose = record.auto_close === true && Boolean(ticket.auto_close_at);
+
     const { subject, html, text } = renderAdminReplyToUser({
       ticketId: ticket.id as string,
       ticketType: ticket.type as string,
       ticketSubjectPreview: ticket.message as string,
       replyBody: record.body,
       createdAt: record.created_at,
+      autoCloseHours: autoClose ? AUTO_CLOSE_HOURS : null,
     });
 
     // No In-Reply-To/References: notification_message_id is the STAFF thread
@@ -542,7 +568,7 @@ async function handleNewReply(
     });
 
     console.log(
-      `[send-support-email] admin reply sent to owner ticket=${ticket.id} reply=${record.id} owner=${ticket.user_id}`,
+      `[send-support-email] admin reply sent to owner ticket=${ticket.id} reply=${record.id} owner=${ticket.user_id} auto_close=${autoClose}`,
     );
     return jsonResponse(200, { ok: true });
   }

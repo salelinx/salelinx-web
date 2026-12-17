@@ -8,10 +8,11 @@ End-to-end picture of how a user files a support ticket (from the website or the
 | -------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------ |
 | Contact form `/help/support`     | `salelinx-web`           | User-facing, login-gated: the "send us a message" new-ticket form. Reachable from the public `/help` hub. |
 | Ticket history `/account/tickets`| `salelinx-web`           | User-facing: the user's own tickets + threads + reply box (track-only; no new-ticket form). |
-| Admin console `/admin/support`   | `salelinx-web`           | Staff management surface (ticket table, detail/thread, reply/close/reopen/delete). Lives in the dedicated `/admin` console, NOT under `/account`. See `docs/ADMIN.md`. |
+| Admin console `/admin/support`   | `salelinx-web`           | Staff management surface (ticket table, detail/thread, reply, "Send and close in 48h", close/reopen/delete). Lives in the dedicated `/admin` console, NOT under `/account`. See `docs/ADMIN.md`. |
 | Extension Support tab            | `salelinx-app`| New-ticket form (with diagnostics) + read-only "my tickets" list + a deep-link to the web hub |
-| `support_tickets` table          | shared Supabase            | One row per ticket. Columns: type, message, platform, status, diagnostics (app_version, tier_id, source, user_agent, locale), `notification_message_id` |
-| `support_ticket_replies` table   | shared Supabase            | One row per reply (user or admin), `is_admin` flag stamped server-side                     |
+| `support_tickets` table          | shared Supabase            | One row per ticket. Columns: type, message, platform, status, diagnostics (app_version, tier_id, source, user_agent, locale), `notification_message_id`, `auto_close_at` |
+| `support_ticket_replies` table   | shared Supabase            | One row per reply (user or admin), `is_admin` flag stamped server-side, `auto_close` on the admin reply that started a countdown |
+| `close-expired-support-tickets`  | shared Supabase (pg_cron)  | Every 10 minutes: closes open tickets whose auto-close countdown ran out (migration `082_support_auto_close.sql`) |
 | `admin_users` table + `is_admin()` | shared Supabase          | Admin membership + the RLS helper that gates the admin panel and admin writes              |
 | Database Webhook x2              | Supabase dashboard         | Fire on INSERT into each of the two tables                                                 |
 | `send-support-email`             | `salelinx-web`           | Edge Function. Sends staff notifications, the user auto-ack, and admin-reply-to-user emails via Resend; persists Message-ID |
@@ -20,7 +21,7 @@ End-to-end picture of how a user files a support ticket (from the website or the
 ## Who does what
 
 - **Users** file from the login-gated contact form at `/help/support` (reached from the public `/help` hub), and track + reply to their tickets at `/account/tickets`. They can also file from the extension Support tab, which is read-only for existing threads and deep-links to the website to reply.
-- **Staff** triage in two places: the `support@salelinx.com` Gmail inbox (notifications land there) and the admin console at `/admin/support` (the dedicated, internal `/admin` area, gated to `admin_users` members), where they reply, close/reopen, and delete tickets. Every admin action records an `admin_audit_log` entry; deletes require step-up re-auth. See `docs/ADMIN.md`.
+- **Staff** triage in two places: the `support@salelinx.com` Gmail inbox (notifications land there) and the admin console at `/admin/support` (the dedicated, internal `/admin` area, gated to `admin_users` members), where they reply, reply and start a 48-hour auto-close countdown, close/reopen, and delete tickets. Every admin action records an `admin_audit_log` entry; deletes require step-up re-auth. See `docs/ADMIN.md`.
 - The website is the canonical management surface; the extension's old admin panel was removed from the shipped bundle.
 
 ## End-to-end flow
@@ -123,6 +124,7 @@ We use RFC 5322 `Message-ID` / `In-Reply-To` / `References` headers, not subject
 | Edge Function (single file: handler + email rendering) | `supabase/functions/send-support-email/index.ts`      |
 | Function gateway config                      | `supabase/config.toml` (`[functions.send-support-email]`)       |
 | Diagnostics + source columns                 | `support_tickets` (migration `003_support.sql`)                 |
+| Auto-close countdown (columns, triggers, job) | migration `082_support_auto_close.sql`; console helpers in `lib/admin/auto-close.ts` |
 | Threading column                             | `support_tickets.notification_message_id` (migration `003_support.sql`) |
 | Tickets + replies schema + admin RLS         | migration `003_support.sql`                                     |
 | User contact form (create)                   | `app/[locale]/help/support/page.tsx` + `components/support/NewTicketForm.tsx` |
@@ -163,6 +165,8 @@ Set via `supabase secrets set` (NOT `.env.local`):
 | User-reply threading broken (each is a new thread)                  | `notification_message_id` is null on the ticket (pre-dates the function, or the UPDATE failed)                   |
 | Function returns 500 "function misconfigured"                        | A required env var is unset. `supabase secrets list` to confirm                                                 |
 | Function returns 502 "delivery failed"                              | Resend rejected the send (From domain not verified, or no matching `auth.users` row)                            |
+| Countdown runs out but the ticket stays open                         | The `close-expired-support-tickets` pg_cron job is missing: 082 skips it with a NOTICE when pg_cron is off. Enable pg_cron and re-run 082 (it is re-runnable). `select * from cron.job where jobname = 'close-expired-support-tickets'` to check |
+| Admin clicks Send and close in 48h and gets "Could not send the reply" | Migration 082 is not applied on that project yet (no `auto_close` column). Send reply still works |
 
 ## Future work
 
@@ -203,6 +207,61 @@ Accordingly:
 A reopen is an UPDATE, so it does not count against the 3-open-ticket
 BEFORE INSERT cap. Continuing an existing conversation is not the vector that
 cap exists for, and the 20-replies-per-24h limit still bounds the path.
+
+## Auto-close countdown
+
+**Send and close in 48h**, next to Send reply in the admin ticket drawer, sends
+the reply and starts a 48-hour countdown (migration `082_support_auto_close.sql`).
+If the ticket's owner does not reply before it runs out, the ticket closes by
+itself. If they reply, from the website or the extension, the countdown stops
+and the ticket stays open. It is for "this should fix it, tell us if not"
+answers, so a ticket the user never comes back to does not sit open (and count
+against their 3-open-ticket cap) forever.
+
+How it works, all in the database:
+
+- The admin reply is inserted with `auto_close = true`. The reply trigger
+  (`support_ticket_replies_touch_parent()`) sets `support_tickets.auto_close_at`
+  to 48 hours from the server's clock in the same INSERT. A CHECK
+  (`support_ticket_replies_auto_close_admin`) refuses `auto_close` on a
+  non-admin reply.
+- A reply from the owner clears `auto_close_at`. A plain admin reply (Send
+  reply) leaves a running countdown alone; Send and close again restarts it
+  from 48 hours (the button then reads "Send and restart 48h").
+- `close_expired_support_tickets()` runs every 10 minutes through pg_cron
+  (`close-expired-support-tickets`, scheduled by 082) and closes open tickets
+  past their deadline, so a ticket closes up to 10 minutes late. It is
+  SECURITY DEFINER with no client grant.
+- Whenever a ticket ends up closed (the admin's Close, or the job),
+  `support_tickets_touch_updated_at()` clears `auto_close_at`, so a closed
+  ticket never carries a countdown and a reopened one starts without one.
+- **Stop countdown** in the drawer sets `auto_close_at` to NULL through the
+  existing "Admins can update tickets" policy. Owners have no UPDATE policy on
+  `support_tickets`, so they can only stop it by replying.
+
+An auto-closed ticket behaves like any closed one: the owner can still reply,
+which reopens it ("Closing and reopening" above), and the 24-month retention
+purge counts from the close.
+
+What people see:
+
+| Where | What |
+| --- | --- |
+| Admin table | An amber "Closes in 47h" badge on the ticket (minutes in the last hour, "Closing soon" once past the deadline and waiting for the job) |
+| Admin drawer | The same badge, a notice with the closing time and a Stop countdown button, and "started 48h auto-close" on the reply that started it |
+| Reply email to the user | A paragraph under the reply: "If we don't hear back from you within 48 hours, we'll close this ticket...", in hours rather than a clock time because the email cannot know the reader's time zone. Only when this reply started the countdown and the ticket still has it when the webhook runs |
+| `/account/tickets` | "We'll close this request on {date} if we don't hear back. Reply here to keep it open." (`Support.autoCloseNote`, all six languages), on the open ticket, rendered after hydration so the time is in the reader's time zone |
+| Extension Support tab | Nothing yet: it does not read `auto_close_at`. Replying from there still stops the countdown, since that is the trigger |
+
+The 48 is in three places that must agree: the INTERVAL in 082's reply
+trigger, `AUTO_CLOSE_HOURS` in `lib/admin/auto-close.ts` (button labels) and
+`AUTO_CLOSE_HOURS` in `send-support-email` (the email). `tests/support-auto-close.test.ts`
+fails if they drift. Changing the period means a new migration that replaces
+the reply trigger, plus those two constants.
+
+The job writes no `admin_audit_log` row (it is not an admin action). The
+admin's side is logged: `ticket.reply` with `{ auto_close_hours: 48 }` in its
+metadata, and `ticket.auto_close_stop` for Stop countdown.
 
 ## Abuse limits
 

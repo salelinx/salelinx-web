@@ -478,6 +478,7 @@
     "authorSupport": "SaleLinx Support",
     "replyPlaceholder": "Antwort hinzufügen...",
     "replyReopensNote": "Diese Anfrage ist geschlossen. Eine Antwort oeffnet sie erneut.",
+    "autoCloseNote": "Wir schließen diese Anfrage am {date}, wenn wir nichts von dir hören. Antworte hier, damit sie offen bleibt.",
     "replySend": "Antwort senden",
     "replyError": "Deine Antwort konnte nicht gesendet werden. Bitte versuche es erneut.",
     "replyRateLimited": "Du hast heute viele Antworten gesendet. Bitte warte auf die Antwort des Teams, bevor du weitere sendest.",

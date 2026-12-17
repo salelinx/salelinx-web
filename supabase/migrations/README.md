@@ -108,6 +108,7 @@ baseline, not part of the squash:
 | `079_function_search_path.sql` | Empty `search_path` on `referral_display_name_problem()` and `affiliate_hold()`, the two functions the security advisor flagged as "Function Search Path Mutable". Both use only `pg_catalog` built-ins, so their results do not change | Tested on the Supabase Postgres 17.12 image: same answers before and after for every display-name rule and the 30-day hold. Not applied to live yet. |
 | `080_installed_from_usage.sql` | `extension_installed()`: a `device_sessions` row or any extension usage counter. `trial_nudge_due()` and `admin_funnel_accounts()` use it, and accounts with extension counters but no device row get a `backfill` device row | Not applied to live yet. Its backfill insert was run on live by hand on 10 Dec 2026 (2 rows), so on deploy it adds none. |
 | `081_google_subscriptions.sql` | `subscriptions.google_purchase_token` (unique), the key the `google-subscription` function upserts the Android app's Google Play subscriptions on | Not applied to live yet. |
+| `082_support_auto_close.sql` | Support's "Send and close in 48h": `support_ticket_replies.auto_close` (CHECK: admin replies only), `support_tickets.auto_close_at` (partial index), `support_ticket_replies_touch_parent()` (003's body plus starting, stopping or keeping the countdown) and `support_tickets_touch_updated_at()` (003's body plus clearing it on a closed ticket) replaced in place, and `close_expired_support_tickets()` (no client grant), run every 10 minutes by the `close-expired-support-tickets` pg_cron job | One transaction plus the guarded schedule, re-runnable. Tested on a scratch Postgres 15 after 003, run twice (start, keep on a plain admin reply, stop on an owner reply, refused on an owner's row, owner cannot move it, the job before and after the deadline, nothing on a closed ticket, reopen after an auto-close, Stop countdown, Close clears it, anon and authenticated cannot run the job). Apply before the web deploy and the `send-support-email` deploy (the workflow does both in that order). See `docs/SUPPORT.md` "Auto-close countdown". Not applied to live yet. |
 
 ## Known grant warts (preserved, not fixed)
 
@@ -188,7 +189,7 @@ Supabase project. Caveats:
 Some migrations add a prune function but cannot schedule it themselves when
 pg_cron is not enabled on the project (Database > Extensions). With pg_cron
 on, 002 and 003 schedule their own jobs (usage counters, support tickets), 012
-the selftest prune, 043 and 070 theirs, and 075 the three telemetry prunes that
+the selftest prune, 043 and 070 theirs, 082 the support auto-close job, and 075 the three telemetry prunes that
 010, 014 and 051 used to leave to be scheduled by hand. Without pg_cron, re-run
 those files once it is on. The telemetry prunes matter most: without them
 `endpoint_health`, `crash_health` and `action_health` grow without bound (90-day

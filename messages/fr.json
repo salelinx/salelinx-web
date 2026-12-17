@@ -478,6 +478,7 @@
     "authorSupport": "Assistance SaleLinx",
     "replyPlaceholder": "Ajouter une réponse...",
     "replyReopensNote": "Cette demande est fermee. Envoyer une reponse la rouvre.",
+    "autoCloseNote": "Nous fermerons cette demande le {date} si nous n'avons pas de vos nouvelles. Répondez ici pour la garder ouverte.",
     "replySend": "Envoyer la réponse",
     "replyError": "Échec de l'envoi de votre réponse. Veuillez réessayer.",
     "replyRateLimited": "Vous avez envoyé beaucoup de réponses aujourd'hui. Merci d'attendre la réponse de l'équipe avant d'en envoyer d'autres.",
