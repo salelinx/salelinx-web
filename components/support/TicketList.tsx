@@ -8,6 +8,7 @@
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { useHydrated } from "@/lib/use-hydrated";
 import type {
   SupportTicket,
   SupportReply,
@@ -130,6 +131,11 @@ function UserTicketCard({
   const [error, setError] = useState<string | null>(null);
 
   const isOpen = ticket.status !== "closed";
+  // Support's "Send and close in 48h" countdown (082_support_auto_close.sql).
+  // Shown with a time of day, which the server would format in its own time
+  // zone, so it waits for hydration rather than mismatch.
+  const hydrated = useHydrated();
+  const closesAt = isOpen && ticket.auto_close_at ? ticket.auto_close_at : null;
 
   const typeLabel = (() => {
     try {
@@ -144,6 +150,15 @@ function UserTicketCard({
       year: "numeric",
       month: "short",
       day: "numeric",
+    });
+
+  const formatDeadline = (iso: string) =>
+    new Date(iso).toLocaleString(locale, {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
     });
 
   async function sendReply() {
@@ -221,6 +236,13 @@ function UserTicketCard({
           so hiding it here dead-ends anyone who follows that instruction.
           A non-admin reply reopens the ticket (003_support.sql). */}
       <div className="mt-4 flex flex-col gap-2">
+        {/* A reply clears the countdown in the database, and onReplied
+            refetches the ticket, so this disappears once they answer. */}
+        {closesAt && hydrated && (
+          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+            {t("autoCloseNote", { date: formatDeadline(closesAt) })}
+          </p>
+        )}
         {!isOpen && (
           <p className="text-xs text-zinc-600 dark:text-zinc-400">
             {t("replyReopensNote")}

@@ -15,6 +15,8 @@ import { UserEmailLink } from "@/components/admin/UserEmailLink";
 import { useNeedsReply } from "@/components/admin/NeedsReplyProvider";
 import type { SupportTicket, SupportReply } from "@/lib/types/support";
 import { ticketNeedsReply } from "@/lib/admin/needs-reply";
+import { autoCloseLabel, autoCloseRunning } from "@/lib/admin/auto-close";
+import { useClientNow } from "@/lib/admin/use-client-now";
 import dynamic from "next/dynamic";
 
 import { useWindowedRows } from "@/lib/admin/use-windowed-rows";
@@ -77,6 +79,8 @@ export function AdminTicketTable({
 }: Props) {
   const supabase = createBrowserClient();
   const { refresh: refreshNavAlert } = useNeedsReply();
+  // null until hydrated, so the countdown badge renders client-side only.
+  const now = useClientNow();
 
   const [tickets, setTickets] = useState<SupportTicket[]>(initialTickets);
   const [replies, setReplies] = useState<SupportReply[]>(initialReplies);
@@ -284,6 +288,9 @@ export function AdminTicketTable({
                   <span className="flex items-center gap-1.5">
                     <StatusBadge closed={tk.status === "closed"} />
                     {needsReplyById[tk.id] && <NeedsReplyBadge />}
+                    {autoCloseRunning(tk) && tk.auto_close_at && now !== null && (
+                      <AutoCloseBadge at={tk.auto_close_at} now={now} />
+                    )}
                     <span className="ml-auto shrink-0 text-xs text-zinc-500">
                       {formatRelative(tk.updated_at)}
                     </span>
@@ -350,6 +357,11 @@ export function AdminTicketTable({
                       <div className="flex items-center gap-1.5">
                         <StatusBadge closed={isClosed} />
                         {needsReplyById[tk.id] && <NeedsReplyBadge />}
+                        {autoCloseRunning(tk) &&
+                          tk.auto_close_at &&
+                          now !== null && (
+                            <AutoCloseBadge at={tk.auto_close_at} now={now} />
+                          )}
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-3 py-2 text-zinc-700">
@@ -478,6 +490,18 @@ function NeedsReplyBadge() {
     >
       <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
       Needs reply
+    </span>
+  );
+}
+
+// An admin's "Send and close in 48h" countdown is running on the ticket.
+function AutoCloseBadge({ at, now }: { at: string; now: number }) {
+  return (
+    <span
+      title="Closes automatically unless the user replies"
+      className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800"
+    >
+      {autoCloseLabel(at, now)}
     </span>
   );
 }

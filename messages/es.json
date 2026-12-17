@@ -478,6 +478,7 @@
     "authorSupport": "Soporte de SaleLinx",
     "replyPlaceholder": "Añade una respuesta...",
     "replyReopensNote": "Esta solicitud esta cerrada. Enviar una respuesta la reabre.",
+    "autoCloseNote": "Cerraremos esta solicitud el {date} si no sabemos nada de ti. Responde aquí para mantenerla abierta.",
     "replySend": "Enviar respuesta",
     "replyError": "No se pudo enviar tu respuesta. Inténtalo de nuevo.",
     "replyRateLimited": "Has enviado muchas respuestas hoy. Espera la respuesta del equipo antes de enviar más.",

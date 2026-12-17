@@ -21,6 +21,10 @@ export type SupportTicket = {
   source: string | null;
   user_agent: string | null;
   locale: string | null;
+  // When an admin's "Send and close in 48h" countdown runs out; NULL when none
+  // is running (migration 082_support_auto_close.sql). Optional so a ticket
+  // read before 082 is applied still fits the type.
+  auto_close_at?: string | null;
 };
 
 export type SupportReply = {
@@ -29,5 +33,7 @@ export type SupportReply = {
   user_id: string;
   body: string;
   is_admin: boolean;
+  // True on the admin reply that started an auto-close countdown (082).
+  auto_close?: boolean;
   created_at: string;
 };
