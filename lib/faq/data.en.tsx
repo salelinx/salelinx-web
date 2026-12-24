@@ -864,7 +864,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             linked marketplace accounts (including your eBay connection), usage
             history and support tickets are
             then deleted straight away, and any subscription is canceled with
-            no refund for the time left. You can also email{' '}
+            no refund for the time left. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone&apos;s Settings under your name {'>'} Subscriptions, or Apple keeps charging you. You can also email{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

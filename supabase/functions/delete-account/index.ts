@@ -16,7 +16,9 @@
 //          not touch Storage)
 //       2. The Stripe customer(s) - deletion cancels any active subscription;
 //          Stripe retains invoices for tax law, which the policy discloses
-//       3. The auth.users row - ON DELETE CASCADE then removes every
+//       3. Google Play subscriptions stop renewing (Apple's cannot be
+//          cancelled by us: the copy tells the user to do it)
+//       4. The auth.users row - ON DELETE CASCADE then removes every
 //          user-owned row (listings, credentials, settings, linked accounts,
 //          subscriptions, usage, storage, tickets, replies, referrals)
 //
@@ -51,6 +53,7 @@ import {
   note,
   paragraph,
 } from "../_shared/email-theme.ts";
+import { cancelRenewal } from "../_shared/google-play.ts";
 import {
   corsHeaders as sharedCorsHeaders,
   timingSafeEqual,
@@ -152,7 +155,7 @@ const EMAIL_COPY: Record<
     preheader: "One more step before your account is permanently deleted.",
     eyebrow: "Account deletion",
     heading: "Confirm account deletion",
-    body: "You asked us to delete your SaleLinx account. This will permanently remove your listings, images, linked marketplace accounts, usage history, and support tickets, and cancel any active subscription. To continue, open the confirmation page below.",
+    body: "You asked us to delete your SaleLinx account. This will permanently remove your listings, images, linked marketplace accounts, usage history, and support tickets, and cancel any active subscription. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. To continue, open the confirmation page below.",
     cta: "Review and confirm",
     expiry: "This link expires in 60 minutes.",
     ignore:
@@ -164,7 +167,7 @@ const EMAIL_COPY: Record<
     preheader: "Encore une étape avant la suppression définitive de votre compte.",
     eyebrow: "Suppression du compte",
     heading: "Confirmer la suppression du compte",
-    body: "Vous avez demandé la suppression de votre compte SaleLinx. Cela supprimera définitivement vos annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance, et annulera tout abonnement actif. Pour continuer, ouvrez la page de confirmation ci-dessous.",
+    body: "Vous avez demandé la suppression de votre compte SaleLinx. Cela supprimera définitivement vos annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance, et annulera tout abonnement actif. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom > Abonnements, sinon Apple continuera de vous facturer. Pour continuer, ouvrez la page de confirmation ci-dessous.",
     cta: "Vérifier et confirmer",
     expiry:
       "Ce lien expire dans 60 minutes.",
@@ -177,7 +180,7 @@ const EMAIL_COPY: Record<
     preheader: "Un paso más antes de que tu cuenta se elimine permanentemente.",
     eyebrow: "Eliminación de cuenta",
     heading: "Confirmar la eliminación de la cuenta",
-    body: "Has pedido que eliminemos tu cuenta de SaleLinx. Esto eliminará permanentemente tus publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte, y cancelará cualquier suscripción activa. Para continuar, abre la página de confirmación de abajo.",
+    body: "Has pedido que eliminemos tu cuenta de SaleLinx. Esto eliminará permanentemente tus publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte, y cancelará cualquier suscripción activa. Si te suscribiste en la app para iPhone, solo tú puedes cancelar esa suscripción: hazlo en los Ajustes de tu iPhone, en tu nombre > Suscripciones, o Apple seguirá cobrándote. Para continuar, abre la página de confirmación de abajo.",
     cta: "Revisar y confirmar",
     expiry:
       "Este enlace caduca en 60 minutos.",
@@ -190,7 +193,7 @@ const EMAIL_COPY: Record<
     preheader: "Noch ein Schritt, bevor dein Konto endgültig gelöscht wird.",
     eyebrow: "Kontolöschung",
     heading: "Kontolöschung bestätigen",
-    body: "Du hast die Löschung deines SaleLinx-Kontos angefordert. Dabei werden deine Angebote, Bilder, verknüpften Marktplatz-Konten, dein Nutzungsverlauf und deine Support-Tickets dauerhaft gelöscht und ein aktives Abo gekündigt. Öffne zum Fortfahren die Bestätigungsseite unten.",
+    body: "Du hast die Löschung deines SaleLinx-Kontos angefordert. Dabei werden deine Angebote, Bilder, verknüpften Marktplatz-Konten, dein Nutzungsverlauf und deine Support-Tickets dauerhaft gelöscht und ein aktives Abo gekündigt. Wenn du das Abo in der iPhone-App abgeschlossen hast, kannst nur du es kündigen: in den Einstellungen deines iPhones unter deinem Namen > Abonnements, sonst bucht Apple weiter ab. Öffne zum Fortfahren die Bestätigungsseite unten.",
     cta: "Prüfen und bestätigen",
     expiry:
       "Dieser Link läuft in 60 Minuten ab.",
@@ -372,10 +375,11 @@ Deno.serve(async (req) => {
   // 2. Stripe customers. Deleting a customer cancels its subscriptions;
   // invoices survive (retained for tax law). A user can in principle have
   // rows pointing at more than one customer id, so delete each distinct one.
-  const { data: subs } = await admin
+  const { data: subs, error: subsErr } = await admin
     .from("subscriptions")
-    .select("stripe_customer_id")
+    .select("stripe_customer_id, google_purchase_token")
     .eq("user_id", userId);
+  if (subsErr) return json({ error: `subscriptions: ${subsErr.message}` }, 500);
   const customerIds = Array.from(
     new Set(
       (subs ?? [])
@@ -404,7 +408,17 @@ Deno.serve(async (req) => {
     }
   }
 
-  // 3. The auth user - cascades every user-owned row.
+  // 3. Google Play subscriptions. Apple has no way for us to cancel one.
+  for (const { google_purchase_token: token } of subs ?? []) {
+    if (!token) continue;
+    try {
+      await cancelRenewal(token);
+    } catch (err) {
+      return json({ error: err instanceof Error ? err.message : String(err) }, 500);
+    }
+  }
+
+  // 4. The auth user - cascades every user-owned row.
   const { error: delErr } = await admin.auth.admin.deleteUser(userId);
   if (delErr) return json({ error: `deleteUser: ${delErr.message}` }, 500);
 

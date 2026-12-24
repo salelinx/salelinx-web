@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { createBrowserClient } from '@/lib/supabase/client';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
+import { PLAY_STORE_URL } from '@/lib/site';
+import { trackPlayStoreClick } from '@/lib/tracking';
 
 // Touch-first devices (phones, tablets) cannot install Chrome extensions.
 const TOUCH = '(hover: none) and (pointer: coarse)';
@@ -72,10 +74,25 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
     );
   }
 
+  const isAndroid = /Android/i.test(navigator.userAgent);
+
   return (
     <>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('phoneSubtitle')}</p>
+      <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+        {t(isAndroid ? 'androidSubtitle' : 'phoneSubtitle')}
+      </p>
       {video}
+      {isAndroid && (
+        <a
+          href={PLAY_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={trackPlayStoreClick}
+          className={buttonClassName}
+        >
+          {t('getAndroidApp')}
+        </a>
+      )}
       {status === 'sent' && (
         <p className="mt-6 text-sm text-emerald-600 dark:text-emerald-400">{t('phoneSent')}</p>
       )}
@@ -84,7 +101,7 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
         type="button"
         onClick={send}
         disabled={status === 'sending'}
-        className={`${buttonClassName} disabled:opacity-60`}
+        className={`${isAndroid ? 'mt-6 text-sm underline underline-offset-2' : buttonClassName} disabled:opacity-60`}
       >
         {status === 'sending'
           ? t('phoneSending')

@@ -414,7 +414,7 @@
   },
   "DeleteAccount": {
     "title": "Konto löschen",
-    "body": "Löscht dein Konto und alles darin dauerhaft: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Das lässt sich nicht rückgängig machen.",
+    "body": "Löscht dein Konto und alles darin dauerhaft: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Wenn du das Abo in der iPhone-App abgeschlossen hast, kannst nur du es kündigen: in den Einstellungen deines iPhones unter deinem Namen > Abonnements, sonst bucht Apple weiter ab. Das lässt sich nicht rückgängig machen.",
     "cta": "Konto löschen",
     "confirmBody": "Wir senden einen Bestätigungslink an <email></email>. Es wird nichts gelöscht, bis du diesen Link öffnest und noch einmal bestätigst. Gib dein Passwort ein, um fortzufahren.",
     "confirmBodyNoPassword": "Wir senden einen Bestätigungslink an <email></email>. Es wird nichts gelöscht, bis du diesen Link öffnest und noch einmal bestätigst. Dein Konto nutzt die Google-Anmeldung, daher ist kein Passwort nötig.",
@@ -429,7 +429,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Konto löschen?",
-    "body": "Das ist der letzte Schritt. Mit der Bestätigung werden dein SaleLinx-Konto und alles darin dauerhaft gelöscht: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Das lässt sich nicht rückgängig machen.",
+    "body": "Das ist der letzte Schritt. Mit der Bestätigung werden dein SaleLinx-Konto und alles darin dauerhaft gelöscht: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Wenn du das Abo in der iPhone-App abgeschlossen hast, kannst nur du es kündigen: in den Einstellungen deines iPhones unter deinem Namen > Abonnements, sonst bucht Apple weiter ab. Das lässt sich nicht rückgängig machen.",
     "confirm": "Mein Konto dauerhaft löschen",
     "deleting": "Wird gelöscht...",
     "keepAccount": "Konto behalten",
@@ -1167,6 +1167,8 @@
     "addToChrome": "Zu Chrome hinzufügen",
     "toAccount": "Zu meinem Konto",
     "phoneSubtitle": "SaleLinx ist eine Chrome-Erweiterung und wird auf einem Computer installiert, nicht auf dem Handy.",
+    "androidSubtitle": "Hol dir die SaleLinx-App bei Google Play. Auf dem Computer ist SaleLinx eine Chrome-Erweiterung.",
+    "getAndroidApp": "Bei Google Play herunterladen",
     "phoneEmailLink": "Link per E-Mail senden",
     "phoneSending": "Wird gesendet...",
     "phoneResend": "Erneut senden",

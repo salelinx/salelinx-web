@@ -7,7 +7,9 @@
 //      touch Storage)
 //   2. The Stripe customer(s) - deletion cancels any active subscription;
 //      Stripe retains invoices for tax law, which the privacy policy discloses
-//   3. The auth.users row - ON DELETE CASCADE then removes listings,
+//   3. Google Play subscriptions stop renewing (Apple's cannot be cancelled
+//      by us: the user does it on their iPhone)
+//   4. The auth.users row - ON DELETE CASCADE then removes listings,
 //      platform_credentials, user_settings, linked_accounts, subscriptions,
 //      usage_counters, user_storage, support_tickets, and replies
 //
@@ -28,6 +30,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const BUCKET = "listing-images";
 
+import { cancelRenewal } from "../_shared/google-play.ts";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
 
 const corsHeaders = sharedCorsHeaders();
@@ -146,10 +149,11 @@ Deno.serve(async (req) => {
   // 2. Stripe customers. Deleting a customer cancels its subscriptions;
   // invoices survive (retained for tax law). A user can in principle have
   // rows pointing at more than one customer id, so delete each distinct one.
-  const { data: subs } = await admin
+  const { data: subs, error: subsErr } = await admin
     .from("subscriptions")
-    .select("stripe_customer_id")
+    .select("stripe_customer_id, google_purchase_token")
     .eq("user_id", userId);
+  if (subsErr) return json({ error: `subscriptions: ${subsErr.message}` }, 500);
   const customerIds = Array.from(
     new Set(
       (subs ?? [])
@@ -178,7 +182,17 @@ Deno.serve(async (req) => {
     }
   }
 
-  // 3. The auth user - cascades every user-owned row.
+  // 3. Google Play subscriptions. Apple has no way for us to cancel one.
+  for (const { google_purchase_token: token } of subs ?? []) {
+    if (!token) continue;
+    try {
+      await cancelRenewal(token);
+    } catch (err) {
+      return json({ error: err instanceof Error ? err.message : String(err) }, 500);
+    }
+  }
+
+  // 4. The auth user - cascades every user-owned row.
   const { error: delErr } = await admin.auth.admin.deleteUser(userId);
   if (delErr) return json({ error: `deleteUser: ${delErr.message}` }, 500);
 

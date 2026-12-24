@@ -414,7 +414,7 @@
   },
   "DeleteAccount": {
     "title": "Delete account",
-    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "cta": "Delete account",
     "confirmBody": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Enter your password to continue.",
     "confirmBodyNoPassword": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Your account uses Google sign-in, so no password is needed.",
@@ -429,7 +429,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Delete your account?",
-    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "confirm": "Permanently delete my account",
     "deleting": "Deleting...",
     "keepAccount": "Keep my account",
@@ -1167,6 +1167,8 @@
     "addToChrome": "Add to Chrome",
     "toAccount": "Go to my account",
     "phoneSubtitle": "SaleLinx is a Chrome extension, so it installs on a computer, not a phone.",
+    "androidSubtitle": "Get the SaleLinx app on Google Play. On a computer, SaleLinx is a Chrome extension.",
+    "getAndroidApp": "Get it on Google Play",
     "phoneEmailLink": "Email me the link",
     "phoneSending": "Sending...",
     "phoneResend": "Send it again",
