@@ -1,8 +1,7 @@
 "use client";
 
 // /admin/marketing/planner: the plan as a week, a month or a list by day,
-// with what needs a person (a failed platform, a TikTok waiting in the inbox)
-// at the top and drafts in a tray beside it. Click a post to edit it, or to
+// with drafts in a tray beside it. Click a post to edit it, or to
 // see where it is once a platform has started; drag one to another day to
 // move it. Saving goes through ../../app/admin/marketing/actions.ts; Post now
 // and Check now ask marketing-publish to run straight away.
@@ -49,10 +48,8 @@ import {
 } from "@/lib/social/types";
 import { callFunction, connectNotice, connectPlatform } from "./client";
 import {
-  IconAlert,
   IconChevronLeft,
   IconChevronRight,
-  IconCopy,
   IconPlus,
   IconRefresh,
   IconX,
@@ -185,11 +182,6 @@ export function Planner({
     [shown, prefs.platform],
   );
   const drafts = filtered.filter((p) => p.status === "draft");
-  const attention = filtered.flatMap((p) =>
-    p.targets
-      .filter((t) => t.status === "failed" || t.status === "inbox")
-      .map((t) => ({ post: p, target: t })),
-  );
   const times = useMemo(() => usualTimes(posts), [posts]);
 
   const today = now === null ? null : new Date(now);
@@ -533,65 +525,6 @@ export function Planner({
                   </button>
                 )}
               </div>
-            )}
-
-            {attention.length > 0 && (
-              <section className="overflow-hidden rounded-xl border border-amber-200/80 bg-amber-50/40">
-                <h2 className="flex items-center gap-2 px-3.5 pt-2.5 text-sm font-semibold text-amber-900">
-                  <IconAlert size={15} /> Needs you
-                  <span className="rounded-full bg-amber-100 px-1.5 text-xs font-medium text-amber-800">
-                    {attention.length}
-                  </span>
-                </h2>
-                <ul className="divide-y divide-amber-200/70 px-1.5 pb-1.5 pt-1">
-                  {attention.map(({ post, target }) => (
-                    <li
-                      key={`${post.id}:${target.platform}`}
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg px-2 py-2"
-                    >
-                      <PlatformLogo platform={target.platform} size={16} />
-                      <button
-                        type="button"
-                        onClick={() => setSheetId(post.id)}
-                        className="text-sm font-medium text-zinc-900 hover:underline"
-                      >
-                        {post.name}
-                      </button>
-                      <span className="min-w-0 flex-1 basis-60 text-xs text-zinc-600">
-                        {target.status === "failed" ? (
-                          <span className="text-red-700">
-                            {target.error ??
-                              `${PLATFORM_NAMES[target.platform]} failed.`}
-                          </span>
-                        ) : (
-                          "In the TikTok inbox. Open TikTok, tap the notification, paste the caption and post."
-                        )}
-                      </span>
-                      <span className="flex gap-1.5">
-                        {target.status === "failed" ? (
-                          <button
-                            type="button"
-                            onClick={() => void retry(post, target.platform)}
-                            className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-white px-2 py-1 text-xs font-medium text-red-700 transition hover:border-red-300"
-                          >
-                            <IconRefresh size={13} /> Retry
-                          </button>
-                        ) : (
-                          target.caption && (
-                            <button
-                              type="button"
-                              onClick={() => copyCaption(target.caption ?? "")}
-                              className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-white px-2 py-1 text-xs font-medium text-amber-900 transition hover:border-amber-300"
-                            >
-                              <IconCopy size={13} /> Copy caption
-                            </button>
-                          )
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
             )}
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
