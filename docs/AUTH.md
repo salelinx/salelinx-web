@@ -193,7 +193,7 @@ or otherwise trust it in SQL: compare it as text, as 028 does.
 `components/AuthSwitch.tsx` picks the signed-in or signed-out variant in the browser (`onAuthStateChange`). The Header, `FinalCta`, `PostCta` and the `/features/[slug]` CTA use it, so the public pages are static and served from cache:
 
 - Signed-in visitors see the signed-out variant for a moment on page load.
-- The homepage and `/pricing` stay dynamic: `PricingSection` reads the IP country and trial eligibility on the server.
+- The homepage and `/pricing` are static too: `PricingCards` works out the currency (`/api/geo`) and trial eligibility (`lib/trial-status.ts`) in the browser, and keeps the price and button invisible until it has. Nothing under them may read `headers()` or `cookies()`, or every visit goes back to being rendered in one region.
 
 ## Email delivery (Send Email Hook → Resend)
 
