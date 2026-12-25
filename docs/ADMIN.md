@@ -635,8 +635,12 @@ salelinx-app `docs/technical/ANNOUNCEMENTS.md` "Rating requests".
 ## Rendering performance
 
 The console is server-rendered per request and never cached (every route is
-dynamic, and must stay that way - the data is cross-user and admin-only). Two
+dynamic, and must stay that way - the data is cross-user and admin-only). These
 things keep it responsive:
+
+**Same region as the database.** `vercel.json` runs the site's functions in
+Dublin (`dub1`), next to the Supabase project (`eu-west-1`). From Vercel's
+default, Washington, each round-trip took 100 to 300ms.
 
 **Memoized gate lookups.** Layers 1 and 2 both still run, but rendering a single
 request used to repeat `getUser()`, the `admin_users` read, and the AAL check
