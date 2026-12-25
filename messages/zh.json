@@ -305,6 +305,9 @@
       "invalidTitle": "链接不完整",
       "invalidBody": "这个链接缺少我们需要的信息，可能被你的邮件客户端改动过。",
       "requestNew": "申请一个新链接",
+      "doneTitle": "你的邮箱已确认",
+      "doneContinue": "继续",
+      "retryBody": "确认未成功，请点击“确认”。",
       "usedTitle": "这个链接已被使用或已过期",
       "usedBody": "你的邮箱可能已经确认，请先尝试登录。",
       "usedSignUpAgain": "重新注册以获取新链接"

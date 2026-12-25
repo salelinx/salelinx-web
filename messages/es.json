@@ -305,6 +305,9 @@
       "invalidTitle": "Enlace incompleto",
       "invalidBody": "A este enlace le falta información que necesitamos. Puede que tu cliente de correo lo haya modificado.",
       "requestNew": "Solicitar un enlace nuevo",
+      "doneTitle": "Tu correo ha sido confirmado",
+      "doneContinue": "Continuar",
+      "retryBody": "No se ha podido completar. Pulsa Confirmar.",
       "usedTitle": "Este enlace ya se ha usado o ha caducado",
       "usedBody": "Puede que tu correo ya esté confirmado, así que prueba primero a iniciar sesión.",
       "usedSignUpAgain": "Regístrate de nuevo para recibir otro enlace"

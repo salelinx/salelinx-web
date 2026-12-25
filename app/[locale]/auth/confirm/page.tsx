@@ -108,11 +108,12 @@ function ConfirmInner() {
     type === "recovery" ? "/auth/reset-password" : safeNext(params.get("next"));
 
   const isSignup = type === "signup";
+  const toWelcome = isSignup && next === "/get-started";
   const autoStarted = useRef(false);
 
-  const [status, setStatus] = useState<"idle" | "verifying" | "used">(
-    isSignup ? "verifying" : "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "verifying" | "used" | "done"
+  >(isSignup ? "verifying" : "idle");
   const [error, setError] = useState<string | null>(null);
 
   async function onConfirm() {
@@ -132,7 +133,7 @@ function ConfirmInner() {
         return;
       }
       setStatus("idle");
-      setError(error.message);
+      if (!isSignup) setError(error.message);
       return;
     }
 
@@ -140,9 +141,20 @@ function ConfirmInner() {
     // Ads campaigns (no-op without the visitor's ads consent).
     if (isSignup) trackSignupConversion();
 
-    router.replace(next);
+    if (isSignup && !toWelcome) setStatus("done");
+    else goNext();
+  }
+
+  function goNext() {
+    router.replace(toWelcome ? "/get-started?confirmed=1" : next);
     router.refresh();
   }
+
+  useEffect(() => {
+    if (status !== "done") return;
+    const timer = setTimeout(goNext, 3000);
+    return () => clearTimeout(timer);
+  });
 
   useEffect(() => {
     // Strict Mode runs effects twice, and the second call would find the token spent.
@@ -166,6 +178,25 @@ function ConfirmInner() {
         >
           {t("confirm.requestNew")}
         </Link>
+      </main>
+    );
+  }
+
+  if (status === "done") {
+    return (
+      <main className="mx-auto w-full max-w-sm px-6 py-20">
+        <div role="status">
+          <h1 className="text-3xl font-semibold tracking-tight">
+            {t("confirm.doneTitle")}
+          </h1>
+        </div>
+        <button
+          type="button"
+          onClick={goNext}
+          className="mt-8 w-full rounded-lg bg-black px-4 py-3 text-white dark:bg-white dark:text-black"
+        >
+          {t("confirm.doneContinue")}
+        </button>
       </main>
     );
   }
@@ -200,7 +231,13 @@ function ConfirmInner() {
       <h1 className="text-3xl font-semibold tracking-tight">
         {t(type === "recovery" ? "confirm.recoveryTitle" : "confirm.title")}
       </h1>
-      {!isSignup && (
+      {isSignup ? (
+        status === "idle" && (
+          <p role="alert" className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            {t("confirm.retryBody")}
+          </p>
+        )
+      ) : (
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
           {t(type === "recovery" ? "confirm.recoveryBody" : "confirm.body")}
         </p>

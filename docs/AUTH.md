@@ -27,10 +27,12 @@ User clicks link → /auth/confirm?token_hash=...&type=signup&next=...
   ▼
 The page calls verifyOtp by itself, no button → session cookie set
   ▼
-redirect to /get-started (welcome + Add to Chrome, links on to /account)
+redirect to /get-started?confirmed=1 (email confirmed note, welcome + Add to Chrome, links on to /account)
   ▼
 user.email_confirmed_at now set → banner hidden
 ```
+
+Extension and phone app signups send no `emailRedirectTo`, so their link carries the bare Site URL. They see a short "Your email has been confirmed" screen, then the homepage.
 
 **If Supabase "Confirm email" is OFF** - signup returns a session immediately and the user lands on `/get-started` without the email step. The signup page handles both. Google signups from the signup page land there too; login keeps going to `/account`.
 
@@ -214,7 +216,7 @@ This was observed in the Auth logs: a successful `303 GET /verify` ("login: requ
 
 The fix is that the email link lands on our own `/auth/confirm` page, which holds `token_hash` and calls `supabase.auth.verifyOtp({ token_hash, type })` **from the page's JavaScript**, so a scanner that only fetches the page cannot spend the token.
 
-- **Signup verifies on load; every other type waits for the button.** Some scanners run the page's JavaScript and would spend the token. For signup the account is then confirmed anyway, and the page offers "Sign in" instead of an error. For recovery and email change the link would be dead, so never auto-verify those.
+- **Signup verifies on load; every other type waits for the button.** Some scanners run the page's JavaScript and would spend the token. For signup the account is then confirmed anyway, and the page offers "Sign in" instead of an error. Any other failure asks the user to press Confirm. For recovery and email change the link would be dead, so never auto-verify those.
 - The cost of verifying on load: a scanner that runs JavaScript can confirm an address its owner never clicked for.
 - The `SITE_URL` secret must be set on the Edge Function (e.g. `https://www.salelinx.com`). It falls back to the hook payload's `site_url` if unset.
 - This affects every auth email, not just recovery: signup, magiclink, invite, and email change all route through the same `buildVerifyUrl`.

@@ -305,6 +305,9 @@
       "invalidTitle": "Link incomplete",
       "invalidBody": "This link is missing information we need. It may have been altered by your email client.",
       "requestNew": "Request a new link",
+      "doneTitle": "Your email has been confirmed",
+      "doneContinue": "Continue",
+      "retryBody": "That did not go through. Please press Confirm.",
       "usedTitle": "This link has been used or has expired",
       "usedBody": "Your email may already be confirmed, so try signing in first.",
       "usedSignUpAgain": "Sign up again to get a new link"

@@ -305,6 +305,9 @@
       "invalidTitle": "Lien incomplet",
       "invalidBody": "Il manque des informations dans ce lien. Il a peut-être été modifié par votre client de messagerie.",
       "requestNew": "Demander un nouveau lien",
+      "doneTitle": "Votre e-mail a été confirmé",
+      "doneContinue": "Continuer",
+      "retryBody": "La confirmation n'a pas abouti. Veuillez appuyer sur Confirmer.",
       "usedTitle": "Ce lien a déjà été utilisé ou a expiré",
       "usedBody": "Votre e-mail est peut-être déjà confirmé, essayez d'abord de vous connecter.",
       "usedSignUpAgain": "Inscrivez-vous à nouveau pour recevoir un nouveau lien"
