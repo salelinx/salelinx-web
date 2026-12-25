@@ -1173,14 +1173,11 @@
     "subtitle": "Add SaleLinx to Chrome to get started.",
     "addToChrome": "Add to Chrome",
     "toAccount": "Go to my account",
-    "appSubtitle": "Your account is ready. Get the app, sign in and start selling.",
-    "alsoOnComputer": "SaleLinx also runs in Chrome on your computer.",
     "getAndroidApp": "Get it on Google Play",
     "getIphoneApp": "Download on the App Store",
+    "alsoOnLaptop": "Also on your laptop",
     "phoneEmailLink": "Email me the link",
-    "phoneSending": "Sending...",
-    "phoneResend": "Send it again",
-    "phoneSent": "We've emailed you the install link. Open it on your computer to add SaleLinx to Chrome.",
+    "phoneSent": "Sent. Open the email on your laptop.",
     "phoneError": "We couldn't send the email. Open salelinx.com on your computer instead."
   }
 }

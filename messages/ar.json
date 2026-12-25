@@ -1173,14 +1173,11 @@
     "subtitle": "أضف SaleLinx إلى Chrome للبدء.",
     "addToChrome": "إضافة إلى Chrome",
     "toAccount": "الانتقال إلى حسابي",
-    "appSubtitle": "حسابك جاهز. نزّل التطبيق وسجّل الدخول وابدأ البيع.",
-    "alsoOnComputer": "يعمل SaleLinx أيضًا في Chrome على الكمبيوتر.",
     "getAndroidApp": "التنزيل من Google Play",
     "getIphoneApp": "التنزيل من App Store",
+    "alsoOnLaptop": "أيضًا على حاسوبك المحمول",
     "phoneEmailLink": "أرسل لي الرابط بالبريد",
-    "phoneSending": "جارٍ الإرسال...",
-    "phoneResend": "أرسله مرة أخرى",
-    "phoneSent": "أرسلنا إليك رابط التثبيت. افتحه على الكمبيوتر لإضافة SaleLinx إلى Chrome.",
+    "phoneSent": "تم الإرسال. افتح الرسالة على حاسوبك المحمول.",
     "phoneError": "تعذّر إرسال البريد. افتح salelinx.com على الكمبيوتر بدلاً من ذلك."
   }
 }
