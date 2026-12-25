@@ -56,7 +56,6 @@ const HERO_BRAND_TAGS = {
 
 export async function Hero() {
   const t = await getTranslations("Home");
-  const auth = await getTranslations("Auth");
   const signedIn = await isSignedIn();
   const device = deviceOf((await headers()).get("user-agent") ?? "");
 
@@ -153,7 +152,7 @@ export async function Hero() {
             />
           </div>
           <div className="-me-2 mt-2 flex items-center justify-center text-[11px] text-zinc-500 sm:mt-3 sm:text-sm dark:text-zinc-400">
-            <span className="me-1">{auth("orDivider")}</span>
+            <span className="me-1">{t("alsoOn")}</span>
             <OtherInstallLogos
               chromeLabel={t("chromeOnComputer")}
               serverDevice={device}
