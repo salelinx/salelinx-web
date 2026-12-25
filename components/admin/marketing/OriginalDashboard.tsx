@@ -1,10 +1,5 @@
 "use client";
 
-// /admin/marketing/original: a card per platform, the top three videos, what is
-// trending, views gained per day, and every video with its numbers. Sync now and Connect call the marketing-sync and
-// marketing-oauth Edge Functions with the admin's session. Each video's title
-// opens its detail page (/admin/marketing/videos/...).
-
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -40,6 +35,8 @@ const POSTING_SCOPE: Record<MarketingPlatform, string> = {
   facebook: "pages_manage_posts",
 };
 
+const FIRST_VIDEOS = 50;
+
 type SortKey = "published_at" | "views" | "gained7" | "likes" | "comments";
 type TopKey = "views" | "likes" | "engagement";
 
@@ -52,9 +49,9 @@ const TOP_LABELS: Record<TopKey, string> = {
 const count = (n: number | null | undefined) =>
   n === null || n === undefined ? "-" : n.toLocaleString("en-GB");
 
-function ago(iso: string | null): string {
+function ago(iso: string | null, nowMs: number): string {
   if (!iso) return "never";
-  const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  const mins = Math.round((nowMs - Date.parse(iso)) / 60000);
   if (mins < 60) return `${mins}m ago`;
   if (mins < 48 * 60) return `${Math.round(mins / 60)}h ago`;
   return `${Math.round(mins / 1440)}d ago`;
@@ -68,6 +65,7 @@ function Thumb({ v, className }: { v: MarketingVideo; className: string }) {
         <img
           src={v.thumbnail_url}
           alt=""
+          loading="lazy"
           className="h-full w-full rounded object-cover"
         />
       ) : (
@@ -86,11 +84,13 @@ function Thumb({ v, className }: { v: MarketingVideo; className: string }) {
 export function OriginalDashboard({
   report,
   accounts,
+  nowMs,
   notice,
   loadError,
 }: {
   report: MarketingReport;
   accounts: MarketingAccount[];
+  nowMs: number;
   notice: { connected?: string; error?: string; platform?: string; seen?: string; ig?: string; diag?: string };
   loadError: string | null;
 }) {
@@ -99,6 +99,7 @@ export function OriginalDashboard({
   const [message, setMessage] = useState<string | null>(null);
   const [filter, setFilter] = useState<MarketingPlatform | "all">("all");
   const [sort, setSort] = useState<SortKey>("published_at");
+  const [showAll, setShowAll] = useState(false);
   const [topBy, setTopBy] = useState<TopKey>("views");
 
   const account = (p: MarketingPlatform) =>
@@ -278,7 +279,7 @@ export function OriginalDashboard({
                       </div>
                     </div>
                     <p className="mt-2 text-xs text-zinc-400">
-                      {p.videos} videos, synced {ago(acc?.synced_at ?? null)}
+                      {p.videos} videos, synced {ago(acc?.synced_at ?? null, nowMs)}
                       {acc?.last_error && (
                         <span className="text-red-600">
                           {" "}
@@ -483,7 +484,7 @@ export function OriginalDashboard({
                   </tr>
                 </thead>
                 <tbody>
-                  {videos.map((v) => (
+                  {(showAll ? videos : videos.slice(0, FIRST_VIDEOS)).map((v) => (
                     <tr
                       key={`${v.platform}:${v.external_id}`}
                       className="border-t border-[var(--admin-border)]"
@@ -553,6 +554,15 @@ export function OriginalDashboard({
                   ))}
                 </tbody>
               </table>
+            )}
+            {videos.length > FIRST_VIDEOS && (
+              <button
+                type="button"
+                onClick={() => setShowAll(!showAll)}
+                className="w-full border-t border-[var(--admin-border)] px-4 py-2.5 text-xs text-zinc-500 hover:text-zinc-900"
+              >
+                {showAll ? `Show first ${FIRST_VIDEOS}` : `Show all ${count(videos.length)}`}
+              </button>
             )}
           </section>
         </div>

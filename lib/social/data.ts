@@ -12,6 +12,7 @@ type Client = Awaited<ReturnType<typeof createServerClient>>;
 
 // PostgREST returns at most 1,000 rows per request.
 const PAGE = 1000;
+const PARALLEL_PAGES = 6;
 // Ids per .in() filter, to keep the request URL short.
 const ID_BATCH = 100;
 
@@ -19,11 +20,18 @@ export async function selectAll<T>(
   page: (from: number, to: number) => PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>,
 ): Promise<{ data: T[]; error: string | null }> {
   const data: T[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const res = await page(from, from + PAGE - 1);
-    if (res.error) return { data, error: res.error.message };
-    data.push(...((res.data ?? []) as T[]));
-    if ((res.data?.length ?? 0) < PAGE) return { data, error: null };
+  let from = 0;
+  // The first page goes alone, as most tables fit in it.
+  for (let pages = 1; ; pages = PARALLEL_PAGES) {
+    const batch = await Promise.all(
+      Array.from({ length: pages }, (_, i) => page(from + i * PAGE, from + (i + 1) * PAGE - 1)),
+    );
+    for (const res of batch) {
+      if (res.error) return { data, error: res.error.message };
+      data.push(...((res.data ?? []) as T[]));
+      if ((res.data?.length ?? 0) < PAGE) return { data, error: null };
+    }
+    from += pages * PAGE;
   }
 }
 
