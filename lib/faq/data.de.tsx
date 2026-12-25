@@ -888,7 +888,7 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
             deine Inserate, Bilder, verknüpften Marktplatz-Konten
             (einschließlich deiner eBay-Verbindung), dein Nutzungsverlauf und deine Support-Tickets werden dann sofort
             gelöscht, und ein Abo wird ohne Erstattung der Restlaufzeit
-            gekündigt. Du kannst auch von der Adresse deines Kontos an{' '}
+            gekündigt. Wenn du das Abo in der iPhone-App abgeschlossen hast, kannst nur du es kündigen: in den Einstellungen deines iPhones unter deinem Namen {'>'} Abonnements, sonst bucht Apple weiter ab. Du kannst auch von der Adresse deines Kontos an{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/Reveal";
 import { BrandWordmark } from "@/components/BrandWordmark";
-import { InstallExtensionButton } from "@/components/InstallExtensionButton";
+import { DeviceInstallButton, OtherInstallLogos } from "@/components/AppButtons";
 import { isSignedIn } from "@/lib/auth/session";
+import { deviceOf } from "@/lib/device";
 import { RollingPhrase } from "./RollingPhrase";
 import { HeroGrid } from "./HeroGrid";
 import { YouTubeVideo } from "@/components/YouTubeVideo";
@@ -54,7 +56,9 @@ const HERO_BRAND_TAGS = {
 
 export async function Hero() {
   const t = await getTranslations("Home");
+  const auth = await getTranslations("Auth");
   const signedIn = await isSignedIn();
+  const device = deviceOf((await headers()).get("user-agent") ?? "");
 
   // The hero holds the viewport on its own: it fills the screen below the
   // sticky header (72px) and centres the headline in it, so the fold ends
@@ -119,7 +123,7 @@ export async function Hero() {
         </Reveal>
 
         <Reveal delay={320}>
-          <div className="mt-4 flex flex-nowrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
             {!signedIn && (
               <Link
                 href="/auth/signup"
@@ -142,9 +146,18 @@ export async function Hero() {
                 </svg>
               </Link>
             )}
-            <InstallExtensionButton
+            <DeviceInstallButton
               label={t("ctaAddToChrome")}
+              serverDevice={device}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
+            />
+          </div>
+          <div className="mt-2 flex items-center justify-center gap-1 text-[13px] text-zinc-500 sm:mt-3 sm:text-base dark:text-zinc-400">
+            <span className="me-1">{auth("orDivider")}</span>
+            <OtherInstallLogos
+              chromeLabel={t("chromeOnComputer")}
+              serverDevice={device}
+              className="p-2 text-xl text-zinc-900 transition hover:opacity-70 sm:text-2xl dark:text-zinc-50"
             />
           </div>
           <p className="mt-3 text-[11px] text-zinc-500 sm:mt-4 sm:text-sm dark:text-zinc-400">{t("ctaNote")}</p>

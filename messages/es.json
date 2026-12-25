@@ -218,6 +218,7 @@
     "pricingEyebrow": "Precios",
     "faqMore": "Ver todas las preguntas",
     "ctaNote": "Prueba gratuita de 14 días · Cancela cuando quieras",
+    "chromeOnComputer": "Chrome en el ordenador",
     "videoLabel": "Ver el recorrido por SaleLinx"
   },
   "LanguageSwitcher": {
@@ -420,7 +421,7 @@
   },
   "DeleteAccount": {
     "title": "Eliminar cuenta",
-    "body": "Elimina permanentemente tu cuenta y todo su contenido: publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte. Cualquier suscripción activa se cancela de inmediato, sin reembolso por el tiempo restante del período de facturación. Esta acción no se puede deshacer.",
+    "body": "Elimina permanentemente tu cuenta y todo su contenido: publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte. Cualquier suscripción activa se cancela de inmediato, sin reembolso por el tiempo restante del período de facturación. Si te suscribiste en la app para iPhone, solo tú puedes cancelar esa suscripción: hazlo en los Ajustes de tu iPhone, en tu nombre > Suscripciones, o Apple seguirá cobrándote. Esta acción no se puede deshacer.",
     "cta": "Eliminar cuenta",
     "confirmBody": "Enviaremos un enlace de confirmación a <email></email>. No se elimina nada hasta que abras ese enlace y confirmes una vez más. Introduce tu contraseña para continuar.",
     "confirmBodyNoPassword": "Enviaremos un enlace de confirmación a <email></email>. No se elimina nada hasta que abras ese enlace y confirmes una vez más. Tu cuenta usa el inicio de sesión con Google, así que no se necesita contraseña.",
@@ -435,7 +436,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "¿Eliminar tu cuenta?",
-    "body": "Este es el último paso. Al confirmar, se elimina permanentemente tu cuenta de SaleLinx y todo su contenido: publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte. Cualquier suscripción activa se cancela de inmediato, sin reembolso por el tiempo restante del período de facturación. Esta acción no se puede deshacer.",
+    "body": "Este es el último paso. Al confirmar, se elimina permanentemente tu cuenta de SaleLinx y todo su contenido: publicaciones, imágenes, cuentas de marketplaces vinculadas, historial de uso y tickets de soporte. Cualquier suscripción activa se cancela de inmediato, sin reembolso por el tiempo restante del período de facturación. Si te suscribiste en la app para iPhone, solo tú puedes cancelar esa suscripción: hazlo en los Ajustes de tu iPhone, en tu nombre > Suscripciones, o Apple seguirá cobrándote. Esta acción no se puede deshacer.",
     "confirm": "Eliminar mi cuenta permanentemente",
     "deleting": "Eliminando...",
     "keepAccount": "Conservar mi cuenta",
@@ -1172,7 +1173,10 @@
     "subtitle": "Añade SaleLinx a Chrome para empezar.",
     "addToChrome": "Añadir a Chrome",
     "toAccount": "Ir a mi cuenta",
-    "phoneSubtitle": "SaleLinx es una extensión de Chrome, así que se instala en un ordenador, no en el móvil.",
+    "appSubtitle": "Tu cuenta está lista. Descarga la app, inicia sesión y empieza a vender.",
+    "alsoOnComputer": "SaleLinx también funciona en Chrome en tu ordenador.",
+    "getAndroidApp": "Descargar en Google Play",
+    "getIphoneApp": "Descargar en el App Store",
     "phoneEmailLink": "Enviarme el enlace",
     "phoneSending": "Enviando...",
     "phoneResend": "Enviar de nuevo",

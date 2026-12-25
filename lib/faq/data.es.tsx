@@ -872,7 +872,7 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
             iniciada y confirma una vez más. Tu cuenta, anuncios, imágenes,
             cuentas de marketplace vinculadas (incluida tu conexión con eBay),
             historial de uso y tickets de soporte se eliminan en ese momento, y cualquier suscripción se
-            cancela sin reembolso por el tiempo restante. También puedes
+            cancela sin reembolso por el tiempo restante. Si te suscribiste en la app para iPhone, solo tú puedes cancelar esa suscripción: hazlo en los Ajustes de tu iPhone, en tu nombre {'>'} Suscripciones, o Apple seguirá cobrándote. También puedes
             escribir a{' '}
             <a
               href="mailto:support@salelinx.com"
