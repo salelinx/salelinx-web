@@ -218,6 +218,8 @@
     "pricingEyebrow": "Preise",
     "faqMore": "Alle Fragen ansehen",
     "ctaNote": "14 Tage kostenlos testen · Jederzeit kündbar",
+    "alsoOn": "Auch für",
+    "chromeOnComputer": "Chrome am Computer",
     "videoLabel": "SaleLinx-Rundgang ansehen"
   },
   "LanguageSwitcher": {
@@ -304,7 +306,13 @@
       "submitSubmitting": "Wird geprüft…",
       "invalidTitle": "Link unvollständig",
       "invalidBody": "Diesem Link fehlen benötigte Informationen. Möglicherweise wurde er von deinem E-Mail-Programm verändert.",
-      "requestNew": "Neuen Link anfordern"
+      "requestNew": "Neuen Link anfordern",
+      "doneTitle": "Deine E-Mail wurde bestätigt",
+      "doneContinue": "Weiter",
+      "retryBody": "Das hat nicht geklappt. Bitte drücke auf Bestätigen.",
+      "usedTitle": "Dieser Link wurde schon verwendet oder ist abgelaufen",
+      "usedBody": "Deine E-Mail ist vielleicht schon bestätigt, versuche also zuerst, dich anzumelden.",
+      "usedSignUpAgain": "Erneut registrieren, um einen neuen Link zu erhalten"
     },
     "linkError": {
       "title": "Dieser Link hat nicht funktioniert",
@@ -414,7 +422,7 @@
   },
   "DeleteAccount": {
     "title": "Konto löschen",
-    "body": "Löscht dein Konto und alles darin dauerhaft: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Das lässt sich nicht rückgängig machen.",
+    "body": "Löscht dein Konto und alles darin dauerhaft: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Wenn du das Abo in der iPhone-App abgeschlossen hast, kannst nur du es kündigen: in den Einstellungen deines iPhones unter deinem Namen > Abonnements, sonst bucht Apple weiter ab. Das lässt sich nicht rückgängig machen.",
     "cta": "Konto löschen",
     "confirmBody": "Wir senden einen Bestätigungslink an <email></email>. Es wird nichts gelöscht, bis du diesen Link öffnest und noch einmal bestätigst. Gib dein Passwort ein, um fortzufahren.",
     "confirmBodyNoPassword": "Wir senden einen Bestätigungslink an <email></email>. Es wird nichts gelöscht, bis du diesen Link öffnest und noch einmal bestätigst. Dein Konto nutzt die Google-Anmeldung, daher ist kein Passwort nötig.",
@@ -429,7 +437,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Konto löschen?",
-    "body": "Das ist der letzte Schritt. Mit der Bestätigung werden dein SaleLinx-Konto und alles darin dauerhaft gelöscht: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Das lässt sich nicht rückgängig machen.",
+    "body": "Das ist der letzte Schritt. Mit der Bestätigung werden dein SaleLinx-Konto und alles darin dauerhaft gelöscht: Angebote, Bilder, verknüpfte Marktplatz-Konten, Nutzungsverlauf und Support-Tickets. Ein aktives Abo wird sofort gekündigt, ohne Erstattung für die verbleibende Abrechnungszeit. Wenn du das Abo in der iPhone-App abgeschlossen hast, kannst nur du es kündigen: in den Einstellungen deines iPhones unter deinem Namen > Abonnements, sonst bucht Apple weiter ab. Das lässt sich nicht rückgängig machen.",
     "confirm": "Mein Konto dauerhaft löschen",
     "deleting": "Wird gelöscht...",
     "keepAccount": "Konto behalten",
@@ -1166,11 +1174,12 @@
     "subtitle": "Füge SaleLinx zu Chrome hinzu, um loszulegen.",
     "addToChrome": "Zu Chrome hinzufügen",
     "toAccount": "Zu meinem Konto",
-    "phoneSubtitle": "SaleLinx ist eine Chrome-Erweiterung und wird auf einem Computer installiert, nicht auf dem Handy.",
+    "getAndroidApp": "Bei Google Play herunterladen",
+    "getIphoneApp": "Laden im App Store",
+    "appSubtitle": "Lade die App und verkaufe los.",
+    "alsoOnLaptop": "Auch auf deinem Laptop",
     "phoneEmailLink": "Link per E-Mail senden",
-    "phoneSending": "Wird gesendet...",
-    "phoneResend": "Erneut senden",
-    "phoneSent": "Wir haben dir den Installationslink geschickt. Öffne ihn auf deinem Computer, um SaleLinx zu Chrome hinzuzufügen.",
+    "phoneSent": "Gesendet. Öffne die E-Mail auf deinem Laptop.",
     "phoneError": "Die E-Mail konnte nicht gesendet werden. Öffne salelinx.com auf deinem Computer."
   }
 }

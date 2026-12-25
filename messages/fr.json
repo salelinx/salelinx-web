@@ -218,6 +218,8 @@
     "pricingEyebrow": "Tarifs",
     "faqMore": "Voir toutes les questions",
     "ctaNote": "Essai gratuit de 14 jours · Annulable à tout moment",
+    "alsoOn": "Aussi sur",
+    "chromeOnComputer": "Chrome sur ordinateur",
     "videoLabel": "Regarder la présentation de SaleLinx"
   },
   "LanguageSwitcher": {
@@ -304,7 +306,13 @@
       "submitSubmitting": "Vérification…",
       "invalidTitle": "Lien incomplet",
       "invalidBody": "Il manque des informations dans ce lien. Il a peut-être été modifié par votre client de messagerie.",
-      "requestNew": "Demander un nouveau lien"
+      "requestNew": "Demander un nouveau lien",
+      "doneTitle": "Votre e-mail a été confirmé",
+      "doneContinue": "Continuer",
+      "retryBody": "La confirmation n'a pas abouti. Veuillez appuyer sur Confirmer.",
+      "usedTitle": "Ce lien a déjà été utilisé ou a expiré",
+      "usedBody": "Votre e-mail est peut-être déjà confirmé, essayez d'abord de vous connecter.",
+      "usedSignUpAgain": "Inscrivez-vous à nouveau pour recevoir un nouveau lien"
     },
     "linkError": {
       "title": "Ce lien n'a pas fonctionné",
@@ -414,7 +422,7 @@
   },
   "DeleteAccount": {
     "title": "Supprimer le compte",
-    "body": "Supprime définitivement votre compte et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
+    "body": "Supprime définitivement votre compte et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom > Abonnements, sinon Apple continuera de vous facturer. Cette action est irréversible.",
     "cta": "Supprimer le compte",
     "confirmBody": "Nous enverrons un lien de confirmation à <email></email>. Rien n'est supprimé tant que vous n'avez pas ouvert ce lien et confirmé une dernière fois. Saisissez votre mot de passe pour continuer.",
     "confirmBodyNoPassword": "Nous enverrons un lien de confirmation à <email></email>. Rien n'est supprimé tant que vous n'avez pas ouvert ce lien et confirmé une dernière fois. Votre compte utilise la connexion Google, aucun mot de passe n'est donc requis.",
@@ -429,7 +437,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Supprimer votre compte ?",
-    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement votre compte SaleLinx et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
+    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement votre compte SaleLinx et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom > Abonnements, sinon Apple continuera de vous facturer. Cette action est irréversible.",
     "confirm": "Supprimer définitivement mon compte",
     "deleting": "Suppression...",
     "keepAccount": "Conserver mon compte",
@@ -1166,11 +1174,12 @@
     "subtitle": "Ajoutez SaleLinx à Chrome pour commencer.",
     "addToChrome": "Ajouter à Chrome",
     "toAccount": "Aller à mon compte",
-    "phoneSubtitle": "SaleLinx est une extension Chrome : elle s'installe sur un ordinateur, pas sur un téléphone.",
+    "getAndroidApp": "Télécharger sur Google Play",
+    "getIphoneApp": "Télécharger dans l'App Store",
+    "appSubtitle": "Installez l'application pour commencer à vendre.",
+    "alsoOnLaptop": "Aussi sur votre ordinateur",
     "phoneEmailLink": "M'envoyer le lien par e-mail",
-    "phoneSending": "Envoi...",
-    "phoneResend": "Renvoyer",
-    "phoneSent": "Nous vous avons envoyé le lien d'installation. Ouvrez-le sur votre ordinateur pour ajouter SaleLinx à Chrome.",
+    "phoneSent": "Envoyé. Ouvrez l'e-mail sur votre ordinateur.",
     "phoneError": "Impossible d'envoyer l'e-mail. Ouvrez salelinx.com sur votre ordinateur."
   }
 }

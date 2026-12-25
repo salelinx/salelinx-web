@@ -783,7 +783,7 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
             60 分钟内、保持登录状态打开它，并再确认一次。之后你的账户、商品、
             图片、已关联的平台账号（包括你的 eBay 连接）、使用记录和支持工单
             会立即删除，任何订阅都会
-            取消，剩余时间不予退款。你也可以用账户上的邮箱地址发邮件到{' '}
+            取消，剩余时间不予退款。如果你是在 iPhone 应用里订阅的，只有你自己能取消该订阅：请在 iPhone 的“设置”中点击你的姓名 {'>'}“订阅”进行取消，否则 Apple 会继续扣费。你也可以用账户上的邮箱地址发邮件到{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

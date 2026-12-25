@@ -288,7 +288,7 @@ Google-only accounts, which have no password; the emailed link is their
 step-up), then a confirmation link emailed to the account address (60-minute
 expiry), then a final confirm on `/account/delete-confirm`. It runs the `delete-account` Edge
 Function, which performs the same steps as the staff paths below (storage,
-Stripe customer, auth user) with no staff involvement. Because staff are not
+Stripe customer, Google Play renewal, auth user) with no staff involvement. Because staff are not
 notified, sweep the `support@salelinx.com` inbox periodically for threads
 whose senders no longer have accounts (the manual follow-up in step 3 below
 has no trigger for self-serve deletions).
@@ -303,7 +303,8 @@ Trigger: user emails a deletion request from their account email address
    ask them to confirm from that address).
 2. Delete via either path (both run the same steps: storage objects, the
    Stripe customer - cancels any subscription; Stripe keeps invoices for tax
-   law, which the policy discloses - then the auth user, which cascades all
+   law, which the policy discloses - then any Google Play subscription, which
+   stops renewing, then the auth user, which cascades all
    user-owned rows including tickets, rating answers (`review_responses`),
    failed task reports (`task_reports`) and
    `ebay_tokens`; the grant on eBay's side is useless without the tokens, and
@@ -315,11 +316,16 @@ Trigger: user emails a deletion request from their account email address
    - **Script:** dry run `node scripts/delete-user-account.mjs user@example.com`,
      then re-run with `--execute`. Requires `SUPABASE_SERVICE_ROLE_KEY` in the
      environment or `.env.local` (dashboard > Settings > API; never commit it).
+     Refuses an account with a Google Play subscription, which only the admin
+     console can cancel.
    Affiliate data goes with it: `affiliate_customers` and
    `affiliate_link_claims` cascade, and `affiliate_commissions` keeps its
    amounts with `user_id` set to NULL (accounting records; the remaining
    Stripe ids point at records Stripe keeps for tax law, as for invoices).
 3. Manual follow-ups neither path can do:
+   - An Apple subscription (`subscriptions.apple_original_transaction_id`)
+     cannot be cancelled by us. Check before deleting, and tell the user to
+     cancel it in their iPhone's Settings or Apple keeps charging them.
    - Delete the user's threads from the `support@salelinx.com` inbox.
    - If they emailed other addresses, purge those too.
    - An affiliate PARTNER asking for erasure is not an account deletion (a

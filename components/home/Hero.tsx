@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/Reveal";
 import { BrandWordmark } from "@/components/BrandWordmark";
-import { InstallExtensionButton } from "@/components/InstallExtensionButton";
+import { DeviceInstallButton, OtherInstallLogos } from "@/components/AppButtons";
 import { AuthSwitch } from "@/components/AuthSwitch";
 import { RollingPhrase } from "./RollingPhrase";
 import { HeroGrid } from "./HeroGrid";
@@ -118,7 +118,7 @@ export async function Hero() {
         </Reveal>
 
         <Reveal delay={320}>
-          <div className="mt-4 flex flex-nowrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
             <AuthSwitch
               signedIn={null}
               signedOut={
@@ -144,12 +144,19 @@ export async function Hero() {
                 </Link>
               }
             />
-            <InstallExtensionButton
+            <DeviceInstallButton
               label={t("ctaAddToChrome")}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
             />
           </div>
-          <p className="mt-3 text-[11px] text-zinc-500 sm:mt-4 sm:text-sm dark:text-zinc-400">{t("ctaNote")}</p>
+          <div className="-me-2 mt-2 flex items-center justify-center text-[11px] text-zinc-500 sm:mt-3 sm:text-sm dark:text-zinc-400">
+            <span className="me-1">{t("alsoOn")}</span>
+            <OtherInstallLogos
+              chromeLabel={t("chromeOnComputer")}
+              className="p-2 text-[13px] text-zinc-900 transition hover:opacity-70 sm:text-base dark:text-zinc-50"
+            />
+          </div>
+          <p className="mt-1 text-[11px] text-zinc-500 sm:text-sm dark:text-zinc-400">{t("ctaNote")}</p>
         </Reveal>
 
         <Reveal delay={420} className="mt-10 w-full max-w-3xl sm:mt-12">

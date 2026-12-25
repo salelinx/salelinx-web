@@ -218,6 +218,8 @@
     "pricingEyebrow": "Pricing",
     "faqMore": "See all questions",
     "ctaNote": "14-day free trial · Cancel anytime",
+    "alsoOn": "Also on",
+    "chromeOnComputer": "Chrome on a computer",
     "videoLabel": "Watch the SaleLinx walkthrough"
   },
   "LanguageSwitcher": {
@@ -304,7 +306,13 @@
       "submitSubmitting": "Verifying…",
       "invalidTitle": "Link incomplete",
       "invalidBody": "This link is missing information we need. It may have been altered by your email client.",
-      "requestNew": "Request a new link"
+      "requestNew": "Request a new link",
+      "doneTitle": "Your email has been confirmed",
+      "doneContinue": "Continue",
+      "retryBody": "That did not go through. Please press Confirm.",
+      "usedTitle": "This link has been used or has expired",
+      "usedBody": "Your email may already be confirmed, so try signing in first.",
+      "usedSignUpAgain": "Sign up again to get a new link"
     },
     "linkError": {
       "title": "That link did not work",
@@ -414,7 +422,7 @@
   },
   "DeleteAccount": {
     "title": "Delete account",
-    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "cta": "Delete account",
     "confirmBody": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Enter your password to continue.",
     "confirmBodyNoPassword": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Your account uses Google sign-in, so no password is needed.",
@@ -429,7 +437,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Delete your account?",
-    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "confirm": "Permanently delete my account",
     "deleting": "Deleting...",
     "keepAccount": "Keep my account",
@@ -1166,11 +1174,12 @@
     "subtitle": "Add SaleLinx to Chrome to get started.",
     "addToChrome": "Add to Chrome",
     "toAccount": "Go to my account",
-    "phoneSubtitle": "SaleLinx is a Chrome extension, so it installs on a computer, not a phone.",
+    "getAndroidApp": "Get it on Google Play",
+    "getIphoneApp": "Download on the App Store",
+    "appSubtitle": "Get the app to start selling.",
+    "alsoOnLaptop": "Also on your laptop",
     "phoneEmailLink": "Email me the link",
-    "phoneSending": "Sending...",
-    "phoneResend": "Send it again",
-    "phoneSent": "We've emailed you the install link. Open it on your computer to add SaleLinx to Chrome.",
+    "phoneSent": "Sent. Open the email on your laptop.",
     "phoneError": "We couldn't send the email. Open salelinx.com on your computer instead."
   }
 }

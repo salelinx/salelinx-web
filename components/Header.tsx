@@ -28,7 +28,7 @@ export async function Header() {
           </Link>
         </div>
 
-        <nav className="hidden flex-1 items-center justify-center gap-6 text-[0.9375rem] font-medium tracking-tight md:flex md:gap-8">
+        <nav className="hidden flex-1 items-center justify-center gap-6 whitespace-nowrap text-[0.9375rem] font-medium tracking-tight lg:flex lg:gap-8">
           <Link
             href="/features"
             className="text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
@@ -49,26 +49,25 @@ export async function Header() {
           </Link>
         </nav>
 
-        <nav className="hidden flex-1 items-center justify-end gap-4 text-sm text-zinc-600 sm:flex dark:text-zinc-400">
+        <nav className="hidden flex-1 items-center justify-end gap-4 text-sm text-zinc-600 lg:flex dark:text-zinc-400">
           {/* Blog sits with the quieter links on this side rather than in the
-              centre nav, which is kept for the product pages. Same md
-              breakpoint as Support so the two appear together. */}
+              centre nav, which is kept for the product pages. */}
           <Link
             href="/blog"
-            className="hidden transition-colors duration-200 hover:text-black md:block dark:hover:text-white"
+            className="transition-colors duration-200 hover:text-black dark:hover:text-white"
           >
             {t("navBlog")}
           </Link>
           <Link
             href="/tools"
-            className="hidden transition-colors duration-200 hover:text-black md:block dark:hover:text-white"
+            className="transition-colors duration-200 hover:text-black dark:hover:text-white"
           >
             {t("navTools")}
           </Link>
           <AuthSwitch
             signedIn={
               <>
-                <div className="group relative hidden md:block">
+                <div className="group relative">
                   <Link
                     href="/help"
                     className="transition-colors duration-200 hover:text-black dark:hover:text-white"
@@ -128,7 +127,7 @@ export async function Header() {
                 {/* Support is reachable signed OUT too: someone who cannot log
                     in is exactly the person who needs it, and /help/support
                     itself redirects to login. */}
-                <div className="group relative hidden md:block">
+                <div className="group relative">
                   <Link
                     href="/help"
                     className="transition-colors duration-200 hover:text-black dark:hover:text-white"
@@ -165,7 +164,7 @@ export async function Header() {
         {/* One cluster, both controls 36px, so they sit on a shared centre line.
             They used to be separate siblings at 28px and 36px, which is what
             made the pair look off-axis. */}
-        <div className="ms-auto flex items-center gap-2 sm:hidden">
+        <div className="ms-auto flex items-center gap-2 lg:hidden">
           <LanguageSwitcher triggerClassName="h-9 w-9" />
           <MobileMenu
             labels={{

@@ -6,7 +6,7 @@ import { trackInstallClick } from '@/lib/tracking';
 
 const SEGMENT = 'M45.33 13A24 24 0 0 0 3.81 11.03L14.47 29.5L24 13Z';
 
-function ChromeLogo() {
+export function ChromeLogo() {
   return (
     <svg viewBox="0 0 48 48" className="h-[1.15em] w-[1.15em] shrink-0" aria-hidden="true">
       <path d={SEGMENT} fill="#EA4335" />

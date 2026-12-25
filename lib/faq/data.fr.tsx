@@ -892,7 +892,7 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
             connexion eBay), historique
             d'utilisation et tickets d'assistance sont alors supprimés
             immédiatement, et tout abonnement est annulé sans remboursement du
-            temps restant. Vous pouvez aussi écrire à{' '}
+            temps restant. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom {'>'} Abonnements, sinon Apple continuera de vous facturer. Vous pouvez aussi écrire à{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Reveal } from '@/components/Reveal';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { DeviceInstallButton } from '@/components/AppButtons';
 import { AuthSwitch } from '@/components/AuthSwitch';
 
 export async function FinalCta({ title, body }: { title?: string; body?: string } = {}) {
@@ -60,7 +60,7 @@ export async function FinalCta({ title, body }: { title?: string; body?: string 
             >
               {t('secondary')}
             </Link>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label={t('tertiary')}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-6 py-3 text-sm font-medium text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
             />

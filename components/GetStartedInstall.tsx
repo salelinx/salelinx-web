@@ -1,20 +1,12 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { createBrowserClient } from '@/lib/supabase/client';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { ChromeLogo, InstallExtensionButton } from '@/components/InstallExtensionButton';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
-
-// Touch-first devices (phones, tablets) cannot install Chrome extensions.
-const TOUCH = '(hover: none) and (pointer: coarse)';
-const SENT_KEY = 'slx_install_link_sent';
-
-function subscribe(onChange: () => void) {
-  const m = matchMedia(TOUCH);
-  m.addEventListener('change', onChange);
-  return () => m.removeEventListener('change', onChange);
-}
+import { AppStoreButton, GooglePlayButton, useDevice } from '@/components/AppButtons';
 
 async function emailInstallLink(locale: string): Promise<boolean> {
   const {
@@ -42,7 +34,7 @@ async function emailInstallLink(locale: string): Promise<boolean> {
 export function GetStartedInstall({ buttonClassName }: { buttonClassName: string }) {
   const t = useTranslations('GetStarted');
   const locale = useLocale();
-  const isTouch = useSyncExternalStore(subscribe, () => matchMedia(TOUCH).matches, () => false);
+  const device = useDevice();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   function send() {
@@ -50,46 +42,52 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
     emailInstallLink(locale).then((ok) => setStatus(ok ? 'sent' : 'error'));
   }
 
-  // Sent once per browser session without asking, so a reload does not resend.
-  useEffect(() => {
-    if (!isTouch) return;
-    try {
-      if (sessionStorage.getItem(SENT_KEY)) return;
-      sessionStorage.setItem(SENT_KEY, '1');
-    } catch {}
-    emailInstallLink(locale).then((ok) => setStatus(ok ? 'sent' : 'error'));
-  }, [isTouch, locale]);
-
-  const video = <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="mt-8 rounded-xl" />;
-
-  if (!isTouch) {
+  if (device === 'desktop') {
     return (
       <>
         <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('subtitle')}</p>
-        {video}
+        <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="mt-8 rounded-xl" />
         <InstallExtensionButton label={t('addToChrome')} className={buttonClassName} />
+        <Link
+          href="/account"
+          className="mt-6 text-sm text-zinc-500 underline underline-offset-2 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+        >
+          {t('toAccount')}
+        </Link>
       </>
     );
   }
 
   return (
     <>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('phoneSubtitle')}</p>
-      {video}
-      {status === 'sent' && (
-        <p className="mt-6 text-sm text-emerald-600 dark:text-emerald-400">{t('phoneSent')}</p>
+      <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('appSubtitle')}</p>
+      {device === 'android' ? (
+        <GooglePlayButton label={t('getAndroidApp')} className={buttonClassName} />
+      ) : (
+        <AppStoreButton label={t('getIphoneApp')} className={buttonClassName} />
       )}
-      {status === 'error' && <p className="mt-6 text-sm text-red-600">{t('phoneError')}</p>}
-      <button
-        type="button"
-        onClick={send}
-        disabled={status === 'sending'}
-        className={`${buttonClassName} disabled:opacity-60`}
+      <div
+        role="status"
+        className="mt-10 flex w-full max-w-xs flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-black/10 pt-6 text-sm text-zinc-600 dark:border-white/10 dark:text-zinc-400"
       >
-        {status === 'sending'
-          ? t('phoneSending')
-          : t(status === 'sent' ? 'phoneResend' : 'phoneEmailLink')}
-      </button>
+        <ChromeLogo />
+        {status === 'sent' ? (
+          <span className="text-emerald-600 dark:text-emerald-400">{t('phoneSent')}</span>
+        ) : (
+          <>
+            <span>{t('alsoOnLaptop')}</span>
+            <button
+              type="button"
+              onClick={send}
+              disabled={status === 'sending'}
+              className="font-medium text-black underline underline-offset-2 disabled:opacity-60 dark:text-white"
+            >
+              {t('phoneEmailLink')}
+            </button>
+          </>
+        )}
+      </div>
+      {status === 'error' && <p className="mt-3 text-sm text-red-600">{t('phoneError')}</p>}
     </>
   );
 }
