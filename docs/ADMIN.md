@@ -656,6 +656,11 @@ unchanged. It removes duplicate execution, never a check.
 `getTierConfigs` together). Every RPC still re-checks `is_admin()` server-side;
 concurrency changes only the order of the round-trips.
 
+**One admin check per query.** The marketing tables are read under RLS, so their
+policies use `(SELECT public.is_admin())` (084). A bare `is_admin()` runs again
+for every row. `selectAll` in `lib/social/data.ts` fetches a long table's pages
+six at a time.
+
 **Loading skeletons.** Every route has a `loading.tsx` rendering
 `components/admin/AdminSkeleton.tsx`, so navigation paints the shell immediately
 instead of blocking on the queries. These are presentation-only components: they
