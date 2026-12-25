@@ -304,7 +304,10 @@
       "submitSubmitting": "Wird geprüft…",
       "invalidTitle": "Link unvollständig",
       "invalidBody": "Diesem Link fehlen benötigte Informationen. Möglicherweise wurde er von deinem E-Mail-Programm verändert.",
-      "requestNew": "Neuen Link anfordern"
+      "requestNew": "Neuen Link anfordern",
+      "usedTitle": "Dieser Link wurde schon verwendet oder ist abgelaufen",
+      "usedBody": "Deine E-Mail ist vielleicht schon bestätigt, versuche also zuerst, dich anzumelden.",
+      "usedSignUpAgain": "Erneut registrieren, um einen neuen Link zu erhalten"
     },
     "linkError": {
       "title": "Dieser Link hat nicht funktioniert",

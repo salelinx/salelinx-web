@@ -23,9 +23,9 @@ supabase.auth.signUp({ email, password, emailRedirectTo: /auth/callback?next=/ge
   ▼
 Supabase sends verification email
   ▼
-User clicks link → /auth/callback?code=...&next=/get-started
+User clicks link → /auth/confirm?token_hash=...&type=signup&next=...
   ▼
-exchangeCodeForSession → session cookie set
+The page calls verifyOtp by itself, no button → session cookie set
   ▼
 redirect to /get-started (welcome + Add to Chrome, links on to /account)
   ▼
@@ -103,7 +103,7 @@ including the Chrome extension's. Two caveats:
 Three things about this flow are deliberate and easy to undo by accident:
 
 1. **The link points at our page, not `/auth/v1/verify`.** That endpoint spends the one-time token on any GET, and mail scanners fetch links on delivery. See "Why the link is not a verify URL" below.
-2. **`/auth/confirm` must not verify on mount.** The button press is the whole defence. A `useEffect` that auto-verifies reintroduces the bug exactly.
+2. **`/auth/confirm` must not verify a recovery link on mount.** The button press is the whole defence. Only signup links verify on load, see "Why the link is not a verify URL" below.
 3. **Recovery ignores `next` and always goes to `/auth/reset-password`.** Supabase silently rewrites `redirect_to` to the bare Site URL when the requested URL is not in the Redirect URLs allowlist. Honouring `next` therefore signed the user in and dropped them on the homepage, never asking for a password. A recovery link has exactly one valid destination, so it should not depend on dashboard config.
 
 Because `verifyOtp` takes a `token_hash` rather than exchanging a PKCE code, the link also works in a **different browser** from the one that requested it. The old code-exchange flow did not.
@@ -200,7 +200,7 @@ or otherwise trust it in SQL: compare it as text, as 028 does.
 Auth emails do **not** go through Supabase's SMTP. Supabase Auth is configured to POST every email to the `send-auth-email` Edge Function (Authentication → Hooks → Send email hook), which verifies the Standard Webhooks signature, renders an HTML template, and calls Resend.
 
 - Templates live in `supabase/functions/send-auth-email/templates.ts` - one per `email_action_type` (signup, recovery, magiclink, invite, email_change, reauthentication).
-- The link in every email points at `${SITE_URL}/auth/confirm?token_hash=<token_hash>&type=<action>&next=<redirect_to>`, **not** at Supabase's `/auth/v1/verify`. See "Why the link is not a verify URL" below. `/auth/confirm` calls `verifyOtp` on a button press and then forwards to `next`.
+- The link in every email points at `${SITE_URL}/auth/confirm?token_hash=<token_hash>&type=<action>&next=<redirect_to>`, **not** at Supabase's `/auth/v1/verify`. See "Why the link is not a verify URL" below. `/auth/confirm` calls `verifyOtp` (on load for signup, on a button press for everything else) and then forwards to `next`.
 - For `email_change` with "Secure email change" ON, Supabase fires the hook twice: once to the old address (`email_change_current`, using `old_email` as the recipient) and once to the new address (`email_change_new`, using `token_hash_new` to build the link).
 - A non-200 response from the hook causes the underlying auth action to fail with a user-visible error, so the function is a critical path - keep `RESEND_API_KEY`, `RESEND_FROM`, and `SEND_EMAIL_HOOK_SECRET` current.
 
@@ -212,9 +212,10 @@ Supabase's `/auth/v1/verify` consumes the one-time token on **any** GET. Mail se
 
 This was observed in the Auth logs: a successful `303 GET /verify` ("login: request completed") 7 seconds after `POST /recover`, then `403 GET /verify` ("One-time token not found") on the human's click 8 seconds later.
 
-The fix is that the email link lands on our own `/auth/confirm` page, which holds `token_hash` and calls `supabase.auth.verifyOtp({ token_hash, type })` **only from the button's onClick**. Scanners fetch pages; they do not click buttons.
+The fix is that the email link lands on our own `/auth/confirm` page, which holds `token_hash` and calls `supabase.auth.verifyOtp({ token_hash, type })` **from the page's JavaScript**, so a scanner that only fetches the page cannot spend the token.
 
-- **Never auto-verify in a `useEffect` on `/auth/confirm`.** That reintroduces the bug exactly, because the scanner's GET would run the effect during SSR/hydration and burn the token.
+- **Signup verifies on load; every other type waits for the button.** Some scanners run the page's JavaScript and would spend the token. For signup the account is then confirmed anyway, and the page offers "Sign in" instead of an error. For recovery and email change the link would be dead, so never auto-verify those.
+- The cost of verifying on load: a scanner that runs JavaScript can confirm an address its owner never clicked for.
 - The `SITE_URL` secret must be set on the Edge Function (e.g. `https://www.salelinx.com`). It falls back to the hook payload's `site_url` if unset.
 - This affects every auth email, not just recovery: signup, magiclink, invite, and email change all route through the same `buildVerifyUrl`.
 

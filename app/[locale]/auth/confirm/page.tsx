@@ -3,14 +3,10 @@
 // Landing page for every auth email link (recovery, signup, magiclink,
 // email_change, invite).
 //
-// CRITICAL: do not verify on mount. The whole point of this page is that mail
-// scanners and link-tracking proxies fetch email URLs on delivery, and any GET
-// against Supabase's /auth/v1/verify spends the one-time token before the user
-// ever clicks. Verification therefore happens only in the button's onClick.
-// Adding a useEffect that auto-verifies would reintroduce the exact bug this
-// page exists to fix.
+// CRITICAL: only signup may verify on mount. A mail scanner that runs JavaScript
+// spends the token, which leaves any other type with a dead link.
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -111,7 +107,12 @@ function ConfirmInner() {
   const next =
     type === "recovery" ? "/auth/reset-password" : safeNext(params.get("next"));
 
-  const [status, setStatus] = useState<"idle" | "verifying">("idle");
+  const isSignup = type === "signup";
+  const autoStarted = useRef(false);
+
+  const [status, setStatus] = useState<"idle" | "verifying" | "used">(
+    isSignup ? "verifying" : "idle",
+  );
   const [error, setError] = useState<string | null>(null);
 
   async function onConfirm() {
@@ -126,6 +127,10 @@ function ConfirmInner() {
     });
 
     if (error) {
+      if (isSignup && error.code === "otp_expired") {
+        setStatus("used");
+        return;
+      }
       setStatus("idle");
       setError(error.message);
       return;
@@ -133,11 +138,18 @@ function ConfirmInner() {
 
     // The verified-email moment is the "signup" conversion for our Google
     // Ads campaigns (no-op without the visitor's ads consent).
-    if (type === "signup") trackSignupConversion();
+    if (isSignup) trackSignupConversion();
 
-    router.push(next);
+    router.replace(next);
     router.refresh();
   }
+
+  useEffect(() => {
+    // Strict Mode runs effects twice, and the second call would find the token spent.
+    if (!isSignup || autoStarted.current) return;
+    autoStarted.current = true;
+    void onConfirm();
+  });
 
   if (!tokenHash) {
     return (
@@ -158,14 +170,41 @@ function ConfirmInner() {
     );
   }
 
+  if (status === "used") {
+    return (
+      <main className="mx-auto w-full max-w-sm px-6 py-20">
+        <h1 className="text-3xl font-semibold tracking-tight">
+          {t("confirm.usedTitle")}
+        </h1>
+        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {t("confirm.usedBody")}
+        </p>
+        <Link
+          href={{ pathname: "/auth/login", query: { next } }}
+          className="mt-8 block w-full rounded-lg bg-black px-4 py-3 text-center text-white dark:bg-white dark:text-black"
+        >
+          {t("signup.signIn")}
+        </Link>
+        <Link
+          href="/auth/signup"
+          className="mt-4 inline-block text-sm underline"
+        >
+          {t("confirm.usedSignUpAgain")}
+        </Link>
+      </main>
+    );
+  }
+
   return (
     <main className="mx-auto w-full max-w-sm px-6 py-20">
       <h1 className="text-3xl font-semibold tracking-tight">
         {t(type === "recovery" ? "confirm.recoveryTitle" : "confirm.title")}
       </h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        {t(type === "recovery" ? "confirm.recoveryBody" : "confirm.body")}
-      </p>
+      {!isSignup && (
+        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          {t(type === "recovery" ? "confirm.recoveryBody" : "confirm.body")}
+        </p>
+      )}
 
       <button
         type="button"

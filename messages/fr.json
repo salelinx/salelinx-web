@@ -304,7 +304,10 @@
       "submitSubmitting": "Vérification…",
       "invalidTitle": "Lien incomplet",
       "invalidBody": "Il manque des informations dans ce lien. Il a peut-être été modifié par votre client de messagerie.",
-      "requestNew": "Demander un nouveau lien"
+      "requestNew": "Demander un nouveau lien",
+      "usedTitle": "Ce lien a déjà été utilisé ou a expiré",
+      "usedBody": "Votre e-mail est peut-être déjà confirmé, essayez d'abord de vous connecter.",
+      "usedSignUpAgain": "Inscrivez-vous à nouveau pour recevoir un nouveau lien"
     },
     "linkError": {
       "title": "Ce lien n'a pas fonctionné",

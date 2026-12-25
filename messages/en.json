@@ -304,7 +304,10 @@
       "submitSubmitting": "Verifying…",
       "invalidTitle": "Link incomplete",
       "invalidBody": "This link is missing information we need. It may have been altered by your email client.",
-      "requestNew": "Request a new link"
+      "requestNew": "Request a new link",
+      "usedTitle": "This link has been used or has expired",
+      "usedBody": "Your email may already be confirmed, so try signing in first.",
+      "usedSignUpAgain": "Sign up again to get a new link"
     },
     "linkError": {
       "title": "That link did not work",

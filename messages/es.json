@@ -304,7 +304,10 @@
       "submitSubmitting": "Verificando…",
       "invalidTitle": "Enlace incompleto",
       "invalidBody": "A este enlace le falta información que necesitamos. Puede que tu cliente de correo lo haya modificado.",
-      "requestNew": "Solicitar un enlace nuevo"
+      "requestNew": "Solicitar un enlace nuevo",
+      "usedTitle": "Este enlace ya se ha usado o ha caducado",
+      "usedBody": "Puede que tu correo ya esté confirmado, así que prueba primero a iniciar sesión.",
+      "usedSignUpAgain": "Regístrate de nuevo para recibir otro enlace"
     },
     "linkError": {
       "title": "Ese enlace no funcionó",
