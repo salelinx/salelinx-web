@@ -170,7 +170,8 @@ async function write(token: string, sub: PlaySubscription, expectUser?: string):
       status,
       current_period_end: new Date(item.expiryTime).toISOString(),
       first_paid_at: new Date(sub.startTime ?? item.expiryTime).toISOString(),
-      cancel_at_period_end: item.autoRenewingPlan?.autoRenewEnabled === false,
+      // Google leaves autoRenewEnabled out once renewal is off, rather than sending false.
+      cancel_at_period_end: item.autoRenewingPlan?.autoRenewEnabled !== true,
       google_purchase_token: token,
     },
     { onConflict: "google_purchase_token" },
