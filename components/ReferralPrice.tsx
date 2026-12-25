@@ -7,11 +7,7 @@ import {
   discountDurationKey,
 } from "@/lib/referral-discount";
 
-// Price line on a pricing card. Renders the plain price for everyone, and
-// strikes it through against the referred price once we know the visitor has
-// a pending referral AND the coupon can be applied faithfully (see
-// applyDiscount). PricingSection is a server component, so the per-user part
-// has to live in a client island like this one.
+// Strikes the price through only when applyDiscount can show the referral coupon faithfully.
 export function ReferralPrice({
   price,
   suffix,

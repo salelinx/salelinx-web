@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/Reveal";
 import { BrandWordmark } from "@/components/BrandWordmark";
 import { DeviceInstallButton, OtherInstallLogos } from "@/components/AppButtons";
-import { isSignedIn } from "@/lib/auth/session";
-import { deviceOf } from "@/lib/device";
+import { AuthSwitch } from "@/components/AuthSwitch";
 import { RollingPhrase } from "./RollingPhrase";
 import { HeroGrid } from "./HeroGrid";
 import { YouTubeVideo } from "@/components/YouTubeVideo";
@@ -56,9 +54,6 @@ const HERO_BRAND_TAGS = {
 
 export async function Hero() {
   const t = await getTranslations("Home");
-  const auth = await getTranslations("Auth");
-  const signedIn = await isSignedIn();
-  const device = deviceOf((await headers()).get("user-agent") ?? "");
 
   // The hero holds the viewport on its own: it fills the screen below the
   // sticky header (72px) and centres the headline in it, so the fold ends
@@ -124,43 +119,44 @@ export async function Hero() {
 
         <Reveal delay={320}>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
-            {!signedIn && (
-              <Link
-                href="/auth/signup"
-                className="group relative inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_10px_30px_-12px_rgba(0,0,0,0.45)] transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
-              >
-                {t("ctaGetStarted")}
-                <svg
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  aria-hidden="true"
-                  className="h-[1.05em] w-[1.05em] transition-transform duration-200 group-hover:translate-x-0.5"
+            <AuthSwitch
+              signedIn={null}
+              signedOut={
+                <Link
+                  href="/auth/signup"
+                  className="group relative inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_10px_30px_-12px_rgba(0,0,0,0.45)] transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
                 >
-                  <path
-                    d="M5.5 3.5L9 7l-3.5 3.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-            )}
+                  {t("ctaGetStarted")}
+                  <svg
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                    className="h-[1.05em] w-[1.05em] transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
+                    <path
+                      d="M5.5 3.5L9 7l-3.5 3.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              }
+            />
             <DeviceInstallButton
               label={t("ctaAddToChrome")}
-              serverDevice={device}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
             />
           </div>
-          <div className="mt-2 flex items-center justify-center gap-1 text-[13px] text-zinc-500 sm:mt-3 sm:text-base dark:text-zinc-400">
-            <span className="me-1">{auth("orDivider")}</span>
+          <div className="-me-2 mt-2 flex items-center justify-center text-[11px] text-zinc-500 sm:mt-3 sm:text-sm dark:text-zinc-400">
+            <span className="me-1">{t("alsoOn")}</span>
             <OtherInstallLogos
               chromeLabel={t("chromeOnComputer")}
-              serverDevice={device}
-              className="p-2 text-xl text-zinc-900 transition hover:opacity-70 sm:text-2xl dark:text-zinc-50"
+              className="p-2 text-[13px] text-zinc-900 transition hover:opacity-70 sm:text-base dark:text-zinc-50"
             />
           </div>
-          <p className="mt-3 text-[11px] text-zinc-500 sm:mt-4 sm:text-sm dark:text-zinc-400">{t("ctaNote")}</p>
+          <p className="mt-1 text-[11px] text-zinc-500 sm:text-sm dark:text-zinc-400">{t("ctaNote")}</p>
         </Reveal>
 
         <Reveal delay={420} className="mt-10 w-full max-w-3xl sm:mt-12">

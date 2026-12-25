@@ -1,22 +1,14 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { headers } from "next/headers";
-import { createServerClient } from "@/lib/supabase/server";
-import { isDisposableEmail } from "@/lib/auth/disposable-domains";
-import { SubscribeButton } from "@/components/SubscribeButton";
+import { getTranslations } from "next-intl/server";
+import { PricingCards } from "@/components/features/PricingCards";
 import { ReferralDiscountBanner } from "@/components/ReferralDiscountBanner";
 import { AffiliateDiscountBanner } from "@/components/AffiliateDiscountBanner";
-import { ReferralPrice } from "@/components/ReferralPrice";
 import { Icon, type IconName } from "@/components/Icon";
 import type { TierConfig, TierId } from "@/lib/types/tiers";
-import {
-  resolveCurrency,
-  TIER_PRICES,
-} from "@/lib/pricing";
 import { BASIC_LIMITS } from "@/lib/basic-plan";
 
 const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
 
-const PAID_TIER_ORDER: TierId[] = ["starter", "pro", "business"];
+const PAID_TIER_ORDER: Exclude<TierId, "trial">[] = ["starter", "pro", "business"];
 
 const PRICE_IDS: Partial<Record<TierId, string | undefined>> = {
   starter: process.env.NEXT_PUBLIC_STRIPE_PRICE_STARTER,
@@ -24,8 +16,6 @@ const PRICE_IDS: Partial<Record<TierId, string | undefined>> = {
   business: process.env.NEXT_PUBLIC_STRIPE_PRICE_BUSINESS,
 };
 
-// Prices live in lib/pricing.ts, per currency, mirroring the Stripe
-// currency_options - the card resolves them by the visitor's currency.
 const TIER_META: Record<
   Exclude<TierId, "trial">,
   { name: string; highlight?: boolean }
@@ -218,59 +208,16 @@ export async function PricingSection({
   const t = await getTranslations("Pricing");
   const formatLimit = makeFormatLimit(t);
 
-  // Match the currency Stripe Checkout will pick for this visitor (IP-based),
-  // falling back to the locale when there is no geo header (local dev).
-  const country = (await headers()).get("x-vercel-ip-country");
-  const currency = resolveCurrency(country, await getLocale());
-
-  const paidTiers = PAID_TIER_ORDER.map((id) =>
-    tiers.find((tier) => tier.tier_id === id),
-  ).filter((tier): tier is NonNullable<typeof tier> => Boolean(tier));
-
-  const starterTier = paidTiers.find((tier) => tier.tier_id === "starter");
-
-
-  // Mirror ALL THREE gates create-checkout-session applies, not just the
-  // subscription-history one. It also refuses a trial for disposable email
-  // domains and for any platform account that has trialled before (those
-  // tombstones survive account deletion by design). Checking only the
-  // subscription count showed "0 for 14 days" to a returning user who had
-  // deleted their account and re-linked the same Depop shop, and then charged
-  // them 7.99 immediately with no trial. Keep the two in step.
-  let trialEligible = true;
-  // Is the visitor mid-trial right now? If so their Subscribe buttons must
-  // start billing instead of opening Checkout, which refuses them with a 409
-  // because a trialing subscription is already a live one.
-  let isTrialing = false;
-  const supabase = await createServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (user) {
-    const { data: subRows, count } = await supabase
-      .from("subscriptions")
-      .select("status", { count: "exact" })
-      .eq("user_id", user.id);
-    trialEligible = (count ?? 0) === 0;
-    isTrialing = (subRows ?? []).some((r) => r.status === "trialing");
-
-    if (trialEligible && isDisposableEmail(user.email ?? ""))
-      trialEligible = false;
-
-    if (trialEligible) {
-      // Same RPC the Edge Function calls; runs as the caller and only inspects
-      // their own linked accounts. Fail OPEN on an error: showing the card to
-      // someone who turns out to be ineligible is a worse-but-recoverable
-      // outcome than hiding a genuine trial behind a transient RPC blip.
-      const { data: platformTrialed, error } = await supabase.rpc(
-        "has_trialed_platform_account",
-      );
-      if (!error && platformTrialed === true) trialEligible = false;
-    }
-  }
-
-  // The trial is Starter for free (066), so it rides on Starter's card.
-  const showTrial = Boolean(starterTier) && trialEligible;
+  const cards = PAID_TIER_ORDER.flatMap((tierId) => {
+    const tier = tiers.find((row) => row.tier_id === tierId);
+    if (!tier) return [];
+    return {
+      tierId,
+      ...TIER_META[tierId],
+      priceId: PRICE_IDS[tierId],
+      features: <FeatureList tier={tier} formatLimit={formatLimit} t={t} />,
+    };
+  });
 
   const Heading = standalone ? "h1" : "h2";
 
@@ -305,117 +252,7 @@ export async function PricingSection({
       <ReferralDiscountBanner />
       <AffiliateDiscountBanner />
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {paidTiers.map((tier) => {
-          const meta = TIER_META[tier.tier_id as Exclude<TierId, "trial">];
-          const trial = showTrial && tier.tier_id === "starter";
-          return (
-            <div
-              key={tier.tier_id}
-              className={`rounded-2xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:bg-zinc-900 ${
-                meta.highlight
-                  ? "border-black dark:border-white"
-                  : "border-black/10 dark:border-white/10"
-              }`}
-            >
-              <div className="flex items-baseline justify-between">
-                <h3 className="text-xl font-semibold">{meta.name}</h3>
-                {meta.highlight && (
-                  <span className="rounded-full bg-black px-2 py-0.5 text-xs text-white dark:bg-white dark:text-black">
-                    {t("popular")}
-                  </span>
-                )}
-                {trial && (
-                  <span className="rounded-full border border-black/10 px-2 py-0.5 text-xs dark:border-white/20">
-                    {t("trial.name")}
-                  </span>
-                )}
-              </div>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                {t(`tier.${tier.tier_id}.tagline`)}
-              </p>
-
-              <ReferralPrice
-                price={TIER_PRICES[tier.tier_id as keyof typeof TIER_PRICES][currency]}
-                suffix={t("perMonth")}
-                tier={tier.tier_id}
-              />
-
-              {PRICE_IDS[tier.tier_id] ? (
-                <SubscribeButton
-                  priceId={PRICE_IDS[tier.tier_id]!}
-                  highlight={meta.highlight}
-                  upgradeFromTrial={isTrialing}
-                  tierId={tier.tier_id}
-                  planName={meta.name}
-                  price={
-                    TIER_PRICES[tier.tier_id as keyof typeof TIER_PRICES][
-                      currency
-                    ]
-                  }
-                  label={
-                    trial
-                      ? t("trial.cta")
-                      : isTrialing && tier.tier_id === "starter"
-                        ? t("startStarterNow")
-                        : undefined
-                  }
-                  withTrial={trial}
-                />
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="mt-6 w-full rounded-full border border-black/10 py-2.5 text-sm font-medium opacity-60 dark:border-white/20"
-                >
-                  {t("comingSoon")}
-                </button>
-              )}
-
-              {/* Each card lists 8 limits plus 10 features. On a desktop grid
-                  that is a scannable column; stacked on a phone it made the
-                  three cards 5.4 screens tall on an iPhone, which is most of
-                  the page. Collapsed behind a disclosure on mobile, unchanged
-                  from md up.
-
-                  A <details> rather than state so it works with no JS, and the
-                  list is rendered twice rather than being toggled by CSS: a
-                  closed <details> hides its children through the UA stylesheet,
-                  and overriding that reliably across browsers is not worth the
-                  bytes this saves. */}
-              <details className="disclosure group mt-6 md:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between rounded-full border border-black/10 px-4 py-2 text-sm font-medium dark:border-white/20">
-                  {t("whatsIncluded")}
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                    className="h-4 w-4 transition-transform group-open:rotate-180"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </summary>
-                <FeatureList tier={tier} formatLimit={formatLimit} t={t} />
-              </details>
-
-              <div className="hidden md:block">
-                <FeatureList tier={tier} formatLimit={formatLimit} t={t} />
-              </div>
-
-              {/* Last, so the buttons and feature rows stay in line across cards. */}
-              {trial && (
-                <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
-                  {t("trial.thenPrice", { price: TIER_PRICES.starter[currency] })}
-                </p>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <PricingCards cards={cards} />
 
       {/* Basic, the free plan, gets a line rather than a card: the cards are
           the plans you can buy, and Basic is what an account has without one.
