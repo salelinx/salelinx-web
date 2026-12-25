@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/Reveal";
 import { BrandWordmark } from "@/components/BrandWordmark";
 import { InstallExtensionButton } from "@/components/InstallExtensionButton";
+import { AppleLogo, AppStoreButton, GooglePlayButton } from "@/components/AppButtons";
 import { isSignedIn } from "@/lib/auth/session";
+import { deviceOf } from "@/lib/device";
+import { APP_STORE_URL } from "@/lib/site";
 import { RollingPhrase } from "./RollingPhrase";
 import { HeroGrid } from "./HeroGrid";
 import { YouTubeVideo } from "@/components/YouTubeVideo";
@@ -52,9 +56,24 @@ const HERO_BRAND_TAGS = {
   ),
 };
 
+const MAIN_BUTTON =
+  "inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]";
+const OTHER_LINK =
+  "inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-zinc-900 dark:hover:text-zinc-50";
+
+function IphoneSoon({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] text-zinc-600 sm:text-sm dark:text-zinc-400">
+      <AppleLogo />
+      {label}
+    </span>
+  );
+}
+
 export async function Hero() {
   const t = await getTranslations("Home");
   const signedIn = await isSignedIn();
+  const device = deviceOf((await headers()).get("user-agent") ?? "");
 
   // The hero holds the viewport on its own: it fills the screen below the
   // sticky header (72px) and centres the headline in it, so the fold ends
@@ -119,7 +138,7 @@ export async function Hero() {
         </Reveal>
 
         <Reveal delay={320}>
-          <div className="mt-4 flex flex-nowrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
             {!signedIn && (
               <Link
                 href="/auth/signup"
@@ -142,12 +161,22 @@ export async function Hero() {
                 </svg>
               </Link>
             )}
-            <InstallExtensionButton
-              label={t("ctaAddToChrome")}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
-            />
+            {device === "android" && <GooglePlayButton className={MAIN_BUTTON} />}
+            {device === "desktop" && (
+              <InstallExtensionButton label={t("ctaAddToChrome")} className={MAIN_BUTTON} />
+            )}
+            {device === "iphone" &&
+              (APP_STORE_URL ? <AppStoreButton className={MAIN_BUTTON} /> : <IphoneSoon label={t("iphoneSoon")} />)}
           </div>
           <p className="mt-3 text-[11px] text-zinc-500 sm:mt-4 sm:text-sm dark:text-zinc-400">{t("ctaNote")}</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-zinc-600 sm:text-sm dark:text-zinc-400">
+            {device !== "desktop" && (
+              <InstallExtensionButton label={t("chromeOnComputer")} className={OTHER_LINK} />
+            )}
+            {device !== "iphone" &&
+              (APP_STORE_URL ? <AppStoreButton className={OTHER_LINK} /> : <IphoneSoon label={t("iphoneSoon")} />)}
+            {device !== "android" && <GooglePlayButton className={OTHER_LINK} />}
+          </div>
         </Reveal>
 
         <Reveal delay={420} className="mt-10 w-full max-w-3xl sm:mt-12">

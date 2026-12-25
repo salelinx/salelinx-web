@@ -218,6 +218,8 @@
     "pricingEyebrow": "Precios",
     "faqMore": "Ver todas las preguntas",
     "ctaNote": "Prueba gratuita de 14 días · Cancela cuando quieras",
+    "iphoneSoon": "Pronto en iPhone",
+    "chromeOnComputer": "Chrome en el ordenador",
     "videoLabel": "Ver el recorrido por SaleLinx"
   },
   "LanguageSwitcher": {
@@ -1166,8 +1168,9 @@
     "subtitle": "Añade SaleLinx a Chrome para empezar.",
     "addToChrome": "Añadir a Chrome",
     "toAccount": "Ir a mi cuenta",
-    "phoneSubtitle": "SaleLinx es una extensión de Chrome, así que se instala en un ordenador, no en el móvil.",
-    "androidSubtitle": "Descarga la app de SaleLinx en Google Play. En el ordenador, SaleLinx es una extensión de Chrome.",
+    "phoneSubtitle": "La app para iPhone llegará pronto. Mientras tanto, SaleLinx funciona en Chrome en tu ordenador.",
+    "appSubtitle": "Tu cuenta está lista. Descarga la app, inicia sesión y empieza a vender.",
+    "alsoOnComputer": "SaleLinx también funciona en Chrome en tu ordenador.",
     "getAndroidApp": "Descargar en Google Play",
     "phoneEmailLink": "Enviarme el enlace",
     "phoneSending": "Enviando...",

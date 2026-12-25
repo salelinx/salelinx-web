@@ -218,6 +218,8 @@
     "pricingEyebrow": "Pricing",
     "faqMore": "See all questions",
     "ctaNote": "14-day free trial · Cancel anytime",
+    "iphoneSoon": "iPhone app coming soon",
+    "chromeOnComputer": "Chrome on a computer",
     "videoLabel": "Watch the SaleLinx walkthrough"
   },
   "LanguageSwitcher": {
@@ -1166,8 +1168,9 @@
     "subtitle": "Add SaleLinx to Chrome to get started.",
     "addToChrome": "Add to Chrome",
     "toAccount": "Go to my account",
-    "phoneSubtitle": "SaleLinx is a Chrome extension, so it installs on a computer, not a phone.",
-    "androidSubtitle": "Get the SaleLinx app on Google Play. On a computer, SaleLinx is a Chrome extension.",
+    "phoneSubtitle": "The iPhone app is coming soon. Until then, SaleLinx runs in Chrome on your computer.",
+    "appSubtitle": "Your account is ready. Get the app, sign in and start selling.",
+    "alsoOnComputer": "SaleLinx also runs in Chrome on your computer.",
     "getAndroidApp": "Get it on Google Play",
     "phoneEmailLink": "Email me the link",
     "phoneSending": "Sending...",

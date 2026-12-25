@@ -5,8 +5,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import { createBrowserClient } from '@/lib/supabase/client';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
-import { PLAY_STORE_URL } from '@/lib/site';
-import { trackPlayStoreClick } from '@/lib/tracking';
+import { AppStoreButton, GooglePlayButton } from '@/components/AppButtons';
+import { deviceOf } from '@/lib/device';
+import { APP_STORE_URL } from '@/lib/site';
 
 // Touch-first devices (phones, tablets) cannot install Chrome extensions.
 const TOUCH = '(hover: none) and (pointer: coarse)';
@@ -52,56 +53,51 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
     emailInstallLink(locale).then((ok) => setStatus(ok ? 'sent' : 'error'));
   }
 
+  const isAndroid = isTouch && deviceOf(navigator.userAgent) === 'android';
+  const hasApp = isAndroid || APP_STORE_URL !== null;
+
   // Sent once per browser session without asking, so a reload does not resend.
   useEffect(() => {
-    if (!isTouch) return;
+    if (!isTouch || hasApp) return;
     try {
       if (sessionStorage.getItem(SENT_KEY)) return;
       sessionStorage.setItem(SENT_KEY, '1');
     } catch {}
-    emailInstallLink(locale).then((ok) => setStatus(ok ? 'sent' : 'error'));
-  }, [isTouch, locale]);
-
-  const video = <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="mt-8 rounded-xl" />;
+    emailInstallLink(locale).then((ok) => ok && setStatus('sent'));
+  }, [isTouch, hasApp, locale]);
 
   if (!isTouch) {
     return (
       <>
         <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('subtitle')}</p>
-        {video}
+        <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="mt-8 rounded-xl" />
         <InstallExtensionButton label={t('addToChrome')} className={buttonClassName} />
       </>
     );
   }
 
-  const isAndroid = /Android/i.test(navigator.userAgent);
-
   return (
     <>
       <p className="mt-3 text-zinc-600 dark:text-zinc-400">
-        {t(isAndroid ? 'androidSubtitle' : 'phoneSubtitle')}
+        {t(hasApp ? 'appSubtitle' : 'phoneSubtitle')}
       </p>
-      {video}
-      {isAndroid && (
-        <a
-          href={PLAY_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={trackPlayStoreClick}
-          className={buttonClassName}
-        >
-          {t('getAndroidApp')}
-        </a>
+      {isAndroid ? (
+        <GooglePlayButton label={t('getAndroidApp')} className={buttonClassName} />
+      ) : (
+        <AppStoreButton className={buttonClassName} />
+      )}
+      {hasApp && (
+        <p className="mt-10 text-sm text-zinc-600 dark:text-zinc-400">{t('alsoOnComputer')}</p>
       )}
       {status === 'sent' && (
-        <p className="mt-6 text-sm text-emerald-600 dark:text-emerald-400">{t('phoneSent')}</p>
+        <p className="mt-4 text-sm text-emerald-600 dark:text-emerald-400">{t('phoneSent')}</p>
       )}
-      {status === 'error' && <p className="mt-6 text-sm text-red-600">{t('phoneError')}</p>}
+      {status === 'error' && <p className="mt-4 text-sm text-red-600">{t('phoneError')}</p>}
       <button
         type="button"
         onClick={send}
         disabled={status === 'sending'}
-        className={`${isAndroid ? 'mt-6 text-sm underline underline-offset-2' : buttonClassName} disabled:opacity-60`}
+        className={`${hasApp || status === 'sent' ? 'mt-3 text-sm underline underline-offset-2' : buttonClassName} disabled:opacity-60`}
       >
         {status === 'sending'
           ? t('phoneSending')

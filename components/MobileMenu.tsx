@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { InstallExtensionButton } from "@/components/InstallExtensionButton";
+import { DeviceInstallButton } from "@/components/AppButtons";
 import { Icon, type IconName } from "@/components/Icon";
 
 interface Labels {
@@ -223,7 +223,7 @@ export function MobileMenu({ labels }: Props) {
                   undesigned. */}
               <div className="mt-3 flex flex-col gap-1.5 px-1.5">
                 {isAuthed ? (
-                  <InstallExtensionButton
+                  <DeviceInstallButton
                     label={labels.addToChrome}
                     className="flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-3 py-2.5 text-[14px] font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
                   />
@@ -235,7 +235,7 @@ export function MobileMenu({ labels }: Props) {
                     >
                       {labels.getStarted}
                     </Link>
-                    <InstallExtensionButton
+                    <DeviceInstallButton
                       label={labels.addToChrome}
                       className="flex items-center justify-center gap-2 rounded-lg border border-black/10 px-3 py-2.5 text-[14px] font-medium text-zinc-800 transition-colors hover:bg-black/[0.04] dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
                     />
