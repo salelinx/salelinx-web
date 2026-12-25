@@ -1,14 +1,14 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
-import { deviceOf } from '@/lib/device';
+import { deviceOf, type Device } from '@/lib/device';
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/site';
 import { trackAppStoreClick } from '@/lib/tracking';
 
 const LOGO = 'h-[1.15em] w-[1.15em] shrink-0';
 
-export function AppleLogo() {
+function AppleLogo() {
   return (
     <svg viewBox="0 0 24 24" className={LOGO} fill="currentColor" aria-hidden="true">
       <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
@@ -31,7 +31,7 @@ export function GooglePlayButton({
   label = 'Google Play',
   className,
 }: {
-  label?: string;
+  label?: ReactNode;
   className: string;
 }) {
   return (
@@ -48,8 +48,13 @@ export function GooglePlayButton({
   );
 }
 
-export function AppStoreButton({ className }: { className: string }) {
-  if (!APP_STORE_URL) return null;
+export function AppStoreButton({
+  label = 'App Store',
+  className,
+}: {
+  label?: ReactNode;
+  className: string;
+}) {
   return (
     <a
       href={APP_STORE_URL}
@@ -59,20 +64,56 @@ export function AppStoreButton({ className }: { className: string }) {
       className={className}
     >
       <AppleLogo />
-      App Store
+      {label}
     </a>
   );
 }
 
 const noop = () => () => {};
 
-export function DeviceInstallButton({ label, className }: { label: string; className: string }) {
-  const device = useSyncExternalStore(
+export function useDevice(serverDevice: Device = 'desktop'): Device {
+  return useSyncExternalStore(
     noop,
-    () => deviceOf(navigator.userAgent),
-    () => 'desktop' as const,
+    () => deviceOf(navigator.userAgent, navigator.maxTouchPoints),
+    () => serverDevice,
   );
+}
+
+export function DeviceInstallButton({
+  label,
+  className,
+  serverDevice,
+}: {
+  label: string;
+  className: string;
+  serverDevice?: Device;
+}) {
+  const device = useDevice(serverDevice);
   if (device === 'android') return <GooglePlayButton className={className} />;
-  if (device === 'iphone') return <AppStoreButton className={className} />;
+  if (device === 'ios') return <AppStoreButton className={className} />;
   return <InstallExtensionButton label={label} className={className} />;
+}
+
+export function OtherInstallLogos({
+  chromeLabel,
+  className,
+  serverDevice,
+}: {
+  chromeLabel: string;
+  className: string;
+  serverDevice: Device;
+}) {
+  const device = useDevice(serverDevice);
+  const hidden = (text: string) => <span className="sr-only">{text}</span>;
+  return (
+    <>
+      {device !== 'desktop' && (
+        <InstallExtensionButton label={hidden(chromeLabel)} className={className} />
+      )}
+      {device !== 'ios' && <AppStoreButton label={hidden('App Store')} className={className} />}
+      {device !== 'android' && (
+        <GooglePlayButton label={hidden('Google Play')} className={className} />
+      )}
+    </>
+  );
 }
