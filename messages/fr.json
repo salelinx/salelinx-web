@@ -218,6 +218,8 @@
     "pricingEyebrow": "Tarifs",
     "faqMore": "Voir toutes les questions",
     "ctaNote": "Essai gratuit de 14 jours · Annulable à tout moment",
+    "alsoOn": "Aussi sur",
+    "chromeOnComputer": "Chrome sur ordinateur",
     "videoLabel": "Regarder la présentation de SaleLinx"
   },
   "LanguageSwitcher": {
@@ -414,7 +416,7 @@
   },
   "DeleteAccount": {
     "title": "Supprimer le compte",
-    "body": "Supprime définitivement votre compte et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
+    "body": "Supprime définitivement votre compte et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom > Abonnements, sinon Apple continuera de vous facturer. Cette action est irréversible.",
     "cta": "Supprimer le compte",
     "confirmBody": "Nous enverrons un lien de confirmation à <email></email>. Rien n'est supprimé tant que vous n'avez pas ouvert ce lien et confirmé une dernière fois. Saisissez votre mot de passe pour continuer.",
     "confirmBodyNoPassword": "Nous enverrons un lien de confirmation à <email></email>. Rien n'est supprimé tant que vous n'avez pas ouvert ce lien et confirmé une dernière fois. Votre compte utilise la connexion Google, aucun mot de passe n'est donc requis.",
@@ -429,7 +431,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Supprimer votre compte ?",
-    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement votre compte SaleLinx et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
+    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement votre compte SaleLinx et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom > Abonnements, sinon Apple continuera de vous facturer. Cette action est irréversible.",
     "confirm": "Supprimer définitivement mon compte",
     "deleting": "Suppression...",
     "keepAccount": "Conserver mon compte",
@@ -1166,7 +1168,10 @@
     "subtitle": "Ajoutez SaleLinx à Chrome pour commencer.",
     "addToChrome": "Ajouter à Chrome",
     "toAccount": "Aller à mon compte",
-    "phoneSubtitle": "SaleLinx est une extension Chrome : elle s'installe sur un ordinateur, pas sur un téléphone.",
+    "appSubtitle": "Votre compte est prêt. Installez l'application, connectez-vous et commencez à vendre.",
+    "alsoOnComputer": "SaleLinx fonctionne aussi dans Chrome sur votre ordinateur.",
+    "getAndroidApp": "Télécharger sur Google Play",
+    "getIphoneApp": "Télécharger dans l'App Store",
     "phoneEmailLink": "M'envoyer le lien par e-mail",
     "phoneSending": "Envoi...",
     "phoneResend": "Renvoyer",

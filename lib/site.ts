@@ -11,12 +11,15 @@ export const SITE_NAME = 'SaleLinx';
 // the user's metadata (terms_version + terms_accepted_at) as evidence of
 // acceptance. Bump this to the new LAST_UPDATED date whenever the Terms change
 // materially so future signups record the version they actually agreed to.
-export const TERMS_VERSION = '2026-10-29';
+export const TERMS_VERSION = '2026-12-24';
 
 // Live listing: https://chromewebstore.google.com/detail/salelinx-vinted-depop-eba/oichfmfogobecihmhlgkfcfbdceomenj
 export const CHROME_WEB_STORE_URL = process.env.NEXT_PUBLIC_EXTENSION_ID
   ? `https://chromewebstore.google.com/detail/salelinx-vinted-depop-eba/${process.env.NEXT_PUBLIC_EXTENSION_ID}`
   : 'https://chromewebstore.google.com/detail/salelinx-vinted-depop-eba/oichfmfogobecihmhlgkfcfbdceomenj';
+
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.salelinx.app';
+export const APP_STORE_URL = 'https://apps.apple.com/app/salelinx';
 
 export const SOCIAL_LINKS = {
   tiktok: 'https://www.tiktok.com/@salelinx',

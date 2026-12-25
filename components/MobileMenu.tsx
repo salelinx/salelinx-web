@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { InstallExtensionButton } from "@/components/InstallExtensionButton";
+import { DeviceInstallButton } from "@/components/AppButtons";
 import { Icon, type IconName } from "@/components/Icon";
 
 interface Labels {
@@ -153,7 +153,7 @@ export function MobileMenu({ labels }: Props) {
         aria-controls="mobile-menu-panel"
         ref={buttonRef}
         onClick={() => (open ? close() : setOpen(true))}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-zinc-900 transition hover:bg-black/[0.04] sm:hidden dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-zinc-900 transition hover:bg-black/[0.04] lg:hidden dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
       >
         <svg
           width="18"
@@ -186,7 +186,7 @@ export function MobileMenu({ labels }: Props) {
             id="mobile-menu-panel"
             ref={panelRef}
             role="dialog"
-            className={`popover-pop${closing ? " is-closing" : ""} fixed end-3 top-[54px] z-50 max-h-[calc(100dvh-70px)] w-[15.5rem] origin-top-right overflow-y-auto rounded-2xl border border-black/10 bg-white shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28)] sm:hidden dark:border-white/12 dark:bg-zinc-950`}
+            className={`popover-pop${closing ? " is-closing" : ""} fixed end-3 top-[54px] z-50 sm:top-[58px] max-h-[calc(100dvh-70px)] w-[15.5rem] origin-top-right overflow-y-auto rounded-2xl border border-black/10 bg-white shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28)] lg:hidden dark:border-white/12 dark:bg-zinc-950`}
           >
             <nav className="flex flex-col p-1.5 pb-2.5">
               {NAV.map((item) => (
@@ -223,7 +223,7 @@ export function MobileMenu({ labels }: Props) {
                   undesigned. */}
               <div className="mt-3 flex flex-col gap-1.5 px-1.5">
                 {isAuthed ? (
-                  <InstallExtensionButton
+                  <DeviceInstallButton
                     label={labels.addToChrome}
                     className="flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-3 py-2.5 text-[14px] font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
                   />
@@ -235,7 +235,7 @@ export function MobileMenu({ labels }: Props) {
                     >
                       {labels.getStarted}
                     </Link>
-                    <InstallExtensionButton
+                    <DeviceInstallButton
                       label={labels.addToChrome}
                       className="flex items-center justify-center gap-2 rounded-lg border border-black/10 px-3 py-2.5 text-[14px] font-medium text-zinc-800 transition-colors hover:bg-black/[0.04] dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
                     />
