@@ -40,7 +40,7 @@ Stripe fires webhook customer.subscription.created → our webhook upserts subsc
 The Starter card, while the visitor can still trial, sends `trialDays` with the Starter price, but the client value is only a REQUEST. `create-checkout-session` decides the terms:
 
 - **14 days, Starter only.** The function retrieves the price from Stripe and applies the trial only when its metadata says `tier_id: 'starter'`. The length is a server constant, so a crafted request cannot get a longer trial or a trial on Pro/Business. The trial is **opt-in**: the request must carry `withTrial: true`. Trialing and plain Starter post the same Starter price, so without it the server cannot tell them apart and a plain Subscribe silently started a trial. The trial has no card of its own: a visitor who can trial gets Start free trial on the Starter card, anyone else gets Subscribe. The flag only expresses intent - every eligibility gate still runs server-side, and the length is still a server constant, so a caller can decline a trial or ask for the standard one but never lengthen it or attach it to Pro/Business.
-- **One per account.** Any existing `subscriptions` row for the user (even canceled) means no trial: the checkout proceeds at full price. The pricing page shows plain Subscribe on Starter for users with history (`PricingSection` counts their rows), so honest users never see a misleading CTA.
+- **One per account.** Any existing `subscriptions` row for the user (even canceled) means no trial: the checkout proceeds at full price. The pricing page shows plain Subscribe on Starter for users with history (`lib/trial-status.ts` counts their rows), so honest users never see a misleading CTA.
 - **Card required.** `payment_method_collection` is left at Stripe's default ("always"), so the card is taken up front and the trial converts to a paid Starter subscription automatically at day 14 unless the user cancels (copy on the Starter card and FAQ discloses this).
 - **Refund waiver on every paid start.** Payments are non-refundable, and paying inside the 14-day cooling-off period only waives it with express consent. A checkout without a trial sets `consent_collection.terms_of_service: "required"` with the waiver as `custom_text` (in the `locale` the client sends, English otherwise), so it cannot complete unticked; Stripe records the tick on the Checkout Session. This needs a Terms of Service URL in the Stripe dashboard (Settings > Public details) or Checkout creation fails. Ending a trial early through `change-plan` needs `waiver: true` (the dialog's tick box) and stamps `refund_waiver_at` on the subscription's metadata.
 - **No duplicate subscriptions.** If the user already has an entitled row (`active`, `trialing`, `past_due`), the function returns 409 `already_subscribed` and `SubscribeButton` redirects to `/account`. Shopify sellers pay here like everyone else: the Shopify app and its Shopify billing were removed on 2026-12-10 (`EDGE-FUNCTIONS.md` "Shopify app removed"). Plan changes go through the Customer Portal.
@@ -142,8 +142,9 @@ Two Stripe features back the referral program (`docs/REFERRALS.md`):
   multi-currency (GBP primary, EUR + USD `currency_options` on both the three
   live prices and the three referee coupons; the site's display copies live in
   `lib/pricing.ts` and MUST mirror the Stripe amounts). Checkout picks the
-  customer's currency by location; the pricing page approximates the same pick
-  server-side (`resolveCurrency`: `x-vercel-ip-country`, locale fallback).
+  customer's currency by location; the pricing cards approximate the same pick
+  in the browser (`resolveCurrency`: the `x-vercel-ip-country` that `/api/geo`
+  returns, locale fallback).
   `get-referral-discount` returns `amountOffByCurrency` from the coupon's
   expanded `currency_options`, and `applyDiscount` resolves the amount by the
   displayed price's symbol - it still deliberately refuses to render an

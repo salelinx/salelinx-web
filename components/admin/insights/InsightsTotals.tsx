@@ -1,9 +1,9 @@
 "use client";
 
-// /admin/marketing/insights, Stats > Totals: the period at a glance. Totals
+// /admin/marketing/insights, More stats > Totals: the period at a glance. Totals
 // gained against the period before, views per day by platform, how the
 // platforms split it, where the views came from (new posts or ones already
-// up), and the posts that gained most. Stats > Overview (/admin/marketing) has
+// up), and the posts that gained most. More stats > Overview has
 // the index view of the same posts.
 
 import { PlatformLogo } from "@/components/admin/marketing/PlatformLogo";

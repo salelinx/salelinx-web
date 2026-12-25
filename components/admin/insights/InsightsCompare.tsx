@@ -193,7 +193,7 @@ export function InsightsCompare({ load }: { load: InsightsLoad }) {
           <Empty>
             No posts have both a {dim.label.toLowerCase()} and a figure for {measure.label.toLowerCase()} yet.
             {["opening", "style", "topic", "sound", "face", "hookText", "collab"].includes(dim.key) &&
-              " Tag videos on Stats to compare by what is in them."}
+              " Tag videos on Overview to compare by what is in them."}
             {dim.key === "length" &&
               " Lengths come from the sync (YouTube, TikTok and Facebook give it, Instagram doesn't) and from planner uploads."}
           </Empty>
