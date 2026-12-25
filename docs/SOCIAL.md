@@ -4,11 +4,12 @@ The admin console's Social group: SaleLinx's own YouTube, Instagram, TikTok and 
 
 | Page | Route | What it does |
 | --- | --- | --- |
-| Stats > Overview | `/admin/marketing` | Every recent post against our typical one (the index), the period's health, each platform, and every video with its tags (see "Stats" and "Tags" below, and `docs/ADMIN.md` "Marketing"). Each title opens the video's own page. |
+| Stats | `/admin/marketing` | A card per platform, the top three videos, what is trending, views gained per day and every video, the first 50 shown until you press Show all (`components/admin/marketing/OriginalDashboard.tsx`). |
+| More stats > Overview | `/admin/marketing/overview` | Every recent post against our typical one (the index), the period's health, each platform, and every video with its tags (see "Stats" and "Tags" below, and `docs/ADMIN.md` "Marketing"). Each title opens the video's own page. |
 | Video | `/admin/marketing/videos/<platform>/<id>` | Every lifetime figure the platform gives, views at 1h / 6h / 24h / 3d / 7d against our typical video there, the first-week curve and views gained per day. |
 | Planner | `/admin/marketing/planner` | The plan as a week, a month or a list, with failures and TikTok inbox items at the top and drafts beside it. Upload a video, write one caption (or one per platform), pick a time, and `marketing-publish` posts it. See "Planner" below. |
 | Experiments | `/admin/marketing/experiments` | Tests that run themselves: each tag's two most posted options head to head at 24 hours. |
-| Stats > Totals, Posts, Compare, Timing, Engagement, Growth, Lifecycle | `/admin/marketing/insights/*` | The rest of the Stats dropdown: the deeper read of the same snapshots, one page per question. See "Stats pages" below. |
+| More stats > Totals, Posts, Compare, Timing, Engagement, Growth, Lifecycle | `/admin/marketing/insights/*` | The rest of the More stats dropdown: the deeper read of the same snapshots, one page per question. See "Stats pages" below. |
 
 It is company data about our own channels, like `042_marketing.sql`: no `user_id`, nothing for the ROPA or the deletion runbook. Who did what is in `admin_audit_log`.
 
@@ -116,7 +117,7 @@ A content calendar in the style of Buffer, Later and Metricool, all on `lib/soci
 
 ## Stats
 
-The overview at `/admin/marketing` leads with the **index**: a video's views at 24 hours or 7 days divided by our typical video on the same platform at the same age. 1.0x is typical, 2x twice as good. Raw views mislead three ways: older videos have had longer, each platform counts a view its own way (YouTube changed how it counts Shorts views in March 2025), and a good month lifts everything. The index cancels all three, so a TikTok and a Facebook post can sit on one chart.
+The overview at `/admin/marketing/overview` leads with the **index**: a video's views at 24 hours or 7 days divided by our typical video on the same platform at the same age. 1.0x is typical, 2x twice as good. Raw views mislead three ways: older videos have had longer, each platform counts a view its own way (YouTube changed how it counts Shorts views in March 2025), and a good month lifts everything. The index cancels all three, so a TikTok and a Facebook post can sit on one chart.
 
 - **Typical** is the median of the platform's 30 most recent videos with a number at that age, not counting the video being scored, and needs at least 3 of them. Medians throughout, so one viral post can't move it.
 - **Views at an age** come from the `marketing_video_age_points` view (054): per video and age, the snapshot just before and just after it, from the hourly rows (first 8 days) and the daily rows (a finished day's row is taken as 23:00 UTC, its last sync; today's is skipped). `valueAtAge()` interpolates with the experiments' gap rule, so a video from before hourly rows existed has a 7-day number but no 24-hour one. The view returns about five rows per video, where reading the hourly rows directly would be tens of thousands.
@@ -129,13 +130,13 @@ The overview at `/admin/marketing` leads with the **index**: a video's views at 
 What is in each video, so we can later say why one beat another.
 
 - **Picked:** one made-with, format, opening, style and sound, up to five topics, and three flags (face on screen, words on the first frame, made with a seller). Short fixed lists plus New for our own values, stored as the labels themselves (`lib/social/tags.ts`). A planner post keeps its tags on `social_posts.tags`, covering all its platforms; a video that never went through the planner keeps its own on `marketing_videos.tags`. Both are written only by `admin_set_social_tags()`, which is audited, works at any stage, posted or not, and leaves `updated_at` alone so tagging doesn't reorder the planner.
-- **Where:** the planner's editor ("What's in this video", saved straight after the post), or Stats (Add tags or Edit tags on a row, and "Tag untagged videos" to step through the rest). A post that has started posting can't be saved in the planner any more, so tag it from Stats.
+- **Where:** the planner's editor ("What's in this video", saved straight after the post), or More stats > Overview (Add tags or Edit tags on a row, and "Tag untagged videos" to step through the rest). A post that has started posting can't be saved in the planner any more, so tag it from there.
 - **Read automatically**, never stored: the length (the planner file's, read by the browser into `social_posts.media_seconds`, or the sync's `marketing_videos.duration_seconds`: YouTube, TikTok and Facebook give it, Instagram doesn't), the posting slot in UK time (morning 6 to 11, midday 11 to 3, afternoon 3 to 6, evening 6 to 10, late), and what the caption does: its size, a question, hashtags, a call to action (the planner caption, or the sync's `marketing_videos.caption`).
 - **Automatic:** `npm run social:tag` (Lewis's Mac: needs `supabase login` and the `claude` CLI) shows Claude each untagged posted video's thumbnail, title and caption and writes the tags it picks from `lib/social/tag-lists.json` through `social_set_auto_tags()` (061, service role). Those tags carry `by: "auto"`; the script only ever rewrites auto ones, and any change in the tag editor makes them `by: "you"`. Made-with isn't guessed: a planner file named `*-remix-*` is Trend Remix. Lone copies of one video sharing a title and day are asked about once. `--dry` prints, `--limit N` caps the run (40).
 
 ## Stats pages
 
-Stats is a dropdown in the sidebar's Social group (`children` in `lib/admin/modules.ts`). Its Overview, the page described under "Stats" above, answers "is this post better than usual"; the pages under it are the rest: totals, rates, followers, timing, how views arrive and why some posts do better. Their routes sit under `/admin/marketing/insights/` and their code under `components/admin/insights/`, the name they were built under. No new tables or migrations: every page reads the same snapshots as Stats through one loader, `lib/social/load.ts`, and the arithmetic is `lib/social/insights.ts` and `lib/social/compare.ts`, tested in `tests/social-insights.test.ts`.
+More stats is a dropdown in the sidebar's Social group (`children` in `lib/admin/modules.ts`). Its Overview, the page described under "Stats" above, answers "is this post better than usual"; the pages under it are the rest: totals, rates, followers, timing, how views arrive and why some posts do better. Their routes sit under `/admin/marketing/insights/` and their code under `components/admin/insights/`, the name they were built under. No new tables or migrations: every page reads the same snapshots as Stats through one loader, `lib/social/load.ts`, and the arithmetic is `lib/social/insights.ts` and `lib/social/compare.ts`, tested in `tests/social-insights.test.ts`.
 
 | Page | Route | What it shows |
 | --- | --- | --- |
@@ -146,7 +147,6 @@ Stats is a dropdown in the sidebar's Social group (`children` in `lib/admin/modu
 | Engagement | `/insights/engagement` | Rates per platform from what the period gained, the rolling 7-day engagement rate, the mix of likes, comments, shares and saves, every post on any rate, the top five on each, and watched and average watch by platform and by length. |
 | Growth | `/insights/growth` | Followers per platform with the period's change, followers over time (each platform on its own scale, since their sizes differ too much to share an axis), net followers per day, total audience, views per follower won, lifetime views over time, and YouTube subscribers by video. |
 | Lifecycle | `/insights/lifecycle` | How much of a first week's views has arrived by each age, the half-life, typical views at each age, how well views at 1h, 6h, 24h and 3 days rank posts the way their first week does (Spearman), views by post age in weeks, new posts against the back catalogue, and older posts still gaining. |
-| Original | `/admin/marketing/original` | The Stats page from before the Overview replaced it: a card per platform, the top three videos, what is trending, views gained per day and every video. `components/admin/marketing/OriginalDashboard.tsx`, read straight from the snapshots rather than through the loader. |
 
 The period (7, 30 or 90 days) and platform switches in the header are shared by every one of these pages and remembered in this browser (localStorage `slx-insights`, never a cookie). Compare and Timing use every post, with their own "posted in" filter, rather than the period.
 

@@ -306,7 +306,7 @@ export function PostSheet({
             <p className="text-xs leading-relaxed text-zinc-500">
               A platform has started on this post, so it can&apos;t be edited.
               Copy it to post the same video again with changes, or edit its
-              tags from Stats.
+              tags from More stats, Overview.
             </p>
           )}
         </div>

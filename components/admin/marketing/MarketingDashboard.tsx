@@ -1,6 +1,6 @@
 "use client";
 
-// /admin/marketing, the Stats overview. Top to bottom it answers: are we doing
+// /admin/marketing/overview, More stats > Overview. Top to bottom it answers: are we doing
 // better (every recent post against our typical one, and the period's health),
 // where (each platform), and which posts (every video, with its tags). Totals
 // that only ever go up, followers and lifetime views, sit at the bottom with
@@ -244,7 +244,7 @@ export function MarketingDashboard({
               <PlatformLogo key={p} platform={p} size={18} />
             ))}
           </span>
-          Stats
+          Overview
         </h1>
         <div className="ml-auto flex flex-wrap items-center gap-1.5" role="group" aria-label="Period">
           {PERIODS.map((d) => (

@@ -133,7 +133,7 @@ export async function setSocialTags(input: {
     p_tags: cleanTags(input.tags),
     p_media_seconds: input.postId ? seconds : null,
   });
-  revalidatePath("/admin/marketing");
+  revalidatePath("/admin/marketing/overview");
   refresh();
   return { ok: result.ok, error: result.error };
 }
