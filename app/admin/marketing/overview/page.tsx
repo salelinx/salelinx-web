@@ -17,13 +17,6 @@ import {
   type MarketingAccount,
 } from "@/components/admin/marketing/MarketingDashboard";
 
-// /admin/marketing/overview - More stats > Overview: every post against our typical one
-// on the same platform at the same age, the period's health, and every video
-// with its tags. Reads under the is_admin() policies of 042_marketing.sql,
-// 052_social.sql and 054_social_tags.sql; the accounts come through
-// admin_marketing_accounts(), which leaves the login tokens out. See
-// docs/SOCIAL.md "Stats".
-
 export const dynamic = "force-dynamic";
 
 // Two 30-day periods side by side, plus the days before them that 30-day

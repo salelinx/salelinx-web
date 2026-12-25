@@ -1,10 +1,5 @@
 "use client";
 
-// /admin/marketing, Stats: a card per platform, the top three videos, what is
-// trending, views gained per day, and every video with its numbers. Sync now and Connect call the marketing-sync and
-// marketing-oauth Edge Functions with the admin's session. Each video's title
-// opens its detail page (/admin/marketing/videos/...).
-
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -40,9 +35,9 @@ const POSTING_SCOPE: Record<MarketingPlatform, string> = {
   facebook: "pages_manage_posts",
 };
 
-type SortKey = "published_at" | "views" | "gained7" | "likes" | "comments";
 const FIRST_VIDEOS = 50;
 
+type SortKey = "published_at" | "views" | "gained7" | "likes" | "comments";
 type TopKey = "views" | "likes" | "engagement";
 
 const TOP_LABELS: Record<TopKey, string> = {
@@ -54,9 +49,9 @@ const TOP_LABELS: Record<TopKey, string> = {
 const count = (n: number | null | undefined) =>
   n === null || n === undefined ? "-" : n.toLocaleString("en-GB");
 
-function ago(iso: string | null): string {
+function ago(iso: string | null, nowMs: number): string {
   if (!iso) return "never";
-  const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  const mins = Math.round((nowMs - Date.parse(iso)) / 60000);
   if (mins < 60) return `${mins}m ago`;
   if (mins < 48 * 60) return `${Math.round(mins / 60)}h ago`;
   return `${Math.round(mins / 1440)}d ago`;
@@ -89,11 +84,13 @@ function Thumb({ v, className }: { v: MarketingVideo; className: string }) {
 export function OriginalDashboard({
   report,
   accounts,
+  nowMs,
   notice,
   loadError,
 }: {
   report: MarketingReport;
   accounts: MarketingAccount[];
+  nowMs: number;
   notice: { connected?: string; error?: string; platform?: string; seen?: string; ig?: string; diag?: string };
   loadError: string | null;
 }) {
@@ -282,7 +279,7 @@ export function OriginalDashboard({
                       </div>
                     </div>
                     <p className="mt-2 text-xs text-zinc-400">
-                      {p.videos} videos, synced {ago(acc?.synced_at ?? null)}
+                      {p.videos} videos, synced {ago(acc?.synced_at ?? null, nowMs)}
                       {acc?.last_error && (
                         <span className="text-red-600">
                           {" "}

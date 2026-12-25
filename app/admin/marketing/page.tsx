@@ -10,8 +10,6 @@ import { selectAll } from "@/lib/social/data";
 import { type MarketingAccount } from "@/components/admin/marketing/MarketingDashboard";
 import { OriginalDashboard } from "@/components/admin/marketing/OriginalDashboard";
 
-// /admin/marketing - Stats.
-
 export const dynamic = "force-dynamic";
 
 // Long enough to measure 30-day growth against a snapshot from before it.
@@ -30,7 +28,9 @@ export default async function Page({
   }>;
 }) {
   const supabase = await createServerClient();
-  const today = new Date().toISOString().slice(0, 10);
+  // One clock, passed down so the server and browser renders agree.
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
   const since = daysBefore(today, HISTORY_DAYS);
 
   const [accountsRes, videosRes, statsRes, followersRes] = await Promise.all([
@@ -62,6 +62,7 @@ export default async function Page({
     <OriginalDashboard
       report={report}
       accounts={(accountsRes.data as MarketingAccount[] | null) ?? []}
+      nowMs={now.getTime()}
       notice={await searchParams}
       loadError={
         accountsRes.error?.message ?? videosRes.error ?? statsRes.error ?? followersRes.error?.message ?? null

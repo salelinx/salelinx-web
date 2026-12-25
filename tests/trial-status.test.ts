@@ -12,11 +12,11 @@ type Fake = {
 function client({ email = "a@example.com", statuses = [], trialled = false, rpcError = false }: Fake) {
   const from = vi.fn(() => ({
     select: () => ({
-      eq: async () => ({ data: statuses.map((status) => ({ status })), count: statuses.length }),
+      eq: async () => ({ data: statuses.map((status) => ({ status })) }),
     }),
   }));
   const supabase = {
-    auth: { getUser: async () => ({ data: { user: email === null ? null : { id: "u", email } } }) },
+    auth: { getSession: async () => ({ data: { session: email === null ? null : { user: { id: "u", email } } } }) },
     from,
     rpc: async () => (rpcError ? { data: null, error: { message: "x" } } : { data: trialled, error: null }),
   };
