@@ -153,7 +153,7 @@ export function MobileMenu({ labels }: Props) {
         aria-controls="mobile-menu-panel"
         ref={buttonRef}
         onClick={() => (open ? close() : setOpen(true))}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-zinc-900 transition hover:bg-black/[0.04] sm:hidden dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-zinc-900 transition hover:bg-black/[0.04] lg:hidden dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
       >
         <svg
           width="18"
@@ -186,7 +186,7 @@ export function MobileMenu({ labels }: Props) {
             id="mobile-menu-panel"
             ref={panelRef}
             role="dialog"
-            className={`popover-pop${closing ? " is-closing" : ""} fixed end-3 top-[54px] z-50 max-h-[calc(100dvh-70px)] w-[15.5rem] origin-top-right overflow-y-auto rounded-2xl border border-black/10 bg-white shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28)] sm:hidden dark:border-white/12 dark:bg-zinc-950`}
+            className={`popover-pop${closing ? " is-closing" : ""} fixed end-3 top-[54px] z-50 sm:top-[58px] max-h-[calc(100dvh-70px)] w-[15.5rem] origin-top-right overflow-y-auto rounded-2xl border border-black/10 bg-white shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28)] lg:hidden dark:border-white/12 dark:bg-zinc-950`}
           >
             <nav className="flex flex-col p-1.5 pb-2.5">
               {NAV.map((item) => (
