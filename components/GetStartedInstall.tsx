@@ -8,24 +8,6 @@ import { ChromeLogo, InstallExtensionButton } from '@/components/InstallExtensio
 import { YouTubeVideo } from '@/components/YouTubeVideo';
 import { AppStoreButton, GooglePlayButton, useDevice } from '@/components/AppButtons';
 
-function MailIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="shrink-0 text-zinc-400"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  );
-}
-
 async function emailInstallLink(locale: string): Promise<boolean> {
   const {
     data: { session },
@@ -76,34 +58,36 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
     );
   }
 
-  const appButtonClassName = `${buttonClassName} justify-center`;
-
   return (
     <>
-      <div className="flex flex-col gap-3">
-        {device === 'android' ? (
-          <GooglePlayButton label={t('getAndroidApp')} className={appButtonClassName} />
+      <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('appSubtitle')}</p>
+      {device === 'android' ? (
+        <GooglePlayButton label={t('getAndroidApp')} className={buttonClassName} />
+      ) : (
+        <AppStoreButton label={t('getIphoneApp')} className={buttonClassName} />
+      )}
+      <div
+        role="status"
+        className="mt-10 flex w-full max-w-xs flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-black/10 pt-6 text-sm text-zinc-600 dark:border-white/10 dark:text-zinc-400"
+      >
+        <ChromeLogo />
+        {status === 'sent' ? (
+          <span className="text-emerald-600 dark:text-emerald-400">{t('phoneSent')}</span>
         ) : (
-          <AppStoreButton label={t('getIphoneApp')} className={appButtonClassName} />
+          <>
+            <span>{t('alsoOnLaptop')}</span>
+            <button
+              type="button"
+              onClick={send}
+              disabled={status === 'sending'}
+              className="font-medium text-black underline underline-offset-2 disabled:opacity-60 dark:text-white"
+            >
+              {t('phoneEmailLink')}
+            </button>
+          </>
         )}
-        <button
-          type="button"
-          onClick={send}
-          disabled={status === 'sending' || status === 'sent'}
-          aria-label={`${t('alsoOnLaptop')}: ${t('phoneEmailLink')}`}
-          className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-black/15 bg-white px-7 py-3.5 text-base font-medium transition hover:bg-zinc-50 disabled:opacity-60 dark:border-white/20 dark:bg-transparent dark:hover:bg-white/10 [&_svg]:h-5 [&_svg]:w-5"
-        >
-          <ChromeLogo />
-          {t('alsoOnLaptop')}
-          <MailIcon />
-        </button>
       </div>
-      <div role="status" className="mt-4 min-h-5 text-sm">
-        {status === 'sent' && (
-          <p className="text-emerald-600 dark:text-emerald-400">✓ {t('phoneSent')}</p>
-        )}
-        {status === 'error' && <p className="text-red-600">{t('phoneError')}</p>}
-      </div>
+      {status === 'error' && <p className="mt-3 text-sm text-red-600">{t('phoneError')}</p>}
     </>
   );
 }
