@@ -71,24 +71,16 @@ export function AppStoreButton({
 
 const noop = () => () => {};
 
-export function useDevice(serverDevice: Device = 'desktop'): Device {
+export function useDevice(): Device {
   return useSyncExternalStore(
     noop,
     () => deviceOf(navigator.userAgent, navigator.maxTouchPoints),
-    () => serverDevice,
+    () => 'desktop',
   );
 }
 
-export function DeviceInstallButton({
-  label,
-  className,
-  serverDevice,
-}: {
-  label: string;
-  className: string;
-  serverDevice?: Device;
-}) {
-  const device = useDevice(serverDevice);
+export function DeviceInstallButton({ label, className }: { label: string; className: string }) {
+  const device = useDevice();
   if (device === 'android') return <GooglePlayButton className={className} />;
   if (device === 'ios') return <AppStoreButton className={className} />;
   return <InstallExtensionButton label={label} className={className} />;
@@ -97,13 +89,11 @@ export function DeviceInstallButton({
 export function OtherInstallLogos({
   chromeLabel,
   className,
-  serverDevice,
 }: {
   chromeLabel: string;
   className: string;
-  serverDevice: Device;
 }) {
-  const device = useDevice(serverDevice);
+  const device = useDevice();
   const hidden = (text: string) => <span className="sr-only">{text}</span>;
   return (
     <>

@@ -1,4 +1,4 @@
-// The figures behind the pages in the Stats dropdown past its Overview
+// The figures behind the pages in the More stats dropdown past its Overview
 // (/admin/marketing/insights/*). The Overview leads with the index (each post
 // against our typical one); these pages are the rest of the picture: what each period
 // gained, engagement, followers, timing, how a video's views build up, and

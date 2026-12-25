@@ -8,8 +8,8 @@
 // Affiliates), Search,
 // Configuration (a dropdown of tier limits, feature flags, roadmap and
 // extension announcements), the Social group
-// (Stats as a dropdown of Overview, Totals, Posts, Compare, Timing,
-// Engagement, Growth and Lifecycle; Planner; Experiments), the Analytics group
+// (Stats; Planner; Experiments; More stats, a dropdown of Overview, Totals,
+// Posts, Compare, Timing, Engagement, Growth and Lifecycle), the Analytics group
 // (Dashboard, Funnel, Feature adoption, Extension usage, Web usage, Endpoint
 // health, Storage), Audit log.
 
@@ -106,35 +106,17 @@ export const ADMIN_MODULES: AdminModule[] = [
   },
 
   // Social: our own YouTube, Instagram, TikTok and Facebook (docs/SOCIAL.md).
-  // Stats is a dropdown: Overview is each post against our typical one (plus
-  // each video's detail page), and the pages under it are the deeper read of
-  // the same snapshots, one per question. Planner schedules posts that
-  // marketing-publish sends; Experiments tests each tag's top two options.
+  // Planner schedules posts that marketing-publish sends; Experiments tests
+  // each tag's top two options. More stats is the deeper read of the same
+  // snapshots as Stats, one page per question.
   {
     key: "stats",
     label: "Stats",
     href: "/admin/marketing",
+    also: ["/admin/marketing/videos"],
     enabled: true,
+    exact: true,
     section: "Social",
-    children: [
-      {
-        key: "marketing",
-        label: "Overview",
-        href: "/admin/marketing",
-        also: ["/admin/marketing/videos"],
-        enabled: true,
-        exact: true,
-      },
-      // `exact` so Totals doesn't light up on the pages under its path.
-      { key: "insights", label: "Totals", href: "/admin/marketing/insights", enabled: true, exact: true },
-      { key: "insights-posts", label: "Posts", href: "/admin/marketing/insights/posts", enabled: true },
-      { key: "insights-compare", label: "Compare", href: "/admin/marketing/insights/compare", enabled: true },
-      { key: "insights-timing", label: "Timing", href: "/admin/marketing/insights/timing", enabled: true },
-      { key: "insights-engagement", label: "Engagement", href: "/admin/marketing/insights/engagement", enabled: true },
-      { key: "insights-growth", label: "Growth", href: "/admin/marketing/insights/growth", enabled: true },
-      { key: "insights-lifecycle", label: "Lifecycle", href: "/admin/marketing/insights/lifecycle", enabled: true },
-      { key: "stats-original", label: "Original", href: "/admin/marketing/original", enabled: true },
-    ],
   },
   {
     key: "social-planner",
@@ -149,6 +131,24 @@ export const ADMIN_MODULES: AdminModule[] = [
     href: "/admin/marketing/experiments",
     enabled: true,
     section: "Social",
+  },
+  {
+    key: "more-stats",
+    label: "More stats",
+    href: "/admin/marketing/overview",
+    enabled: true,
+    section: "Social",
+    children: [
+      { key: "marketing", label: "Overview", href: "/admin/marketing/overview", enabled: true },
+      // `exact` so Totals doesn't light up on the pages under its path.
+      { key: "insights", label: "Totals", href: "/admin/marketing/insights", enabled: true, exact: true },
+      { key: "insights-posts", label: "Posts", href: "/admin/marketing/insights/posts", enabled: true },
+      { key: "insights-compare", label: "Compare", href: "/admin/marketing/insights/compare", enabled: true },
+      { key: "insights-timing", label: "Timing", href: "/admin/marketing/insights/timing", enabled: true },
+      { key: "insights-engagement", label: "Engagement", href: "/admin/marketing/insights/engagement", enabled: true },
+      { key: "insights-growth", label: "Growth", href: "/admin/marketing/insights/growth", enabled: true },
+      { key: "insights-lifecycle", label: "Lifecycle", href: "/admin/marketing/insights/lifecycle", enabled: true },
+    ],
   },
 
   // Analytics: the read-only "what is the extension doing" views. A landing
@@ -226,7 +226,7 @@ export function isModuleActive(mod: AdminModule, pathname: string): boolean {
   const under = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
   // `exact` holds for the module's own href; its `also` paths still match
-  // everything under them (Stats' Overview lights up on a video's detail page
+  // everything under them (Stats lights up on a video's detail page
   // but not on the Planner beside it).
   if (mod.exact) return pathname === mod.href || (mod.also ?? []).some(under);
   return (mod.also ?? [mod.href]).concat(mod.href).some(under);

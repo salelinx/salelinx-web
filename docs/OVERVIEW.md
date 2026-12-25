@@ -104,7 +104,7 @@ components/admin/            Admin console components (AdminSidebar, support/Adm
 components/docs/             Docs-only components (Sidebar, CategoryCard, DocsSearch, MDX widgets)
 components/blog/             Blog-only components (PostCard, PostCta, MDX CompareTable)
 components/calculators/      FeeCalculator, TaxCalculator and their form controls (/tools)
-components/features/         FeaturesSection (/features), PricingSection (/pricing + homepage), RoadmapSection (/roadmap + homepage, under the FAQ)
+components/features/         FeaturesSection (/features), PricingSection (/pricing + homepage; its cards are PricingCards, which runs in the browser), RoadmapSection (/roadmap + homepage, under the FAQ)
 
 content/docs/                MDX article source, filed by <category>/<slug>.mdx
 content/changelog/           MDX release notes, filed by <date>-<slug>.mdx
