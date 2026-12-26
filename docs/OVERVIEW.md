@@ -138,7 +138,7 @@ lib/
 ├── faq/                     FAQ entries, one data file per locale (data.en.tsx, .fr, .es, .de)
 ├── admin/                   Admin-console helpers (reauth, period, usage caps, formatting)
 ├── i18n/locales.ts          Supported locales
-├── site.ts                  pageMetadata() - canonical/hreflang/OG builder for public pages; pass contentLocales for pages whose body is not translated into every locale (English-only legal pages, docs in ar/zh) so fallback locales canonicalize to the default-locale URL instead of claiming hreflang, and segmentOgImage on pages whose route segment ships an opengraph-image.tsx (docs articles) so the generated image is not shadowed by the generic /og.png
+├── site.ts                  pageMetadata() - canonical/hreflang/OG builder for public pages; pass contentLocales for pages whose body is not translated into every locale (English-only legal pages, docs in ar/zh) so fallback locales canonicalize to the default-locale URL instead of claiming hreflang, and segmentOgImage on pages whose route segment ships an opengraph-image.tsx (docs articles) so the generated image is not shadowed by the generic /og.png; `image` gives a page its own link preview (2400x1260, in public/og/)
 └── types/tiers.ts           TierConfig / GateResult (synced with extension)
 
 There is no server-side Stripe client here: all Stripe code lives in supabase/functions/.

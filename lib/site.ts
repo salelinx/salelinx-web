@@ -69,6 +69,13 @@ export function languageAlternates(
   return alternates;
 }
 
+export type PreviewImage = { src: string; alt: string };
+
+const HOME_IMAGE: PreviewImage = {
+  src: '/og.png',
+  alt: 'SaleLinx showing Depop, Vinted and eBay listings in one panel',
+};
+
 // Shared metadata builder for indexable pages. Next.js merges metadata
 // shallowly per top-level key, so a page that omits `alternates` or
 // `openGraph` would inherit the layout's values wholesale (wrong canonical,
@@ -82,6 +89,7 @@ export function pageMetadata({
   absoluteTitle = false,
   contentLocales,
   segmentOgImage = false,
+  image = HOME_IMAGE,
 }: {
   locale: string;
   path: string;
@@ -101,9 +109,10 @@ export function pageMetadata({
   // Set on pages whose route segment ships an opengraph-image.tsx. The file
   // convention emits its own og:image tags, so the generic /og.png must not
   // be declared here: file-based tags would win for og:image, but the
-  // explicit twitter:image below would still point X at the generic logo.
+  // explicit twitter:image below would still point X at the generic picture.
   // Omitting both lets every consumer fall through to the generated image.
   segmentOgImage?: boolean;
+  image?: PreviewImage;
 }): Metadata {
   const translated = !contentLocales || contentLocales.includes(locale);
   const canonicalLocale = translated ? locale : routing.defaultLocale;
@@ -135,10 +144,10 @@ export function pageMetadata({
         : {
             images: [
               {
-                url: '/og.png',
-                width: 1200,
-                height: 630,
-                alt: SITE_NAME,
+                url: image.src,
+                width: 2400,
+                height: 1260,
+                alt: image.alt,
               },
             ],
           }),
@@ -147,7 +156,7 @@ export function pageMetadata({
       card: 'summary_large_image',
       title,
       description,
-      ...(segmentOgImage ? {} : { images: ['/og.png'] }),
+      ...(segmentOgImage ? {} : { images: [image.src] }),
     },
   };
 }

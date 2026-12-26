@@ -71,6 +71,13 @@ describe('pageMetadata contentLocales', () => {
     expect((meta.twitter as { card?: string }).card).toBe('summary_large_image');
   });
 
+  it('a page with its own picture uses it for every link preview', () => {
+    const image = { src: '/og/crosslist.png', alt: 'x' };
+    const meta = pageMetadata({ locale: 'en', path: '/x', title: 'x', image });
+    expect(meta.openGraph?.images).toEqual([expect.objectContaining({ url: image.src, alt: 'x' })]);
+    expect(meta.twitter?.images).toEqual([image.src]);
+  });
+
   it('single-language pages carry a canonical but no hreflang block', () => {
     for (const locale of ['en', 'fr', 'zh']) {
       const meta = pageMetadata({

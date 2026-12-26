@@ -19,6 +19,10 @@ export async function generateMetadata({
     path: '/pricing',
     title: t('sectionHeader.title'),
     description: t('sectionHeader.body'),
+    image: {
+      src: '/og/pricing.png',
+      alt: 'SaleLinx plans: Basic is free with no card, then Starter, Pro and Business',
+    },
   });
 }
 

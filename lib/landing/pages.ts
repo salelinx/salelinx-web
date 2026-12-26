@@ -1,5 +1,6 @@
 import { LANDING_PAGES_DE } from './pages.de';
 import { LANDING_PAGES_FR } from './pages.fr';
+import type { PreviewImage } from '@/lib/site';
 
 export type LandingPage = {
   slug: string;
@@ -13,11 +14,17 @@ export type LandingPage = {
   faq: { q: string; a: string }[];
   doc: { label: string; path: string };
   guides?: string[];
+  // English text in the picture, so the French and German pages have none.
+  image?: PreviewImage;
 };
 
 export const LANDING_PAGES: LandingPage[] = [
   {
     slug: 'crosslist',
+    image: {
+      src: '/og/crosslist.png',
+      alt: 'The SaleLinx Crosslist tab copying Vinted listings to Depop, with eBay connected too',
+    },
     navLabel: 'Depop, Vinted and eBay crosslister',
     metaTitle: 'Crosslist between Depop, Vinted and eBay in one click',
     metaDescription:
@@ -256,6 +263,10 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: 'relist-depop-vinted',
+    image: {
+      src: '/og/relist.png',
+      alt: 'The SaleLinx Relist tab listing three month old Depop items to relist at a lower price',
+    },
     navLabel: 'Bulk relist tool',
     metaTitle: 'Bulk relist on Depop and Vinted',
     metaDescription:
