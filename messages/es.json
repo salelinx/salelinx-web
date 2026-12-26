@@ -612,7 +612,7 @@
         "crosslist": {
           "short": "Crosslist",
           "title": "Crosslista Depop, Vinted y eBay en un clic",
-          "body": "Elige un anuncio, pulsa crosslist y el formulario de la otra marketplace se rellena solo. Categorías, tallas y condiciones se traducen por ti, y la copia te espera como borrador en Depop o Vinted en segundos, o se publica en eBay después de ver las comisiones.",
+          "body": "Elige un anuncio, pulsa crosslist y el formulario de la otra marketplace se rellena solo. Categorías, tallas y condiciones se traducen por ti, y la copia te espera como borrador en Depop, Vinted o eBay en segundos.",
           "works": "<depop></depop> + <vinted></vinted>"
         },
         "relist": {
@@ -1018,7 +1018,7 @@
       "selfHelpBody": "Este estado refleja problemas que afectan a muchos vendedores a la vez. Un problema solo en tu cuenta suele deberse a:",
       "selfHelpCaptcha": "Depop o Vinted muestra un CAPTCHA o ha restringido temporalmente tu sesión. Abre ese sitio en una pestaña, resuelve el desafío y vuelve a intentarlo.",
       "selfHelpLogin": "Tu sesión del marketplace ha caducado. Vuelve a iniciar sesión en Depop o Vinted en una pestaña normal. Para eBay, vuelve a conectar tu cuenta en los Ajustes de la extensión, en Cuentas de plataformas.",
-      "selfHelpTab": "No hay ninguna pestaña de Depop o Vinted abierta. SaleLinx actúa en Depop y Vinted a través de una pestaña con sesión iniciada, así que mantén una abierta mientras trabaja. eBay nunca necesita una pestaña.",
+      "selfHelpTab": "No hay ninguna pestaña de Depop o Vinted abierta. SaleLinx actúa en Depop y Vinted a través de una pestaña con sesión iniciada, así que mantén una abierta mientras trabaja. eBay solo necesita una mientras haces crosslisting hacia eBay.",
       "selfHelpContact": "Sigues bloqueado? Contacta con soporte y lo revisaremos.",
       "inferredNote": "El estado de las funciones se deduce de datos de uso anónimos y agregados de todas las instalaciones de SaleLinx. No es un canal oficial de Depop, Vinted ni eBay, y una función con poco uso reciente puede aparecer como operativa.",
       "featureColumn": "Funcion",

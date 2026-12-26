@@ -13,15 +13,15 @@ export const LANDING_PAGES_FR: LandingPage[] = [
     navLabel: 'Crosslister Vinted, Depop et eBay',
     metaTitle: 'Crosslister entre Vinted, Depop et eBay en un clic',
     metaDescription:
-      'Copiez vos annonces entre Vinted, Depop et eBay, dans tous les sens et en lot. Photos, titre, prix, taille, marque et catégorie repris. Essai gratuit de 14 jours.',
+      'Copiez vos annonces entre Vinted, Depop et eBay, dans tous les sens et en lot. Photos, titre, prix, taille, marque et catégorie repris. Formule gratuite, sans carte.',
     title: 'Crosslistez entre Vinted, Depop et eBay, dans tous les sens',
     intro:
-      "SaleLinx copie n'importe quelle annonce que vous avez déjà sur Vinted, Depop ou eBay vers les deux autres. Choisissez les articles, cliquez une fois, et SaleLinx les crée en arrière-plan : en brouillon sur Vinted et Depop, ou en annonce eBay en ligne une fois que vous avez vu les frais eBay. Pas de formulaire à remplir, pas d'éditeur à surveiller, et pas de limite au nombre d'articles par lot.",
+      "SaleLinx copie n'importe quelle annonce que vous avez déjà sur Vinted, Depop ou eBay vers les deux autres. Choisissez les articles, cliquez une fois, et SaleLinx crée les copies en arrière-plan, enregistrées en brouillon pour que vous les vérifiiez. Pas de formulaire à remplir, pas d'éditeur à surveiller, et pas de limite au nombre d'articles par lot.",
     steps: [
-      "Installez l'extension Chrome SaleLinx et connectez-vous à Vinted et Depop. Pour eBay, reliez votre compte une fois dans les Paramètres, sans onglet ouvert.",
+      "Installez l'extension Chrome SaleLinx et connectez-vous à Vinted et Depop. Pour eBay, reliez votre compte une fois dans les Paramètres et gardez un onglet ouvert sur votre site eBay pendant la copie.",
       "Ouvrez l'onglet Crosslist et choisissez d'où et vers où copier : Vinted, Depop ou eBay, dans n'importe quel sens.",
       'Cochez les annonces voulues. Le filtre des annonces non liées masque ce que vous avez déjà copié, pour ne rien envoyer deux fois.',
-      'Cliquez sur Crosslist. Les copies vers Vinted et Depop sont enregistrées en brouillon, que vous vérifiez puis publiez. Les copies vers eBay sont publiées en annonces à prix fixe, après que SaleLinx vous a montré les frais eBay de chaque article.',
+      "Vérifiez chaque article à l'étape de relecture, puis cliquez sur Crosslist. Chaque copie est enregistrée en brouillon, sur eBay aussi, sauf si vous activez « Publier tout de suite ». SaleLinx affiche les frais eBay avant toute mise en ligne sur eBay.",
     ],
     points: [
       {
@@ -29,8 +29,8 @@ export const LANDING_PAGES_FR: LandingPage[] = [
         body: "Vinted, Depop et eBay n'ont ni les mêmes catégories, ni les mêmes tailles, ni les mêmes états, et eBay demande aussi des caractéristiques d'objet. SaleLinx fait la correspondance, remplit les caractéristiques et convertit le prix si vos boutiques sont dans des devises différentes. Si eBay refusait encore un article, sa ligne indique ce qu'il reste à compléter.",
       },
       {
-        title: 'Les annonces liées restent synchronisées',
-        body: "Chaque article copié est lié à son original. Pour une paire Vinted et Depop, quand l'un se vend, le Restocker retire l'autre : vous ne vendez jamais deux fois le même article. Les paires avec eBay sont liées mais pas encore retirées automatiquement.",
+        title: 'Vendu sur un site, retiré des autres',
+        body: "Avec les formules Pro et Business, chaque copie est liée à son original. Quand l'article se vend sur Vinted, Depop ou eBay, SaleLinx retire les autres annonces pour que vous ne le vendiez pas deux fois. Il vérifie toutes les quelques minutes tant que Chrome est ouvert : ce n'est donc pas instantané.",
       },
       {
         title: 'Déplacer toute une boutique',
@@ -48,11 +48,15 @@ export const LANDING_PAGES_FR: LandingPage[] = [
       },
       {
         q: 'Comment fonctionne la copie vers eBay ?',
-        a: "Reliez votre compte eBay une fois dans les Paramètres, et eBay n'a jamais besoin d'un onglet ouvert. eBay n'a pas de brouillons : les copies sont publiées en annonces à prix fixe, et SaleLinx affiche les frais eBay de chaque article avant toute publication. S'il manque à eBay une information que l'original n'a pas, la ligne vous propose de la compléter.",
+        a: "Reliez votre compte eBay une fois dans les Paramètres et gardez un onglet ouvert sur votre site eBay, connecté. Les copies sont enregistrées en brouillon sur eBay. Si vous activez « Publier tout de suite », elles sont mises en ligne en annonces à prix fixe, et SaleLinx affiche d'abord les frais eBay et ce qu'il reste à compléter.",
       },
       {
         q: 'Mes photos perdent-elles en qualité ?',
         a: "Non. Ce sont les fichiers photo d'origine qui sont envoyés à l'autre marketplace, pas des captures d'écran.",
+      },
+      {
+        q: 'Combien coûte le crosslister ?',
+        a: "Vous pouvez commencer gratuitement : la formule Basic comprend quelques crosslists par mois, sans carte bancaire. Les formules payantes commencent à 8,99 € par mois, avec un essai gratuit de 14 jours. Le retrait des annonces à la vente est inclus dans Pro et Business.",
       },
       {
         q: "Y a-t-il une limite au nombre d'articles ?",
@@ -72,10 +76,10 @@ export const LANDING_PAGES_FR: LandingPage[] = [
     intro:
       "Beaucoup de vendeurs Vinted toucheraient plus d'acheteurs sur eBay, mais ressaisir chaque annonce dans le formulaire d'eBay prend plus de temps que cela n'en vaut la peine. SaleLinx copie les annonces Vinted que vous choisissez directement sur votre compte eBay. Il trouve la catégorie eBay, remplit les caractéristiques demandées par eBay, envoie les photos d'origine et vous montre les frais eBay de chaque article avant toute publication.",
     steps: [
-      "Installez l'extension Chrome SaleLinx, connectez-vous à Vinted et reliez votre compte eBay une fois dans les Paramètres, en choisissant votre site eBay.",
+      "Installez l'extension Chrome SaleLinx, connectez-vous à Vinted et reliez votre compte eBay une fois dans les Paramètres, en choisissant votre site eBay. Gardez un onglet ouvert sur les deux sites.",
       "Ouvrez l'onglet Crosslist, avec Vinted comme source et eBay comme destination.",
       'Cochez les annonces voulues. Le filtre des annonces non liées masque celles déjà présentes sur eBay.',
-      "Vérifiez l'étape de relecture, qui affiche les frais eBay et ce qu'eBay refuserait, puis cliquez sur Crosslist. eBay n'a pas de brouillons : les copies sont publiées en annonces à prix fixe.",
+      "Vérifiez chaque article à l'étape de relecture, puis cliquez sur Crosslist. Les copies sont enregistrées en brouillon sur eBay. Activez « Publier tout de suite » pour les mettre en ligne à prix fixe, une fois les frais eBay affichés.",
     ],
     points: [
       {
@@ -94,7 +98,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
     faq: [
       {
         q: 'eBay doit-il être ouvert dans un onglet ?',
-        a: "Non. eBay se connecte par sa propre page de connexion : seul Vinted a besoin d'un onglet ouvert pendant que SaleLinx lit vos annonces.",
+        a: "Oui, pendant la copie. Les brouillons eBay sont enregistrés via votre site eBay : gardez-y un onglet ouvert, connecté, et un autre sur Vinted. S'il en manque un, l'onglet Crosslist propose un bouton pour l'ouvrir.",
       },
       {
         q: 'eBay va-t-il me faire payer ces annonces ?',

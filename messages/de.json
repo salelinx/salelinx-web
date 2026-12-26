@@ -612,7 +612,7 @@
         "crosslist": {
           "short": "Crosslisten",
           "title": "Depop, Vinted und eBay mit einem Klick crosslisten",
-          "body": "Wähle ein Inserat, klick auf Crosslist und das Formular des anderen Marktplatzes füllt sich von selbst aus. Kategorien, Größen und Zustand werden übersetzt, sodass die Kopie in Sekunden als Entwurf auf Depop oder Vinted bereitliegt, oder auf eBay live geht, sobald du die Gebühren gesehen hast.",
+          "body": "Wähle ein Inserat, klick auf Crosslist und das Formular des anderen Marktplatzes füllt sich von selbst aus. Kategorien, Größen und Zustand werden übersetzt, sodass die Kopie in Sekunden als Entwurf auf Depop, Vinted oder eBay bereitliegt.",
           "works": "<depop></depop> + <vinted></vinted>"
         },
         "relist": {
@@ -1018,7 +1018,7 @@
       "selfHelpBody": "Dieser Status zeigt Probleme, die viele Verkaufer gleichzeitig betreffen. Ein Problem nur in Ihrem Konto hat meist eine dieser Ursachen:",
       "selfHelpCaptcha": "Depop oder Vinted zeigt ein CAPTCHA oder hat deine Sitzung vorübergehend eingeschränkt. Öffne die Seite in einem Tab, löse die Prüfung und versuche es erneut.",
       "selfHelpLogin": "Deine Marktplatz-Anmeldung ist abgelaufen. Melde dich in einem normalen Tab erneut bei Depop oder Vinted an. eBay verbindest du in den Einstellungen der Erweiterung unter Marktplatz-Konten neu.",
-      "selfHelpTab": "Es ist kein Depop- oder Vinted-Tab geöffnet. SaleLinx arbeitet auf Depop und Vinted über einen angemeldeten Tab, also lass einen geöffnet, solange es läuft. eBay braucht nie einen Tab.",
+      "selfHelpTab": "Es ist kein Depop- oder Vinted-Tab geöffnet. SaleLinx arbeitet auf Depop und Vinted über einen angemeldeten Tab, also lass einen geöffnet, solange es läuft. eBay braucht nur beim Crosslisting zu eBay einen Tab.",
       "selfHelpContact": "Immer noch blockiert? Kontaktieren Sie den Support.",
       "inferredNote": "Der Funktionsstatus wird aus anonymen, aggregierten Nutzungsdaten aller SaleLinx-Installationen abgeleitet. Er ist kein offizieller Kanal von Depop, Vinted oder eBay, und eine Funktion mit wenig Nutzung in letzter Zeit kann als betriebsbereit erscheinen.",
       "featureColumn": "Funktion",

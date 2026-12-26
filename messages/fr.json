@@ -612,7 +612,7 @@
         "crosslist": {
           "short": "Crosslist",
           "title": "Crosslistez Depop, Vinted et eBay en un clic",
-          "body": "Choisissez une annonce, cliquez sur crosslist et le formulaire de l'autre marketplace se remplit tout seul. Catégories, tailles et états sont traduits pour vous, et la copie vous attend en brouillon sur Depop ou Vinted en quelques secondes, ou part en ligne sur eBay une fois les frais affichés.",
+          "body": "Choisissez une annonce, cliquez sur crosslist et le formulaire de l'autre marketplace se remplit tout seul. Catégories, tailles et états sont traduits pour vous, et la copie vous attend en brouillon sur Depop, Vinted ou eBay en quelques secondes.",
           "works": "<depop></depop> + <vinted></vinted>"
         },
         "relist": {
@@ -1018,7 +1018,7 @@
       "selfHelpBody": "Ce statut reflete les problemes touchant de nombreux vendeurs a la fois. Un probleme limite a votre compte vient souvent de l'une de ces causes :",
       "selfHelpCaptcha": "Depop ou Vinted affiche un CAPTCHA ou a temporairement restreint votre session. Ouvrez ce site dans un onglet, résolvez le défi, puis réessayez.",
       "selfHelpLogin": "Votre session marketplace a expiré. Reconnectez-vous à Depop ou Vinted dans un onglet normal. Pour eBay, reconnectez votre compte dans les Paramètres de l'extension, sous Comptes de plateformes.",
-      "selfHelpTab": "Aucun onglet Depop ou Vinted n'est ouvert. SaleLinx agit sur Depop et Vinted via un onglet connecté, alors gardez-en un ouvert pendant qu'il travaille. eBay n'a jamais besoin d'onglet.",
+      "selfHelpTab": "Aucun onglet Depop ou Vinted n'est ouvert. SaleLinx agit sur Depop et Vinted via un onglet connecté, alors gardez-en un ouvert pendant qu'il travaille. eBay n'en a besoin que pendant un crosslisting vers eBay.",
       "selfHelpContact": "Toujours bloque ? Contactez le support et nous regarderons.",
       "inferredNote": "Le statut des fonctionnalités est déduit de données d'usage anonymes et agrégées sur toutes les installations de SaleLinx. Ce n'est pas un flux officiel de Depop, Vinted ou eBay, et une fonctionnalité peu utilisée récemment peut apparaître comme opérationnelle.",
       "featureColumn": "Fonctionnalite",
