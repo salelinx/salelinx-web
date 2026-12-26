@@ -6,6 +6,7 @@ import { InstallPinCallout } from '@/components/docs/mdx/InstallPinCallout';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
 import { CompareTable } from '@/components/blog/CompareTable';
 import { SaleLinxHelps } from '@/components/blog/SaleLinxHelps';
+import { headingId } from '@/lib/blog/faq';
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -15,7 +16,10 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="mt-12 mb-4 text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h2
+        id={typeof children === 'string' ? headingId(children) : undefined}
+        className="mt-12 mb-4 scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
         {children}
       </h2>
     ),

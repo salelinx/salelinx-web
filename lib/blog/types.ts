@@ -1,3 +1,4 @@
+import type { MDXComponents } from 'mdx/types';
 import type { Marketplace } from '@/lib/docs/types';
 
 export type BlogCategory = 'guides';
@@ -29,5 +30,5 @@ export type PostMetadata = {
 
 export type PostModule = {
   metadata: PostMetadata;
-  default: React.ComponentType;
+  default: React.ComponentType<{ components?: MDXComponents }>;
 };

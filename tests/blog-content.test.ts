@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FAQ_HEADINGS, parseFaq } from '@/lib/blog/faq';
+import { BLOG_COPY } from '@/lib/blog/copy';
+import { FAQ_HEADINGS, headingId, parseFaq, parseHeadings } from '@/lib/blog/faq';
 import { TOPICS, relatedSlugs } from '@/lib/blog/topics';
 
 // Static checks over content/blog/. The MDX modules themselves cannot load
@@ -112,6 +113,13 @@ describe('blog posts', () => {
           expect(question).toMatch(/\?$/);
           expect(answer).not.toMatch(/[<>]|\]\(|&[a-z]+;/);
         }
+      });
+
+      it('has one short answer box for the contents list to follow, and linkable headings', () => {
+        expect(body.split(`title="${BLOG_COPY[locale].shortAnswer}"`)).toHaveLength(2);
+        const ids = parseHeadings(body).map(headingId);
+        expect(new Set(ids).size).toBe(ids.length);
+        expect(body).not.toMatch(/^## .*[<\[*`]/m);
       });
 
       it('states a reading time that matches the body', () => {
