@@ -64,6 +64,16 @@ import * as selfAssessment from '@/content/blog/en/self-assessment-for-online-se
 import * as depopShippingChanges from '@/content/blog/en/depop-shipping-changes-2026.mdx';
 import * as startReselling from '@/content/blog/en/how-to-start-reselling-clothes-uk.mdx';
 import * as januaryClearOut from '@/content/blog/en/january-wardrobe-clear-out.mdx';
+import * as cancelVintedOrder from '@/content/blog/en/how-to-cancel-a-vinted-order.mdx';
+import * as vintedPendingBalance from '@/content/blog/en/vinted-pending-balance.mdx';
+import * as vintedWithoutPrinter from '@/content/blog/en/vinted-without-a-printer.mdx';
+import * as vintedReturns from '@/content/blog/en/vinted-returns-for-sellers.mdx';
+import * as vintedBundles from '@/content/blog/en/vinted-bundles.mdx';
+import * as vintedHolidayMode from '@/content/blog/en/vinted-holiday-mode.mdx';
+import * as vintedDescriptions from '@/content/blog/en/vinted-description-examples.mdx';
+import * as vintedScams from '@/content/blog/en/vinted-scams-sellers.mdx';
+import * as vintedParcelSizes from '@/content/blog/en/vinted-parcel-sizes.mdx';
+import * as ebaySimpleDelivery from '@/content/blog/en/ebay-simple-delivery.mdx';
 
 // France and Germany: guides of their own, not translations of the UK posts.
 import * as fraisVintedVendeur from '@/content/blog/fr/frais-vinted-vendeur.mdx';
@@ -109,6 +119,16 @@ const POSTS_EN: PostModule[] = [
   depopShippingChanges as unknown as PostModule,
   startReselling as unknown as PostModule,
   januaryClearOut as unknown as PostModule,
+  cancelVintedOrder as unknown as PostModule,
+  vintedPendingBalance as unknown as PostModule,
+  vintedWithoutPrinter as unknown as PostModule,
+  vintedReturns as unknown as PostModule,
+  vintedBundles as unknown as PostModule,
+  vintedHolidayMode as unknown as PostModule,
+  vintedDescriptions as unknown as PostModule,
+  vintedScams as unknown as PostModule,
+  vintedParcelSizes as unknown as PostModule,
+  ebaySimpleDelivery as unknown as PostModule,
 ];
 
 const POSTS_FR: PostModule[] = [
