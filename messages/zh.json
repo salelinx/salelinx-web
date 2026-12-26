@@ -198,13 +198,42 @@
       "prev": "上一个功能",
       "next": "下一个功能"
     },
+    "toolWall": {
+      "title": "17 个工具\n1 个面板",
+      "body": "在 <depop>Depop</depop>、<vinted>Vinted</vinted> 和 <ebay>eBay</ebay> 上运行，\n就在你本来销售的地方",
+      "groups": {
+        "list": "上架",
+        "seen": "获得曝光",
+        "sell": "成交",
+        "after": "售出之后"
+      },
+      "tools": {
+        "crosslist": "把商品复制到你的其他店铺，尺码和分类自动填好",
+        "listings": "三个店铺的所有商品集中在一个网格",
+        "bulkEdit": "一次性批量修改价格、标题和照片",
+        "shopDesigner": "拖动排列你的 Depop 店铺顺序",
+        "linking": "匹配你各个店铺里的同一件商品",
+        "refresh": "按计划把你的 Depop 商品重新顶到前面",
+        "relist": "重新创建旧商品，让它们在搜索中以新品出现",
+        "followBot": "关注最有可能向你购买的人",
+        "priceDrops": "按计划降价，到你的底价就停止",
+        "deadStock": "显示哪些商品卖不动，以及压在里面的资金",
+        "offers": "在一个地方接受、还价或拒绝所有店铺的报价",
+        "autoAccept": "按你设定的规则自动接受合适的报价",
+        "autoOffers": "向每个点赞你商品的人发送报价",
+        "messages": "所有买家聊天集中在一个收件箱",
+        "restocker": "在一个店铺售出，其他店铺自动下架",
+        "labels": "把一整天的面单合并成一个 PDF",
+        "analytics": "扣除商品成本和支出后，你真正赚到的钱"
+      }
+    },
     "faqMore": "查看全部问题",
     "alsoOn": "也支持",
     "chromeOnComputer": "电脑版 Chrome",
-    "videoLabel": "观看 SaleLinx 功能演示",
     "video": {
-      "title": "看看 SaleLinx 怎么用",
-      "body": "不到五分钟，看完整个面板"
+      "title": "看看实际效果",
+      "body": "不到五分钟，看完整个面板",
+      "question": "SaleLinx 如何运作？"
     }
   },
   "LanguageSwitcher": {

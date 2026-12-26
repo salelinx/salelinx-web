@@ -198,13 +198,42 @@
       "prev": "Fonctionnalité précédente",
       "next": "Fonctionnalité suivante"
     },
+    "toolWall": {
+      "title": "17 outils\n1 panneau",
+      "body": "Sur <depop>Depop</depop>, <vinted>Vinted</vinted> et <ebay>eBay</ebay>,\nlà où vous vendez déjà",
+      "groups": {
+        "list": "Mettre en ligne",
+        "seen": "Se faire voir",
+        "sell": "Vendre",
+        "after": "Après la vente"
+      },
+      "tools": {
+        "crosslist": "Copie une annonce dans vos autres boutiques, tailles et catégories déjà remplies",
+        "listings": "Tous les articles de vos trois boutiques dans une seule grille",
+        "bulkEdit": "Changez prix, titres et photos de tout un lot en une fois",
+        "shopDesigner": "Glissez vos articles Depop dans l’ordre que vous voulez",
+        "linking": "Retrouve le même article dans toutes vos boutiques",
+        "refresh": "Remonte vos annonces Depop en tête, à intervalles réguliers",
+        "relist": "Recrée vos anciennes annonces pour qu’elles redeviennent nouvelles dans la recherche",
+        "followBot": "Suit les personnes les plus susceptibles d’acheter chez vous",
+        "priceDrops": "Baisse les prix à votre rythme et s’arrête à votre minimum",
+        "deadStock": "Montre ce qui ne se vend pas et l’argent immobilisé",
+        "offers": "Acceptez, négociez ou refusez les offres de toutes vos boutiques au même endroit",
+        "autoAccept": "Accepte les bonnes offres pour vous, selon vos règles",
+        "autoOffers": "Envoie une offre à chaque personne qui a liké votre article",
+        "messages": "Toutes les conversations avec vos acheteurs au même endroit",
+        "restocker": "Vendu dans une boutique, retiré des autres",
+        "labels": "Réunit toutes les étiquettes du jour dans un seul PDF",
+        "analytics": "Ce que vous avez vraiment gagné, après le coût des articles et vos dépenses"
+      }
+    },
     "faqMore": "Voir toutes les questions",
     "alsoOn": "Aussi sur",
     "chromeOnComputer": "Chrome sur ordinateur",
-    "videoLabel": "Regarder la présentation de SaleLinx",
     "video": {
-      "title": "Découvrez SaleLinx en action",
-      "body": "Le tour complet du panneau en moins de cinq minutes"
+      "title": "Découvrez-le en action",
+      "body": "Le tour complet du panneau en moins de cinq minutes",
+      "question": "Comment fonctionne SaleLinx ?"
     }
   },
   "LanguageSwitcher": {

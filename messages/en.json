@@ -198,13 +198,42 @@
       "prev": "Previous feature",
       "next": "Next feature"
     },
+    "toolWall": {
+      "title": "17 tools\n1 panel",
+      "body": "It runs on <depop>Depop</depop>, <vinted>Vinted</vinted> and <ebay>eBay</ebay>,\nright where you already sell",
+      "groups": {
+        "list": "List it",
+        "seen": "Get it seen",
+        "sell": "Sell it",
+        "after": "After the sale"
+      },
+      "tools": {
+        "crosslist": "Copies a listing to your other shops, with sizes and categories filled in",
+        "listings": "Every item from all three shops in one grid",
+        "bulkEdit": "Change prices, titles and photos on a whole batch at once",
+        "shopDesigner": "Drag your Depop shop into the order you want",
+        "linking": "Matches the same item across your shops",
+        "refresh": "Moves your Depop listings back to the top, on a schedule",
+        "relist": "Recreates tired listings so they come back as new in search",
+        "followBot": "Follows the people most likely to buy from you",
+        "priceDrops": "Lowers prices on a schedule and stops at your minimum",
+        "deadStock": "Shows what isn't selling and the money tied up in it",
+        "offers": "Accept, counter or decline from every shop in one place",
+        "autoAccept": "Takes the good offers for you, by the rules you set",
+        "autoOffers": "Sends an offer to everyone who liked your item",
+        "messages": "Every buyer chat in one inbox",
+        "restocker": "Sold on one shop, taken down from the others",
+        "labels": "Merges a whole day's labels into one PDF",
+        "analytics": "What you really made, after item costs and expenses"
+      }
+    },
     "faqMore": "See all questions",
     "alsoOn": "Also on",
     "chromeOnComputer": "Chrome on a computer",
-    "videoLabel": "Watch the SaleLinx walkthrough",
     "video": {
-      "title": "See SaleLinx in action",
-      "body": "A tour of the whole panel in under five minutes"
+      "title": "See it in action",
+      "body": "A tour of the whole panel in under five minutes",
+      "question": "How does SaleLinx work?"
     }
   },
   "LanguageSwitcher": {

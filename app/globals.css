@@ -1394,3 +1394,69 @@ span.restock-at-risk {
     animation: none;
   }
 }
+
+.tool-wall {
+  position: relative;
+  overflow: hidden;
+  content-visibility: auto;
+  mask-image: linear-gradient(transparent, #000 26%, #000 82%, transparent);
+}
+.tool-wall-tilt {
+  --mirror: 1;
+  --scale: 0.56;
+  position: absolute;
+  inset: -290px auto auto -60px;
+  display: grid;
+  grid-template-columns: repeat(3, 420px);
+  gap: 22px;
+  height: 1300px;
+  transform: perspective(2200px) rotateX(24deg) rotateY(calc(var(--mirror) * -14deg))
+    rotateZ(calc(var(--mirror) * 9deg)) scale(var(--scale));
+  transform-origin: 0 40%;
+}
+[dir='rtl'] .tool-wall-tilt {
+  --mirror: -1;
+  inset: -290px -60px auto auto;
+  transform-origin: 100% 40%;
+}
+.tool-wall-column {
+  height: max-content;
+  animation: tool-wall-drift 110s linear infinite;
+}
+.tool-wall-column:nth-child(2) {
+  animation-direction: reverse;
+  animation-delay: -40s;
+}
+.tool-wall-column:nth-child(3) {
+  animation-delay: -12s;
+}
+@keyframes tool-wall-drift {
+  to { transform: translateY(-50%); }
+}
+@media (min-width: 1024px) {
+  .tool-wall {
+    position: absolute;
+    inset: 0;
+  }
+  .tool-wall-tilt {
+    --scale: 0.72;
+    --edge: calc(max(50vw - 720px, 0px) + min(39vw, 540px));
+    inset: -200px auto auto var(--edge);
+  }
+  [dir='rtl'] .tool-wall-tilt {
+    inset: -200px var(--edge) auto auto;
+  }
+}
+@media (min-width: 1800px) {
+  .tool-wall-tilt {
+    --scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-wall-column {
+    animation-play-state: paused;
+  }
+}
+.tool-barcode {
+  background: repeating-linear-gradient(90deg, #1d1a16 0 2px, transparent 2px 5px, #1d1a16 5px 6px, transparent 6px 9px, #1d1a16 9px 13px, transparent 13px 15px);
+}

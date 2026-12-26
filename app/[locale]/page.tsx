@@ -13,10 +13,10 @@ import {
 } from '@/lib/site';
 import { TIER_PRICES } from '@/lib/pricing';
 import { Hero } from '@/components/home/Hero';
-import { ScrollWorldDemoLazy } from '@/components/home/ScrollWorldDemoLazy';
+import { ToolWall } from '@/components/home/ToolWall';
 import { HomeFaq } from '@/components/home/HomeFaq';
 import { FinalCta } from '@/components/home/FinalCta';
-import { CONTAINER, SectionHeading } from '@/components/home/SectionHeading';
+import { CONTAINER } from '@/components/home/SectionHeading';
 import { RoadmapSection } from '@/components/features/RoadmapSection';
 import { PricingSection } from '@/components/features/PricingSection';
 import { getCachedTierConfigs } from '@/lib/supabase/tier-config';
@@ -47,9 +47,8 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [tLayout, tHome, tiers] = await Promise.all([
+  const [tLayout, tiers] = await Promise.all([
     getTranslations('Layout'),
-    getTranslations('Home'),
     getCachedTierConfigs(),
   ]);
 
@@ -166,18 +165,7 @@ export default async function Home({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <ScrollWorldDemoLazy
-        fallback={
-          <section
-            id="features"
-            className={`${CONTAINER} min-h-[60vh] pt-14 sm:pt-20`}
-          >
-            <SectionHeading title={tHome('featuresSection.title')} />
-          </section>
-        }
-      />
-      {/* The HeadlineFeatures block used to sit here. The feature carousel
-          above covers the same ground, so this was saying it twice. */}
+      <ToolWall />
       <div className={CONTAINER}>
         <PricingSection tiers={tiers} />
       </div>

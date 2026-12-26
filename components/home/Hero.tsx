@@ -93,14 +93,27 @@ export async function Hero() {
         </div>
       </section>
 
-      <section className={`${CONTAINER} py-14 sm:py-20`}>
-        <SectionHeading title={t('video.title')} body={t('video.body')} />
-        <YouTubeVideo
-          id="9jv2Ppa6iNM"
-          poster="/videos/hero-thumbnail.webp"
-          label={t('videoLabel')}
-          className="mx-auto max-w-[1120px] rounded-3xl sm:rounded-[30px]"
-        />
+      <section>
+        <div className={`${CONTAINER} pt-14 sm:pt-20`}>
+          <SectionHeading title={t('video.title')} body={t('video.body')} />
+        </div>
+        <div className="bg-linear-to-b from-transparent from-50% to-ink to-50%">
+          <div className={CONTAINER}>
+            <YouTubeVideo
+              id="9jv2Ppa6iNM"
+              poster="/videos/hero-thumbnail.webp"
+              label={t('video.question')}
+              className="mx-auto max-w-[1120px] rounded-3xl sm:rounded-[30px]"
+            >
+              <span className="absolute inset-y-0 left-[6.2cqw] flex w-[36cqw] items-center break-keep text-left text-[6.8cqw] font-[650] leading-none tracking-[-0.04em] text-ink rtl:tracking-normal">
+                {t('video.question')}
+              </span>
+              <span className="absolute bottom-3 right-3 rounded-md bg-ink px-1.5 py-0.5 text-xs font-medium text-white sm:bottom-6 sm:right-6 sm:px-2 sm:py-1 sm:text-base">
+                4:44
+              </span>
+            </YouTubeVideo>
+          </div>
+        </div>
       </section>
     </>
   );

@@ -198,13 +198,42 @@
       "prev": "Vorherige Funktion",
       "next": "Nächste Funktion"
     },
+    "toolWall": {
+      "title": "17 Tools\n1 Panel",
+      "body": "Läuft auf <depop>Depop</depop>, <vinted>Vinted</vinted> und <ebay>eBay</ebay>,\ngenau dort, wo du schon verkaufst",
+      "groups": {
+        "list": "Einstellen",
+        "seen": "Gesehen werden",
+        "sell": "Verkaufen",
+        "after": "Nach dem Verkauf"
+      },
+      "tools": {
+        "crosslist": "Kopiert ein Inserat in deine anderen Shops, Größen und Kategorien sind schon ausgefüllt",
+        "listings": "Alle Artikel aus allen drei Shops in einer Übersicht",
+        "bulkEdit": "Ändere Preise, Titel und Fotos für viele Inserate auf einmal",
+        "shopDesigner": "Zieh deinen Depop-Shop in die Reihenfolge, die du willst",
+        "linking": "Findet denselben Artikel in all deinen Shops",
+        "refresh": "Bringt deine Depop-Inserate nach Zeitplan wieder nach oben",
+        "relist": "Erstellt alte Inserate neu, damit sie in der Suche wieder als neu erscheinen",
+        "followBot": "Folgt den Leuten, die am ehesten bei dir kaufen",
+        "priceDrops": "Senkt Preise nach Zeitplan und stoppt bei deinem Minimum",
+        "deadStock": "Zeigt, was sich nicht verkauft und wie viel Geld darin steckt",
+        "offers": "Angebote aus allen Shops an einem Ort annehmen, kontern oder ablehnen",
+        "autoAccept": "Nimmt gute Angebote für dich an, nach deinen Regeln",
+        "autoOffers": "Schickt allen, die deinen Artikel geliked haben, ein Angebot",
+        "messages": "Alle Käufer-Chats in einem Posteingang",
+        "restocker": "In einem Shop verkauft, in den anderen entfernt",
+        "labels": "Fasst alle Etiketten des Tages in einem PDF zusammen",
+        "analytics": "Was du wirklich verdient hast, nach Einkaufskosten und Ausgaben"
+      }
+    },
     "faqMore": "Alle Fragen ansehen",
     "alsoOn": "Auch für",
     "chromeOnComputer": "Chrome am Computer",
-    "videoLabel": "SaleLinx-Rundgang ansehen",
     "video": {
-      "title": "SaleLinx in Aktion",
-      "body": "Ein Rundgang durch das ganze Panel in unter fünf Minuten"
+      "title": "Schau es dir in Aktion an",
+      "body": "Ein Rundgang durch das ganze Panel in unter fünf Minuten",
+      "question": "Wie funktioniert SaleLinx?"
     }
   },
   "LanguageSwitcher": {
