@@ -96,24 +96,8 @@
   "Home": {
     "introducing": "Introducing SaleLinx",
     "heroEyebrow": "Live for <depop></depop> + <vinted></vinted>",
-    "heroTitle": "One tool for <logos>Depop, Vinted and eBay</logos>",
-    "heroSubtitle": "So you can <word></word>",
-    "heroWords": [
-      "crosslist items in seconds.",
-      "relist items automatically.",
-      "refresh listings instantly.",
-      "restock items in one click!",
-      "answer buyers in one click.",
-      "list 10x faster.",
-      "save hours each week.",
-      "never miss a sale!",
-      "stay on top of messages.",
-      "grow your shop, no grind.",
-      "skip the manual work.",
-      "focus on what sells.",
-      "ship more, stress less.",
-      "sell smarter, not harder."
-    ],
+    "heroTitle": "Run every shop from one place",
+    "heroSubtitle": "Crosslist, answer offers and see your profit across Depop, Vinted and eBay",
     "ctaSeePricing": "See pricing",
     "ctaSeeFeatures": "See features",
     "ctaGetStarted": "Get started",
@@ -218,6 +202,8 @@
     "pricingEyebrow": "Pricing",
     "faqMore": "See all questions",
     "ctaNote": "14-day free trial · Cancel anytime",
+    "alsoOn": "Also on",
+    "chromeOnComputer": "Chrome on a computer",
     "videoLabel": "Watch the SaleLinx walkthrough"
   },
   "LanguageSwitcher": {

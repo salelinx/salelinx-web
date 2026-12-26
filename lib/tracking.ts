@@ -64,3 +64,7 @@ export function trackInstallClick() {
   gtagEvent('install_click', { destination: 'chrome_web_store' });
   adsConversion('install');
 }
+
+export function trackAppStoreClick(destination: 'google_play' | 'app_store') {
+  gtagEvent('install_click', { destination });
+}

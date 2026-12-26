@@ -96,24 +96,8 @@
   "Home": {
     "introducing": "隆重推出 SaleLinx",
     "heroEyebrow": "已支持 <depop></depop> + <vinted></vinted>",
-    "heroTitle": "一个工具，搞定 <logos>Depop、Vinted 和 eBay</logos>",
-    "heroSubtitle": "让你可以<word></word>",
-    "heroWords": [
-      "几秒内跨平台上架商品。",
-      "自动重新上架商品。",
-      "立即刷新商品。",
-      "一键同步库存！",
-      "一键回复买家。",
-      "上架速度快 10 倍。",
-      "每周省下好几个小时。",
-      "不再错过任何一单！",
-      "随时掌握消息动态。",
-      "轻松把店铺做大。",
-      "省掉重复的手动操作。",
-      "专注在卖得动的商品上。",
-      "多发货，少焦虑。",
-      "更聪明地卖，而不是更累地卖。"
-    ],
+    "heroTitle": "一处管理所有店铺",
+    "heroSubtitle": "在 Depop、Vinted 和 eBay 之间同步商品、回复报价并查看利润",
     "ctaSeePricing": "查看价格",
     "ctaSeeFeatures": "查看功能",
     "ctaGetStarted": "开始使用",
@@ -218,6 +202,8 @@
     "pricingEyebrow": "价格",
     "faqMore": "查看全部问题",
     "ctaNote": "14 天免费试用 · 随时取消",
+    "alsoOn": "也支持",
+    "chromeOnComputer": "电脑版 Chrome",
     "videoLabel": "观看 SaleLinx 功能演示"
   },
   "LanguageSwitcher": {

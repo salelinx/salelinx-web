@@ -6,12 +6,15 @@ import { HelpMenu } from "@/components/HelpMenu";
 import { AuthSwitch } from "@/components/AuthSwitch";
 
 export async function Header() {
-  const t = await getTranslations("Header");
+  const [t, tAccount] = await Promise.all([
+    getTranslations("Header"),
+    getTranslations("Account"),
+  ]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-white/75 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 dark:border-white/10 dark:bg-zinc-950/75 dark:supports-[backdrop-filter]:bg-zinc-950/60">
-      <div className="flex w-full items-end gap-3 px-4 py-3 sm:px-6 sm:py-4">
-        <div className="flex flex-1 items-center sm:flex-1">
+    <header className="sticky top-0 z-40 bg-background/85 font-display backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-6 px-4 sm:px-6 md:h-[76px] lg:px-14">
+        <div className="flex items-center">
           <Link href="/" className="inline-flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- small fixed-size logo with dark:invert; next/image adds no value here */}
             <img
@@ -22,13 +25,13 @@ export async function Header() {
               height={28}
               className="relative -top-0.5 h-7 w-auto object-contain dark:invert"
             />
-            <span className="text-base font-semibold tracking-tight">
+            <span className="text-[1.1875rem] font-semibold tracking-tight">
               SaleLinx
             </span>
           </Link>
         </div>
 
-        <nav className="hidden flex-1 items-center justify-center gap-6 text-[0.9375rem] font-medium tracking-tight md:flex md:gap-8">
+        <nav className="hidden items-center gap-6 text-[0.9375rem] font-medium md:flex lg:ms-4 lg:gap-8">
           <Link
             href="/features"
             className="text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
@@ -49,22 +52,7 @@ export async function Header() {
           </Link>
         </nav>
 
-        <nav className="hidden flex-1 items-center justify-end gap-4 text-sm text-zinc-600 sm:flex dark:text-zinc-400">
-          {/* Blog sits with the quieter links on this side rather than in the
-              centre nav, which is kept for the product pages. Same md
-              breakpoint as Support so the two appear together. */}
-          <Link
-            href="/blog"
-            className="hidden transition-colors duration-200 hover:text-black md:block dark:hover:text-white"
-          >
-            {t("navBlog")}
-          </Link>
-          <Link
-            href="/tools"
-            className="hidden transition-colors duration-200 hover:text-black md:block dark:hover:text-white"
-          >
-            {t("navTools")}
-          </Link>
+        <nav className="ms-auto hidden items-center gap-5 text-[0.9375rem] font-medium text-zinc-900 md:flex lg:gap-6">
           <AuthSwitch
             signedIn={
               <>
@@ -125,36 +113,14 @@ export async function Header() {
             }
             signedOut={
               <>
-                {/* Support is reachable signed OUT too: someone who cannot log
-                    in is exactly the person who needs it, and /help/support
-                    itself redirects to login. */}
-                <div className="group relative hidden md:block">
-                  <Link
-                    href="/help"
-                    className="transition-colors duration-200 hover:text-black dark:hover:text-white"
-                  >
-                    {t("support")}
-                  </Link>
-                  <HelpMenu
-                    labels={{
-                      faq: t("navFaq"),
-                      docs: t("navDocs"),
-                      status: t("navStatus"),
-                      contact: t("supportContact"),
-                    }}
-                  />
-                </div>
-                {/* The redesign deliberately dropped the header's Get started
-                    button and Add to Chrome pill to slim this side down; the
-                    hero carries both CTAs. Support survives that trim because
-                    it is navigation rather than a CTA, and the Footer, /help
-                    and several FAQ answers all point at /docs/status through
-                    this menu. */}
-                <Link
-                  href="/auth/login"
-                  className="transition-colors duration-200 hover:text-black dark:hover:text-white"
-                >
+                <Link href="/auth/login" className="underline-offset-4 hover:underline">
                   {t("signIn")}
+                </Link>
+                <Link
+                  href="/auth/signup"
+                  className="inline-flex h-10 items-center rounded-[10px] bg-ink px-4 text-white transition-colors hover:bg-ink/85"
+                >
+                  {tAccount("startTrial")}
                 </Link>
               </>
             }
@@ -165,7 +131,7 @@ export async function Header() {
         {/* One cluster, both controls 36px, so they sit on a shared centre line.
             They used to be separate siblings at 28px and 36px, which is what
             made the pair look off-axis. */}
-        <div className="ms-auto flex items-center gap-2 sm:hidden">
+        <div className="ms-auto flex items-center gap-2 md:hidden">
           <LanguageSwitcher triggerClassName="h-9 w-9" />
           <MobileMenu
             labels={{
@@ -180,7 +146,7 @@ export async function Header() {
               support: t("support"),
               signOut: t("signOut"),
               signIn: t("signIn"),
-              getStarted: t("getStarted"),
+              getStarted: tAccount("startTrial"),
               addToChrome: t("addToChrome"),
               openMenu: "Open menu",
               closeMenu: "Close menu",

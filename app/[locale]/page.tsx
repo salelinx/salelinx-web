@@ -159,7 +159,7 @@ export default async function Home({
   };
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="home-page flex flex-1 flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -96,24 +96,8 @@
   "Home": {
     "introducing": "Wir stellen vor: SaleLinx",
     "heroEyebrow": "Verfügbar für <depop></depop> + <vinted></vinted>",
-    "heroTitle": "Ein Tool für <logos>Depop, Vinted und eBay</logos>",
-    "heroSubtitle": "So kannst du <word></word>",
-    "heroWords": [
-      "Artikel in Sekunden crosslisten.",
-      "Artikel automatisch neu listen.",
-      "Listings sofort auffrischen.",
-      "Artikel in einem Klick auffüllen!",
-      "Käufern in einem Klick antworten.",
-      "10x schneller listen.",
-      "Stunden pro Woche sparen.",
-      "keinen Verkauf verpassen!",
-      "Nachrichten im Blick behalten.",
-      "deinen Shop entspannt ausbauen.",
-      "manuelle Arbeit überspringen.",
-      "dich auf Verkäufe konzentrieren.",
-      "mehr verkaufen, weniger Stress.",
-      "klüger verkaufen, nicht härter."
-    ],
+    "heroTitle": "Alle deine Shops an einem Ort",
+    "heroSubtitle": "Inserate übertragen, Preisvorschläge beantworten und Gewinn sehen, für Depop, Vinted und eBay",
     "ctaSeePricing": "Preise ansehen",
     "ctaSeeFeatures": "Funktionen ansehen",
     "ctaGetStarted": "Loslegen",
@@ -218,6 +202,8 @@
     "pricingEyebrow": "Preise",
     "faqMore": "Alle Fragen ansehen",
     "ctaNote": "14 Tage kostenlos testen · Jederzeit kündbar",
+    "alsoOn": "Auch für",
+    "chromeOnComputer": "Chrome am Computer",
     "videoLabel": "SaleLinx-Rundgang ansehen"
   },
   "LanguageSwitcher": {
