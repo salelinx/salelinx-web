@@ -278,7 +278,6 @@
     },
     "forgotPassword": {
       "title": "重置密码",
-      "metaDescription": "申请重置链接，重新登录你的 SaleLinx 账户。",
       "subtitle": "输入你的邮箱，我们会发送一个重置链接。",
       "submitIdle": "发送重置链接",
       "submitSubmitting": "正在发送…",

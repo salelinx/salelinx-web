@@ -278,7 +278,6 @@
     },
     "forgotPassword": {
       "title": "Restablecer contraseña",
-      "metaDescription": "Solicita un enlace de restablecimiento y recupera el acceso a tu cuenta de SaleLinx.",
       "subtitle": "Introduce tu correo y te enviaremos un enlace para restablecerla.",
       "submitIdle": "Enviar enlace",
       "submitSubmitting": "Enviando…",
@@ -564,7 +563,7 @@
     },
     "affiliateTerms": {
       "title": "Términos del programa de afiliados",
-      "metaDescription": "Las condiciones del programa de afiliados de SaleLinx: descuento de socio, la parte de cada pago que ganan los afiliados, retención de 30 días, pagos y uso justo."
+      "metaDescription": "Las condiciones del programa de afiliados de SaleLinx: descuento de socio, parte de cada pago para los afiliados, retención de 30 días, pagos y uso justo."
     }
   },
   "Partner": {
@@ -593,7 +592,7 @@
   },
   "Features": {
     "metaTitle": "Funciones: crosslista, republica y automatiza Depop, Vinted y eBay",
-    "metaDescription": "Todas las funciones de SaleLinx para vendedores de Depop, Vinted y eBay: crosslisting, republicación, actualización, reposición, ofertas, etiquetas, estadísticas de ventas y más.",
+    "metaDescription": "Todas las funciones de SaleLinx para vender en Depop, Vinted y eBay: crosslisting, republicación, actualización, reposición, ofertas, etiquetas y estadísticas.",
     "hero": {
       "title": "Todo lo que SaleLinx hace por ti."
     },
@@ -961,7 +960,7 @@
       "inventory": {
         "title": "Inventario y publicación",
         "blurb": "Anuncios, estadísticas, bots, republicación, refresco, crosslist, shop designer, import CSV, sincronización en la nube.",
-        "metaDescription": "Gestiona tu inventario con SaleLinx: anuncios, Estadísticas, republicación, refresco, crosslist, Shop Designer, importación CSV, edición masiva y sincronización en la nube."
+        "metaDescription": "Inventario en SaleLinx: anuncios, Estadísticas, republicación, refresco, crosslist, Shop Designer, importación CSV, edición masiva y sincronización en la nube."
       },
       "automate": {
         "title": "Automatización",

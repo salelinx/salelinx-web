@@ -13,7 +13,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
     navLabel: 'Crosslister Vinted, Depop et eBay',
     metaTitle: 'Crosslister entre Vinted, Depop et eBay en un clic',
     metaDescription:
-      'Copiez vos annonces entre Vinted, Depop et eBay, dans tous les sens et en lot. Photos, titre, prix, taille, marque et catégorie repris. Formule gratuite, sans carte.',
+      'Copiez vos annonces entre Vinted, Depop et eBay, dans tous les sens et en lot. Photos, prix, taille, marque et catégorie repris. Formule gratuite, sans carte.',
     title: 'Crosslistez entre Vinted, Depop et eBay, dans tous les sens',
     intro:
       "SaleLinx copie n'importe quelle annonce que vous avez déjà sur Vinted, Depop ou eBay vers les deux autres. Choisissez les articles, cliquez une fois, et SaleLinx crée les copies en arrière-plan, enregistrées en brouillon pour que vous les vérifiiez. Pas de formulaire à remplir, pas d'éditeur à surveiller, et pas de limite au nombre d'articles par lot.",
@@ -71,7 +71,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
     navLabel: 'Copier Vinted vers eBay',
     metaTitle: 'Copier ses annonces Vinted vers eBay en lot',
     metaDescription:
-      'Copiez vos annonces Vinted vers eBay en lot. Photos, taille, marque et état repris, catégorie eBay et caractéristiques remplies, frais eBay affichés avant publication.',
+      'Copiez vos annonces Vinted vers eBay en lot. Photos, taille, marque et état repris, catégorie et caractéristiques remplies, frais affichés avant publication.',
     title: 'Copiez vos annonces Vinted vers eBay',
     intro:
       "Beaucoup de vendeurs Vinted toucheraient plus d'acheteurs sur eBay, mais ressaisir chaque annonce dans le formulaire d'eBay prend plus de temps que cela n'en vaut la peine. SaleLinx copie les annonces Vinted que vous choisissez directement sur votre compte eBay. Il trouve la catégorie eBay, remplit les caractéristiques demandées par eBay, envoie les photos d'origine et vous montre les frais eBay de chaque article avant toute publication.",
@@ -117,7 +117,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
     navLabel: 'Modification en lot eBay',
     metaTitle: 'Modifier ses annonces eBay en lot : prix, titres et photos',
     metaDescription:
-      "Modifiez de nombreuses annonces eBay à la fois. Changez les prix d'un montant ou d'un pourcentage, réécrivez titres et descriptions, changez les photos, en une fois.",
+      "Modifiez de nombreuses annonces eBay à la fois. Changez les prix d'un montant ou d'un pourcentage, réécrivez titres et descriptions, changez les photos.",
     title: 'Modifiez vos annonces eBay en lot',
     intro:
       "L'éditeur d'eBay ouvre une annonce à la fois. SaleLinx charge vos annonces eBay dans une seule grille, à côté de votre stock Vinted et Depop : sélectionnez un lot, modifiez-le d'un coup et envoyez tous les changements à eBay en un seul enregistrement.",

@@ -98,7 +98,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: 'Compare all',
     metaTitle: 'Reseller fee and tax calculator UK: Vinted, Depop, eBay, Etsy',
     metaDescription:
-      'Enter one item and see what you keep on Vinted, Depop, eBay and Etsy, ranked, then what selling it every month means for your tax. UK fees checked November 2026.',
+      'Enter one item and see what you keep on Vinted, Depop, eBay and Etsy, ranked, then what selling it monthly means for your tax. UK fees checked November 2026.',
     h1: 'Reseller fee and tax calculator',
     answer: (
       <>
@@ -195,7 +195,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: 'Vinted',
     metaTitle: 'Vinted fee calculator UK 2026: what you keep, what buyers pay',
     metaDescription:
-      'Vinted charges UK sellers nothing. See what you keep, what the buyer pays with the Vinted fee and postage, your profit, and how Vinted compares with Depop and eBay.',
+      'Vinted charges UK sellers nothing. See what you keep, what the buyer pays with the fee and postage, your profit, and how Vinted compares with Depop and eBay.',
     h1: 'Vinted fee calculator',
     answer: (
       <>
@@ -304,7 +304,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: 'Depop',
     metaTitle: 'Depop fee calculator UK 2026: processing, boosts and profit',
     metaDescription:
-      'Depop fees for UK sellers: no selling fee, 2.9% + £0.30 payment processing and 12% on boosted sales. See what you keep and your profit, and compare with Vinted and eBay.',
+      'Depop fees for UK sellers: no selling fee, 2.9% + £0.30 payment processing and 12% on boosted sales. See what you keep, and compare with Vinted and eBay.',
     h1: 'Depop fee calculator',
     answer: (
       <>
@@ -397,7 +397,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: 'eBay',
     metaTitle: 'eBay fee calculator UK 2026: private and business sellers',
     metaDescription:
-      'eBay UK fees for 2026: free selling for private sellers, the Buyer Protection fee, and business final value fees by category with VAT. See what you keep and your profit.',
+      'eBay UK fees for 2026: free selling for private sellers, the Buyer Protection fee, and business final value fees by category with VAT. See what you keep.',
     h1: 'eBay fee calculator UK',
     answer: (
       <>
@@ -503,7 +503,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: 'Tax',
     metaTitle: 'Reseller tax calculator UK 2026: Vinted, Depop and eBay',
     metaDescription:
-      'Work out the tax on reselling profit: trading allowance or costs, Income Tax on top of your job, Class 4 National Insurance, Scotland, and the £3,000 allowance from April 2027.',
+      'Tax on reselling profit: trading allowance or costs, Income Tax on top of your job, National Insurance, Scotland, and the £3,000 allowance from April 2027.',
     h1: 'Reseller tax calculator UK',
     answer: (
       <>

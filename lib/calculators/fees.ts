@@ -187,7 +187,7 @@ export const PLATFORM_META: Record<
     name: 'Etsy',
     short: 'Etsy',
     color: '#F1641E',
-    feePage: 'https://help.etsy.com/hc/en-gb/articles/360035902374',
+    feePage: 'https://help.etsy.com/hc/en-gb/articles/360035902374-Etsy-Fee-Basics',
   },
 };
 

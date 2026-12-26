@@ -34,6 +34,8 @@ const STATIC_PATHS: {
   // The old /faq is a redirect stub; the FAQ itself lives at /help/faq.
   { path: "/help/faq", priority: 0.7, changeFrequency: "monthly" },
   { path: "/help/support", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/auth/signup", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/auth/login", priority: 0.3, changeFrequency: "yearly" },
   {
     path: "/docs",
     priority: 0.8,
@@ -70,12 +72,6 @@ const STATIC_PATHS: {
   },
   {
     path: "/legal/referral-terms",
-    priority: 0.3,
-    changeFrequency: "yearly",
-    locales: ["en"],
-  },
-  {
-    path: "/legal/affiliate-terms",
     priority: 0.3,
     changeFrequency: "yearly",
     locales: ["en"],

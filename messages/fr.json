@@ -278,7 +278,6 @@
     },
     "forgotPassword": {
       "title": "Réinitialiser le mot de passe",
-      "metaDescription": "Demandez un lien de réinitialisation pour retrouver l'accès à votre compte SaleLinx.",
       "subtitle": "Saisissez votre adresse e-mail et nous vous enverrons un lien de réinitialisation.",
       "submitIdle": "Envoyer le lien",
       "submitSubmitting": "Envoi…",
@@ -564,7 +563,7 @@
     },
     "affiliateTerms": {
       "title": "Conditions du programme d'affiliation",
-      "metaDescription": "Les conditions du programme d'affiliation SaleLinx : remise partenaire, part de chaque paiement reversée aux affiliés, délai de 30 jours, versements et règles d'usage loyal."
+      "metaDescription": "Les conditions du programme d'affiliation SaleLinx : remise partenaire, part des paiements reversée aux affiliés, délai de 30 jours, versements et usage."
     }
   },
   "Partner": {
@@ -593,7 +592,7 @@
   },
   "Features": {
     "metaTitle": "Fonctionnalités : crosslistez et automatisez Depop, Vinted et eBay",
-    "metaDescription": "Toutes les fonctionnalités SaleLinx pour les vendeurs Depop, Vinted et eBay : crosslisting, republication, actualisation, réapprovisionnement, offres, statistiques de ventes et plus.",
+    "metaDescription": "Toutes les fonctionnalités SaleLinx pour vendre sur Depop, Vinted et eBay : crosslisting, republication, actualisation, restockage, offres et statistiques.",
     "hero": {
       "title": "Tout ce que SaleLinx fait pour vous."
     },
@@ -961,7 +960,7 @@
       "inventory": {
         "title": "Inventaire et publication",
         "blurb": "Annonces, statistiques, bots, republication, rafraîchissement, crosslist, shop designer, import CSV, synchro cloud.",
-        "metaDescription": "Gérez votre stock avec SaleLinx : annonces, Statistiques, Grow, republication, rafraîchissement, crosslist, Shop Designer, import CSV, édition en masse et synchro cloud."
+        "metaDescription": "Votre stock dans SaleLinx : annonces, Statistiques, Grow, republication, rafraîchissement, crosslist, Shop Designer, import CSV, édition en masse et cloud."
       },
       "automate": {
         "title": "Automatisation",

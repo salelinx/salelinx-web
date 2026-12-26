@@ -278,7 +278,6 @@
     },
     "forgotPassword": {
       "title": "Reset password",
-      "metaDescription": "Request a reset link and get back into your SaleLinx account.",
       "subtitle": "Enter your email and we'll send a reset link.",
       "submitIdle": "Send reset link",
       "submitSubmitting": "Sending…",
@@ -564,7 +563,7 @@
     },
     "affiliateTerms": {
       "title": "Affiliate Program Terms",
-      "metaDescription": "The conditions of the SaleLinx affiliate program: the partner discount, how affiliates earn a share of each payment, the 30-day hold, payouts and fair-use rules."
+      "metaDescription": "The conditions of the SaleLinx affiliate program: partner discount, how affiliates earn a share of each payment, the 30-day hold, payouts and fair-use rules."
     }
   },
   "Partner": {
@@ -593,7 +592,7 @@
   },
   "Features": {
     "metaTitle": "Features: crosslist, relist and automate Depop, Vinted and eBay",
-    "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels, sales analytics and more.",
+    "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels and analytics.",
     "hero": {
       "title": "Everything SaleLinx does for you."
     },

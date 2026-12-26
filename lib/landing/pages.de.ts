@@ -117,7 +117,7 @@ export const LANDING_PAGES_DE: LandingPage[] = [
     navLabel: 'eBay-Massenbearbeitung',
     metaTitle: 'eBay-Anzeigen gesammelt bearbeiten: Preise, Titel und Fotos',
     metaDescription:
-      'Bearbeite viele eBay-Anzeigen auf einmal. Ändere Preise um einen Betrag oder Prozentsatz, schreibe Titel und Beschreibungen neu und tausche Fotos, mit einem Speichern.',
+      'Bearbeite viele eBay-Anzeigen auf einmal. Ändere Preise um Betrag oder Prozentsatz, schreibe Titel und Beschreibungen neu, tausche Fotos und speichere einmal.',
     title: 'Bearbeite deine eBay-Anzeigen gesammelt',
     intro:
       'eBays eigener Editor öffnet immer nur eine Anzeige. SaleLinx lädt deine eBay-Anzeigen in ein Raster neben deinen Vinted- und Depop-Bestand, damit du eine Auswahl gemeinsam änderst und alle Änderungen mit einem Speichern an eBay schickst.',
@@ -200,7 +200,7 @@ export const LANDING_PAGES_DE: LandingPage[] = [
     navLabel: 'Automatische Preissenkungen',
     metaTitle: 'Automatische Preissenkungen für Vinted und Depop',
     metaDescription:
-      'Plane Preissenkungen für Vinted- und Depop-Bestand, der sich langsam verkauft. Lege Prozentsatz, Intervall und Mindestpreis fest, SaleLinx senkt die Preise für dich.',
+      'Plane Preissenkungen für Vinted- und Depop-Bestand, der sich langsam verkauft. Lege Prozentsatz, Intervall und Mindestpreis fest, SaleLinx senkt die Preise.',
     title: 'Automatische Preissenkungen für Vinted und Depop',
     intro:
       'Langsamer Bestand braucht einen Anstoß, und jede Preisänderung bringt eine Anzeige wieder vor die Käufer. SaleLinx senkt die Preise der Artikel, die du auswählst, in deinem Rhythmus und nie unter den Mindestpreis, den du festlegst.',
