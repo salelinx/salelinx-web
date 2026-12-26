@@ -75,7 +75,6 @@ export async function Hero() {
               className="p-2 text-ink transition-opacity hover:opacity-70 [&_svg]:size-5"
             />
           </div>
-          <p className="text-sm text-[#6b655c]">{t('ctaNote')}</p>
         </div>
 
         <div className="relative mt-[min(1rem,1.8svh)] flex h-[92vw] [container-type:size] min-h-0 shrink justify-center overflow-x-clip sm:mt-2 sm:h-[min(34vw,486px)]">
