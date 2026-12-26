@@ -64,7 +64,12 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     doc: { label: 'Crosslist guide', path: '/docs/inventory/crosslist' },
-    guides: ['crosslist-vinted-to-ebay', 'best-crosslisting-apps-uk', 'depop-vs-vinted-uk'],
+    guides: [
+      'crosslist-vinted-to-ebay',
+      'crosslist-vinted-to-depop',
+      'best-crosslisting-apps-uk',
+      'depop-vs-vinted-uk',
+    ],
   },
   {
     slug: 'vinted-to-ebay',
