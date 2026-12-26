@@ -16,7 +16,7 @@ export async function generateMetadata({
     path: '/tools',
     title: 'Free fee and tax calculators for UK resellers',
     description:
-      'Free calculators for Vinted, Depop, eBay and Etsy sellers: what you keep after fees on every platform, and the Income Tax and National Insurance on reselling profit.',
+      'Free calculators for Vinted, Depop, eBay and Etsy sellers: what you keep after fees on every platform, and the Income Tax and National Insurance on profit.',
     contentLocales: TOOLS_CONTENT_LOCALES,
   });
 }

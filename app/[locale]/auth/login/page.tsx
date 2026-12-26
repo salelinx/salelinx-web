@@ -57,11 +57,7 @@ function LoginForm() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
-        {t("login.title")}
-      </h1>
-
+    <>
       {/* Sign-in with Google auto-provisions an account for first-time Google
           users, so the terms notice must appear before the button here too. */}
       <p className="mt-6 text-xs text-zinc-500 dark:text-zinc-400">
@@ -131,16 +127,22 @@ function LoginForm() {
           {t("login.forgotPassword")}
         </Link>
       </div>
-    </main>
+    </>
   );
 }
 
 export default function LoginPage() {
+  const t = useTranslations("Auth");
   // useSearchParams needs a Suspense boundary or the route opts out of static
-  // rendering at build time.
+  // rendering at build time. The heading stays outside it, in the server HTML.
   return (
-    <Suspense>
-      <LoginForm />
-    </Suspense>
+    <main className="mx-auto w-full max-w-sm px-6 py-20">
+      <h1 className="text-3xl font-semibold tracking-tight">
+        {t("login.title")}
+      </h1>
+      <Suspense>
+        <LoginForm />
+      </Suspense>
+    </main>
   );
 }

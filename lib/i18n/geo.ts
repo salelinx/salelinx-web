@@ -61,10 +61,11 @@ export function hasLocalePrefix(pathname: string): boolean {
 /**
  * Does the Accept-Language header name a locale we support? next-intl already
  * handles this case on its own, so it is only used here to decide whether the
- * country fallback should get a say at all.
+ * country fallback should get a say at all. Crawlers send no header or `*`, and
+ * must get the URL they asked for.
  */
 export function acceptLanguageMatches(header: string | null): boolean {
-  if (!header) return false;
+  if (!header || header === '*') return true;
   return header
     .split(',')
     .map((part) => part.split(';')[0]?.trim().toLowerCase() ?? '')

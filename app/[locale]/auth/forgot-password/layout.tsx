@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { pageMetadata } from '@/lib/site';
 
 // The page is a Client Component, so its metadata lives here.
 export async function generateMetadata({
@@ -10,12 +9,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Auth.forgotPassword' });
-  return pageMetadata({
-    locale,
-    path: '/auth/forgot-password',
+  return {
     title: t('title'),
-    description: t('metaDescription'),
-  });
+    robots: { index: false, follow: false },
+  };
 }
 
 export default function ForgotPasswordLayout({

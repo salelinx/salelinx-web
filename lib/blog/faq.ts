@@ -19,6 +19,14 @@ function plain(md: string): string {
     .trim();
 }
 
+export function headingId(text: string): string {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+}
+
+export function parseHeadings(source: string): string[] {
+  return [...source.matchAll(/^## (.+)$/gm)].map((m) => plain(m[1]));
+}
+
 // The heading the closing FAQ section uses in each blog language.
 export const FAQ_HEADINGS = { en: 'Questions', fr: 'Questions', de: 'Fragen' } as const;
 

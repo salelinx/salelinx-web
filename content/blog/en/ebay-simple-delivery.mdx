@@ -1,0 +1,251 @@
+export const metadata = {
+  title: 'eBay Simple Delivery: prices, parcel sizes and cover',
+  description:
+    'What eBay Simple Delivery costs by weight and courier, which items must use it, how the cover works if a parcel is lost, and how to avoid the £1 admin fee.',
+  slug: 'ebay-simple-delivery',
+  category: 'guides',
+  author: 'matt',
+  published: '2026-12-27',
+  updated: '2026-12-27',
+  readingMinutes: 8,
+  marketplaces: ['ebay'],
+  photo: {
+    alt: 'Five red post boxes under a Post Office sign',
+    credit: 'T (@tanyabarrow)',
+    href: 'https://unsplash.com/photos/five-red-post-boxes-under-a-post-office-sign-Y_cazJRS7AM',
+  },
+};
+
+Simple Delivery is eBay&rsquo;s own postage for private sellers in the UK. You get a prepaid, tracked label or QR code when the item sells, home delivery starts at £2.70, and eBay covers the full value if the parcel is lost or damaged.
+
+<Callout variant="tip" title="The short answer">
+
+- **Most private sellers have to use it** on items up to £750 and 30 kg.
+- **It costs £2.94 to £3.71 to send most clothes** when the item sells for under £75 and all couriers are switched on.
+- The buyer pays unless you choose to offer free postage.
+- **Keep every courier switched on.** Royal Mail only can cost £1.44 more for the same parcel.
+- Accept the parcel size eBay recommends. If you pick your own and it is too small, you pay the difference plus £1.
+
+</Callout>
+
+## What is eBay Simple Delivery?
+
+**One label that does everything.** You do not choose a service or type in a price. eBay suggests a package size, the buyer picks standard, express or Click & Collect, and eBay sends you the label. Tracking is added for you.
+
+<CompareTable
+  caption="Which eBay UK listings use Simple Delivery"
+  columns={['Your listing', 'Simple Delivery']}
+  rows={[
+    ['Private seller, £750 or less, up to 30 kg and 120 x 80 x 80 cm', 'Required'],
+    ['£20 or less and small: trading cards, coins, stamps, phone cases, CDs, DVDs', 'Optional'],
+    ['Mobile phone above £300', 'Not available'],
+    ['Anything above £750, or over the size limit', 'Not available'],
+    ['Sold to a buyer abroad', 'UK part only: the label takes it to eBay\'s UK shipping centre'],
+  ]}
+  note={<>From eBay UK&rsquo;s <a href="https://www.ebay.co.uk/sellercentre/postage/simple-delivery" className="underline underline-offset-4">Simple Delivery</a> page, checked 27 December 2026. The optional group is for letter-sized items of 100 g or less, and the sell form shows whether yours counts. The price is the Buy it now price or the auction start price.</>}
+/>
+
+Business sellers keep their own postage options.
+
+## How much does eBay Simple Delivery cost?
+
+**It depends on four things: size, weight, the price the item sells for and the couriers you allow.** These are the home delivery prices with every courier switched on, which is how your account starts.
+
+<CompareTable
+  caption="Simple Delivery home delivery prices, all couriers on"
+  columns={['Parcel', 'Sells for under £75', '£75 to £100', '£100 to £150', '£150 to £375', '£375 to £750']}
+  rows={[
+    ['Large letter, up to 1 kg', '£2.70', '£3.11', '£3.93', '£5.81', '£6.84'],
+    ['Small parcel, up to 1 kg', '£2.94', '£3.38', '£3.93', '£5.81', '£6.84'],
+    ['Small parcel, 1 to 2 kg', '£3.38', '£3.89', '£4.90', '£5.81', '£8.52'],
+    ['Medium parcel, up to 1 kg', '£2.94', '£3.38', '£3.93', '£5.81', '£6.84'],
+    ['Medium parcel, 1 to 2 kg', '£3.71', '£4.27', '£4.90', '£7.00', '£8.52'],
+    ['2 to 10 kg', '£5.21', '£5.99', '£6.76', '£10.00', '£11.76'],
+    ['10 to 20 kg', '£7.19', '£8.27', '£9.67', '£14.30', '£16.82'],
+  ]}
+  note={<>From eBay UK&rsquo;s <a href="https://www.ebay.co.uk/sellercentre/postage/simple-delivery" className="underline underline-offset-4">Simple Delivery</a> page, checked 27 December 2026. The same prices apply with only Royal Mail and Evri switched on.</>}
+/>
+
+**Dearer items cost more to send, even in the same box.** A 1 to 2 kg medium parcel is £3.71 for a £40 coat and £7.00 for a £160 one.
+
+### Click & Collect is cheaper
+
+If the buyer collects from a shop or locker, the price does not change with the value of the item:
+
+<CompareTable
+  caption="Simple Delivery Click & Collect prices"
+  columns={['Parcel', 'Evri or InPost', 'Royal Mail']}
+  rows={[
+    ['Large letter, up to 1 kg', 'Not offered', '£2.62'],
+    ['Small parcel, up to 2 kg', '£2.26', '£2.62'],
+    ['Medium parcel, up to 1 kg', '£2.26', '£4.60'],
+    ['Medium parcel, 1 to 2 kg', '£2.46', '£4.98'],
+    ['2 to 10 kg', '£3.42', '£6.10'],
+    ['10 to 20 kg', 'Not offered', '£9.92'],
+  ]}
+  note={<>From eBay UK&rsquo;s <a href="https://www.ebay.co.uk/sellercentre/postage/simple-delivery" className="underline underline-offset-4">Simple Delivery</a> page, checked 27 December 2026.</>}
+/>
+
+Your buyers only see it if at least one of those couriers is switched on in your Postage Preferences.
+
+## Which couriers should I switch on?
+
+**All of them, unless you need parcels collected.** Switching some off can push up what your buyer pays. Here is the same £40 jacket, a medium parcel of 1 to 2 kg, sent to a home address:
+
+<CompareTable
+  caption="One parcel, four courier settings"
+  columns={['Couriers switched on', 'Price', 'More than all couriers']}
+  rows={[
+    ['All couriers', '£3.71', 'Nothing'],
+    ['InPost only', '£3.98', '27p'],
+    ['Evri only, or Evri and InPost', '£4.06', '35p'],
+    ['Royal Mail only, or Royal Mail and InPost', '£5.15', '£1.44'],
+  ]}
+  note={<>Prices from eBay UK&rsquo;s <a href="https://www.ebay.co.uk/sellercentre/postage/simple-delivery" className="underline underline-offset-4">Simple Delivery</a> page, checked 27 December 2026. Items selling for under £75.</>}
+/>
+
+To change it, go to **Postage Preferences** in your account settings. eBay may still use a courier you switched off if the others cannot take the parcel.
+
+**Want it collected?** Book a Royal Mail collection when you make the label. There is no extra charge, and they bring the label with them. eBay says to make Royal Mail your only courier if you always need this. DHL parcels are always collected from your home.
+
+## What are the parcel size limits?
+
+**Each courier has its own, and eBay picks one that fits.** These matter most if you have only one switched on.
+
+<CompareTable
+  caption="Largest parcel each courier takes with Simple Delivery"
+  columns={['Courier', 'Weight', 'Size']}
+  rows={[
+    ['Evri', '15 kg', 'Longest side 120 cm. Length plus twice the other two sides, up to 245 cm'],
+    ['Royal Mail', '20 kg', '61 x 46 x 46 cm'],
+    ['InPost locker', '15 kg', '66 x 41 x 38 cm'],
+    ['DHL (collected)', '30 kg', '120 x 80 x 80 cm'],
+  ]}
+  note={<>From eBay UK&rsquo;s <a href="https://www.ebay.co.uk/sellercentre/postage/simple-delivery" className="underline underline-offset-4">Simple Delivery</a> page, checked 27 December 2026.</>}
+/>
+
+### What if I pick the wrong size?
+
+- **You used the size eBay recommended:** you pay nothing extra, even if the parcel turns out bigger. Use the label as normal.
+- **You chose a different size and it was too small:** you may pay the difference plus a £1 admin fee, VAT included.
+- **You notice after it has sold:** the size cannot be edited. The courier will still take the parcel if it is inside its largest limits.
+
+So only change the recommended size if you have weighed and measured the packed parcel.
+
+## How do I send an item with Simple Delivery?
+
+**List, sell, scan, drop off.** You do not need a printer.
+
+1. **List it.** Confirm the package size and choose who pays the postage.
+2. **When it sells,** open the order and generate the label. You get a QR code and a printable one.
+3. **Pack it well.** Cover needs proper packaging, so cushion every side and tape every edge.
+4. **Drop it off** at the right courier and show the code. Ask for a receipt.
+5. **Do it within your handling time.** Aim for 2 business days. The most you can set is 3.
+
+**Told that they will not take it?** Post offices should accept any Simple Delivery Royal Mail parcel up to 20 kg and 61 x 46 x 46 cm. eBay suggests showing staff the guidance on the Post Office website.
+
+## What happens if the parcel is lost or damaged?
+
+**You keep the money, as long as you followed the rules.** The full sale price is covered from the first courier scan until delivery is confirmed. eBay says &ldquo;you won&rsquo;t have to worry about responding to buyer claims&rdquo;, and there is no upper limit on eligible items.
+
+<Figure caption="When you are covered. The gap to watch is between the till and the first scan, so get a receipt.">
+<svg viewBox="0 0 720 210" className="block h-auto w-full" role="img" aria-label="When eBay Simple Delivery covers you. Before the courier scans the parcel you are not covered. From the first scan until delivery is confirmed the full sale price is covered. After delivery, normal eBay returns rules apply" xmlns="http://www.w3.org/2000/svg" fontFamily="ui-sans-serif, system-ui, sans-serif">
+  <rect x="24" y="60" width="180" height="64" rx="8" fill="#f4f4f5" stroke="#a1a1aa" />
+  <rect x="214" y="60" width="292" height="64" rx="8" fill="#0064D2" fillOpacity="0.2" stroke="#0064D2" />
+  <rect x="516" y="60" width="180" height="64" rx="8" fill="#f4f4f5" stroke="#a1a1aa" />
+  <text x="114" y="88" fill="#18181b" fontSize="14" fontWeight="600" textAnchor="middle">Not covered yet</text>
+  <text x="114" y="108" fill="#18181b" fontSize="13" textAnchor="middle">Packed, not scanned</text>
+  <text x="360" y="88" fill="currentColor" fontSize="14" fontWeight="600" textAnchor="middle">Covered for the full sale price</text>
+  <text x="360" y="108" fill="currentColor" fontSize="13" textAnchor="middle">Lost or damaged on the way</text>
+  <text x="606" y="88" fill="#18181b" fontSize="14" fontWeight="600" textAnchor="middle">Normal returns</text>
+  <text x="606" y="108" fill="#18181b" fontSize="13" textAnchor="middle">eBay rules apply</text>
+  <text x="214" y="42" fill="currentColor" fontSize="13" textAnchor="middle">First scan</text>
+  <text x="506" y="42" fill="currentColor" fontSize="13" textAnchor="middle">Delivered</text>
+  <path d="M209 48v88M511 48v88" stroke="#a1a1aa" strokeWidth="2" strokeDasharray="4 4" />
+  <text x="360" y="172" fill="#71717a" fontSize="13" textAnchor="middle">Late delivery does not count against you if you posted within your handling time.</text>
+</svg>
+</Figure>
+
+If the buyer says there is a problem, ask them to open it with eBay:
+
+> Hi, I am sorry about this. It was sent with eBay Simple Delivery, so eBay deals with parcels that are lost or damaged on the way. Please open your order, choose that the item has not arrived or arrived damaged, and eBay will sort it out from there.
+
+You lose the cover if you use your own label, pack it badly, or send something the courier does not allow. You can also ask for neutral or negative feedback about the delivery to be removed, through Seller Help.
+
+<Figure
+  src="/blog/shots/ebay-simple-delivery-protection.webp"
+  alt="eBay Seller Centre section on Simple Delivery protections: full coverage, feedback removal and no impact on seller standards"
+  caption="What eBay promises when you use the Simple Delivery label in time. Captured 27 December 2026."
+/>
+
+## Who pays, and is there a fee on top?
+
+**You choose who pays, and eBay adds no selling fee to the postage.** There are two options when you list:
+
+- **Buyer pays:** the money goes straight to eBay for the label. You never see it in your balance, so do not panic when the payout looks smaller than what the buyer paid.
+- **You pay (free postage):** the label comes out of your account after the sale. If the buyer upgrades to express, they pay for all of it and you pay nothing.
+
+**Worked example.** You sell a jacket for £25, and the label is £3.71. If the buyer pays the postage, you keep £25. If you offer free postage, you keep £21.29. To come out level, list it at £28.71. Our [eBay fees guide](/blog/ebay-fees-uk) covers the fee that buyers pay on top, and the [eBay fee calculator](/tools/ebay-fee-calculator) does the sums.
+
+**If the buyer returns it,** you may have to refund the outbound postage as well as the item, express included.
+
+## How does combined postage work?
+
+**It is automatic, but only if they buy everything in one go.** eBay charges for one label and shows the buyer the saving. You put it all in one parcel.
+
+If they buy two things in two separate orders, you get two labels. Use both, because each one can only be used once. To avoid that, tell people early:
+
+> Happy to combine postage. Add everything to your basket and pay once, and eBay will charge you for one label.
+
+## Can I change the address or opt out?
+
+- **Address change, label not made yet:** you can edit the name and the first two lines of the address. For anything else, cancel and have the buyer order again.
+- **Address change, label already made:** cancel the order and ask them to buy it again.
+- **Opting out:** you cannot, on an eligible item. You can still buy your own label, but you pay for it and lose the cover.
+- **Nobody home:** the courier tries three times, then it comes back to you.
+
+## Common mistakes with Simple Delivery
+
+- **Turning couriers off out of habit.** It usually makes your item dearer to buy.
+- **Shrinking the recommended size to look cheaper.** The £1 fee and the difference cost more than you save.
+- **Handing it over without a receipt.** Cover starts at the scan, so you want proof of the time.
+- **Reusing one label for two orders.** It works once.
+- **Writing a new address on the parcel because the buyer asked.** Cancel, and have them order again to the right one.
+
+<SaleLinxHelps shot="crosslist">
+
+SaleLinx is a Chrome extension for Depop, Vinted and eBay sellers. It helps when you want the same stock on eBay without setting up the postage each time.
+
+- **[Vinted to eBay](/features/vinted-to-ebay) and [Depop to eBay](/features/depop-to-ebay):** copy your listings across and choose Simple Delivery, buyer pays or seller pays, as you do it. Copies are saved as eBay drafts unless you choose to post straight away.
+- **[Bulk editor](/docs/inventory/bulk-editor):** changes delivery and package size on live eBay UK listings.
+- **[Labels tab](/docs/buyers/labels):** shows eBay orders to post next to your Depop and Vinted ones, with eBay&rsquo;s own post-by date.
+
+From £7.99 a month, with a [14-day free trial](/pricing) that does not include labels.
+
+</SaleLinxHelps>
+
+## Questions
+
+### Is eBay Simple Delivery free?
+
+Not usually. Either the buyer pays for the label at checkout or you do. eBay adds no transaction fee to it. It sometimes runs offers with free delivery on some items.
+
+### Do I have to use eBay Simple Delivery?
+
+Yes, if you are a private seller and the item is eligible, which covers most things up to £750 and 30 kg. It is optional for small, light items of £20 or less in groups like trading cards, coins and stamps.
+
+### What happens if my item is damaged in transit with Simple Delivery?
+
+The buyer opens a claim with eBay and you are not held responsible, as long as you used the eBay label, posted in time and packed it properly. The item is covered for the full amount it sold for.
+
+### Can I use Simple Delivery without a printer?
+
+Yes. You get a QR code with every label. Show it at the drop-off point, or book a Royal Mail collection and the courier brings the label with them.
+
+### Can I use Simple Delivery for international orders?
+
+It is for UK addresses only. If a buyer abroad orders through eBay&rsquo;s own international programme, the label takes the parcel to the UK shipping centre. Our guide to [eBay international shipping](/blog/ebay-international-shipping-uk) explains the rest.
+
+### What is the £1 admin fee on Simple Delivery?
+
+It is added when you choose your own parcel size, not the one eBay recommended, and the parcel turns out to be over it. You may also pay the price difference between the two sizes.

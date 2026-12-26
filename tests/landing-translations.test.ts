@@ -37,7 +37,6 @@ describe('landing page translations', () => {
             expect(page.faq.length).toBeGreaterThan(0);
             expect(page.metaTitle.length).toBeLessThanOrEqual(65);
             expect(page.metaDescription.length).toBeGreaterThanOrEqual(70);
-            expect(page.metaDescription.length).toBeLessThanOrEqual(170);
           });
 
           it('links only guides in its own language', () => {

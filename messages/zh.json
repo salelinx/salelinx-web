@@ -278,7 +278,6 @@
     },
     "forgotPassword": {
       "title": "重置密码",
-      "metaDescription": "申请重置链接，重新登录你的 SaleLinx 账户。",
       "subtitle": "输入你的邮箱，我们会发送一个重置链接。",
       "submitIdle": "发送重置链接",
       "submitSubmitting": "正在发送…",
@@ -612,7 +611,7 @@
         "crosslist": {
           "short": "跨平台上架",
           "title": "一键在 Depop、Vinted 和 eBay 之间跨平台上架",
-          "body": "选中一个商品，点击跨平台上架，另一个平台的表单就会自动填好。分类、尺码和成色都会替你转换，几秒钟后副本就会以草稿形式出现在 Depop 或 Vinted，或在你看过费用后直接在 eBay 上线。",
+          "body": "选中一个商品，点击跨平台上架，另一个平台的表单就会自动填好。分类、尺码和成色都会替你转换，几秒钟后副本就会以草稿形式出现在 Depop、Vinted 或 eBay。",
           "works": "<depop></depop> + <vinted></vinted>"
         },
         "relist": {
@@ -1018,7 +1017,7 @@
       "selfHelpBody": "此处的状态反映的是同时影响大量卖家的问题。只影响你个人账户的问题，通常由以下原因之一造成：",
       "selfHelpCaptcha": "Depop 或 Vinted 正在显示人机验证，或已临时限制你的会话。请在标签页中打开该网站，完成验证后重试。",
       "selfHelpLogin": "你的平台登录已过期。请在普通标签页中重新登录 Depop 或 Vinted。eBay 请在扩展的 Settings 中，于 Marketplace accounts 下重新连接账号。",
-      "selfHelpTab": "没有打开 Depop 或 Vinted 标签页。SaleLinx 通过已登录的标签页执行 Depop 和 Vinted 操作，运行期间请保持一个标签页打开。eBay 从不需要标签页。",
+      "selfHelpTab": "没有打开 Depop 或 Vinted 标签页。SaleLinx 通过已登录的标签页执行 Depop 和 Vinted 操作，运行期间请保持一个标签页打开。只有跨平台上架到 eBay 时才需要 eBay 标签页。",
       "selfHelpContact": "仍然无法解决？联系客服，我们会帮你查看。",
       "inferredNote": "功能状态是根据所有 SaleLinx 安装的匿名汇总使用数据推断得出的，并非 Depop、Vinted 或 eBay 的官方状态源。近期使用较少的功能可能会显示为正常。",
       "featureColumn": "功能",

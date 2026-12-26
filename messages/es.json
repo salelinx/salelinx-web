@@ -278,7 +278,6 @@
     },
     "forgotPassword": {
       "title": "Restablecer contraseña",
-      "metaDescription": "Solicita un enlace de restablecimiento y recupera el acceso a tu cuenta de SaleLinx.",
       "subtitle": "Introduce tu correo y te enviaremos un enlace para restablecerla.",
       "submitIdle": "Enviar enlace",
       "submitSubmitting": "Enviando…",
@@ -564,7 +563,7 @@
     },
     "affiliateTerms": {
       "title": "Términos del programa de afiliados",
-      "metaDescription": "Las condiciones del programa de afiliados de SaleLinx: descuento de socio, la parte de cada pago que ganan los afiliados, retención de 30 días, pagos y uso justo."
+      "metaDescription": "Las condiciones del programa de afiliados de SaleLinx: descuento de socio, parte de cada pago para los afiliados, retención de 30 días, pagos y uso justo."
     }
   },
   "Partner": {
@@ -593,7 +592,7 @@
   },
   "Features": {
     "metaTitle": "Funciones: crosslista, republica y automatiza Depop, Vinted y eBay",
-    "metaDescription": "Todas las funciones de SaleLinx para vendedores de Depop, Vinted y eBay: crosslisting, republicación, actualización, reposición, ofertas, etiquetas, estadísticas de ventas y más.",
+    "metaDescription": "Todas las funciones de SaleLinx para vender en Depop, Vinted y eBay: crosslisting, republicación, actualización, reposición, ofertas, etiquetas y estadísticas.",
     "hero": {
       "title": "Todo lo que SaleLinx hace por ti."
     },
@@ -612,7 +611,7 @@
         "crosslist": {
           "short": "Crosslist",
           "title": "Crosslista Depop, Vinted y eBay en un clic",
-          "body": "Elige un anuncio, pulsa crosslist y el formulario de la otra marketplace se rellena solo. Categorías, tallas y condiciones se traducen por ti, y la copia te espera como borrador en Depop o Vinted en segundos, o se publica en eBay después de ver las comisiones.",
+          "body": "Elige un anuncio, pulsa crosslist y el formulario de la otra marketplace se rellena solo. Categorías, tallas y condiciones se traducen por ti, y la copia te espera como borrador en Depop, Vinted o eBay en segundos.",
           "works": "<depop></depop> + <vinted></vinted>"
         },
         "relist": {
@@ -961,7 +960,7 @@
       "inventory": {
         "title": "Inventario y publicación",
         "blurb": "Anuncios, estadísticas, bots, republicación, refresco, crosslist, shop designer, import CSV, sincronización en la nube.",
-        "metaDescription": "Gestiona tu inventario con SaleLinx: anuncios, Estadísticas, republicación, refresco, crosslist, Shop Designer, importación CSV, edición masiva y sincronización en la nube."
+        "metaDescription": "Inventario en SaleLinx: anuncios, Estadísticas, republicación, refresco, crosslist, Shop Designer, importación CSV, edición masiva y sincronización en la nube."
       },
       "automate": {
         "title": "Automatización",
@@ -1018,7 +1017,7 @@
       "selfHelpBody": "Este estado refleja problemas que afectan a muchos vendedores a la vez. Un problema solo en tu cuenta suele deberse a:",
       "selfHelpCaptcha": "Depop o Vinted muestra un CAPTCHA o ha restringido temporalmente tu sesión. Abre ese sitio en una pestaña, resuelve el desafío y vuelve a intentarlo.",
       "selfHelpLogin": "Tu sesión del marketplace ha caducado. Vuelve a iniciar sesión en Depop o Vinted en una pestaña normal. Para eBay, vuelve a conectar tu cuenta en los Ajustes de la extensión, en Cuentas de plataformas.",
-      "selfHelpTab": "No hay ninguna pestaña de Depop o Vinted abierta. SaleLinx actúa en Depop y Vinted a través de una pestaña con sesión iniciada, así que mantén una abierta mientras trabaja. eBay nunca necesita una pestaña.",
+      "selfHelpTab": "No hay ninguna pestaña de Depop o Vinted abierta. SaleLinx actúa en Depop y Vinted a través de una pestaña con sesión iniciada, así que mantén una abierta mientras trabaja. eBay solo necesita una mientras haces crosslisting hacia eBay.",
       "selfHelpContact": "Sigues bloqueado? Contacta con soporte y lo revisaremos.",
       "inferredNote": "El estado de las funciones se deduce de datos de uso anónimos y agregados de todas las instalaciones de SaleLinx. No es un canal oficial de Depop, Vinted ni eBay, y una función con poco uso reciente puede aparecer como operativa.",
       "featureColumn": "Funcion",

@@ -320,9 +320,8 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
             标签页。任何窗口都可以，也不必是你正在看的那个标签页。点击提示里的{' '}
             <strong>Open Depop</strong> 或 <strong>Open Vinted</strong>，或者
             自己打开网站；在 Depop 和 Vinted 之间跨平台上架需要两个都打开。
-            eBay 从来不需要标签页，因为它通过 eBay 自己的登录连接，所以无论是
-            上架到 eBay 还是从 eBay 复制出来，都只需要打开 Depop 或 Vinted
-            标签页。如果标签页已经打开，但
+            上架到 eBay 时，还需要打开你的 eBay 网站标签页并保持登录，因为
+            eBay 草稿保存在那里。如果标签页已经打开，但
             SaleLinx 仍要求重新加载（例如 Chrome 为了节省内存让它休眠了），
             请点击 <strong>Reload Depop tab</strong> 或{' '}
             <strong>Reload Vinted tab</strong>。从 1.1.12 版本起，
@@ -415,8 +414,8 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
             <ol className="list-decimal space-y-1 pl-5">
               <li>
                 你要复制的来源平台和目标平台都已关联。对于 Depop 和 Vinted，
-                还需要各打开一个标签页，并登录已关联的账号；eBay 不需要标签页。
-                面板会告诉你缺了哪一个。
+                还需要各打开一个标签页，并登录已关联的账号；复制到 eBay 时，也需要打开
+                eBay 网站的标签页。面板会告诉你缺了哪一个。
               </li>
               <li>
                 查看面板侧边栏底部的<Link href="/docs/getting-started/queue" className="underline underline-offset-4">队列</Link>。SaleLinx 一次只运行一个任务，所以在
@@ -545,7 +544,7 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
       {
         id: 'ebay-fees',
         q: '跨平台上架到 eBay 要收费吗？',
-        a: <p>eBay 会收取正常的刊登费用，和手动上架一样。SaleLinx 会在发布前显示每件商品的 eBay 费用，你可以先返回或移除商品。eBay 没有草稿，所以商品会直接上线。</p>,
+        a: <p>eBay 会收取正常的刊登费用，和手动上架一样。除非你打开 <strong>Post straight away</strong>，副本都会保存为 eBay 草稿。SaleLinx 会在上线前显示 eBay 费用，你可以先返回或移除商品。</p>,
         keywords: ['ebay', '费用', '跨平台上架'],
       },
       {
@@ -553,8 +552,9 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
         q: '需要打开 eBay 标签页吗？',
         a: (
           <p>
-            不需要。eBay 通过 eBay 自己的登录连接，所以不用打开 eBay 标签页，
-            SaleLinx 也能访问你的 eBay 商品。不过面板本身仍然要从 Depop、Vinted
+            只有跨平台上架到 eBay 时才需要。草稿通过你的 eBay 网站保存，所以请
+            打开一个 eBay 标签页并保持登录。读取你的 eBay 商品使用 eBay 自己的
+            登录，不需要标签页。面板本身要从 Depop、Vinted
             或 eBay 页面打开。
           </p>
         ),

@@ -5,7 +5,7 @@ export const metadata = {
   category: 'automate',
   slug: 'linking',
   order: 3,
-  updated: '2026-10-13',
+  updated: '2026-12-26',
   tags: ['liaison', 'restockeur', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -13,20 +13,21 @@ export const metadata = {
 
 # Liaison
 
-L'onglet **Liaison** associe une annonce Depop à son équivalent Vinted
-pour que le reste de SaleLinx sache qu'il s'agit du même article
-physique. Une fois deux annonces liées, le
-[Restockeur](/docs/automate/restocker) garde leur stock synchronisé et
-retire l'autre côté quand l'article est épuisé, et
-[Mes annonces](/docs/inventory/listings) affiche la paire sur une
-seule ligne avec les deux logos.
+L'onglet **Liaison** associe les annonces d'un même article sur Depop,
+Vinted et eBay pour que le reste de SaleLinx sache qu'il s'agit du même
+article physique. Quand l'une se vend, SaleLinx retire les autres. Il
+vérifie toutes les 5&nbsp;minutes environ pour Depop et Vinted, et toutes
+les 15 pour eBay, tant que Chrome est ouvert&nbsp;: ce n'est pas
+instantané. Le [Restockeur](/docs/automate/restocker) garde aussi le
+stock Depop et Vinted synchronisé, et
+[Mes annonces](/docs/inventory/listings) affiche les annonces liées sur
+une seule ligne.
 
-Le crosslisting ne lie pas l'annonce d'origine et sa copie à votre
-place. Après un [Crosslist](/docs/inventory/crosslist), associez les
-deux annonces ici (ou depuis Mes annonces). Il en va de même pour les
-articles que vous avez publiés vous-même sur les deux marketplaces et
-pour les paires dont le lien a été supprimé. Les deux annonces doivent
-être sauvegardées dans le cloud pour pouvoir être liées.
+Un [Crosslist](/docs/inventory/crosslist) lie l'annonce d'origine et sa
+copie à votre place. Utilisez cet onglet (ou Mes annonces) pour les
+articles que vous avez publiés vous-même sur plusieurs marketplaces et
+pour les annonces dont le lien a été supprimé. La liaison et le retrait
+des annonces sont inclus dans les forfaits Pro et Business.
 
 <Callout>
 Traduction française complète à venir. Voir la
