@@ -154,7 +154,7 @@ function SceneFrame({ children }: { children: ReactNode }) {
       // page. overflow-anchor:none stops the browser trying to "helpfully"
       // compensate for changes in here by moving the scroll position, which
       // is what reads as the page jumping up and settling back.
-      className="w-full overflow-hidden [overflow-anchor:none] xl:[zoom:1.25]"
+      className="w-full overflow-hidden [overflow-anchor:none] xl:[zoom:1.1]"
       style={height !== null ? { height } : undefined}
     >
       {active ? (
@@ -187,8 +187,6 @@ function useIsWide(): boolean {
     () => false,
   );
 }
-
-const SHOP_TONES = ["bg-depop text-ink", "bg-vinted text-white", "bg-ebay text-ink"];
 
 const ARROW =
   "grid size-11 place-items-center rounded-xl ring-1 ring-inset ring-ink/15 transition-colors hover:bg-ink/5";
@@ -323,22 +321,22 @@ function SceneCarousel() {
           ref={trackRef}
           dir="ltr"
           onScroll={onScroll}
-          className="relative flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-[4%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-6 lg:px-[max(3.5rem,calc(50%-41.5rem))]"
+          className="relative flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-[4%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-6 lg:px-[max(3.5rem,calc(50%-35rem))]"
         >
           {SCENES.map((s, i) => (
             <article
               key={s.id}
               aria-label={tf(s.titleKey)}
               onClickCapture={onCardClick(i)}
-              className={`flex w-[92%] max-w-xl shrink-0 snap-center flex-col gap-4 rounded-3xl p-3 lg:grid lg:w-full lg:max-w-none lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-0 lg:rounded-[30px] lg:p-4 lg:[&>div]:transition-opacity lg:[&>div]:duration-300 ${
-                SHOP_TONES[i % SHOP_TONES.length]
-              } ${i === active ? "" : "lg:cursor-pointer lg:[&>div]:opacity-0"}`}
+              className={`flex w-[92%] max-w-xl shrink-0 snap-center flex-col gap-4 rounded-3xl bg-cream p-3 text-ink lg:grid lg:w-full lg:max-w-none lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-0 lg:rounded-[30px] lg:[&>div]:transition-opacity lg:[&>div]:duration-300 ${
+                i === active ? "" : "lg:cursor-pointer lg:[&>div]:opacity-0"
+              }`}
             >
               <div dir="auto" className="px-2 pt-2 lg:self-center lg:px-10 lg:py-0">
-                <h3 className="text-balance text-2xl font-[650] leading-[1.1] tracking-[-0.02em] lg:text-[2.75rem] lg:leading-[1.05] lg:tracking-[-0.03em] rtl:tracking-normal">
+                <h3 className="text-balance text-2xl font-[650] leading-[1.1] tracking-[-0.02em] lg:text-[2rem] rtl:tracking-normal">
                   {tf(s.titleKey)}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-pretty text-[0.9375rem] leading-snug lg:mt-4 lg:line-clamp-none lg:max-w-[34ch] lg:text-lg lg:leading-normal">
+                <p className="mt-2 line-clamp-2 text-pretty text-[0.9375rem] leading-snug text-muted lg:mt-3 lg:line-clamp-none lg:max-w-[34ch] lg:text-[1.0625rem] lg:leading-normal">
                   {th(`featuresSection.scenes.${s.id}`)}
                 </p>
                 {/* Desktop only: the phone card is already as tall as the
@@ -346,7 +344,7 @@ function SceneCarousel() {
                 <Link
                   href={s.href}
                   tabIndex={i === active ? undefined : -1}
-                  className="mt-8 hidden items-center gap-1.5 font-medium underline-offset-4 hover:underline lg:inline-flex"
+                  className="mt-6 hidden items-center gap-1.5 font-medium underline-offset-4 hover:underline lg:inline-flex"
                 >
                   {tf("headlines.learnMore")}
                   <span className="rtl:rotate-180">
@@ -354,7 +352,7 @@ function SceneCarousel() {
                   </span>
                 </Link>
               </div>
-              <div className="scene-panel flex min-w-0 flex-1 items-center rounded-xl bg-white p-3 text-ink lg:min-h-[28rem] lg:rounded-[14px] lg:p-10">
+              <div className="scene-panel flex min-w-0 flex-1 items-center rounded-xl bg-white p-3 lg:rounded-[18px] lg:p-6">
                 <SceneFrame>
                   {(isWide ? s.render : (s.compactRender ?? s.render))()}
                 </SceneFrame>

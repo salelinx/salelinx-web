@@ -97,7 +97,7 @@ export async function Hero() {
         <SectionHeading title={t('video.title')} body={t('video.body')} />
         <YouTubeVideo
           id="9jv2Ppa6iNM"
-          poster="/videos/walkthrough-poster.webp"
+          poster="/videos/hero-thumbnail.webp"
           label={t('videoLabel')}
           className="mx-auto max-w-[1120px] rounded-3xl sm:rounded-[30px]"
         />

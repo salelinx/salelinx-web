@@ -111,66 +111,70 @@ function FeatureList({
   t: (key: string, values?: Record<string, string | number>) => string;
 }) {
   return (
-    <ul className="mt-6 space-y-2.5 text-[0.9375rem]">
-      {LIMIT_ORDER.filter(
-        (k) => k !== "cloud_storage_bytes" && tier.limits[k] !== undefined,
-      ).map((key) => (
-        <li key={key} className="flex justify-between gap-2">
-          <span className="opacity-75">
-            {t(`limit.${key}`)}
-          </span>
-          <span className="font-medium">
-            {formatLimit(key, tier.limits[key])}
-          </span>
-        </li>
-      ))}
-
-      {(() => {
-        const storage = tier.limits.cloud_storage_bytes;
-        const included =
-          storage !== undefined && (storage === null || storage > 0);
-        return (
-          <li
-            className={`flex items-center gap-2 ${
-              included ? "" : "opacity-50"
-            }`}
-          >
-            <Icon name="cloud" className="h-4 w-4 shrink-0" />
-            <span
-              className={`flex-1 ${included ? "" : "line-through"}`}
-            >
-              {t("cloudStorage")}
-              <NotIncluded included={included} t={t} />
+    <div className="@container mt-6 text-[0.9375rem]">
+      <ul className="space-y-2.5">
+        {LIMIT_ORDER.filter(
+          (k) => k !== "cloud_storage_bytes" && tier.limits[k] !== undefined,
+        ).map((key) => (
+          <li key={key} className="flex justify-between gap-2">
+            <span className="opacity-75">
+              {t(`limit.${key}`)}
             </span>
-            {included && storage !== undefined && (
-              <span className="font-medium">
-                {formatLimit("cloud_storage_bytes", storage)}
+            <span className="font-medium">
+              {formatLimit(key, tier.limits[key])}
+            </span>
+          </li>
+        ))}
+
+        {(() => {
+          const storage = tier.limits.cloud_storage_bytes;
+          const included =
+            storage !== undefined && (storage === null || storage > 0);
+          return (
+            <li
+              className={`flex items-center gap-2 ${
+                included ? "" : "opacity-50"
+              }`}
+            >
+              <Icon name="cloud" className="h-4 w-4 shrink-0" />
+              <span
+                className={`flex-1 ${included ? "" : "line-through"}`}
+              >
+                {t("cloudStorage")}
+                <NotIncluded included={included} t={t} />
               </span>
-            )}
-          </li>
-        );
-      })()}
+              {included && storage !== undefined && (
+                <span className="font-medium">
+                  {formatLimit("cloud_storage_bytes", storage)}
+                </span>
+              )}
+            </li>
+          );
+        })()}
+      </ul>
 
-      {FEATURE_ORDER.map((key) => {
-        const included = ALWAYS_INCLUDED.has(key) || Boolean(tier.features[key]);
-        return (
-          <li
-            key={key}
-            className={`flex items-center gap-2 ${
-              included ? "" : "opacity-50"
-            }`}
-          >
-            <Icon name={FEATURE_ICONS[key]} className="h-4 w-4 shrink-0" />
-            <span
-              className={included ? "" : "line-through"}
+      <ul className="mt-5 grid gap-x-3 gap-y-2.5 border-t border-current/10 pt-5 text-sm @[19rem]:grid-cols-[auto_auto]">
+        {FEATURE_ORDER.map((key) => {
+          const included = ALWAYS_INCLUDED.has(key) || Boolean(tier.features[key]);
+          return (
+            <li
+              key={key}
+              className={`flex items-center gap-2 ${
+                included ? "" : "opacity-50"
+              }`}
             >
-              {t(`feature.${key}`)}
-              <NotIncluded included={included} t={t} />
-            </span>
-          </li>
-        );
-      })}
-    </ul>
+              <Icon name={FEATURE_ICONS[key]} className="h-4 w-4 shrink-0" />
+              <span
+                className={included ? "" : "line-through"}
+              >
+                {t(`feature.${key}`)}
+                <NotIncluded included={included} t={t} />
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
