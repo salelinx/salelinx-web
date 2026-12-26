@@ -457,7 +457,7 @@ export function CookieSettingsButton() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(REOPEN_EVENT))}
-      className="text-zinc-600 transition hover:text-black dark:text-zinc-400 dark:hover:text-white"
+      className="text-muted transition-colors hover:text-ink"
     >
       {t('settings')}
     </button>

@@ -16,6 +16,7 @@ import { Hero } from '@/components/home/Hero';
 import { ScrollWorldDemoLazy } from '@/components/home/ScrollWorldDemoLazy';
 import { HomeFaq } from '@/components/home/HomeFaq';
 import { FinalCta } from '@/components/home/FinalCta';
+import { CONTAINER, SectionHeading } from '@/components/home/SectionHeading';
 import { RoadmapSection } from '@/components/features/RoadmapSection';
 import { PricingSection } from '@/components/features/PricingSection';
 import { getCachedTierConfigs } from '@/lib/supabase/tier-config';
@@ -169,25 +170,16 @@ export default async function Home({
         fallback={
           <section
             id="features"
-            className="min-h-[60vh] border-t border-black/10 dark:border-white/10"
+            className={`${CONTAINER} min-h-[60vh] pt-14 sm:pt-20`}
           >
-            <div className="mx-auto w-full max-w-7xl px-6 pt-14 text-center sm:pt-16">
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400">
-                {tHome('featuresSection.eyebrow')}
-              </span>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
-                {tHome('featuresSection.title')}
-              </h2>
-            </div>
+            <SectionHeading title={tHome('featuresSection.title')} />
           </section>
         }
       />
       {/* The HeadlineFeatures block used to sit here. The feature carousel
           above covers the same ground, so this was saying it twice. */}
-      <div className="section-band">
-        <div className="mx-auto w-full max-w-7xl px-6">
-          <PricingSection tiers={tiers} eyebrow={tHome('pricingEyebrow')} centered />
-        </div>
+      <div className={CONTAINER}>
+        <PricingSection tiers={tiers} />
       </div>
       {/* FAQ after the closing CTA rather than before it: the CTA lands
           straight after pricing, and the questions are there for anyone
@@ -197,7 +189,7 @@ export default async function Home({
       {/* Roadmap closes the page, under the FAQ, like pricing above it. Nav
           links go to the /roadmap page instead (real URLs for sitelinks);
           both render the same cards from roadmap_items. */}
-      <div className="mx-auto w-full max-w-7xl px-6">
+      <div className={CONTAINER}>
         <RoadmapSection />
       </div>
     </main>

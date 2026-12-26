@@ -167,7 +167,7 @@
       }
     },
     "finalCta": {
-      "title": "Run all your shops from one panel.",
+      "title": "Run all your shops from one panel",
       "body": "Install in a click. Start a 14-day free trial of Starter, card required.",
       "primary": "Get started free",
       "secondary": "See pricing",
@@ -179,8 +179,7 @@
       "subtitle": "Real screenshots from a live Depop shop."
     },
     "featuresSection": {
-      "eyebrow": "Features",
-      "title": "Every tool, right where you sell.",
+      "title": "Every tool, right where you sell",
       "scenes": {
         "crosslist": "Pick any listing and SaleLinx fills it in on Depop, Vinted or eBay for you.",
         "listings": "Depop, Vinted and eBay listings in one list. Edits and relists save straight to eBay.",
@@ -199,11 +198,14 @@
       "prev": "Previous feature",
       "next": "Next feature"
     },
-    "pricingEyebrow": "Pricing",
     "faqMore": "See all questions",
     "alsoOn": "Also on",
     "chromeOnComputer": "Chrome on a computer",
-    "videoLabel": "Watch the SaleLinx walkthrough"
+    "videoLabel": "Watch the SaleLinx walkthrough",
+    "video": {
+      "title": "See SaleLinx in action",
+      "body": "A tour of the whole panel in under five minutes"
+    }
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -862,8 +864,7 @@
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "Section 02 / Pricing",
-      "title": "Pick a plan. Switch any time. Cancel any time.",
+      "title": "Pick a plan, switch or cancel any time",
       "body": "Every plan ships the same extension. Higher tiers raise monthly caps and unlock the heavier automations like auto-offers and restocker."
     },
     "popular": "Popular",
@@ -1035,7 +1036,7 @@
     "metaTitle": "Frequently asked questions",
     "metaDescription": "Quick answers to common questions about SaleLinx: the free trial, billing and plans, your account, privacy and fixing problems with the Chrome extension.",
     "eyebrow": "FAQ",
-    "title": "Frequently asked questions.",
+    "title": "Frequently asked questions",
     "body": "Quick answers to the questions we hear most. Looking for a full walkthrough instead? <docs>Browse the docs</docs>.",
     "search": {
       "placeholder": "Search FAQ...",
@@ -1046,24 +1047,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "Roadmap",
-      "title": "Where SaleLinx is going.",
+      "title": "Where SaleLinx is going",
       "body": "A public view of what's being scoped, built, and already shipped. Dates are targets, not commitments."
     },
     "empty": "Nothing here yet.",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / Later",
         "title": "Exploring",
         "blurb": "Ideas we're scoping. No promises on timing."
       },
       "building": {
-        "eyebrow": "02 / Next",
         "title": "Building",
         "blurb": "Actively in development. Coming soon."
       },
       "shipped": {
-        "eyebrow": "03 / Done",
         "title": "Shipped",
         "blurb": "Available in the latest extension release.",
         "changelogLink": "See the full changelog"

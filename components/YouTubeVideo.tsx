@@ -27,8 +27,8 @@ export function YouTubeVideo({
       className={`group grid aspect-video w-full place-items-center bg-cover bg-center ${className}`}
       style={{ backgroundImage: `url(${poster})` }}
     >
-      <span className="grid h-16 w-16 place-items-center rounded-full bg-black/70 text-white transition group-hover:bg-black">
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      <span className="grid size-16 place-items-center rounded-full bg-ink text-white transition-opacity group-hover:opacity-85 sm:size-20">
+        <svg viewBox="0 0 24 24" className="size-7 sm:size-8" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
       </span>
     </button>
   );

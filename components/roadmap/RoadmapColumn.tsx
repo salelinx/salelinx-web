@@ -4,14 +4,6 @@ import { Link } from '@/i18n/navigation';
 import { RoadmapCard } from './RoadmapCard';
 import type { RoadmapItem, RoadmapStatus } from '@/lib/roadmap/types';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
-
-const DOT: Record<RoadmapStatus, string> = {
-  exploring: 'bg-zinc-400 dark:bg-zinc-600',
-  building: 'bg-amber-500',
-  shipped: 'bg-emerald-500',
-};
-
 export async function RoadmapColumn({
   status,
   items,
@@ -21,23 +13,13 @@ export async function RoadmapColumn({
 }) {
   const t = await getTranslations('Roadmap');
   return (
-    <section className="flex flex-col">
+    <section className="flex flex-col text-ink">
       <header className="pb-6">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
-          {t(`columns.${status}.eyebrow`)}
-        </span>
-        <div className="mt-3 flex items-center gap-2.5">
-          <span
-            className={`inline-block h-2 w-2 rounded-full ${DOT[status]}`}
-          />
-          <h2 className="text-2xl font-semibold tracking-tight">
-            {t(`columns.${status}.title`)}
-          </h2>
-          <span className={`${MONO} ml-1 text-zinc-600 dark:text-zinc-400`}>{items.length}</span>
+        <div className="flex items-baseline gap-2.5">
+          <h2 className="text-2xl font-[650] tracking-[-0.02em]">{t(`columns.${status}.title`)}</h2>
+          <span className="tabular-nums text-muted">{items.length}</span>
         </div>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-          {t(`columns.${status}.blurb`)}
-        </p>
+        <p className="mt-1 text-[0.9375rem] text-muted">{t(`columns.${status}.blurb`)}</p>
       </header>
 
       {items.length > 0 ? (
@@ -47,7 +29,7 @@ export async function RoadmapColumn({
           ))}
         </ul>
       ) : (
-        <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-black/10 p-8 text-sm text-zinc-600 dark:border-white/10 dark:text-zinc-400">
+        <div className="flex flex-1 items-center justify-center rounded-2xl bg-cream p-8 text-[0.9375rem] text-muted">
           {t('empty')}
         </div>
       )}
@@ -55,10 +37,10 @@ export async function RoadmapColumn({
       {status === 'shipped' && (
         <Link
           href="/docs/changelog"
-          className="mt-5 inline-flex items-center gap-1.5 self-start text-sm text-zinc-700 hover:text-black dark:text-zinc-300 dark:hover:text-white"
+          className="mt-5 inline-flex items-center gap-1.5 self-start font-medium underline-offset-4 hover:underline"
         >
           {t('columns.shipped.changelogLink')}
-          <Icon name="arrow-right" className="h-4 w-4" />
+          <Icon name="arrow-right" className="size-4 rtl:rotate-180" />
         </Link>
       )}
     </section>

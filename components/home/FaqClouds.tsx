@@ -42,20 +42,21 @@ function pickSpot(others: Cloud[], left: boolean, near: number) {
   return best;
 }
 
-function QuestionBubble({ size }: { size: number }) {
+const TONES = ['fill-depop', 'fill-vinted', 'fill-ebay'];
+
+function QuestionBubble({ size, tone }: { size: number; tone: string }) {
   return (
     <svg viewBox="0 0 64 58" width={size} height={(size * 58) / 64} aria-hidden="true">
       <path
         d="M14 1h36a13 13 0 0 1 13 13v18a13 13 0 0 1-13 13H26l-11 11v-11h-1A13 13 0 0 1 1 32V14A13 13 0 0 1 14 1z"
-        className="fill-white/80 stroke-black/[0.08] dark:fill-zinc-900/80 dark:stroke-white/10"
-        strokeWidth="1.5"
+        className={tone}
       />
       <text
         x="32"
         y="31"
         textAnchor="middle"
         dominantBaseline="middle"
-        className="fill-zinc-400 dark:fill-zinc-500"
+        className={tone === 'fill-ebay' ? 'fill-ink' : 'fill-white'}
         style={{ font: '600 24px var(--font-sans, system-ui)' }}
       >
         ?
@@ -152,10 +153,10 @@ export function FaqClouds() {
         >
           <div className={`faq-cloud-pop ${c.state === 'in' ? '' : 'is-hidden'} ${c.state === 'out' ? 'is-leaving' : ''}`}>
             <div
-              className="faq-bubble drop-shadow-[0_8px_20px_rgb(0_0_0/0.06)]"
+              className="faq-bubble"
               style={{ animationDelay: `${c.d}s`, rotate: `${c.tilt}deg` }}
             >
-              <QuestionBubble size={c.s} />
+              <QuestionBubble size={c.s} tone={TONES[c.id % TONES.length]} />
             </div>
           </div>
         </div>

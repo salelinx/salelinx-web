@@ -167,7 +167,7 @@
       }
     },
     "finalCta": {
-      "title": "Pilotez toutes vos boutiques depuis un seul panneau.",
+      "title": "Pilotez toutes vos boutiques depuis un seul panneau",
       "body": "Installation en un clic. Essai gratuit de 14 jours de Starter, carte requise.",
       "primary": "Commencer gratuitement",
       "secondary": "Voir les tarifs",
@@ -179,8 +179,7 @@
       "subtitle": "Captures réelles d'une boutique Depop active."
     },
     "featuresSection": {
-      "eyebrow": "Fonctionnalités",
-      "title": "Tous les outils, là où vous vendez.",
+      "title": "Tous les outils, là où vous vendez",
       "scenes": {
         "crosslist": "Choisissez une annonce, SaleLinx la remplit sur Depop, Vinted ou eBay pour vous.",
         "listings": "Vos annonces Depop, Vinted et eBay dans une seule liste. Modifications et remises en vente sont enregistrées directement sur eBay.",
@@ -199,11 +198,14 @@
       "prev": "Fonctionnalité précédente",
       "next": "Fonctionnalité suivante"
     },
-    "pricingEyebrow": "Tarifs",
     "faqMore": "Voir toutes les questions",
     "alsoOn": "Aussi sur",
     "chromeOnComputer": "Chrome sur ordinateur",
-    "videoLabel": "Regarder la présentation de SaleLinx"
+    "videoLabel": "Regarder la présentation de SaleLinx",
+    "video": {
+      "title": "Découvrez SaleLinx en action",
+      "body": "Le tour complet du panneau en moins de cinq minutes"
+    }
   },
   "LanguageSwitcher": {
     "label": "Langue",
@@ -862,8 +864,7 @@
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "Section 02 / Tarifs",
-      "title": "Choisissez un forfait. Changez à tout moment. Annulez à tout moment.",
+      "title": "Choisissez un forfait, changez ou annulez à tout moment",
       "body": "Chaque forfait livre la même extension. Les niveaux supérieurs relèvent les plafonds et débloquent les automatisations lourdes, comme les offres auto."
     },
     "popular": "Populaire",
@@ -1035,7 +1036,7 @@
     "metaTitle": "Questions fréquentes",
     "metaDescription": "Réponses rapides aux questions courantes sur SaleLinx : essai gratuit, facturation et abonnements, compte, confidentialité et dépannage de l'extension Chrome.",
     "eyebrow": "FAQ",
-    "title": "Questions fréquentes.",
+    "title": "Questions fréquentes",
     "body": "Réponses rapides aux questions que l'on nous pose le plus souvent. Vous cherchez un tutoriel complet ? <docs>Parcourir les docs</docs>.",
     "search": {
       "placeholder": "Rechercher dans la FAQ...",
@@ -1046,24 +1047,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "Feuille de route",
-      "title": "Où va SaleLinx.",
+      "title": "Où va SaleLinx",
       "body": "Une vue publique de ce qui est à l'étude, en construction et déjà livré. Les dates sont des cibles, pas des engagements."
     },
     "empty": "Rien pour l'instant.",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / Plus tard",
         "title": "À l'étude",
         "blurb": "Des idées que nous étudions. Aucune promesse sur le calendrier."
       },
       "building": {
-        "eyebrow": "02 / Prochainement",
         "title": "En construction",
         "blurb": "En développement actif. Bientôt disponible."
       },
       "shipped": {
-        "eyebrow": "03 / Livré",
         "title": "Livré",
         "blurb": "Disponible dans la dernière version de l'extension.",
         "changelogLink": "Voir le changelog complet"

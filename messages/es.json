@@ -167,7 +167,7 @@
       }
     },
     "finalCta": {
-      "title": "Gestiona todas tus tiendas desde un solo panel.",
+      "title": "Gestiona todas tus tiendas desde un solo panel",
       "body": "Se instala en un clic. Prueba gratuita de 14 días de Starter, se requiere tarjeta.",
       "primary": "Empezar gratis",
       "secondary": "Ver precios",
@@ -179,8 +179,7 @@
       "subtitle": "Capturas reales de una tienda de Depop activa."
     },
     "featuresSection": {
-      "eyebrow": "Funciones",
-      "title": "Todas las herramientas, donde vendes.",
+      "title": "Todas las herramientas, donde vendes",
       "scenes": {
         "crosslist": "Elige un anuncio y SaleLinx lo rellena en Depop, Vinted o eBay por ti.",
         "listings": "Tus anuncios de Depop, Vinted y eBay en una sola lista. Las ediciones y republicaciones se guardan directamente en eBay.",
@@ -199,11 +198,14 @@
       "prev": "Función anterior",
       "next": "Función siguiente"
     },
-    "pricingEyebrow": "Precios",
     "faqMore": "Ver todas las preguntas",
     "alsoOn": "También en",
     "chromeOnComputer": "Chrome en el ordenador",
-    "videoLabel": "Ver el recorrido por SaleLinx"
+    "videoLabel": "Ver el recorrido por SaleLinx",
+    "video": {
+      "title": "Mira SaleLinx en acción",
+      "body": "Un recorrido por todo el panel en menos de cinco minutos"
+    }
   },
   "LanguageSwitcher": {
     "label": "Idioma",
@@ -862,8 +864,7 @@
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "Sección 02 / Precios",
-      "title": "Elige un plan. Cámbialo cuando quieras. Cancela cuando quieras.",
+      "title": "Elige un plan, cámbialo o cancélalo cuando quieras",
       "body": "Todos los planes incluyen la misma extensión. Los niveles superiores suben los topes y desbloquean automatizaciones pesadas, como las ofertas automáticas."
     },
     "popular": "Popular",
@@ -1035,7 +1036,7 @@
     "metaTitle": "Preguntas frecuentes",
     "metaDescription": "Respuestas rápidas sobre SaleLinx: prueba gratuita, facturación y planes, tu cuenta, privacidad y solución de problemas de la extensión de Chrome.",
     "eyebrow": "FAQ",
-    "title": "Preguntas frecuentes.",
+    "title": "Preguntas frecuentes",
     "body": "Respuestas rápidas a las preguntas que más nos hacen. ¿Buscas un tutorial completo? <docs>Explora los docs</docs>.",
     "search": {
       "placeholder": "Buscar en la FAQ...",
@@ -1046,24 +1047,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "Hoja de ruta",
-      "title": "A dónde va SaleLinx.",
+      "title": "A dónde va SaleLinx",
       "body": "Una vista pública de lo que se está estudiando, construyendo y ya enviado. Las fechas son objetivos, no compromisos."
     },
     "empty": "Aún no hay nada.",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / Más adelante",
         "title": "En estudio",
         "blurb": "Ideas que estamos evaluando. Sin promesas de plazos."
       },
       "building": {
-        "eyebrow": "02 / Próximamente",
         "title": "En construcción",
         "blurb": "En desarrollo activo. Llegará pronto."
       },
       "shipped": {
-        "eyebrow": "03 / Listo",
         "title": "Enviado",
         "blurb": "Disponible en la última versión de la extensión.",
         "changelogLink": "Ver el changelog completo"

@@ -167,7 +167,7 @@
       }
     },
     "finalCta": {
-      "title": "Alle deine Shops aus einem Panel führen.",
+      "title": "Alle deine Shops aus einem Panel führen",
       "body": "Mit einem Klick installiert. 14 Tage Starter kostenlos testen, Karte erforderlich.",
       "primary": "Kostenlos starten",
       "secondary": "Preise ansehen",
@@ -179,8 +179,7 @@
       "subtitle": "Echte Screenshots aus einem aktiven Depop-Shop."
     },
     "featuresSection": {
-      "eyebrow": "Funktionen",
-      "title": "Jedes Tool, genau dort, wo du verkaufst.",
+      "title": "Jedes Tool, genau dort, wo du verkaufst",
       "scenes": {
         "crosslist": "Wähle ein Angebot und SaleLinx füllt es auf Depop, Vinted oder eBay für dich aus.",
         "listings": "Deine Depop-, Vinted- und eBay-Inserate in einer Liste. Änderungen und Neueinstellungen landen direkt bei eBay.",
@@ -199,11 +198,14 @@
       "prev": "Vorherige Funktion",
       "next": "Nächste Funktion"
     },
-    "pricingEyebrow": "Preise",
     "faqMore": "Alle Fragen ansehen",
     "alsoOn": "Auch für",
     "chromeOnComputer": "Chrome am Computer",
-    "videoLabel": "SaleLinx-Rundgang ansehen"
+    "videoLabel": "SaleLinx-Rundgang ansehen",
+    "video": {
+      "title": "SaleLinx in Aktion",
+      "body": "Ein Rundgang durch das ganze Panel in unter fünf Minuten"
+    }
   },
   "LanguageSwitcher": {
     "label": "Sprache",
@@ -862,8 +864,7 @@
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "Abschnitt 02 / Preise",
-      "title": "Wähle ein Paket. Wechsle jederzeit. Kündige jederzeit.",
+      "title": "Wähle ein Paket, wechsle oder kündige jederzeit",
       "body": "Jedes Paket liefert dieselbe Erweiterung. Höhere Stufen erhöhen die monatlichen Limits und schalten schwerere Automatisierungen wie Auto-Angebote frei."
     },
     "popular": "Beliebt",
@@ -1035,7 +1036,7 @@
     "metaTitle": "Häufige Fragen",
     "metaDescription": "Schnelle Antworten zu SaleLinx: kostenlose Testphase, Abrechnung und Tarife, dein Konto, Datenschutz und Fehlerbehebung der Chrome-Erweiterung.",
     "eyebrow": "FAQ",
-    "title": "Häufig gestellte Fragen.",
+    "title": "Häufig gestellte Fragen",
     "body": "Schnelle Antworten auf die Fragen, die wir am häufigsten hören. Suchst du stattdessen eine vollständige Anleitung? <docs>Docs ansehen</docs>.",
     "search": {
       "placeholder": "FAQ durchsuchen...",
@@ -1046,24 +1047,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "Roadmap",
-      "title": "Wohin SaleLinx sich entwickelt.",
+      "title": "Wohin SaleLinx sich entwickelt",
       "body": "Eine öffentliche Ansicht dessen, was in Planung ist, gebaut wird und bereits ausgeliefert wurde. Daten sind Ziele, keine Zusagen."
     },
     "empty": "Noch nichts hier.",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / Später",
         "title": "In Erkundung",
         "blurb": "Ideen, die wir prüfen. Kein Zeitplan-Versprechen."
       },
       "building": {
-        "eyebrow": "02 / Als Nächstes",
         "title": "Im Bau",
         "blurb": "In aktiver Entwicklung. Bald verfügbar."
       },
       "shipped": {
-        "eyebrow": "03 / Erledigt",
         "title": "Ausgeliefert",
         "blurb": "In der aktuellen Version der Erweiterung verfügbar.",
         "changelogLink": "Zum vollständigen Changelog"

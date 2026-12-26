@@ -3,10 +3,9 @@ import { PricingCards } from "@/components/features/PricingCards";
 import { ReferralDiscountBanner } from "@/components/ReferralDiscountBanner";
 import { AffiliateDiscountBanner } from "@/components/AffiliateDiscountBanner";
 import { Icon, type IconName } from "@/components/Icon";
+import { SectionHeading } from "@/components/home/SectionHeading";
 import type { TierConfig, TierId } from "@/lib/types/tiers";
 import { BASIC_LIMITS } from "@/lib/basic-plan";
-
-const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
 
 const PAID_TIER_ORDER: Exclude<TierId, "trial">[] = ["starter", "pro", "business"];
 
@@ -112,12 +111,12 @@ function FeatureList({
   t: (key: string, values?: Record<string, string | number>) => string;
 }) {
   return (
-    <ul className="mt-6 space-y-2 text-sm">
+    <ul className="mt-6 space-y-2.5 text-[0.9375rem]">
       {LIMIT_ORDER.filter(
         (k) => k !== "cloud_storage_bytes" && tier.limits[k] !== undefined,
       ).map((key) => (
         <li key={key} className="flex justify-between gap-2">
-          <span className="text-zinc-600 dark:text-zinc-400">
+          <span className="opacity-75">
             {t(`limit.${key}`)}
           </span>
           <span className="font-medium">
@@ -133,12 +132,12 @@ function FeatureList({
         return (
           <li
             className={`flex items-center gap-2 ${
-              included ? "" : "text-zinc-400 dark:text-zinc-600"
+              included ? "" : "opacity-50"
             }`}
           >
             <Icon name="cloud" className="h-4 w-4 shrink-0" />
             <span
-              className={`flex-1 ${included ? "" : "line-through decoration-zinc-300 dark:decoration-zinc-700"}`}
+              className={`flex-1 ${included ? "" : "line-through"}`}
             >
               {t("cloudStorage")}
               <NotIncluded included={included} t={t} />
@@ -158,16 +157,12 @@ function FeatureList({
           <li
             key={key}
             className={`flex items-center gap-2 ${
-              included ? "" : "text-zinc-400 dark:text-zinc-600"
+              included ? "" : "opacity-50"
             }`}
           >
             <Icon name={FEATURE_ICONS[key]} className="h-4 w-4 shrink-0" />
             <span
-              className={
-                included
-                  ? ""
-                  : "line-through decoration-zinc-300 dark:decoration-zinc-700"
-              }
+              className={included ? "" : "line-through"}
             >
               {t(`feature.${key}`)}
               <NotIncluded included={included} t={t} />
@@ -197,13 +192,9 @@ function NotIncluded({
 export async function PricingSection({
   tiers,
   standalone = false,
-  eyebrow,
-  centered = false,
 }: {
   tiers: TierConfig[];
   standalone?: boolean;
-  eyebrow?: string;
-  centered?: boolean;
 }) {
   const t = await getTranslations("Pricing");
   const formatLimit = makeFormatLimit(t);
@@ -219,36 +210,23 @@ export async function PricingSection({
     };
   });
 
-  const Heading = standalone ? "h1" : "h2";
-
   return (
     <section
       id="pricing"
-      className={
-        standalone
-          ? "py-14 sm:py-20"
-          : "scroll-mt-20 border-t border-black/10 py-14 sm:py-20 dark:border-white/10"
-      }
+      className={`py-14 sm:py-20 ${standalone ? "" : "scroll-mt-20"}`}
     >
-      <div className={centered ? "pb-12 text-center" : "pb-12"}>
-        {!standalone && (
-          <span className={`${MONO} text-zinc-500 dark:text-zinc-400`}>
-            {eyebrow ?? t("sectionHeader.eyebrow")}
-          </span>
-        )}
-        <Heading
-          className={
-            centered
-              ? "mx-auto mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50"
-              : "mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
-          }
-        >
-          {t("sectionHeader.title")}
-        </Heading>
-        <p className={`mt-5 max-w-2xl text-base text-zinc-600 dark:text-zinc-400 ${centered ? "mx-auto text-balance" : ""}`}>
-          {t("sectionHeader.body")}
-        </p>
-      </div>
+      {standalone ? (
+        <div className="pb-12">
+          <h1 className="text-balance mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+            {t("sectionHeader.title")}
+          </h1>
+          <p className="mt-5 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
+            {t("sectionHeader.body")}
+          </p>
+        </div>
+      ) : (
+        <SectionHeading title={t("sectionHeader.title")} body={t("sectionHeader.body")} />
+      )}
       <ReferralDiscountBanner />
       <AffiliateDiscountBanner />
 
@@ -258,24 +236,17 @@ export async function PricingSection({
           the plans you can buy, and Basic is what an account has without one.
           Its allowances are not in tier_limits, so they come from
           lib/basic-plan.ts. */}
-      <p className="mt-8 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300">
-        {t.rich("basicNote", {
-          strong: (chunks) => (
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-50">{chunks}</strong>
-          ),
-          crosslists: BASIC_LIMITS.crosslists_per_month,
-          relists: BASIC_LIMITS.relists_per_month,
-        })}
-      </p>
-
-      {/* The cards list every feature, and a few of them don't work on
-          eBay. Said once here rather than on each card. */}
-      <p className="mt-4 max-w-2xl text-xs text-zinc-500 dark:text-zinc-400">
-        {t("ebayNote")}
-      </p>
-      <p className="mt-2 max-w-2xl text-xs text-zinc-500 dark:text-zinc-400">
-        {t("vatNote")}
-      </p>
+      <div className={`mt-8 max-w-2xl space-y-3 text-sm text-muted ${standalone ? "" : "mx-auto text-center"}`}>
+        <p className="text-base">
+          {t.rich("basicNote", {
+            strong: (chunks) => <strong className="font-semibold text-ink">{chunks}</strong>,
+            crosslists: BASIC_LIMITS.crosslists_per_month,
+            relists: BASIC_LIMITS.relists_per_month,
+          })}
+        </p>
+        <p>{t("ebayNote")}</p>
+        <p>{t("vatNote")}</p>
+      </div>
     </section>
   );
 }

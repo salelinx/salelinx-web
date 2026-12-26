@@ -28,6 +28,7 @@ import { AutoOffersScene } from "./AutoOffersScene";
 import { SendOffersScene } from "./SendOffersScene";
 import { BulkEditScene } from "./BulkEditScene";
 import { ListingsScene } from "./ListingsScene";
+import { CONTAINER, SectionHeading } from "./SectionHeading";
 import { Reveal } from "@/components/Reveal";
 
 /**
@@ -153,7 +154,7 @@ function SceneFrame({ children }: { children: ReactNode }) {
       // page. overflow-anchor:none stops the browser trying to "helpfully"
       // compensate for changes in here by moving the scroll position, which
       // is what reads as the page jumping up and settling back.
-      className="w-full overflow-hidden [overflow-anchor:none]"
+      className="w-full overflow-hidden [overflow-anchor:none] xl:[zoom:1.25]"
       style={height !== null ? { height } : undefined}
     >
       {active ? (
@@ -187,6 +188,11 @@ function useIsWide(): boolean {
   );
 }
 
+const SHOP_TONES = ["bg-depop text-ink", "bg-vinted text-white", "bg-ebay text-ink"];
+
+const ARROW =
+  "grid size-11 place-items-center rounded-xl ring-1 ring-inset ring-ink/15 transition-colors hover:bg-ink/5";
+
 function Chevron({ flip = false }: { flip?: boolean }) {
   return (
     <svg
@@ -214,7 +220,7 @@ function Chevron({ flip = false }: { flip?: boolean }) {
  * when its card comes in.
  *
  * Desktop has no swipe and a mouse wheel does not scroll sideways, so there
- * are prev/next buttons beside the dots, a peeking neighbour card is itself a
+ * are prev/next buttons under the cards, a peeking neighbour card is itself a
  * button to move to it, and the arrow keys work along the tab row.
  */
 function SceneCarousel() {
@@ -275,7 +281,7 @@ function SceneCarousel() {
   };
 
   return (
-    <div className="pt-8 pb-10 sm:pt-10 lg:pb-14">
+    <div className="pb-14 sm:pb-20">
       {/* The first/last auto margins centre the row when it fits and let it
           scroll from the true start when it does not. justify-center on an
           overflowing row clips the first tabs off the left edge with no way
@@ -286,7 +292,7 @@ function SceneCarousel() {
         ref={tabsRef}
         role="tablist"
         onKeyDown={onTabKey}
-        className="relative flex gap-2 overflow-x-auto px-6 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>:first-child]:ms-auto [&>:last-child]:me-auto lg:mx-auto lg:max-w-[56rem] lg:flex-wrap lg:justify-center lg:overflow-visible lg:pb-8 lg:[&>:first-child]:ms-0 lg:[&>:last-child]:me-0"
+        className="relative flex gap-1 overflow-x-auto px-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>:first-child]:ms-auto [&>:last-child]:me-auto lg:mx-auto lg:max-w-[60rem] lg:flex-wrap lg:justify-center lg:overflow-visible lg:pb-8 lg:[&>:first-child]:ms-0 lg:[&>:last-child]:me-0"
       >
         {SCENES.map((s, i) => (
           <button
@@ -296,13 +302,11 @@ function SceneCarousel() {
             aria-selected={i === active}
             tabIndex={i === active ? 0 : -1}
             onClick={() => goTo(i)}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-              i === active
-                ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
-                : "bg-black/[0.04] text-zinc-600 hover:bg-black/[0.07] dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:bg-white/[0.1]"
+            className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-3.5 text-[0.9375rem] font-medium transition-colors ${
+              i === active ? "bg-ink text-white" : "text-muted hover:bg-ink/5 hover:text-ink"
             }`}
           >
-            <Icon name={s.icon} className="h-3.5 w-3.5" />
+            <Icon name={s.icon} className="size-4" />
             {tf(s.shortKey ?? s.titleKey)}
           </button>
         ))}
@@ -319,25 +323,22 @@ function SceneCarousel() {
           ref={trackRef}
           dir="ltr"
           onScroll={onScroll}
-          className="relative flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-[4%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-6 lg:px-[max(5rem,calc(50%-34rem))]"
+          className="relative flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-[4%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-6 lg:px-[max(3.5rem,calc(50%-41.5rem))]"
         >
           {SCENES.map((s, i) => (
             <article
               key={s.id}
               aria-label={tf(s.titleKey)}
               onClickCapture={onCardClick(i)}
-              className={`flex w-[92%] max-w-xl shrink-0 snap-center flex-col rounded-3xl border border-black/[0.08] bg-white p-4 shadow-sm transition-opacity duration-300 lg:grid lg:w-full lg:max-w-none lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14 lg:p-12 dark:border-white/10 dark:bg-zinc-900 ${
-                i === active ? "" : "lg:cursor-pointer lg:opacity-45"
-              }`}
+              className={`flex w-[92%] max-w-xl shrink-0 snap-center flex-col gap-4 rounded-3xl p-3 lg:grid lg:w-full lg:max-w-none lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-0 lg:rounded-[30px] lg:p-4 lg:[&>div]:transition-opacity lg:[&>div]:duration-300 ${
+                SHOP_TONES[i % SHOP_TONES.length]
+              } ${i === active ? "" : "lg:cursor-pointer lg:[&>div]:opacity-0"}`}
             >
-              <div dir="auto">
-                <span className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-                  {i + 1} / {SEGMENTS}
-                </span>
-                <h3 className="mt-2 text-balance text-xl font-semibold leading-snug tracking-tight text-zinc-900 lg:mt-4 lg:text-[2rem] lg:leading-[1.15] lg:tracking-[-0.02em] dark:text-zinc-50">
+              <div dir="auto" className="px-2 pt-2 lg:self-center lg:px-10 lg:py-0">
+                <h3 className="text-balance text-2xl font-[650] leading-[1.1] tracking-[-0.02em] lg:text-[2.75rem] lg:leading-[1.05] lg:tracking-[-0.03em] rtl:tracking-normal">
                   {tf(s.titleKey)}
                 </h3>
-                <p className="mt-1.5 line-clamp-2 text-pretty text-sm leading-snug text-zinc-600 lg:mt-4 lg:line-clamp-none lg:max-w-[38ch] lg:text-base lg:leading-relaxed dark:text-zinc-400">
+                <p className="mt-2 line-clamp-2 text-pretty text-[0.9375rem] leading-snug lg:mt-4 lg:line-clamp-none lg:max-w-[34ch] lg:text-lg lg:leading-normal">
                   {th(`featuresSection.scenes.${s.id}`)}
                 </p>
                 {/* Desktop only: the phone card is already as tall as the
@@ -345,15 +346,15 @@ function SceneCarousel() {
                 <Link
                   href={s.href}
                   tabIndex={i === active ? undefined : -1}
-                  className="group mt-7 hidden items-center gap-1.5 text-sm font-medium text-zinc-900 lg:inline-flex dark:text-zinc-100"
+                  className="mt-8 hidden items-center gap-1.5 font-medium underline-offset-4 hover:underline lg:inline-flex"
                 >
                   {tf("headlines.learnMore")}
-                  <span className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180">
+                  <span className="rtl:rotate-180">
                     <Chevron />
                   </span>
                 </Link>
               </div>
-              <div className="mt-4 min-w-0 flex-1 lg:mt-0">
+              <div className="scene-panel flex min-w-0 flex-1 items-center rounded-xl bg-white p-3 text-ink lg:min-h-[28rem] lg:rounded-[14px] lg:p-10">
                 <SceneFrame>
                   {(isWide ? s.render : (s.compactRender ?? s.render))()}
                 </SceneFrame>
@@ -363,30 +364,23 @@ function SceneCarousel() {
         </div>
       </Reveal>
 
-      <div className="mt-5 flex items-center justify-center gap-4 lg:mt-8">
+      <div dir="ltr" className="mt-5 flex items-center justify-center gap-3 text-ink lg:mt-8">
         <button
           type="button"
           onClick={() => step(-1)}
           aria-label={th("featuresSection.prev")}
-          className="grid h-9 w-9 place-items-center rounded-full border border-black/10 text-zinc-700 transition hover:border-black/20 hover:bg-black/[0.03] dark:border-white/15 dark:text-zinc-300 dark:hover:border-white/25 dark:hover:bg-white/[0.06]"
+          className={ARROW}
         >
           <Chevron flip />
         </button>
-        <div className="flex justify-center gap-1.5" aria-hidden>
-          {SCENES.map((s, i) => (
-            <span
-              key={s.id}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === active ? "w-5 bg-zinc-900 dark:bg-white" : "w-1.5 bg-zinc-300 dark:bg-zinc-700"
-              }`}
-            />
-          ))}
-        </div>
+        <span className="min-w-16 text-center text-[0.9375rem] tabular-nums text-muted">
+          {active + 1} / {SEGMENTS}
+        </span>
         <button
           type="button"
           onClick={() => step(1)}
           aria-label={th("featuresSection.next")}
-          className="grid h-9 w-9 place-items-center rounded-full border border-black/10 text-zinc-700 transition hover:border-black/20 hover:bg-black/[0.03] dark:border-white/15 dark:text-zinc-300 dark:hover:border-white/25 dark:hover:bg-white/[0.06]"
+          className={ARROW}
         >
           <Chevron />
         </button>
@@ -554,16 +548,11 @@ export function ScrollWorldDemo() {
     <section
       id="features"
       aria-label={t("previewEyebrow")}
-      className="relative scroll-mt-20 border-t border-black/10 dark:border-white/10"
+      className="relative scroll-mt-20 pt-14 sm:pt-20"
     >
-      <Reveal as="div" className="mx-auto w-full max-w-7xl px-6 pt-14 text-center sm:pt-16">
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400">
-          {t("featuresSection.eyebrow")}
-        </span>
-        <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
-          {t("featuresSection.title")}
-        </h2>
-      </Reveal>
+      <div className={CONTAINER}>
+        <SectionHeading title={t("featuresSection.title")} />
+      </div>
       {/* Full bleed, outside the max-w container, so the neighbouring cards
           peek in from the screen edges rather than being cut off at an
           invisible column line. */}

@@ -167,7 +167,7 @@
       }
     },
     "finalCta": {
-      "title": "在一个面板里管理你所有的店铺。",
+      "title": "在一个面板里管理你所有的店铺",
       "body": "一键安装。开始 14 天 Starter 免费试用，需要绑定支付卡。",
       "primary": "免费开始使用",
       "secondary": "查看价格",
@@ -179,8 +179,7 @@
       "subtitle": "来自真实 Depop 店铺的截图。"
     },
     "featuresSection": {
-      "eyebrow": "功能",
-      "title": "所有工具，就在你销售的地方。",
+      "title": "所有工具，就在你销售的地方",
       "scenes": {
         "crosslist": "选择任意商品，SaleLinx 帮你在 Depop、Vinted 或 eBay 上填好。",
         "listings": "Depop、Vinted 和 eBay 的商品集中在一个列表。修改和重新上架会直接保存到 eBay。",
@@ -199,11 +198,14 @@
       "prev": "上一个功能",
       "next": "下一个功能"
     },
-    "pricingEyebrow": "价格",
     "faqMore": "查看全部问题",
     "alsoOn": "也支持",
     "chromeOnComputer": "电脑版 Chrome",
-    "videoLabel": "观看 SaleLinx 功能演示"
+    "videoLabel": "观看 SaleLinx 功能演示",
+    "video": {
+      "title": "看看 SaleLinx 怎么用",
+      "body": "不到五分钟，看完整个面板"
+    }
   },
   "LanguageSwitcher": {
     "label": "语言",
@@ -862,8 +864,7 @@
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "第 02 部分 / 价格",
-      "title": "选一个套餐。随时切换，随时取消。",
+      "title": "选一个套餐，随时切换或取消",
       "body": "每个套餐用的都是同一个扩展。级别越高，每月额度越大，还会解锁自动报价、库存同步这类更重的自动化功能。"
     },
     "popular": "热门",
@@ -1035,7 +1036,7 @@
     "metaTitle": "常见问题解答",
     "metaDescription": "关于 SaleLinx 的常见问题快速解答：免费试用、账单与套餐、你的账户、隐私，以及 Chrome 扩展的故障排查。",
     "eyebrow": "常见问题",
-    "title": "常见问题。",
+    "title": "常见问题",
     "body": "我们被问得最多的问题的快速解答。想看完整的操作步骤？<docs>浏览文档</docs>。",
     "search": {
       "placeholder": "搜索常见问题...",
@@ -1046,24 +1047,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "路线图",
-      "title": "SaleLinx 要往哪里走。",
+      "title": "SaleLinx 要往哪里走",
       "body": "公开展示正在评估、正在开发和已经发布的内容。日期是目标，不是承诺。"
     },
     "empty": "这里还没有内容。",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / 以后",
         "title": "探索中",
         "blurb": "我们正在评估的想法。时间上不做承诺。"
       },
       "building": {
-        "eyebrow": "02 / 接下来",
         "title": "开发中",
         "blurb": "正在积极开发，即将推出。"
       },
       "shipped": {
-        "eyebrow": "03 / 已完成",
         "title": "已发布",
         "blurb": "已在最新版扩展中提供。",
         "changelogLink": "查看完整更新日志"
