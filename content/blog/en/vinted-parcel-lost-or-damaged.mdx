@@ -6,8 +6,8 @@ export const metadata = {
   category: 'guides',
   author: 'matt',
   published: '2026-10-09',
-  updated: '2026-11-06',
-  readingMinutes: 6,
+  updated: '2026-12-26',
+  readingMinutes: 7,
   marketplaces: ['vinted'],
   photo: {
     alt: 'A courier loading parcels into a delivery van',
@@ -16,13 +16,13 @@ export const metadata = {
   },
 };
 
-When a Vinted parcel goes quiet, what you get back depends on the label, the packing and the proof you kept. This pulls the seller&rsquo;s side together from Vinted&rsquo;s help centre, with a link to the page for every rule.
+If a Vinted package is lost, late or damaged, what you get back depends on the label, the packing and the proof you kept. This pulls the seller&rsquo;s side together from Vinted&rsquo;s help centre, with a link to the page for every rule.
 
 <Callout variant="tip" title="The short answer">
 
 - **With a Vinted label and a carrier-confirmed loss or damage, Vinted can compensate you, up to £500** ([seller compensation](https://www.vinted.co.uk/help/1018)).
-- A parcel counts as lost once tracking says &ldquo;Parcel seems to be lost&rdquo; or more than 25 business days have passed since you shipped it ([Refund Policy](https://www.vinted.co.uk/help/465)). Both pages checked 6 November 2026.
-- Your payment is held while Vinted investigates, which can take several weeks.
+- A parcel counts as lost once tracking says &ldquo;Parcel seems to be lost&rdquo; or more than 25 business days have passed since you shipped it ([Refund Policy](https://www.vinted.co.uk/help/465)). Both pages checked 26 December 2026.
+- **Expect it to take over a month.** After those 25 business days, Vinted&rsquo;s investigation can take several weeks, with your payment held.
 - Damage claims need proper packing, so photograph the parcel before you post.
 - With your own postage, you claim from the carrier yourself.
 
@@ -39,7 +39,7 @@ When a Vinted parcel goes quiet, what you get back depends on the label, the pac
     ['Delivered, but the buyer says it never came', 'The buyer reports it within 2 days', 'Held until Vinted decides', 'Not set out by Vinted'],
     ['Buyer never collected it', 'The parcel is sent back to you', 'Order cancelled, buyer refunded', 'Up to £500 if the return never reaches you'],
   ]}
-  note={<>From Vinted UK&rsquo;s <a href="https://www.vinted.co.uk/help/465" className="underline underline-offset-4">Refund Policy</a>, <a href="https://www.vinted.co.uk/help/1018" className="underline underline-offset-4">seller compensation</a> and <a href="https://www.vinted.co.uk/help/731" className="underline underline-offset-4">returned parcel</a> pages. The £500 cap and the 25 business days were checked on 6 November 2026.</>}
+  note={<>From Vinted UK&rsquo;s <a href="https://www.vinted.co.uk/help/465" className="underline underline-offset-4">Refund Policy</a>, <a href="https://www.vinted.co.uk/help/1018" className="underline underline-offset-4">seller compensation</a> and <a href="https://www.vinted.co.uk/help/731" className="underline underline-offset-4">returned parcel</a> pages. The £500 cap and the 25 business days were checked on 26 December 2026.</>}
 />
 
 <Figure
@@ -62,19 +62,24 @@ Vinted&rsquo;s [Royal Mail page](https://www.vinted.co.uk/help/528) asks you not
 
 </Callout>
 
-## What if the parcel is lost?
+## How long does a lost Vinted package take to sort out?
 
-**Vinted gives a parcel time to turn up first.** Under the [Refund Policy](https://www.vinted.co.uk/help/465), the investigation can only start once:
+**Up to 25 business days before anything starts, then several weeks of investigation.** It moves sooner only if the tracking changes to &ldquo;Parcel seems to be lost&rdquo; ([Refund Policy](https://www.vinted.co.uk/help/465)).
 
-- the tracking changes to &ldquo;Parcel seems to be lost&rdquo;, or
-- more than 25 business days have passed since you shipped it.
+<CompareTable
+  caption="A lost Vinted package, stage by stage, and what the seller should do"
+  columns={['Stage', 'What is happening', 'What to do']}
+  rows={[
+    ['First 48 hours', 'Tracking can take up to 48 hours to appear', 'Keep your drop-off receipt and wait'],
+    ['Up to 25 business days', 'Vinted counts it as late, not lost', 'Tell the buyer you have posted it, and keep the label and receipt. Do not refund them outside Vinted'],
+    ['Day 25 passes, or tracking says "Parcel seems to be lost"', 'Vinted tells the buyer, who has 2 days to claim, or 14 days if you are a Vinted Pro seller', 'Watch the order conversation'],
+    ['The buyer claims', 'Your payment is held while Vinted asks the carrier, which can take several weeks', 'Answer Vinted quickly, with your proof of posting'],
+    ['The loss is confirmed', 'The order is cancelled and the buyer is refunded', 'With a Vinted label, you can be compensated up to £500'],
+  ]}
+  note={<>From Vinted&rsquo;s pages on <a href="https://www.vinted.co.uk/help/706" className="underline underline-offset-4">tracking</a>, <a href="https://www.vinted.co.uk/help/1365" className="underline underline-offset-4">late parcels</a>, <a href="https://www.vinted.co.uk/help/1127" className="underline underline-offset-4">lost parcels</a> and <a href="https://www.vinted.co.uk/help/1018" className="underline underline-offset-4">seller compensation</a>, checked 26 December 2026. The last column is our advice, apart from the £500 limit.</>}
+/>
 
-From there:
-
-1. Vinted tells the buyer the parcel seems lost, and the buyer has 2 days to make a claim ([Vinted](https://www.vinted.co.uk/help/1127)).
-2. If they claim, the order is suspended and your payment is held until the issue is resolved.
-3. Vinted investigates with the carrier. This &ldquo;may take several weeks&rdquo;.
-4. If the loss is confirmed, the order is cancelled and the buyer gets a full refund. With a Vinted label, you can be compensated, up to £500 ([Vinted](https://www.vinted.co.uk/help/1018)).
+**Christmas makes the wait longer.** Weekends and bank holidays do not count, so for a parcel posted on Friday 18 December 2026, the 25th business day is Wednesday 27 January 2027 (using the [England and Wales bank holidays](https://www.gov.uk/bank-holidays)).
 
 If the buyer does not claim in time, or presses &ldquo;Everything is OK&rdquo;, the order completes and you are paid as normal.
 
@@ -106,6 +111,8 @@ If the buyer does not claim in time, or presses &ldquo;Everything is OK&rdquo;, 
 
 Vinted does not publish exactly how compensation is worked out. Its terms say the amount &ldquo;may depend on which carrier was used&rdquo;, and £500 is the ceiling.
 
+To ask Vinted for help, open the conversation for that order, tap the information icon at the top right and choose Help ([Vinted](https://www.vinted.co.uk/help/234)). If the buyer has the parcel but the tracking is stuck, send Vinted a screenshot of them saying so ([Vinted](https://www.vinted.co.uk/help/1367)).
+
 If the parcel turns up after you have been compensated, it is no longer yours: accepting compensation passes ownership to Vinted Go, Vinted&rsquo;s shipping arm.
 
 ## What if tracking says delivered but the buyer says it never came?
@@ -121,13 +128,13 @@ Vinted&rsquo;s terms say carrier information &ldquo;will be considered accurate&
 - **Single item, or every item in a bundle damaged:** the buyer is refunded without sending anything back.
 - **Only some bundle items damaged:** the buyer may be asked to return the whole bundle.
 
-Vinted says you &ldquo;may not receive a refund or compensation&rdquo; if you ignored its packing rules and the parcel was damaged ([Vinted](https://www.vinted.co.uk/help/65)). This is where your before-posting photos earn their keep.
+If an item is damaged because of improper packaging, Vinted says &ldquo;we cannot issue compensation or a refund&rdquo; ([Vinted](https://www.vinted.co.uk/help/65)). This is where your before-posting photos earn their keep.
 
 ## What if the buyer never collected it?
 
 **Collect returned parcels quickly.** Parcels sent to a locker, shop or depot are only held for a while. Carriers typically hold them for 2 to 15 calendar days, and the parcel should come back to you within 25 business days ([Vinted](https://www.vinted.co.uk/help/1445)).
 
-When it arrives, mark it as received and cancel the order, and the buyer is refunded ([Vinted](https://www.vinted.co.uk/help/731)). If it has not reached you within 15 business days, Vinted investigates. If it never reaches you, contact Vinted once 25 business days have passed since it was sent back, and you can be compensated as for a lost parcel.
+When it arrives, mark it as received and cancel the order, and the buyer is refunded ([Vinted](https://www.vinted.co.uk/help/731)). If it never reaches you, contact Vinted once 25 business days have passed since it was sent back, and you can be compensated as for a lost parcel.
 
 Two things catch sellers out:
 
@@ -143,13 +150,11 @@ Two things catch sellers out:
 From Vinted&rsquo;s [packing rules](https://www.vinted.co.uk/help/65):
 
 - Use sturdy outer packaging that fits the item snugly.
-- Do not use bags without padding inside.
-- Fill any empty space so the item cannot move around.
+- Add padding, especially in a mailer bag or paper envelope.
+- Fill any empty space with paper, foam or bubble wrap.
 - Seal it with strong tape.
 - Stick the label flat on the largest side, and remove any old labels.
-- For anything fragile, always use a sturdy box, never a plastic bag.
-
-For clothes, Vinted&rsquo;s own example is a padded bag or a cardboard box.
+- For electronics, cosmetics, homeware and collectables, use a sturdy cardboard box with padding.
 
 <SaleLinxHelps shot="shipping">
 
@@ -171,9 +176,13 @@ Vinted&rsquo;s terms restrict external software tools, so keep anything you do o
 Up to £500, for parcels sent with a Vinted-generated label that the carrier
 confirms were lost or damaged. Vinted does not publish how the amount is worked out, and its terms say it may depend on the carrier.
 
+### What do I do if my Vinted package is lost?
+
+Keep your label and drop-off receipt, and wait until the tracking says the parcel seems lost or 25 business days have passed. Vinted then asks the buyer whether it arrived. If they claim, Vinted investigates with the carrier, and with a Vinted label you can be compensated up to £500 once the loss is confirmed.
+
 ### How long does a lost parcel claim take?
 
-Vinted says investigations &ldquo;can take several weeks&rdquo;. A parcel is not treated as lost until its tracking says so or 25 business days have passed since shipping.
+Up to 25 business days before it starts, then several weeks. A parcel is not treated as lost until its tracking says so or 25 business days have passed since shipping, not counting weekends and bank holidays. Vinted says finding a missing parcel or confirming the loss may then take several weeks.
 
 ### Do I still get paid if the buyer opens a claim?
 
@@ -184,7 +193,7 @@ set out above.
 
 ### Can I claim from Evri or InPost directly?
 
-If you used a Vinted label, go through Vinted. InPost&rsquo;s own help says
-that for labels bought through a marketplace you need to contact the
-marketplace. If you used your own postage, the claim is between you and the
+If you used a Vinted label, go through Vinted. InPost&rsquo;s
+[contact page](https://inpost.co.uk/contact) says to report a marketplace
+parcel to the marketplace first, so it can start an investigation. If you used your own postage, the claim is between you and the
 carrier.

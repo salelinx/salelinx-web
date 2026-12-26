@@ -1,4 +1,5 @@
 import { BLOG_COPY } from './copy';
+import { relatedSlugs } from './topics';
 import type { AuthorId, BlogCategory, BlogLocale, PostMetadata, PostModule } from './types';
 
 export const AUTHORS: Record<AuthorId, string> = {
@@ -61,6 +62,8 @@ import * as vintedPay from '@/content/blog/en/vinted-pay-what-changes-for-seller
 import * as ebayInternationalShipping from '@/content/blog/en/ebay-international-shipping-uk.mdx';
 import * as selfAssessment from '@/content/blog/en/self-assessment-for-online-sellers.mdx';
 import * as depopShippingChanges from '@/content/blog/en/depop-shipping-changes-2026.mdx';
+import * as startReselling from '@/content/blog/en/how-to-start-reselling-clothes-uk.mdx';
+import * as januaryClearOut from '@/content/blog/en/january-wardrobe-clear-out.mdx';
 
 // France and Germany: guides of their own, not translations of the UK posts.
 import * as fraisVintedVendeur from '@/content/blog/fr/frais-vinted-vendeur.mdx';
@@ -104,6 +107,8 @@ const POSTS_EN: PostModule[] = [
   ebayInternationalShipping as unknown as PostModule,
   selfAssessment as unknown as PostModule,
   depopShippingChanges as unknown as PostModule,
+  startReselling as unknown as PostModule,
+  januaryClearOut as unknown as PostModule,
 ];
 
 const POSTS_FR: PostModule[] = [
@@ -156,16 +161,15 @@ export function resolvePost(
   return english ? { post: english, locale: 'en' } : undefined;
 }
 
-// Same-category posts in the same language first, then the rest, newest
-// first within each.
+// The guide's own topic first (lib/blog/topics.ts), then the rest, newest first.
 export function relatedPosts(meta: PostMetadata, limit = 3, locale: BlogLocale = 'en'): PostMetadata[] {
-  const others = listPosts(locale)
+  const topic = relatedSlugs(meta.slug);
+  const rank = (m: PostMetadata) => (topic.includes(m.slug) ? topic.indexOf(m.slug) : topic.length);
+  return listPosts(locale)
     .map((p) => p.metadata)
-    .filter((m) => m.slug !== meta.slug);
-  return [
-    ...others.filter((m) => m.category === meta.category),
-    ...others.filter((m) => m.category !== meta.category),
-  ].slice(0, limit);
+    .filter((m) => m.slug !== meta.slug)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit);
 }
 
 export function postsByAuthor(author: AuthorId, locale: BlogLocale): PostMetadata[] {

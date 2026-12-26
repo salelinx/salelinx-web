@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FAQ_HEADINGS, parseFaq } from '@/lib/blog/faq';
+import { TOPICS, relatedSlugs } from '@/lib/blog/topics';
 
 // Static checks over content/blog/. The MDX modules themselves cannot load
 // under plain vitest (no MDX loader), so this reads the sources as text, the
@@ -69,6 +70,16 @@ describe('blog posts', () => {
     );
     expect(slugs.length).toBeGreaterThan(0);
     for (const slug of slugs) expect(files).toContain(`${slug}.mdx`);
+  });
+
+  it('puts every English guide in exactly one topic, with two others to suggest', () => {
+    const slugs = files.map((f) => f.replace(/\.mdx$/, ''));
+    expect(TOPICS.flat().sort()).toEqual(slugs.sort());
+    for (const slug of slugs) {
+      const related = relatedSlugs(slug);
+      expect(related.length).toBeGreaterThanOrEqual(2);
+      expect(related).not.toContain(slug);
+    }
   });
 
   for (const locale of LOCALES) for (const file of filesIn(locale)) {
