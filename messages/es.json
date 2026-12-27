@@ -180,11 +180,6 @@
       "secondary": "Ver precios",
       "tertiary": "Añadir a Chrome"
     },
-    "panelCarousel": {
-      "eyebrow": "Dentro del panel",
-      "title": "Todo funciona desde un solo panel",
-      "subtitle": "Capturas reales de una tienda de Depop activa."
-    },
     "featuresSection": {
       "title": "Todas las herramientas, donde vendes",
       "scenes": {
@@ -620,14 +615,8 @@
     "metaTitle": "Funciones: crosslista, republica y automatiza Depop, Vinted y eBay",
     "metaDescription": "Todas las funciones de SaleLinx para vender en Depop, Vinted y eBay: crosslisting, republicación, actualización, reposición, ofertas, etiquetas y estadísticas.",
     "hero": {
-      "title": "Todo lo que SaleLinx hace por ti."
+      "title": "Todo lo que SaleLinx hace por ti"
     },
-    "sectionHeader": {
-      "eyebrow": "Sección 01 / Funciones",
-      "title": "Todo lo demás que hace SaleLinx.",
-      "body": "Agrupado por lo que haces con ello. Hojea las categorías o salta directo a la función que viniste a buscar."
-    },
-    "sectionNavAria": "Secciones de la página",
     "headlines": {
       "eyebrow": "Empieza aquí",
       "title": "Para qué instalan SaleLinx los vendedores.",
@@ -665,12 +654,6 @@
           "works": "<depop></depop> + <vinted></vinted>"
         }
       }
-    },
-    "ctaSection": {
-      "eyebrow": "Cuando quieras",
-      "title": "Empieza en el navegador donde ya vendes.",
-      "getStarted": "Empezar",
-      "seePricing": "Ver precios"
     },
     "chapter": {
       "listings": {
@@ -833,75 +816,52 @@
         "name": "Crear anuncio"
       },
       "listings": {
-        "name": "Mis anuncios",
-        "detail": "Todos tus anuncios de Depop, Vinted y eBay, uno al lado del otro. Ordena y filtra por precio, fecha o estado, edita rápido cualquier artículo o cambia un lote entero de una vez, arregla las fotos con el editor integrado, programa borradores para publicarlos más tarde y exporta todo a CSV."
+        "name": "Mis anuncios"
       },
       "analytics": {
-        "name": "Estadísticas",
-        "detail": "Tus ventas de Depop, Vinted y eBay en una sola pestaña: beneficio neto tras el coste de los artículos y tus gastos, tus plataformas lado a lado y unas cuentas con exportación CSV para tus impuestos."
+        "name": "Estadísticas"
       },
       "grow": {
-        "name": "Crecer",
-        "detail": "Un bot que sigue a los seguidores o seguidos de cualquier cuenta en Depop, Vinted y eBay. En Depop también puede apuntar a los compradores de una cuenta, a quienes le dejaron reseñas o a todos los que dieron like a un anuncio, y el bot de dejar de seguir limpia los seguimientos antiguos."
+        "name": "Crecer"
       },
       "relist": {
-        "name": "Republicar",
-        "detail": "Recrea los anuncios estancados con fotos, título y precio retocados y luego borra los originales para que vuelvan a salir como nuevos en la búsqueda. Elige un lote entero y deja que se encargue."
+        "name": "Republicar"
       },
       "refresh": {
-        "name": "Actualizar",
-        "detail": "Vuelve a guardar tus anuncios de abajo arriba en un clic, para que suban de nuevo en la búsqueda y tu tienda mantenga el orden que elegiste. Prográmalo para que se ejecute solo cada 4, 6, 8, 12 o 24 horas."
+        "name": "Actualizar"
       },
       "crosslist": {
-        "name": "Crosslist",
-        "detail": "Publica cualquier anuncio entre Depop, Vinted y eBay, en cualquier dirección, sin volver a escribirlo. Categorías, tallas, estados, colores, marcas y características de eBay se adaptan por ti, y un paso de revisión te deja comprobar y editar cada artículo antes de publicarlo, con las comisiones de eBay a la vista. Pega varios enlaces de anuncios para añadirlos de una vez. ¿Traes stock de otro sitio? Importa un CSV de dotb o Shopify."
+        "name": "Crosslist"
       },
       "shopDesigner": {
-        "name": "Diseñador de tienda",
-        "detail": "Arrastra los anuncios al orden en que quieres que los vean los compradores, y SaleLinx los vuelve a guardar para que tu tienda de Depop coincida."
+        "name": "Diseñador de tienda"
       },
       "deadStock": {
-        "name": "Stock estancado",
-        "detail": "Detecta los anuncios antiguos que reciben poca atención, muestra cuánto dinero tienes inmovilizado en ellos y te deja bajar el precio un 10%, republicar o borrar en un clic."
+        "name": "Stock estancado"
       },
       "autoOffers": {
-        "name": "Auto-ofertas",
-        "detail": "Los compradores que dieron like a uno de tus anuncios de Vinted reciben automáticamente una oferta tuya, y el interés se convierte en ventas."
+        "name": "Auto-ofertas"
       },
       "linking": {
-        "name": "Vinculación",
-        "detail": "Sugiere qué anuncios de Depop, Vinted y eBay son el mismo artículo y los vincula en un clic. Los artículos vinculados aparecen en una sola fila y activan el Restocker."
+        "name": "Vinculación"
       },
       "restocker": {
-        "name": "Restocker",
-        "detail": "Cuando un artículo se vende en una tienda, SaleLinx retira o repone al momento los anuncios equivalentes en las demás, para que puedas publicar el mismo stock en todas sin vender dos veces. Funciona con los artículos que hayas vinculado."
+        "name": "Restocker"
       },
       "priceDrops": {
-        "name": "Bajadas de precio",
-        "detail": "Elige los anuncios, un porcentaje y cada cuánto, y SaleLinx baja el precio según lo programado hasta llegar al mínimo que fijes."
+        "name": "Bajadas de precio"
       },
       "offers": {
-        "name": "Ofertas",
-        "detail": "Todas las ofertas de todas tus tiendas, una al lado de otra, para aceptar, contraofertar o rechazar sin cambiar de pestaña. Define una regla de aceptación automática, un porcentaje del precio pedido más un mínimo, y las buenas ofertas se aceptan solas."
+        "name": "Ofertas"
       },
       "messages": {
-        "name": "Mensajes",
-        "detail": "Los mensajes de compradores de Depop, Vinted y eBay en una sola bandeja, para que no se te escape nada."
+        "name": "Mensajes"
       },
       "labels": {
-        "name": "Etiquetas",
-        "detail": "Selecciona los pedidos de Depop, Vinted y eBay de un día y SaleLinx combina sus etiquetas en un solo PDF, listo para imprimir de una vez o enviártelo por correo. También puede dejar valoraciones en tus pedidos de Vinted completados por ti."
+        "name": "Etiquetas"
       }
     },
-    "only": {
-      "depop": "Solo Depop",
-      "vinted": "Solo Vinted"
-    },
-    "learnMore": "Más información",
-    "finalCta": {
-      "title": "Esas son las 14. Un panel, todas tus tiendas.",
-      "body": "Empieza gratis con Básico, sin tarjeta, o prueba Starter gratis durante 14 días."
-    }
+    "learnMore": "Más información"
   },
   "Pricing": {
     "sectionHeader": {

@@ -2,13 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { DeviceInstallButton } from '@/components/AppButtons';
-import { AuthSwitch } from '@/components/AuthSwitch';
 import { Icon } from '@/components/Icon';
 import { ToolScreen, type ScreenTool } from '@/components/features/ToolScreen';
-import { BUTTON, FinalCta } from '@/components/home/FinalCta';
+import { FinalCta } from '@/components/home/FinalCta';
 import { FaqRow } from '@/components/home/HomeFaq';
-import { AlsoOn } from '@/components/home/Hero';
+import { HeroActions } from '@/components/home/Hero';
 import { CONTAINER, SectionHeading } from '@/components/home/SectionHeading';
 import { ShopBlocks } from '@/components/home/ShopBlocks';
 import { getPost } from '@/lib/blog/posts';
@@ -156,21 +154,7 @@ export default async function LandingPage({
             {t(`toolWall.tools.${tool}`)}
           </p>
         )}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          <AuthSwitch
-            signedIn={null}
-            signedOut={
-              <Link href="/auth/signup" className={`${BUTTON} bg-ink text-white hover:bg-ink/85`}>
-                {t('ctaGetStarted')}
-              </Link>
-            }
-          />
-          <DeviceInstallButton
-            label={t('ctaAddToChrome')}
-            className={`${BUTTON} ring-1 ring-inset ring-ink/15 hover:bg-ink/5`}
-          />
-        </div>
-        <AlsoOn label={t('alsoOn')} chromeLabel={t('chromeOnComputer')} className="mt-2" />
+        <HeroActions locale={contentLocale} />
         {tool && (
           <div className="relative mt-10 pb-16 sm:mt-14 sm:pb-24">
             <ShopBlocks

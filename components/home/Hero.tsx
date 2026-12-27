@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { DeviceInstallButton, OtherInstallLogos } from '@/components/AppButtons';
 import { AuthSwitch } from '@/components/AuthSwitch';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
+import { BUTTON as PAGE_BUTTON } from './FinalCta';
 import { LaptopScreen } from './LaptopScreen';
 import { CONTAINER, SectionHeading } from './SectionHeading';
 import { ShopBlocks } from './ShopBlocks';
@@ -54,6 +55,29 @@ export function AlsoOn({ label, chromeLabel, className }: { label: string; chrom
         className="grid size-8 place-items-center text-ink transition-opacity hover:opacity-70"
       />
     </div>
+  );
+}
+
+export async function HeroActions({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'Home' });
+  return (
+    <>
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <AuthSwitch
+          signedIn={null}
+          signedOut={
+            <Link href="/auth/signup" className={`${PAGE_BUTTON} bg-ink text-white hover:bg-ink/85`}>
+              {t('ctaGetStarted')}
+            </Link>
+          }
+        />
+        <DeviceInstallButton
+          label={t('ctaAddToChrome')}
+          className={`${PAGE_BUTTON} ring-1 ring-inset ring-ink/15 hover:bg-ink/5`}
+        />
+      </div>
+      <AlsoOn label={t('alsoOn')} chromeLabel={t('chromeOnComputer')} className="mt-2" />
+    </>
   );
 }
 

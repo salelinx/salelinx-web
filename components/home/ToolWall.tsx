@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { CONTAINER } from './SectionHeading';
 import { TOOL_DEMOS, type Tool } from './ToolDemos';
 
-const TOOLS: Record<Tool, { icon: IconName; name: string; href: string }> = {
+export const TOOLS: Record<Tool, { icon: IconName; name: string; href: string }> = {
   crosslist: { icon: 'crosslist-arrows', name: 'list.crosslist', href: '/features/crosslist' },
   createListing: { icon: 'cube', name: 'list.createListing', href: '/features/create-listing' },
   csvImport: { icon: 'upload', name: 'chapter.crosslisting.items.csvImport', href: '/features/csv-import' },
@@ -28,7 +28,7 @@ const TOOLS: Record<Tool, { icon: IconName; name: string; href: string }> = {
   backup: { icon: 'cloud', name: 'chapter.listings.items.backup', href: '/features/cloud-backup' },
 };
 
-const GROUPS: { id: string; tools: Tool[] }[] = [
+export const GROUPS: { id: string; tools: Tool[] }[] = [
   { id: 'list', tools: ['crosslist', 'listings', 'bulkEdit', 'createListing', 'csvImport'] },
   { id: 'seen', tools: ['relist', 'followBot', 'refresh', 'shopDesigner', 'deadStock'] },
   { id: 'sell', tools: ['messages', 'offers', 'autoOffers', 'autoAccept', 'priceDrops'] },

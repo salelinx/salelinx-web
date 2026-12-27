@@ -180,11 +180,6 @@
       "secondary": "See pricing",
       "tertiary": "Add to Chrome"
     },
-    "panelCarousel": {
-      "eyebrow": "Inside the panel",
-      "title": "Everything runs from one panel",
-      "subtitle": "Real screenshots from a live Depop shop."
-    },
     "featuresSection": {
       "title": "Every tool, right where you sell",
       "scenes": {
@@ -620,14 +615,8 @@
     "metaTitle": "Features: crosslist, relist and automate Depop, Vinted and eBay",
     "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels and analytics.",
     "hero": {
-      "title": "Everything SaleLinx does for you."
+      "title": "Everything SaleLinx does for you"
     },
-    "sectionHeader": {
-      "eyebrow": "Section 01 / Features",
-      "title": "Everything else SaleLinx does.",
-      "body": "Grouped by what you actually do with it. Skim the categories or jump straight to the feature you came for."
-    },
-    "sectionNavAria": "Page sections",
     "headlines": {
       "eyebrow": "Start here",
       "title": "What sellers install SaleLinx for.",
@@ -665,12 +654,6 @@
           "works": "<depop></depop> + <vinted></vinted>"
         }
       }
-    },
-    "ctaSection": {
-      "eyebrow": "Ready when you are",
-      "title": "Start in the browser you already sell from.",
-      "getStarted": "Get started",
-      "seePricing": "See pricing"
     },
     "chapter": {
       "listings": {
@@ -833,75 +816,52 @@
         "name": "Create listing"
       },
       "listings": {
-        "name": "My Listings",
-        "detail": "Every Depop, Vinted and eBay listing side by side. Sort and filter by price, date or status, quick-edit any item or change a whole batch at once, tidy photos with the built-in editor, schedule drafts to post later, and export everything to CSV."
+        "name": "My Listings"
       },
       "analytics": {
-        "name": "Analytics",
-        "detail": "Your Depop, Vinted and eBay sales in one tab: net profit after item costs and expenses, marketplaces side by side, and a ledger with a CSV export for tax time."
+        "name": "Analytics"
       },
       "grow": {
-        "name": "Grow",
-        "detail": "A follow bot that follows the followers or following of any account on Depop, Vinted and eBay. On Depop it can also target an account's buyers, its reviewers, or everyone who liked a listing, and the unfollow bot clears out old follows."
+        "name": "Grow"
       },
       "relist": {
-        "name": "Relist",
-        "detail": "Recreates tired listings with tweaked photos, title and price, then deletes the originals so they come back as new in search. Pick a whole batch and let it work through them."
+        "name": "Relist"
       },
       "refresh": {
-        "name": "Refresh",
-        "detail": "Re-saves your listings from the bottom up in one click, so they climb back up search and your shop keeps the order you set. Set it to run on its own every 4, 6, 8, 12 or 24 hours."
+        "name": "Refresh"
       },
       "crosslist": {
-        "name": "Crosslist",
-        "detail": "Post any listing between Depop, Vinted and eBay, in any direction, without retyping it. Categories, sizes, conditions, colours, brands and eBay item specifics are translated for you, and a review step lets you check and edit each item before it goes live, with eBay's fees shown first. Paste several listing links to add them in one go. Bringing stock in from elsewhere? Import a dotb or Shopify CSV."
+        "name": "Crosslist"
       },
       "shopDesigner": {
-        "name": "Shop Designer",
-        "detail": "Drag listings into the order you want buyers to see, and SaleLinx re-saves them so your Depop shop matches."
+        "name": "Shop Designer"
       },
       "deadStock": {
-        "name": "Dead Stock",
-        "detail": "Flags listings that are old and getting little attention, shows how much money is tied up in them, and lets you cut the price 10%, relist or delete in one click."
+        "name": "Dead Stock"
       },
       "autoOffers": {
-        "name": "Auto-Offers",
-        "detail": "Buyers who liked one of your Vinted listings get an offer from you automatically, turning interest into sales."
+        "name": "Auto-Offers"
       },
       "linking": {
-        "name": "Linking",
-        "detail": "Suggests which Depop, Vinted and eBay listings are the same item and links them in one click. Linked items show as one row and switch on the Restocker."
+        "name": "Linking"
       },
       "restocker": {
-        "name": "Restocker",
-        "detail": "When an item sells on one shop, SaleLinx removes or restocks the matching listings on the others straight away, so you can list the same stock everywhere without double sales. Works on items you have linked."
+        "name": "Restocker"
       },
       "priceDrops": {
-        "name": "Price Drops",
-        "detail": "Pick the listings, a percentage and how often, and SaleLinx lowers the price on schedule until it reaches the minimum you set."
+        "name": "Price Drops"
       },
       "offers": {
-        "name": "Offers",
-        "detail": "Every offer from all your shops side by side, to accept, counter or decline without switching tabs. Set an auto-accept rule, a percentage of the asking price plus a minimum, and the good offers are taken for you."
+        "name": "Offers"
       },
       "messages": {
-        "name": "Messages",
-        "detail": "Buyer messages from Depop, Vinted and eBay in a single inbox, so nothing gets missed."
+        "name": "Messages"
       },
       "labels": {
-        "name": "Labels",
-        "detail": "Select a day's Depop, Vinted and eBay orders and SaleLinx merges their labels into one PDF, ready to print in one go or email to yourself. It can also leave feedback on your completed Vinted orders for you."
+        "name": "Labels"
       }
     },
-    "only": {
-      "depop": "Depop only",
-      "vinted": "Vinted only"
-    },
-    "learnMore": "Learn more",
-    "finalCta": {
-      "title": "That's all 14. One panel, every shop.",
-      "body": "Start on Basic for free, no card needed, or try Starter free for 14 days."
-    }
+    "learnMore": "Learn more"
   },
   "Pricing": {
     "sectionHeader": {
