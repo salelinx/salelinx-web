@@ -60,12 +60,12 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
     emailInstallLink(locale).then((ok) => setStatus(ok ? 'sent' : 'error'));
   }, [isTouch, locale]);
 
-  const video = <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="mt-8 rounded-xl" />;
+  const video = <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="mt-8 rounded-2xl" />;
 
   if (!isTouch) {
     return (
       <>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('subtitle')}</p>
+        <p className="mt-3 text-lg text-muted">{t('subtitle')}</p>
         {video}
         <InstallExtensionButton label={t('addToChrome')} className={buttonClassName} />
       </>
@@ -74,10 +74,10 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
 
   return (
     <>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('phoneSubtitle')}</p>
+      <p className="mt-3 text-lg text-muted">{t('phoneSubtitle')}</p>
       {video}
       {status === 'sent' && (
-        <p className="mt-6 text-sm text-emerald-600 dark:text-emerald-400">{t('phoneSent')}</p>
+        <p className="mt-6 text-sm text-emerald-700">{t('phoneSent')}</p>
       )}
       {status === 'error' && <p className="mt-6 text-sm text-red-600">{t('phoneError')}</p>}
       <button

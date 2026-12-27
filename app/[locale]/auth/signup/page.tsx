@@ -9,6 +9,7 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { TERMS_VERSION } from "@/lib/site";
 import { marketingChoiceMetadata } from "@/lib/marketing-choice";
 import { readSignupSource } from "@/lib/signup-source";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
@@ -93,11 +94,11 @@ export default function SignupPage() {
 
   if (status === "done") {
     return (
-      <main className="mx-auto w-full max-w-sm px-6 py-20">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <main className={AUTH_MAIN}>
+        <h1 className={AUTH_H1}>
           {t("checkEmailTitle")}
         </h1>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-sm text-muted">
           {t.rich("signup.checkEmailBody", {
             email: () => <strong>{email}</strong>,
           })}
@@ -107,8 +108,8 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t("signup.title")}
       </h1>
 
@@ -119,10 +120,10 @@ export default function SignupPage() {
         <GoogleSignInButton next="/get-started" marketing={marketing ?? undefined} />
       </div>
 
-      <div className="my-6 flex items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
-        <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
+      <div className="my-6 flex items-center gap-3 text-xs text-muted">
+        <div className="h-px flex-1 bg-ink/10" />
         {t("orDivider")}
-        <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
+        <div className="h-px flex-1 bg-ink/10" />
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4">
@@ -133,7 +134,7 @@ export default function SignupPage() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("emailPlaceholder")}
           autoComplete="email"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         <input
           type="password"
@@ -143,7 +144,7 @@ export default function SignupPage() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder={t("signup.passwordPlaceholder")}
           autoComplete="new-password"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         <input
           type="password"
@@ -153,12 +154,12 @@ export default function SignupPage() {
           onChange={(e) => setConfirm(e.target.value)}
           placeholder={t("signup.confirmPlaceholder")}
           autoComplete="new-password"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         {/* Worded to cover both ways in ("By creating an account"): the
             Google button above creates one in a click, and /auth/callback
             records the Terms acceptance for it. */}
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs text-muted">
           {t.rich("signup.legalNotice", {
             terms: (chunks) => (
               <Link href="/legal/terms" className="underline">
@@ -174,7 +175,7 @@ export default function SignupPage() {
         </p>
 
         {/* Neither answer preselected; the form will not submit without one. */}
-        <fieldset className="text-xs text-zinc-500 dark:text-zinc-400">
+        <fieldset className="text-xs text-muted">
           <legend>{t("signup.marketingQuestion")}</legend>
           <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
             {([true, false] as const).map((value) => (
@@ -202,7 +203,7 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full rounded-lg bg-black px-4 py-3 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+          className={AUTH_BUTTON}
         >
           {status === "submitting"
             ? t("signup.submitSubmitting")

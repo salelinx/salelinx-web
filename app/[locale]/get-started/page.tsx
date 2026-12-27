@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/site';
+import { BUTTON } from '@/components/home/FinalCta';
 import { GetStartedInstall } from '@/components/GetStartedInstall';
 
 // Where website signups land. Extension signups never come here, they already
@@ -35,15 +36,15 @@ export default async function GetStartedPage({
   const t = await getTranslations('GetStarted');
 
   return (
-    <main className="mx-auto flex min-h-[70vh] w-full max-w-xl flex-col items-center justify-center px-6 py-16 text-center">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+    <main className="home-page mx-auto flex min-h-[70vh] w-full max-w-xl flex-col items-center justify-center px-6 py-16 text-center text-ink">
+      <h1 className="text-[2.25rem] font-[650] leading-tight tracking-[-0.03em] sm:text-5xl rtl:tracking-normal">
         {t('title')}
       </h1>
-      <GetStartedInstall buttonClassName="mt-8 inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-black px-7 py-3.5 text-base font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 [&_svg]:h-5 [&_svg]:w-5" />
+      <GetStartedInstall buttonClassName={`${BUTTON} mt-8 bg-ink text-white hover:bg-ink/85 max-sm:w-full [&_svg]:size-5`} />
 
       <Link
         href="/account"
-        className="mt-6 text-sm text-zinc-500 underline underline-offset-2 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+        className="mt-6 text-sm text-muted underline underline-offset-2 hover:text-ink"
       >
         {t('toAccount')}
       </Link>

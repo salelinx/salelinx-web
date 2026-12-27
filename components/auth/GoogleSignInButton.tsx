@@ -55,13 +55,13 @@ export function GoogleSignInButton({ next = "/account", marketing }: Props) {
         type="button"
         onClick={onClick}
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-lg border border-black/10 px-4 py-3 text-sm font-medium transition hover:bg-black/[0.03] disabled:opacity-50 dark:border-white/20 dark:hover:bg-white/[0.06]"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 font-medium ring-1 ring-inset ring-ink/15 transition-colors hover:bg-ink/5 disabled:opacity-50"
       >
         <GoogleIcon />
         {loading ? t("continueWithGoogleLoading") : t("continueWithGoogle")}
       </button>
       {error && (
-        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
+        <p className="mt-2 text-sm text-red-600">{error}</p>
       )}
     </>
   );

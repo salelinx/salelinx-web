@@ -12,11 +12,12 @@ import { Suspense, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { AUTH_BUTTON, AUTH_H1, AUTH_MAIN } from "@/components/auth/styles";
 
 // useSearchParams needs a Suspense boundary, otherwise the prerender bails.
 export default function LinkErrorPage() {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-sm px-6 py-20" />}>
+    <Suspense fallback={<main className={AUTH_MAIN} />}>
       <LinkErrorInner />
     </Suspense>
   );
@@ -47,23 +48,23 @@ function LinkErrorInner() {
   const expired = code === "otp_expired";
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t(expired ? "linkError.expiredTitle" : "linkError.title")}
       </h1>
-      <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-4 text-sm text-muted">
         {t(expired ? "linkError.expiredBody" : "linkError.body")}
       </p>
 
       {detail && (
-        <p className="mt-4 rounded-lg border border-black/10 px-4 py-3 text-xs text-zinc-500 dark:border-white/20 dark:text-zinc-400">
+        <p className="mt-4 rounded-xl bg-white px-4 py-3 text-xs text-muted ring-1 ring-inset ring-ink/10">
           {detail}
         </p>
       )}
 
       <Link
         href="/auth/forgot-password"
-        className="mt-8 block w-full rounded-lg bg-black px-4 py-3 text-center text-white dark:bg-white dark:text-black"
+        className={`${AUTH_BUTTON} mt-8`}
       >
         {t("linkError.requestNew")}
       </Link>

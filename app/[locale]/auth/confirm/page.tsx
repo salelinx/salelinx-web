@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { trackSignupConversion } from "@/lib/tracking";
+import { AUTH_BUTTON, AUTH_H1, AUTH_MAIN } from "@/components/auth/styles";
 
 type EmailOtpType =
   | "signup"
@@ -90,7 +91,7 @@ function normaliseType(raw: string | null): EmailOtpType {
 // useSearchParams needs a Suspense boundary, otherwise the prerender bails.
 export default function ConfirmPage() {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-sm px-6 py-20" />}>
+    <Suspense fallback={<main className={AUTH_MAIN} />}>
       <ConfirmInner />
     </Suspense>
   );
@@ -141,11 +142,11 @@ function ConfirmInner() {
 
   if (!tokenHash) {
     return (
-      <main className="mx-auto w-full max-w-sm px-6 py-20">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <main className={AUTH_MAIN}>
+        <h1 className={AUTH_H1}>
           {t("confirm.invalidTitle")}
         </h1>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-sm text-muted">
           {t("confirm.invalidBody")}
         </p>
         <Link
@@ -159,11 +160,11 @@ function ConfirmInner() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t(type === "recovery" ? "confirm.recoveryTitle" : "confirm.title")}
       </h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-2 text-sm text-muted">
         {t(type === "recovery" ? "confirm.recoveryBody" : "confirm.body")}
       </p>
 
@@ -171,7 +172,7 @@ function ConfirmInner() {
         type="button"
         onClick={onConfirm}
         disabled={status === "verifying"}
-        className="mt-8 w-full rounded-lg bg-black px-4 py-3 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+        className={`${AUTH_BUTTON} mt-8`}
       >
         {status === "verifying"
           ? t("confirm.submitSubmitting")

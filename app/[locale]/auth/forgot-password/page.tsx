@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("Auth");
@@ -37,11 +38,11 @@ export default function ForgotPasswordPage() {
 
   if (status === "done") {
     return (
-      <main className="mx-auto w-full max-w-sm px-6 py-20">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <main className={AUTH_MAIN}>
+        <h1 className={AUTH_H1}>
           {t("checkEmailTitle")}
         </h1>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-sm text-muted">
           {t.rich("forgotPassword.checkEmailBody", {
             email: () => <strong>{email}</strong>,
           })}
@@ -51,11 +52,11 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t("forgotPassword.title")}
       </h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-2 text-sm text-muted">
         {t("forgotPassword.subtitle")}
       </p>
 
@@ -67,12 +68,12 @@ export default function ForgotPasswordPage() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("emailPlaceholder")}
           autoComplete="email"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full rounded-lg bg-black px-4 py-3 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+          className={AUTH_BUTTON}
         >
           {status === "submitting"
             ? t("forgotPassword.submitSubmitting")
