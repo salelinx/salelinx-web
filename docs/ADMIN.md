@@ -8,6 +8,7 @@ The internal staff console at `/admin`. It is a dedicated, English-only tool, de
 | --- | --- | --- | --- |
 | Home (overview) | `/admin` | Live | Summary cards (open/needs-reply tickets, active subscriptions, and every account by the plan it is on now from `admin_list_users`: a tier while a subscription is live, Free for no plan but the extension used since having none, None for no plan and no such use; rule in `lib/admin/account-plan.ts`), the latest successful payments (read from Stripe via `admin-list-payments`, see "Latest payments" below) and recent audit activity. |
 | Alerts | `/admin/alerts` | Live, read-only | Things that need someone to act, one card per check with what to do, and the checks that passed under "All clear". A check that cannot run counts as an alert, never as all clear. The nav entry shows an amber triangle while any check needs attention (on a phone, on More too). First check: the changelog against the Chrome Web Store. See "Alerts" below. |
+| System | `/admin/system` | Live, read-only | Whether the site, sign-in, the database, the scheduled jobs and the marketplaces are working, and how full each limit is (Supabase files, database, active users, connections, CPU and memory, the busiest eBay API, Resend emails), fullest first, with what to do from 75%. See "System" below. |
 | Finance: Overview | `/admin/finance` | Live | Money (MRR, revenue this month against last, kept after fees, refunds) and customers (paying, trials, new, cancelled, net change, cancellation rate), a 12-month revenue chart and MRR by plan, all in GBP as Stripe settled it. Read via `admin-finance-stats`, see "Finance" below. |
 | Finance: Cancellations | `/admin/finance/cancellations` | Live, read-only (plus Remove comment) | Why people leave, as three tabs. Overview: trials that ended unpaid, paying customers who cancelled and failed payments (with the MRR they took), those set to cancel now, endings by month, the reasons picked in the Customer Portal, the next to leave, the uninstall survey and the latest comments; every figure opens its full list. Feedback: every reason and comment from Stripe and the uninstall survey, with filters and CSV. People: every subscription that ended or is set to cancel, with CSV. Read via `admin-cancellation-stats` and `uninstall_feedback` (063), see "Cancellations" below. |
 | Finance: Affiliates | `/admin/finance/affiliates` (+ `/[id]`) | Live: add, switch on or off, edit details, record and delete payouts | Partners who share a code or link and earn a share of every payment their customers make. List: owed now, in hold, paid and customers per affiliate. Affiliate page: code and link, Record a payout, every commission line with its status, payouts, details, Statement CSV (customers numbered, never named). Reads and the payout and edit writes are `admin_*` RPCs (migration 074, `is_admin()`), adding and switching need Stripe so go through `admin-affiliates`. See "Affiliates" below and `docs/AFFILIATES.md`. |
@@ -79,6 +80,8 @@ Consequences:
 | Audit log module | `app/admin/audit/page.tsx` + `components/admin/audit/*` |
 | Storage module | `app/admin/storage/page.tsx` + `components/admin/storage/*` |
 | eBay quota module | `app/admin/ebay/page.tsx` |
+| System module | `app/admin/system/page.tsx`; limits and thresholds in `lib/admin/system-limits.ts` (pure, tested in `tests/system-limits.test.ts`), loaders in `lib/admin/system-data.ts` (the eBay quota page uses the same ones) |
+| Site, sign-in and database probes | `lib/supabase-probes.ts` (shared with `/api/health/supabase`) |
 | Shared needs-reply predicate + open-ticket loader | `lib/admin/needs-reply.ts` (support table, dashboard, nav alert) |
 | Support auto-close countdown (hours, badge label) | `lib/admin/auto-close.ts`; the countdown itself is migration `082_support_auto_close.sql` |
 | Support nav alert triangle | `components/admin/NeedsReplyProvider.tsx`: a client read, not a layout prop, because the layout stays mounted across soft navigations. Re-checks on navigation and window focus, and after any ticket change. No polling |
@@ -157,6 +160,7 @@ The Users / Usage modules need data ACROSS users, but the billing tables are own
 - `admin_list_usage_events(since, until)` - per (user, feature) totals from `usage_events` between two timestamps (window capped at 8 days), for the trailing-window presets on the usage pages and in the users drawer (which keeps only its own user's rows). Same answer shape as `admin_list_usage` so `loadUsageRows` treats the two sources alike.
 - `admin_funnel_accounts()` - one row per non-admin account for the Funnel page: signup time, email confirmed, first-touch source / campaign / device, and whether it ever installed the extension, linked a shop, used each counter, started a Stripe subscription, first paid, is in a running trial or is paying now (migration `069_admin_funnel.sql`). No email. `is_admin()` in the `WHERE`.
 - `admin_user_detail(user_id, period_keys[])` - a single JSONB bundle for the detail drawer: subscription + usage for the periods + ticket count + the **target** user's `is_admin` flag (display-only; the caller is still gated on being an admin) + the observability keys below.
+- `admin_system_usage()` - one JSONB of totals for the System page: database and file bytes, connections, active users, jobs whose last run failed, and failed `pg_net` calls (migration `085_admin_system_usage.sql`). No user data.
 
 All are READ-only and `GRANT EXECUTE ... TO authenticated` (safe because of the in-function `is_admin()` check). The audit module needs no RPC: `admin_audit_log` already has an `is_admin()` SELECT policy, so it reads directly. Tier caps for the usage views come from the public-read `tier_limits` table via `getTierConfigs()`.
 
@@ -256,7 +260,7 @@ The planner, publisher, experiments and deeper stats built on this are in `docs/
 
 - **`marketing-sync`** saves one row per video per day (`marketing_video_stats`) and each account's followers (`marketing_account_stats`). An hourly dashboard Cron job (`0 * * * *`, so today's numbers are at most an hour old) calls it with the `x-marketing-cron-secret` header (`MARKETING_SECRET`); **Sync now** calls it with the admin's JWT. A second run in a day overwrites that day.
   - YouTube: public stats through the Data API with `YOUTUBE_API_KEY` for `YOUTUBE_CHANNEL_HANDLE` (default `@salelinx`). About a dozen quota units a sync, against 10,000 a day. The Data API has no share count, so YouTube's Shares column reads n/a.
-  - Instagram: the Instagram API through the SaleLinx Facebook Page it is linked to (Meta no longer gives new apps Instagram Login), with the Page's token, which does not expire. Posts with likes and comments, plus views, shares, reach, saves and Reels watch time from each of the newest 100 posts' insights. See `docs/SOCIAL.md`.
+  - Instagram: the Instagram API through the SaleLinx Facebook Page it is linked to (Meta no longer gives new apps Instagram Login), with the Page's token, which does not expire. Posts with likes and comments, plus views, shares, reach, saves and Reels watch time from each of the newest 100 posts' insights, read five at a time (Facebook's too) so a run stays inside the 150-second limit. See `docs/SOCIAL.md`.
   - TikTok: Display API (`video.list`, `user.info`). The day-long access token is renewed from the year-long refresh token on each run.
   - It also saves each video's length (YouTube, TikTok and Facebook; Instagram gives none) and whole caption on `marketing_videos` (`054_social_tags.sql`), for the automatic tags on Stats.
   - Each platform fails on its own: its error lands in `marketing_accounts.last_error` and shows on its card; a platform never connected is skipped.
@@ -339,6 +343,22 @@ Each check returns `ok`, `alert` (someone should act; it says what to do) or `er
 - **Changelog.** Compares the version the Chrome Web Store serves (its update check reply, the request `release-watch` makes, cached 15 minutes) with the newest version in this site's changelog. The changelog has no version field: each entry's summary starts "Version X.Y.Z", and `tests/admin-alerts.test.ts` fails on any English entry whose summary does not match its file name. The fix is to run `/salelinx:changelog` and merge its PR; the alert clears once the entry is live on the site that shows it (dev.salelinx.com checks dev's changelog, salelinx.com live's). A store version with nothing sellers would notice gets no entry of its own, so the alert stays until the next version's entry covers it.
 
 **Adding a check:** write its rule in `lib/admin/alerts.ts` as a pure function returning an `AlertCheck`, with tests; gather its inputs in `lib/admin/alerts-data.ts` and add it to the list in `loadAdminAlerts`. The page and the triangle read that list, so nothing else changes. `loadAdminAlerts` checks `is_admin()` itself, so a check may read private data; keep anything slow cached, since the triangle runs every check on each navigation.
+
+## System
+
+`/admin/system` answers two questions: is everything running, and is any limit close. A limit reads "Getting close" from 75%, "Act now" from 90%, and says what to do. One that could not be read goes to the top, never as fine.
+
+| Figure | Read from | Limit |
+| --- | --- | --- |
+| Files, database size, active users | `admin_system_usage()` | Supabase Pro's included 100 GB, 8 GB and 100,000, constants in `lib/admin/system-limits.ts` |
+| Connections | `admin_system_usage()` | the database's own `max_connections` |
+| CPU, memory | Supabase's metrics endpoint, through `admin-system-status` | CPU is the 15-minute load over the cores, so it can pass 100% |
+| Busiest eBay API | the `ebay` function's `rateLimits` action, as on `/admin/ebay` | eBay's own |
+| Emails | Resend's quota headers, through `admin-system-status` | 3,000 a month and 100 a day when Resend sends a daily figure (free plan only), otherwise 50,000 a month |
+
+- **Change the constants when a plan changes.** Neither Supabase nor Resend reports which plan we are on.
+- **Scheduled jobs** counts answers in `net._http_response`, not only `cron.job_run_details`: a job that calls an Edge Function succeeds once the call is queued, so a function that times out every hour still looks fine there. `pg_net` keeps answers for 6 hours.
+- **Not on the page:** Supabase bandwidth and function calls, and Vercel usage. The page links to their dashboards.
 
 ## Roadmap
 

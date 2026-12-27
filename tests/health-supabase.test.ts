@@ -9,7 +9,8 @@
 // ping on /auth/v1/health would have been green throughout.
 
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { summarise, type ProbeResult } from "@/app/api/health/supabase/route";
+import { summarise } from "@/app/api/health/supabase/route";
+import type { ProbeResult } from "@/lib/supabase-probes";
 
 const probe = (name: string, ok: boolean): ProbeResult => ({
   name,

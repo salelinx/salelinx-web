@@ -3,7 +3,7 @@
 //
 // Modules marked `enabled: false` render in the sidebar as disabled
 // placeholders so the planned shape of the console is visible while the
-// section is still being built. All registered modules are live: Alerts, Support,
+// section is still being built. All registered modules are live: Alerts, System, Support,
 // Users, Reviews, Finance (a dropdown of Overview, Cancellations and
 // Affiliates), Search,
 // Configuration (a dropdown of tier limits, feature flags, roadmap and
@@ -47,6 +47,7 @@ export const ADMIN_MODULES: AdminModule[] = [
   // Checks that need someone to act, such as a changelog behind the store
   // (lib/admin/alerts.ts). Its nav entry shows a triangle while any does.
   { key: "alerts", label: "Alerts", href: "/admin/alerts", enabled: true },
+  { key: "system", label: "System", href: "/admin/system", enabled: true },
   { key: "support", label: "Support", href: "/admin/support", enabled: true },
   // Failed tasks users reported from the extension, grouped by error (migration 076).
   { key: "reports", label: "Reports", href: "/admin/reports", enabled: true },
