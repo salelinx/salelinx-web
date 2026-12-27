@@ -53,14 +53,14 @@ export function ReferralPrice({
       <span className="mr-2 text-2xl font-semibold line-through opacity-50">
         {price}
       </span>
-      <span className="text-emerald-600 dark:text-emerald-400">
+      <span className="text-emerald-600">
         {discounted}
       </span>
       <span className="text-base font-normal tracking-normal opacity-75">
         {suffix}
       </span>
       {durationNote && (
-        <span className="mt-1 block text-xs font-normal text-emerald-600 dark:text-emerald-400">
+        <span className="mt-1 block text-xs font-normal text-emerald-600">
           {durationNote}
         </span>
       )}

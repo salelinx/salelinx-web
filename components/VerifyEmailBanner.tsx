@@ -37,13 +37,13 @@ export function VerifyEmailBanner({ email }: { email: string }) {
   }
 
   return (
-    <div className="rounded-2xl border border-amber-500/30 bg-amber-50 p-4 text-sm dark:border-amber-400/30 dark:bg-amber-950/40">
+    <div className="rounded-2xl border border-amber-500/30 bg-amber-50 p-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-medium text-amber-900 dark:text-amber-100">
+          <p className="font-medium text-amber-900">
             {t("title")}
           </p>
-          <p className="mt-0.5 text-amber-800 dark:text-amber-200/80">
+          <p className="mt-0.5 text-amber-800">
             {t.rich("body", {
               email: () => <strong>{email}</strong>,
             })}
@@ -53,7 +53,7 @@ export function VerifyEmailBanner({ email }: { email: string }) {
           type="button"
           onClick={resend}
           disabled={status === "sending" || status === "sent"}
-          className="rounded-full border border-amber-500/40 px-4 py-1.5 text-amber-900 disabled:opacity-50 dark:text-amber-100"
+          className="rounded-full border border-amber-500/40 px-4 py-1.5 text-amber-900 disabled:opacity-50"
         >
           {status === "sending"
             ? t("sending")
@@ -62,7 +62,7 @@ export function VerifyEmailBanner({ email }: { email: string }) {
               : t("resend")}
         </button>
       </div>
-      {error && <p className="mt-2 text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-red-600">{error}</p>}
     </div>
   );
 }

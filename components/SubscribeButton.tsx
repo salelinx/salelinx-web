@@ -186,17 +186,17 @@ export function SubscribeButton({
         disabled={loading}
         className={
           className ??
-          `mt-6 w-full rounded-full py-2.5 text-sm font-medium transition disabled:opacity-60 ${
+          `mt-6 h-12 w-full rounded-xl font-medium transition-colors disabled:opacity-60 ${
             highlight
-              ? "bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
-              : "border border-black/10 hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
+              ? "bg-ink text-white hover:bg-ink/85"
+              : "ring-1 ring-inset ring-ink/20 hover:bg-white"
           }`
         }
       >
         {loading ? t("loading") : (label ?? t("label"))}
       </button>
       {error && !upgradeFromTrial && (
-        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
+        <p className="mt-2 text-sm text-red-600">{error}</p>
       )}
       {upgradeFromTrial && (
         <dialog
@@ -206,12 +206,12 @@ export function SubscribeButton({
             setDeclined(false);
             setWaiver(false);
           }}
-          className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-black/10 bg-white p-6 text-left text-zinc-900 shadow-xl scale-95 opacity-0 transition-all transition-discrete duration-200 ease-out backdrop:bg-black/0 backdrop:transition-all backdrop:transition-discrete backdrop:duration-200 open:scale-100 open:opacity-100 open:backdrop:bg-black/40 starting:open:scale-95 starting:open:opacity-0 starting:open:backdrop:bg-black/0 motion-reduce:transition-none dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
+          className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-cream p-6 text-left text-ink shadow-xl scale-95 opacity-0 transition-all transition-discrete duration-200 ease-out backdrop:bg-ink/0 backdrop:transition-all backdrop:transition-discrete backdrop:duration-200 open:scale-100 open:opacity-100 open:backdrop:bg-ink/40 starting:open:scale-95 starting:open:opacity-0 starting:open:backdrop:bg-ink/0 motion-reduce:transition-none"
         >
-          <h2 className="text-lg font-semibold">
+          <h2 className="text-lg font-[650] tracking-[-0.025em] rtl:tracking-normal">
             {t("endTrialTitle", { plan: planName ?? "" })}
           </h2>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted">
             {t("endTrialBody", { plan: planName ?? "", price: price ?? "" })}
           </p>
           <label className="mt-4 flex items-start gap-2 text-sm">
@@ -226,12 +226,12 @@ export function SubscribeButton({
           {declined && (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm dark:border-red-900/60 dark:bg-red-950/40"
+              className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm"
             >
-              <p className="font-semibold text-red-700 dark:text-red-300">
+              <p className="font-semibold text-red-700">
                 {t("declinedTitle")}
               </p>
-              <p className="mt-1 text-red-700/90 dark:text-red-300/90">
+              <p className="mt-1 text-red-700/90">
                 {t("declinedBody")}
               </p>
             </div>
@@ -239,7 +239,7 @@ export function SubscribeButton({
           {error && (
             <p
               role="alert"
-              className="mt-3 text-sm text-red-600 dark:text-red-400"
+              className="mt-3 text-sm text-red-600"
             >
               {error}
             </p>
@@ -249,7 +249,7 @@ export function SubscribeButton({
               type="button"
               onClick={() => dialogRef.current?.close()}
               disabled={loading}
-              className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium hover:bg-black/5 disabled:opacity-60 dark:border-white/20 dark:hover:bg-white/10"
+              className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white disabled:opacity-60"
             >
               {t("cancel")}
             </button>
@@ -264,7 +264,7 @@ export function SubscribeButton({
                   }
                 }}
                 disabled={loading}
-                className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium hover:bg-black/5 disabled:opacity-60 dark:border-white/20 dark:hover:bg-white/10"
+                className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white disabled:opacity-60"
               >
                 {t("updateCard")}
               </button>
@@ -273,7 +273,7 @@ export function SubscribeButton({
               type="button"
               onClick={startPlan}
               disabled={loading || !waiver}
-              className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
             >
               {loading
                 ? t("loading")

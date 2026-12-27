@@ -125,22 +125,22 @@ export default async function AccountPage({ params, searchParams }: Props) {
   };
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main className="home-page mx-auto w-full max-w-3xl px-6 py-16 text-ink">
       <ReferralDiscountBanner />
       <AffiliateDiscountBanner />
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal">
             {t("title")}
           </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted">
             {user.email}
           </p>
         </div>
         <form action="/auth/signout" method="post">
           <button
             type="submit"
-            className="rounded-full border border-black/10 px-4 py-2 text-sm dark:border-white/20"
+            className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
           >
             {t("signOut")}
           </button>
@@ -155,13 +155,13 @@ export default async function AccountPage({ params, searchParams }: Props) {
 
       <section
         id="plan"
-        className="mt-10 scroll-mt-24 rounded-2xl border border-black/10 p-6 dark:border-white/10"
+        className="mt-10 scroll-mt-24 rounded-3xl bg-cream p-6"
       >
-        <h2 className="text-xl font-semibold">{t("currentPlanTitle")}</h2>
+        <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{t("currentPlanTitle")}</h2>
 
         {!subscription ? (
           <>
-            <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+            <p className="mt-2 text-muted">
               {t("noSubscriptionBody", {
                 crosslists: BASIC_LIMITS.crosslists_per_month,
                 relists: BASIC_LIMITS.relists_per_month,
@@ -169,7 +169,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
             </p>
             <Link
               href="/pricing"
-              className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+              className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             >
               {t("startTrial")}
             </Link>
@@ -178,19 +178,19 @@ export default async function AccountPage({ params, searchParams }: Props) {
           <>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-zinc-600 dark:text-zinc-400">{t("tier")}</dt>
+                <dt className="text-muted">{t("tier")}</dt>
                 <dd className="mt-0.5 text-base font-medium">
                   {tierLabel(subscription.tier_id)}
                 </dd>
               </div>
               <div>
-                <dt className="text-zinc-600 dark:text-zinc-400">{t("status")}</dt>
+                <dt className="text-muted">{t("status")}</dt>
                 <dd className="mt-0.5 text-base font-medium">
                   {statusLabel(subscription.status)}
                 </dd>
               </div>
               <div>
-                <dt className="text-zinc-600 dark:text-zinc-400">
+                <dt className="text-muted">
                   {subscription.status === "canceled"
                     ? t("ended")
                     : subscription.cancel_at_period_end
@@ -203,7 +203,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
               </div>
               {tier && (
                 <div>
-                  <dt className="text-zinc-600 dark:text-zinc-400">{t("planVersion")}</dt>
+                  <dt className="text-muted">{t("planVersion")}</dt>
                   <dd className="mt-0.5 text-base font-medium">
                     v{tier.version}
                   </dd>
@@ -212,25 +212,25 @@ export default async function AccountPage({ params, searchParams }: Props) {
             </dl>
 
             {subscription.status === "trialing" && trialDaysLeft !== null && (
-              <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+              <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
                 {trialDaysLeft <= 1
                   ? t("trialEndsTomorrow")
                   : t("trialEndsInDays", { days: trialDaysLeft })}
               </p>
             )}
             {subscription.status === "past_due" && (
-              <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+              <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
                 {t("pastDueNote")}
               </p>
             )}
             {!entitled &&
               subscription.status !== "past_due" &&
               subscription.status !== "trialing" && (
-                <div className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+                <div className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
                   <p>{t("lockedNote")}</p>
                   <Link
                     href="/pricing"
-                    className="mt-3 inline-block rounded-full bg-amber-900 px-4 py-2 text-xs font-medium text-amber-50 dark:bg-amber-200 dark:text-amber-950"
+                    className="mt-3 inline-block rounded-xl bg-amber-900 px-4 py-2 text-xs font-medium text-amber-50"
                   >
                     {t("seePricing")}
                   </Link>
@@ -238,7 +238,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
               )}
             {subscription.cancel_at_period_end &&
               subscription.status !== "canceled" && (
-                <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+                <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
                   {t(
                     subscription.apple_original_transaction_id
                       ? "scheduledCancelApple"
@@ -251,8 +251,8 @@ export default async function AccountPage({ params, searchParams }: Props) {
               )}
 
             {subscription.stripe_customer_id && (
-              <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10">
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <div className="mt-6 border-t border-ink/10 pt-5">
+                <p className="text-sm text-muted">
                   {t("managePortalBody")}
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -265,7 +265,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
                       planName={tierLabel("starter")}
                       price={TIER_PRICES.starter[currency]}
                       label={t("startStarterNow")}
-                      className="mt-4 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+                      className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
                     />
                   )}
                   <ManageSubscriptionButton
@@ -276,8 +276,8 @@ export default async function AccountPage({ params, searchParams }: Props) {
             )}
             {(subscription.apple_original_transaction_id ||
               subscription.google_purchase_token) && (
-              <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10">
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <div className="mt-6 border-t border-ink/10 pt-5">
+                <p className="text-sm text-muted">
                   {t(subscription.google_purchase_token ? "googleBilledBody" : "appleBilledBody")}
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -289,14 +289,14 @@ export default async function AccountPage({ params, searchParams }: Props) {
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+                    className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
                   >
                     {t(subscription.google_purchase_token ? "manageInGoogle" : "manageInApple")}
                   </a>
                   {subscription.cancel_at_period_end && (
                     <Link
                       href="/pricing"
-                      className="mt-4 inline-block rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium dark:border-white/20"
+                      className="mt-4 inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
                     >
                       {t("seePricing")}
                     </Link>
@@ -339,17 +339,17 @@ export default async function AccountPage({ params, searchParams }: Props) {
 
       <section
         id="support"
-        className="mt-6 flex scroll-mt-24 flex-col items-start gap-4 rounded-2xl border border-black/10 p-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/10"
+        className="mt-6 flex scroll-mt-24 flex-col items-start gap-4 rounded-3xl bg-cream p-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
-          <h2 className="text-xl font-semibold">{t("supportTitle")}</h2>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{t("supportTitle")}</h2>
+          <p className="mt-1 text-sm text-muted">
             {t("supportBody")}
           </p>
         </div>
         <Link
           href="/account/tickets"
-          className="shrink-0 rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium hover:bg-black/[0.04] dark:border-white/20 dark:hover:bg-white/[0.06]"
+          className="shrink-0 inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
         >
           {t("supportCta")}
         </Link>

@@ -78,7 +78,7 @@ export default async function HelpSupportPage({ params }: Props) {
           </p>
           <Link
             href="/auth/login"
-            className="mt-4 inline-block rounded-full border border-ink/10 px-5 py-2 text-sm transition hover:bg-ink/5"
+            className="mt-4 inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
           >
             {t("supportSignInCta")}
           </Link>

@@ -39,7 +39,7 @@ export function ReferralDiscountBanner() {
   }
 
   return (
-    <div className="mb-8 flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 text-center text-sm font-medium text-emerald-700 dark:text-emerald-400">
+    <div className="mb-8 flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 text-center text-sm font-medium text-emerald-700">
       <span aria-hidden="true">🎁</span>
       {offer}
     </div>
