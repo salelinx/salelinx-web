@@ -56,6 +56,7 @@ function scheduledCheck(usage: DatabaseUsage | Failed): SystemCheck {
   if (isFailed(usage)) return { name, ok: false, detail: usage.error };
   const problems = [
     usage.failing_jobs.length > 0 && `Last run failed: ${usage.failing_jobs.join(", ")}`,
+    usage.calls === 0 && "No calls in the last 6 hours",
     usage.failed_calls > 0 &&
       `${usage.failed_calls} of ${usage.calls} calls in the last 6 hours failed or took too long to answer`,
   ].filter(Boolean);
