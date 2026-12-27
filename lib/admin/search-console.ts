@@ -249,7 +249,7 @@ export async function fetchIndexStatuses(
       }
     }
   }
-  await Promise.all(Array.from({ length: 20 }, worker));
+  await Promise.all(Array.from({ length: 50 }, worker));
   return { statuses, error };
 }
 
