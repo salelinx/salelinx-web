@@ -112,6 +112,7 @@ baseline, not part of the squash:
 | `083_action_health_single_scan.sql` | `admin_action_health()` (051) replaced in place: one scan of the window instead of one per row returned. Same columns, results and grants | Not applied to live yet. |
 | `084_marketing_policies_check_admin_once.sql` | The admin read policies on `marketing_videos`, `marketing_video_stats`, `marketing_account_stats` (042), `marketing_video_hourly`, `social_posts` and `social_post_targets` (052) call `is_admin()` once per query instead of once per row. Who can read what is unchanged | Not applied to live yet. |
 | `085_admin_system_usage.sql` | `admin_system_usage()`: totals for `/admin/system` (database and file bytes, connections, active users, jobs whose last run failed, failed `pg_net` calls). Admins only (`is_admin()`), read-only | Not applied to live yet. |
+| `086_index_requests.sql` | `index_requests` (page URL, when it was requested): the pages an admin has asked Google to index, marked on `/admin/search`. Admins only (`is_admin()`), no user data | Not applied to live yet. |
 
 ## Known grant warts (preserved, not fixed)
 

@@ -1,4 +1,6 @@
 import { createSign } from "node:crypto";
+import { unstable_cache } from "next/cache";
+import { routing } from "@/i18n/routing";
 
 export type SearchRow = {
   url: string;
@@ -67,12 +69,13 @@ function isoDate(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
+const siteUrl = () => process.env.GSC_SITE_URL ?? "sc-domain:salelinx.com";
+
 export async function fetchSearchConsole(
   days: number,
   dimensions: ("page" | "query")[],
   now = new Date(),
 ): Promise<{ rows: ApiRow[]; startDate: string; endDate: string }> {
-  const site = process.env.GSC_SITE_URL ?? "sc-domain:salelinx.com";
   const end = new Date(now.getTime() - 86400000);
   const start = new Date(end.getTime() - (days - 1) * 86400000);
   const body = {
@@ -82,7 +85,7 @@ export async function fetchSearchConsole(
     rowLimit: 25000,
   };
   const res = await fetch(
-    `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`,
+    `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl())}/searchAnalytics/query`,
     {
       method: "POST",
       headers: {
@@ -177,4 +180,131 @@ export function aggregateQueries(
     position: r.position,
     brand: BRAND.test(r.keys[0]),
   }));
+}
+
+export type IndexStatus = {
+  state: string;
+  indexed: boolean;
+  visited: boolean;
+  link: string;
+};
+
+async function inspect(url: string, token: string): Promise<IndexStatus> {
+  const res = await fetch(
+    "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ inspectionUrl: url, siteUrl: siteUrl() }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    },
+  );
+  if (!res.ok)
+    throw new Error(`URL check failed (${res.status}): ${await res.text()}`);
+  const { inspectionResult } = (await res.json()) as {
+    inspectionResult: {
+      inspectionResultLink: string;
+      indexStatusResult: {
+        verdict: string;
+        coverageState: string;
+        lastCrawlTime?: string;
+      };
+    };
+  };
+  const status = inspectionResult.indexStatusResult;
+  return {
+    state: status.coverageState,
+    indexed: status.verdict === "PASS",
+    visited: Boolean(status.lastCrawlTime),
+    link: inspectionResult.inspectionResultLink,
+  };
+}
+
+// Starts no new checks after 45s, inside the page's 60s limit: a refresh carries on.
+export async function fetchIndexStatuses(
+  urls: string[],
+): Promise<{ statuses: Map<string, IndexStatus>; error?: string }> {
+  const token = await googleAccessToken();
+  const deadline = Date.now() + 45_000;
+  const day = isoDate(new Date());
+  const statuses = new Map<string, IndexStatus>();
+  const queue = [...urls];
+  let error: string | undefined;
+  async function worker() {
+    while (queue.length && Date.now() < deadline) {
+      const url = queue.shift()!;
+      try {
+        const cached = unstable_cache(
+          () => inspect(url, token),
+          ["index-status", url, day],
+          { revalidate: 86400 },
+        );
+        statuses.set(url, await cached());
+      } catch (e) {
+        error ??= e instanceof Error ? e.message : "URL check failed";
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 20 }, worker));
+  return { statuses, error };
+}
+
+// English first, then the other languages, each by its sitemap priority.
+export function indexOrder(
+  entries: { url: string; priority?: number }[],
+): string[] {
+  const rank = (url: string) =>
+    Math.max(
+      0,
+      (routing.locales as readonly string[]).indexOf(
+        new URL(url).pathname.split("/")[1],
+      ),
+    );
+  return [...entries]
+    .sort(
+      (a, b) =>
+        rank(a.url) - rank(b.url) || (b.priority ?? 0) - (a.priority ?? 0),
+    )
+    .map((e) => e.url);
+}
+
+const DAILY_REQUESTS = 10;
+const ASK_AGAIN_MS = 30 * 86400000;
+
+export function planIndexRequests(
+  urls: string[],
+  statuses: Map<string, IndexStatus>,
+  requestedAt: Map<string, string>,
+  now = new Date(),
+) {
+  const waiting: string[] = [];
+  const leftOut: string[] = [];
+  let indexed = 0;
+  for (const url of urls) {
+    const s = statuses.get(url);
+    if (!s) continue;
+    if (s.indexed) indexed++;
+    else if (s.visited) leftOut.push(url);
+    else waiting.push(url);
+  }
+  const at = (url: string) => new Date(requestedAt.get(url) ?? 0);
+  const doneToday = new Set(
+    waiting.filter((u) => isoDate(at(u)) === isoDate(now)),
+  );
+  const next = new Set(
+    waiting
+      .filter((u) => +now - +at(u) > ASK_AGAIN_MS)
+      .slice(0, Math.max(0, DAILY_REQUESTS - doneToday.size)),
+  );
+  return {
+    indexed,
+    leftOut,
+    waiting: waiting.length,
+    today: waiting.filter((u) => doneToday.has(u) || next.has(u)),
+    doneToday,
+  };
 }

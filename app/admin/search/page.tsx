@@ -1,11 +1,18 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import sitemap from "@/app/sitemap";
 import { createServerClient } from "@/lib/supabase/server";
 import {
   aggregateQueries,
+  fetchIndexStatuses,
   fetchSearchConsole,
+  indexOrder,
   mergeWithSitemap,
+  planIndexRequests,
 } from "@/lib/admin/search-console";
+import { AdminRefreshButton } from "@/components/admin/AdminRefreshButton";
+import { AdminIndexList } from "@/components/admin/search/AdminIndexList";
+import { SearchTabs } from "@/components/admin/search/SearchTabs";
 import {
   AdminSearchTable,
   type SearchTableRow,
@@ -15,6 +22,9 @@ import { BLOG_LOCALES, listPosts } from "@/lib/blog/posts";
 import { LANDING_PAGES } from "@/lib/landing/pages";
 import { CATEGORIES } from "@/lib/docs/categories";
 import { ARTICLE_MODULES_BY_LOCALE } from "@/lib/docs/manifest";
+
+// The first visit of the day asks Google about every page.
+export const maxDuration = 60;
 
 const PERIODS = [7, 28, 90] as const;
 
@@ -64,6 +74,64 @@ function titleFor(
   return titles.get(unprefixed.replace(/(.)\/$/, "$1") || "/");
 }
 
+const path = (url: string) => url.replace(/^https?:\/\/[^/]+/, "") || "/";
+
+async function IndexRequests() {
+  const supabase = await createServerClient();
+  const urls = indexOrder(sitemap());
+  let checks: Awaited<ReturnType<typeof fetchIndexStatuses>>;
+  try {
+    checks = await fetchIndexStatuses(urls);
+  } catch (e) {
+    checks = {
+      statuses: new Map(),
+      error: e instanceof Error ? e.message : "Search Console request failed",
+    };
+  }
+  const { statuses } = checks;
+  const saved = await supabase
+    .from("index_requests")
+    .select("url, requested_at");
+  const plan = planIndexRequests(
+    urls,
+    statuses,
+    new Map(saved.data?.map((r) => [r.url, r.requested_at])),
+  );
+  const titles = pageTitles();
+  const row = (url: string) => ({
+    url,
+    path: path(url),
+    title: titleFor(url, titles),
+    state: statuses.get(url)!.state,
+    link: statuses.get(url)!.link,
+    requested: plan.doneToday.has(url),
+  });
+  const unchecked = urls.length - statuses.size;
+  const errors = [
+    unchecked &&
+      `${unchecked} pages not checked. Refresh to carry on. ${checks.error ?? ""}`,
+    saved.error && `Requested pages could not be read: ${saved.error.message}`,
+  ].filter(Boolean);
+
+  return (
+    <>
+      {errors.length > 0 && (
+        <p className="border-b border-[var(--admin-border)] bg-amber-50 px-4 py-2 text-xs text-amber-800">
+          {errors.join(" ")}
+        </p>
+      )}
+      <p className="border-b border-[var(--admin-border)] px-4 py-2 text-xs text-zinc-500">
+        {plan.indexed} of {statuses.size} pages are on Google. {plan.waiting}{" "}
+        are waiting for its first visit. Checked once a day.
+      </p>
+      <AdminIndexList
+        today={plan.today.map(row)}
+        leftOut={plan.leftOut.map(row)}
+      />
+    </>
+  );
+}
+
 export default async function AdminSearchPage({
   searchParams,
 }: {
@@ -77,9 +145,37 @@ export default async function AdminSearchPage({
 
   const params = await searchParams;
   const days = PERIODS.find((p) => p === Number(params.days)) ?? 28;
+  if (params.view === "index")
+    return (
+      <div className="flex h-full flex-col">
+        <header className="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--admin-border)] bg-[var(--admin-surface)] px-4 py-2">
+          <h1 className="text-sm font-semibold">
+            Search
+            <span className="ml-2 font-normal text-zinc-400">
+              Pages waiting for Google
+            </span>
+          </h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <SearchTabs view="index" days={days} />
+            <AdminRefreshButton />
+          </div>
+        </header>
+        <div className="min-h-0 flex-1 overflow-auto">
+          <Suspense
+            fallback={
+              <p role="status" className="px-4 py-3 text-sm text-zinc-500">
+                Asking Google about every page. The first visit of the day can
+                take up to a minute.
+              </p>
+            }
+          >
+            <IndexRequests />
+          </Suspense>
+        </div>
+      </div>
+    );
   const view = params.view === "searches" ? "searches" : "pages";
   const titles = pageTitles();
-  const path = (url: string) => url.replace(/^https?:\/\/[^/]+/, "") || "/";
 
   let rows: SearchTableRow[] = [];
   let range: string | undefined;
