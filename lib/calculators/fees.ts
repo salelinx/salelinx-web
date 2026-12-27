@@ -73,9 +73,9 @@ export const EBAY_CATEGORIES: {
       { upTo: null, rate: 0.03 },
     ],
   },
-  { id: 'collectables', label: 'Collectables', option: 'Collectables, 10.9%', summary: '10.9%', tiers: [{ upTo: null, rate: 0.109 }] },
-  { id: 'books', label: 'Books, comics and magazines', option: 'Books and magazines, 9.9%', summary: '9.9%', tiers: [{ upTo: null, rate: 0.099 }] },
-  { id: 'other', label: 'Everything else', option: 'Everything else, 12.9%', summary: '12.9%', tiers: [{ upTo: null, rate: 0.129 }] },
+  { id: 'collectables', label: 'Collectables and toys', option: 'Collectables and toys, 10.9%', summary: '10.9%', tiers: [{ upTo: null, rate: 0.109 }] },
+  { id: 'books', label: 'Books, music and films', option: 'Books, music and films, 9.9%', summary: '9.9%', tiers: [{ upTo: null, rate: 0.099 }] },
+  { id: 'other', label: 'Crafts, pet supplies and job lots', option: 'Crafts, pets, job lots, 12.9%', summary: '12.9%', tiers: [{ upTo: null, rate: 0.129 }] },
 ];
 
 export interface FeeInputs {
@@ -275,7 +275,7 @@ function depop(i: FeeInputs): Omit<PlatformResult, 'keep' | 'profit' | 'margin' 
     sellerFees.push({
       label: 'Boosting fee',
       amount: roundPence(i.price * 0.12),
-      detail: '12% of the item price, only when the buyer came through a boost',
+      detail: '12% of the item price, only when the buyer came through a boost. Depop also charges it on postage you arrange yourself, which is not included here.',
     });
   }
   const maxBuyerFee = i.price > 0 ? roundPence(i.price * 0.05 + 1) : 0;
