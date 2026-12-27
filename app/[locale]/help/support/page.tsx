@@ -46,46 +46,46 @@ export default async function HelpSupportPage({ params }: Props) {
     // not work either. See lib/supabase/auth-errors.ts.
     if (isAuthUnreachable(authError)) throw authError;
     return (
-      <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <main className="home-page mx-auto w-full max-w-3xl px-6 py-16 text-ink">
+        <h1 className="text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal">
           {t("supportTitle")}
         </h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           {t("supportSignedOutBody")}
         </p>
 
-        <div className="mt-8 rounded-xl border border-black/10 p-6 dark:border-white/10">
+        <div className="mt-8 rounded-3xl bg-cream p-6">
           <h2 className="text-lg font-medium tracking-tight">
             {t("supportEmailHeading")}
           </h2>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted">
             {t("supportEmailBody")}
           </p>
           <a
             href="mailto:support@salelinx.com"
-            className="mt-4 inline-block rounded-full bg-black px-5 py-2 text-sm text-white dark:bg-white dark:text-black"
+            className="mt-4 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
           >
             support@salelinx.com
           </a>
         </div>
 
-        <div className="mt-6 rounded-xl border border-black/10 p-6 dark:border-white/10">
+        <div className="mt-6 rounded-3xl bg-cream p-6">
           <h2 className="text-lg font-medium tracking-tight">
             {t("supportSignInHeading")}
           </h2>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted">
             {t("supportSignInBody")}
           </p>
           <Link
             href="/auth/login"
-            className="mt-4 inline-block rounded-full border border-black/10 px-5 py-2 text-sm transition hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
+            className="mt-4 inline-block rounded-full border border-ink/10 px-5 py-2 text-sm transition hover:bg-ink/5"
           >
             {t("supportSignInCta")}
           </Link>
         </div>
 
         {/* Most tickets are answered by one of these, and all three are public. */}
-        <p className="mt-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-sm text-muted">
           {t("supportSelfServe")}{" "}
           <Link href="/help/faq" className="underline underline-offset-4">
             {t("supportFaqLink")}
@@ -105,12 +105,12 @@ export default async function HelpSupportPage({ params }: Props) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main className="home-page mx-auto w-full max-w-3xl px-6 py-16 text-ink">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">
+        <h1 className="text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal">
           {t("supportTitle")}
         </h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           {t("supportBody")}
         </p>
       </div>

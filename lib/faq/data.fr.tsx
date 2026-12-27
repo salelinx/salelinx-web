@@ -40,7 +40,7 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
             </p>
             <InstallExtensionButton
               label="Ajouter à Chrome"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
+              className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
           </>
         ),

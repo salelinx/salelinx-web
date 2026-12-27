@@ -107,10 +107,10 @@ export function DocsSearch() {
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white px-5 py-4 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+      <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 ring-1 ring-inset ring-ink/15">
         <Icon
           name="search"
-          className="h-5 w-5 shrink-0 text-zinc-400 dark:text-zinc-500"
+          className="h-5 w-5 shrink-0 text-ink/40"
         />
         <input
           type="search"
@@ -119,7 +119,7 @@ export function DocsSearch() {
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
           placeholder={t('placeholder')}
-          className="flex-1 bg-transparent text-base outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
+          className="flex-1 bg-transparent text-base outline-none placeholder:text-ink/40"
           aria-label={t('aria')}
           aria-controls="docs-search-results"
         />
@@ -128,7 +128,7 @@ export function DocsSearch() {
       {showResults ? (
         <div
           id="docs-search-results"
-          className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-black/10 bg-white shadow-lg dark:border-white/10 dark:bg-zinc-950"
+          className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/10"
         >
           {hasResults ? (
             <ul>
@@ -139,7 +139,7 @@ export function DocsSearch() {
                     onClick={() => setOpen(false)}
                     className={`block px-5 py-3 ${
                       i === activeIndex
-                        ? 'bg-black/[0.04] dark:bg-white/[0.04]'
+                        ? 'bg-ink/[0.04]'
                         : ''
                     }`}
                     onMouseEnter={() => setActiveIndex(i)}
@@ -148,12 +148,12 @@ export function DocsSearch() {
                       <span className="truncate font-medium">
                         {hit.item.title}
                       </span>
-                      <span className="shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400">
+                      <span className="shrink-0 text-xs text-muted">
                         {hit.item.category.replace(/-/g, ' ')}
                       </span>
                     </div>
                     {hit.item.description ? (
-                      <p className="mt-0.5 line-clamp-1 text-sm text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-0.5 line-clamp-1 text-sm text-muted">
                         {hit.item.description}
                       </p>
                     ) : null}
@@ -162,7 +162,7 @@ export function DocsSearch() {
               ))}
             </ul>
           ) : (
-            <div className="px-5 py-6 text-sm text-zinc-600 dark:text-zinc-400">
+            <div className="px-5 py-6 text-sm text-muted">
               {t('noResults', { query })}
             </div>
           )}
