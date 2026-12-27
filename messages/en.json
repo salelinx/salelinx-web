@@ -168,7 +168,7 @@
     },
     "finalCta": {
       "title": "Run all your shops from one panel",
-      "body": "Install in a click. Start a 14-day free trial of Starter, card required.",
+      "body": "Install in a click. Basic is free with no card, and Starter has a 14-day free trial.",
       "primary": "Get started free",
       "secondary": "See pricing",
       "tertiary": "Add to Chrome"
@@ -888,7 +888,7 @@
     "learnMore": "Learn more",
     "finalCta": {
       "title": "That's all 14. One panel, every shop.",
-      "body": "Try every feature free for 14 days, then pick the plan that fits your shop."
+      "body": "Start on Basic for free, no card needed, or try Starter free for 14 days."
     }
   },
   "Pricing": {
@@ -903,10 +903,10 @@
     "startStarterNow": "Start Starter now",
     "perMonth": "/mo",
     "vatNote": "Prices shown are the final price you pay. No VAT is added. Cancel any time. Cancel before your 14-day free trial ends and you pay nothing. Payments are non-refundable.",
-    "basicNote": "<strong>Basic is free.</strong> Without a plan you still get My Listings, Analytics, {crosslists} crosslists and {relists} relists a month. No card needed.",
     "ebayNote": "Most features work on Depop, Vinted and eBay. Follows, unfollows and the Restocker work on Depop and Vinted only, and Auto-refresh and Shop designer on Depop only.",
     "unlimited": "Unlimited",
     "notIncluded": "not included",
+    "everythingInBasic": "Everything in Basic",
     "cloudStorage": "Cloud storage",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -919,6 +919,12 @@
       "cta": "Start free trial"
     },
     "tier": {
+      "basic": {
+        "name": "Basic",
+        "tagline": "No card needed",
+        "price": "Free",
+        "cta": "Try now"
+      },
       "starter": {
         "tagline": "Hobbyists"
       },
@@ -940,6 +946,11 @@
       "support_response_hours": "Support response"
     },
     "feature": {
+      "bulk_edit": "Bulk edit",
+      "duplicate": "Duplicate listings",
+      "depop_discounts": "Depop discounts",
+      "csv_import": "CSV import",
+      "sales_ledger": "Sales ledger",
       "auto_refresh": "Auto-refresh",
       "cloud_sync": "Cloud sync",
       "shop_designer": "Shop designer",
@@ -954,6 +965,14 @@
       "account_linking": "Listing linking",
       "preset_sync": "Settings presets sync",
       "custom_dashboards": "Custom Analytics pages"
+    },
+    "basicDetail": {
+      "bulk_edit": "Change prices, titles and photos in one go",
+      "analytics": "What you really made across all three shops",
+      "sales_ledger": "Every sale in one list, ready to export",
+      "duplicate": "Copy listings into new drafts",
+      "depop_discounts": "Put a whole batch on sale at once",
+      "csv_import": "Bring your stock in from a spreadsheet"
     }
   },
   "Docs": {

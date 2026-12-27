@@ -168,7 +168,7 @@
     },
     "finalCta": {
       "title": "Pilotez toutes vos boutiques depuis un seul panneau",
-      "body": "Installation en un clic. Essai gratuit de 14 jours de Starter, carte requise.",
+      "body": "Installation en un clic. Basique est gratuit et sans carte, et Starter a un essai gratuit de 14 jours.",
       "primary": "Commencer gratuitement",
       "secondary": "Voir les tarifs",
       "tertiary": "Ajouter à Chrome"
@@ -888,7 +888,7 @@
     "learnMore": "En savoir plus",
     "finalCta": {
       "title": "Et voilà les 14. Un panneau, toutes vos boutiques.",
-      "body": "Essayez toutes les fonctionnalités gratuitement pendant 14 jours, puis choisissez le forfait adapté à votre boutique."
+      "body": "Commencez gratuitement avec Basique, sans carte, ou essayez Starter gratuitement pendant 14 jours."
     }
   },
   "Pricing": {
@@ -903,10 +903,10 @@
     "startStarterNow": "Passer à Starter maintenant",
     "perMonth": "/mois",
     "vatNote": "Les prix affichés sont le prix final que vous payez. Aucune TVA n'est ajoutée. Annulez à tout moment. Annulez avant la fin de votre essai gratuit de 14 jours et vous ne payez rien. Les paiements ne sont pas remboursables.",
-    "basicNote": "<strong>Basique est gratuit.</strong> Sans forfait, vous gardez Mes annonces, Statistiques, {crosslists} crosslists et {relists} republications par mois. Aucune carte requise.",
     "ebayNote": "La plupart des fonctionnalités marchent sur Depop, Vinted et eBay. Les abonnements, les désabonnements et le Restocker marchent seulement sur Depop et Vinted, et le Rafraîchissement automatique et le Shop designer seulement sur Depop.",
     "unlimited": "Illimité",
     "notIncluded": "non inclus",
+    "everythingInBasic": "Tout ce qui est dans Basique",
     "cloudStorage": "Stockage cloud",
     "storageGb": "{value} Go",
     "storageMb": "{value} Mo",
@@ -919,6 +919,12 @@
       "cta": "Démarrer l'essai gratuit"
     },
     "tier": {
+      "basic": {
+        "name": "Basique",
+        "tagline": "Sans carte bancaire",
+        "price": "Gratuit",
+        "cta": "Essayer maintenant"
+      },
       "starter": {
         "tagline": "Amateurs"
       },
@@ -940,6 +946,11 @@
       "support_response_hours": "Réponse du support"
     },
     "feature": {
+      "bulk_edit": "Édition groupée",
+      "duplicate": "Dupliquer des annonces",
+      "depop_discounts": "Remises Depop",
+      "csv_import": "Import CSV",
+      "sales_ledger": "Registre des ventes",
       "auto_refresh": "Rafraîchissement automatique",
       "cloud_sync": "Synchronisation cloud",
       "shop_designer": "Shop designer",
@@ -954,6 +965,14 @@
       "account_linking": "Liaison des annonces",
       "preset_sync": "Synchronisation des préréglages",
       "custom_dashboards": "Pages Statistiques personnalisées"
+    },
+    "basicDetail": {
+      "bulk_edit": "Changez prix, titres et photos en une fois",
+      "analytics": "Ce que vous avez vraiment gagné sur vos trois boutiques",
+      "sales_ledger": "Toutes vos ventes dans une liste, prête à exporter",
+      "duplicate": "Copiez des annonces en nouveaux brouillons",
+      "depop_discounts": "Soldez tout un lot en une fois",
+      "csv_import": "Importez votre stock depuis un tableur"
     }
   },
   "Docs": {

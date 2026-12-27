@@ -168,7 +168,7 @@
     },
     "finalCta": {
       "title": "在一个面板里管理你所有的店铺",
-      "body": "一键安装。开始 14 天 Starter 免费试用，需要绑定支付卡。",
+      "body": "一键安装。基础版免费且无需绑卡，Starter 可免费试用 14 天。",
       "primary": "免费开始使用",
       "secondary": "查看价格",
       "tertiary": "添加到 Chrome"
@@ -888,7 +888,7 @@
     "learnMore": "了解更多",
     "finalCta": {
       "title": "这就是全部 14 项。一个面板，所有店铺。",
-      "body": "免费试用全部功能 14 天，然后选择适合你店铺的方案。"
+      "body": "先免费使用基础版，无需绑卡，或免费试用 Starter 14 天。"
     }
   },
   "Pricing": {
@@ -903,10 +903,10 @@
     "startStarterNow": "立即开通 Starter",
     "perMonth": "/月",
     "vatNote": "显示的价格就是你最终支付的金额，不额外收取增值税。可随时取消。在 14 天免费试用结束前取消，你无需支付任何费用。所有付款均不予退款。",
-    "basicNote": "<strong>基础版免费。</strong>没有订阅时，你仍可使用我的商品和数据分析，每月 {crosslists} 次跨平台发布和 {relists} 次重新发布。无需绑卡。",
     "ebayNote": "大多数功能适用于 Depop、Vinted 和 eBay。关注、取消关注和库存同步仅适用于 Depop 和 Vinted，自动刷新和店铺设计器仅适用于 Depop。",
     "unlimited": "无限",
     "notIncluded": "不包含",
+    "everythingInBasic": "包含基础版全部功能",
     "cloudStorage": "云端存储",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -919,6 +919,12 @@
       "cta": "开始免费试用"
     },
     "tier": {
+      "basic": {
+        "name": "基础版",
+        "tagline": "无需绑卡",
+        "price": "免费",
+        "cta": "立即试用"
+      },
       "starter": {
         "tagline": "业余卖家"
       },
@@ -940,6 +946,11 @@
       "support_response_hours": "支持响应"
     },
     "feature": {
+      "bulk_edit": "批量编辑",
+      "duplicate": "复制商品",
+      "depop_discounts": "Depop 折扣",
+      "csv_import": "CSV 导入",
+      "sales_ledger": "销售账本",
       "auto_refresh": "自动刷新",
       "cloud_sync": "云端同步",
       "shop_designer": "店铺设计器",
@@ -954,6 +965,14 @@
       "account_linking": "商品关联",
       "preset_sync": "设置预设同步",
       "custom_dashboards": "自定义数据分析页面"
+    },
+    "basicDetail": {
+      "bulk_edit": "一次性修改价格、标题和照片",
+      "analytics": "三个店铺真正赚了多少",
+      "sales_ledger": "所有销售集中在一个列表，可随时导出",
+      "duplicate": "把商品复制成新草稿",
+      "depop_discounts": "一次给整批商品打折",
+      "csv_import": "从电子表格导入库存"
     }
   },
   "Docs": {

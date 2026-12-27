@@ -168,7 +168,7 @@
     },
     "finalCta": {
       "title": "Alle deine Shops aus einem Panel führen",
-      "body": "Mit einem Klick installiert. 14 Tage Starter kostenlos testen, Karte erforderlich.",
+      "body": "Mit einem Klick installiert. Basis ist kostenlos und ohne Karte, Starter kannst du 14 Tage kostenlos testen.",
       "primary": "Kostenlos starten",
       "secondary": "Preise ansehen",
       "tertiary": "Zu Chrome hinzufügen"
@@ -888,7 +888,7 @@
     "learnMore": "Mehr erfahren",
     "finalCta": {
       "title": "Das sind alle 14. Ein Panel, alle deine Shops.",
-      "body": "Teste jede Funktion 14 Tage kostenlos und wähle dann den Plan, der zu deinem Shop passt."
+      "body": "Starte kostenlos mit Basis, ohne Karte, oder teste Starter 14 Tage kostenlos."
     }
   },
   "Pricing": {
@@ -903,10 +903,10 @@
     "startStarterNow": "Starter jetzt starten",
     "perMonth": "/Mon.",
     "vatNote": "Die angezeigten Preise sind der Endpreis, den du zahlst. Es wird keine Mehrwertsteuer hinzugefügt. Jederzeit kündbar. Kündigst du vor Ende deiner 14-tägigen kostenlosen Testphase, zahlst du nichts. Zahlungen werden nicht erstattet.",
-    "basicNote": "<strong>Basis ist kostenlos.</strong> Ohne Tarif hast du weiterhin Meine Anzeigen, Statistiken, {crosslists} Crosslists und {relists} Relists pro Monat. Keine Karte nötig.",
     "ebayNote": "Die meisten Funktionen laufen auf Depop, Vinted und eBay. Folgen, Entfolgen und der Restocker laufen nur auf Depop und Vinted, Automatische Aktualisierung und Shop Designer nur auf Depop.",
     "unlimited": "Unbegrenzt",
     "notIncluded": "nicht enthalten",
+    "everythingInBasic": "Alles aus Basis",
     "cloudStorage": "Cloud-Speicher",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -919,6 +919,12 @@
       "cta": "Kostenlose Testphase starten"
     },
     "tier": {
+      "basic": {
+        "name": "Basis",
+        "tagline": "Ohne Karte",
+        "price": "Kostenlos",
+        "cta": "Jetzt testen"
+      },
       "starter": {
         "tagline": "Hobby-Nutzer"
       },
@@ -940,6 +946,11 @@
       "support_response_hours": "Support-Antwort"
     },
     "feature": {
+      "bulk_edit": "Massenbearbeitung",
+      "duplicate": "Inserate duplizieren",
+      "depop_discounts": "Depop-Rabatte",
+      "csv_import": "CSV-Import",
+      "sales_ledger": "Verkaufsübersicht",
       "auto_refresh": "Automatische Aktualisierung",
       "cloud_sync": "Cloud-Synchronisation",
       "shop_designer": "Shop Designer",
@@ -954,6 +965,14 @@
       "account_linking": "Inserate verknüpfen",
       "preset_sync": "Synchronisation der Voreinstellungen",
       "custom_dashboards": "Eigene Statistik-Seiten"
+    },
+    "basicDetail": {
+      "bulk_edit": "Preise, Titel und Fotos auf einmal ändern",
+      "analytics": "Was du in allen drei Shops wirklich verdient hast",
+      "sales_ledger": "Alle Verkäufe in einer Liste, bereit zum Export",
+      "duplicate": "Inserate als neue Entwürfe kopieren",
+      "depop_discounts": "Viele Artikel auf einmal reduzieren",
+      "csv_import": "Deinen Bestand aus einer Tabelle übernehmen"
     }
   },
   "Docs": {

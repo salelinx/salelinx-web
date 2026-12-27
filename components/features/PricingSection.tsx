@@ -25,6 +25,11 @@ const TIER_META: Record<
 };
 
 const FEATURE_ICONS: Record<string, IconName> = {
+  bulk_edit: "pencil",
+  duplicate: "grid",
+  depop_discounts: "tag",
+  csv_import: "upload",
+  sales_ledger: "book",
   analytics: "chart",
   auto_refresh: "clock",
   cloud_sync: "lock",
@@ -52,24 +57,27 @@ const LIMIT_ORDER = [
   "support_response_hours",
 ] as const;
 
-// The Analytics tab is on every plan, Basic included, so it has no key in
-// tier_limits.features and the extension never gates it. It is listed so the
-// cards don't suggest it is paid: the row under it, dead_stock, is the Dead
-// stock view inside Analytics, which is Starter and up.
-const ALWAYS_INCLUDED = new Set<string>(["analytics"]);
+// On every plan, so none of these has a key in tier_limits.features.
+const BASIC_FEATURES = [
+  "bulk_edit",
+  "analytics",
+  "sales_ledger",
+  "duplicate",
+  "depop_discounts",
+  "csv_import",
+] as const;
 
 const FEATURE_ORDER = [
   "messages",
   "offers",
   "preset_sync",
-  "analytics",
   "dead_stock",
   "shop_designer",
   "auto_offer",
   "auto_refresh",
   "account_linking",
-  "shipping_labels",
   "custom_dashboards",
+  "shipping_labels",
   "restocker",
   "auto_markdown",
 ] as const;
@@ -103,10 +111,12 @@ function makeFormatLimit(
 
 function FeatureList({
   tier,
+  basic = false,
   formatLimit,
   t,
 }: {
-  tier: TierConfig;
+  tier: Pick<TierConfig, "limits" | "features">;
+  basic?: boolean;
   formatLimit: (key: LimitKey, value: number | null) => string;
   t: (key: string, values?: Record<string, string | number>) => string;
 }) {
@@ -130,6 +140,7 @@ function FeatureList({
           const storage = tier.limits.cloud_storage_bytes;
           const included =
             storage !== undefined && (storage === null || storage > 0);
+          if (basic && !included) return null;
           return (
             <li
               className={`flex items-center gap-2 ${
@@ -153,27 +164,42 @@ function FeatureList({
         })()}
       </ul>
 
-      <ul className="mt-5 grid gap-x-3 gap-y-2.5 border-t border-current/10 pt-5 text-sm @[19rem]:grid-cols-[auto_auto]">
-        {FEATURE_ORDER.map((key) => {
-          const included = ALWAYS_INCLUDED.has(key) || Boolean(tier.features[key]);
-          return (
-            <li
-              key={key}
-              className={`flex items-center gap-2 ${
-                included ? "" : "opacity-50"
-              }`}
-            >
-              <Icon name={FEATURE_ICONS[key]} className="h-4 w-4 shrink-0" />
-              <span
-                className={included ? "" : "line-through"}
-              >
-                {t(`feature.${key}`)}
-                <NotIncluded included={included} t={t} />
-              </span>
+      {basic ? (
+        <ul className="mt-5 space-y-3.5 border-t border-current/10 pt-5 text-sm">
+          {BASIC_FEATURES.map((key) => (
+            <li key={key} className="flex gap-2.5">
+              <Icon name={FEATURE_ICONS[key]} className="mt-0.5 size-4 shrink-0" />
+              <div>
+                <p className="font-medium">{t(`feature.${key}`)}</p>
+                <p className="mt-0.5 text-pretty text-[0.8125rem] opacity-75">{t(`basicDetail.${key}`)}</p>
+              </div>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      ) : (
+        <ul className="mt-5 grid gap-x-1.5 gap-y-2.5 border-t border-current/10 pt-5 text-[0.8125rem] hyphens-auto @[14rem]:grid-cols-[auto_auto] @[19rem]:gap-x-3 @[19rem]:text-sm">
+          <li className="col-span-full font-medium">{t("everythingInBasic")}</li>
+          {FEATURE_ORDER.map((key) => {
+            const included = Boolean(tier.features[key]);
+            return (
+              <li
+                key={key}
+                className={`flex items-center gap-1.5 @[19rem]:gap-2 ${
+                  included ? "" : "opacity-50"
+                }`}
+              >
+                <Icon name={FEATURE_ICONS[key]} className="size-3.5 shrink-0 @[19rem]:size-4" />
+                <span
+                  className={included ? "" : "line-through"}
+                >
+                  {t(`feature.${key}`)}
+                  <NotIncluded included={included} t={t} />
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
@@ -234,23 +260,21 @@ export async function PricingSection({
       <ReferralDiscountBanner />
       <AffiliateDiscountBanner />
 
-      <PricingCards cards={cards} />
+      <PricingCards
+        cards={cards}
+        basicFeatures={
+          <FeatureList
+            tier={{ limits: BASIC_LIMITS, features: {} }}
+            basic
+            formatLimit={formatLimit}
+            t={t}
+          />
+        }
+      />
 
-      {/* Basic, the free plan, gets a line rather than a card: the cards are
-          the plans you can buy, and Basic is what an account has without one.
-          Its allowances are not in tier_limits, so they come from
-          lib/basic-plan.ts. */}
-      <div className={`mt-8 max-w-2xl space-y-3 text-sm text-muted ${standalone ? "" : "mx-auto text-center"}`}>
-        <p className="text-base">
-          {t.rich("basicNote", {
-            strong: (chunks) => <strong className="font-semibold text-ink">{chunks}</strong>,
-            crosslists: BASIC_LIMITS.crosslists_per_month,
-            relists: BASIC_LIMITS.relists_per_month,
-          })}
-        </p>
-        <p>{t("ebayNote")}</p>
-        <p>{t("vatNote")}</p>
-      </div>
+      <p className={`mt-6 max-w-5xl text-pretty text-[0.8125rem] leading-normal text-muted ${standalone ? "" : "mx-auto text-center"}`}>
+        {t("ebayNote")} {t("vatNote")}
+      </p>
     </section>
   );
 }

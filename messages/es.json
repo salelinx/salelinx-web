@@ -168,7 +168,7 @@
     },
     "finalCta": {
       "title": "Gestiona todas tus tiendas desde un solo panel",
-      "body": "Se instala en un clic. Prueba gratuita de 14 días de Starter, se requiere tarjeta.",
+      "body": "Se instala en un clic. Básico es gratis y sin tarjeta, y Starter tiene una prueba gratuita de 14 días.",
       "primary": "Empezar gratis",
       "secondary": "Ver precios",
       "tertiary": "Añadir a Chrome"
@@ -888,7 +888,7 @@
     "learnMore": "Más información",
     "finalCta": {
       "title": "Esas son las 14. Un panel, todas tus tiendas.",
-      "body": "Prueba todas las funciones gratis durante 14 días y luego elige el plan que mejor encaje con tu tienda."
+      "body": "Empieza gratis con Básico, sin tarjeta, o prueba Starter gratis durante 14 días."
     }
   },
   "Pricing": {
@@ -903,10 +903,10 @@
     "startStarterNow": "Empezar Starter ahora",
     "perMonth": "/mes",
     "vatNote": "Los precios mostrados son el precio final que pagas. No se añade IVA. Cancela cuando quieras. Si cancelas antes de que termine tu prueba gratuita de 14 días, no pagas nada. Los pagos no son reembolsables.",
-    "basicNote": "<strong>Básico es gratis.</strong> Sin un plan sigues teniendo Mis anuncios, Estadísticas, {crosslists} publicaciones cruzadas y {relists} republicaciones al mes. Sin tarjeta.",
     "ebayNote": "La mayoría de las funciones están disponibles en Depop, Vinted y eBay. Seguir, dejar de seguir y el Restocker solo funcionan en Depop y Vinted, y la Actualización automática y el Shop designer solo en Depop.",
     "unlimited": "Ilimitado",
     "notIncluded": "no incluido",
+    "everythingInBasic": "Todo lo de Básico",
     "cloudStorage": "Almacenamiento en la nube",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -919,6 +919,12 @@
       "cta": "Empezar prueba gratuita"
     },
     "tier": {
+      "basic": {
+        "name": "Básico",
+        "tagline": "Sin tarjeta",
+        "price": "Gratis",
+        "cta": "Probar ahora"
+      },
       "starter": {
         "tagline": "Aficionados"
       },
@@ -940,6 +946,11 @@
       "support_response_hours": "Respuesta del soporte"
     },
     "feature": {
+      "bulk_edit": "Edición masiva",
+      "duplicate": "Duplicar anuncios",
+      "depop_discounts": "Descuentos en Depop",
+      "csv_import": "Importación CSV",
+      "sales_ledger": "Registro de ventas",
       "auto_refresh": "Actualización automática",
       "cloud_sync": "Sincronización en la nube",
       "shop_designer": "Shop designer",
@@ -954,6 +965,14 @@
       "account_linking": "Vinculación de anuncios",
       "preset_sync": "Sincronización de ajustes guardados",
       "custom_dashboards": "Páginas de Estadísticas personalizadas"
+    },
+    "basicDetail": {
+      "bulk_edit": "Cambia precios, títulos y fotos de una vez",
+      "analytics": "Lo que has ganado de verdad en tus tres tiendas",
+      "sales_ledger": "Todas tus ventas en una lista, lista para exportar",
+      "duplicate": "Copia anuncios como nuevos borradores",
+      "depop_discounts": "Rebaja todo un lote de una vez",
+      "csv_import": "Trae tu stock desde una hoja de cálculo"
     }
   },
   "Docs": {

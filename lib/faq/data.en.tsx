@@ -60,24 +60,26 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
         a: (
           <div className="space-y-2">
             <p>
-              No. You get a 14-day free trial of the Starter plan, with the same
-              features as Starter and lower allowances (see{' '}
+              No. The Basic plan is completely free and needs no card. You can edit
+              your Depop, Vinted and eBay listings in bulk, see your Analytics, and
+              make {BASIC_LIMITS.crosslists_per_month} crosslists and{' '}
+              {BASIC_LIMITS.relists_per_month} relists a month.
+            </p>
+            <p>
+              Starter, the first paid plan, has a 14-day free trial with the same
+              features and lower allowances (see{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 pricing
               </Link>
               ). A card is required to start it, but nothing is charged during
-              the trial and you can cancel any time from your account page.
-              There is one trial per SaleLinx account and per Depop, Vinted or
-              eBay shop. If you don&rsquo;t cancel, your Starter subscription starts
-              automatically when the trial ends.
+              the trial and you can cancel any time from your account page. If you
+              don&rsquo;t cancel, your Starter subscription starts automatically
+              when the trial ends. There is one trial per SaleLinx account and per
+              Depop, Vinted or eBay shop.
             </p>
             <p>
-              Without a trial or a paid plan you are on Basic, which is free
-              and needs no card: My Listings, Analytics,{' '}
-              {BASIC_LIMITS.crosslists_per_month} crosslists and{' '}
-              {BASIC_LIMITS.relists_per_month} relists a month. A trial or
-              plan that ends drops you back to Basic, with your listings and
-              settings kept.
+              When a trial or plan ends you go back to Basic, with your listings
+              and settings kept.
             </p>
           </div>
         ),

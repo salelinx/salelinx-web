@@ -58,23 +58,25 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
         a: (
           <div className="space-y-2">
             <p>
-              No. Tienes una prueba gratuita de 14 días del plan Starter, con las
-              mismas funciones que Starter y límites más bajos (consulta{' '}
+              No. El plan Básico es totalmente gratis y no necesita tarjeta. Puedes
+              editar en masa tus anuncios de Depop, Vinted y eBay, ver tus
+              Estadísticas y hacer {BASIC_LIMITS.crosslists_per_month} publicaciones
+              cruzadas y {BASIC_LIMITS.relists_per_month} republicaciones al mes.
+            </p>
+            <p>
+              Starter, el primer plan de pago, tiene una prueba gratuita de 14 días,
+              con las mismas funciones y límites más bajos (consulta{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 los precios
               </Link>
               ). Se requiere una tarjeta para empezarla, pero no se cobra nada
               durante la prueba y puedes cancelar en cualquier momento desde tu
-              página de cuenta. Hay una prueba por cuenta de SaleLinx y por
-              tienda de Depop, Vinted o eBay. Si no cancelas, tu suscripción Starter
-              empieza automáticamente al terminar la prueba.
+              página de cuenta. Si no cancelas, tu suscripción Starter empieza
+              automáticamente al terminar la prueba. Hay una prueba por cuenta de
+              SaleLinx y por tienda de Depop, Vinted o eBay.
             </p>
             <p>
-              Sin prueba ni plan de pago estás en Básico, que es gratis y no
-              necesita tarjeta: Mis anuncios, Estadísticas,{' '}
-              {BASIC_LIMITS.crosslists_per_month} publicaciones cruzadas y{' '}
-              {BASIC_LIMITS.relists_per_month} republicaciones al mes. Cuando
-              una prueba o un plan termina, vuelves a Básico y conservas tus
+              Cuando una prueba o un plan termina, vuelves a Básico y conservas tus
               anuncios y ajustes.
             </p>
           </div>
