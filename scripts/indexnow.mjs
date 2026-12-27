@@ -1,6 +1,7 @@
 // Tells Bing (and the other IndexNow engines) to recrawl URLs from the live
 // sitemap. ChatGPT search reads Bing's index, so this is how new pages reach it
-// quickly. Two modes:
+// quickly. When a guide is among them, it also tells Google's WebSub hub that
+// /feed.xml changed. Two modes:
 //
 //   npm run indexnow
 //     Every URL in the sitemap. For a manual push, e.g. after a big rewrite.
@@ -91,7 +92,16 @@ async function main() {
   urlList.forEach((u) => console.log(`  ${u}`));
   if (!res.ok) {
     console.error(await res.text());
-    process.exit(1);
+    process.exitCode = 1;
+  }
+
+  if (urlList.some((u) => u.includes("/blog/"))) {
+    const hub = await fetch("https://pubsubhubbub.appspot.com/", {
+      method: "POST",
+      body: new URLSearchParams({ "hub.mode": "publish", "hub.url": `${SITE}/feed.xml` }),
+    });
+    console.log(`WebSub: ${hub.status}`);
+    if (!hub.ok) process.exitCode = 1;
   }
 }
 
