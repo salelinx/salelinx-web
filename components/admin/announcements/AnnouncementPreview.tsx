@@ -9,11 +9,15 @@
 // console's theme. Admin text is only ever rendered as React text.
 
 import { useState, type CSSProperties } from "react";
+import { SOURCE_ICONS } from "@/components/admin/SignupSource";
+import { ChromeLogo } from "@/components/InstallExtensionButton";
 import {
   ANNOUNCEMENT_BUTTONS_MAX,
   ANNOUNCEMENT_LOCALES,
   ANNOUNCEMENT_THEME_COLOR,
+  buttonLogo,
   localizedAnnouncementText,
+  type AnnouncementButtonInput,
   type AnnouncementIcon,
   type AnnouncementLocale,
   type AnnouncementPlacement,
@@ -40,8 +44,7 @@ export type PreviewMessage = {
   priority: AnnouncementPriority;
   title: AnnouncementTextInput;
   body: AnnouncementTextInput;
-  // Each button's label.
-  buttons: AnnouncementTextInput[];
+  buttons: AnnouncementButtonInput[];
   hasImage: boolean;
   // Null while a stored image loads.
   imageSrc: string | null;
@@ -108,7 +111,8 @@ const FONT: CSSProperties = {
 };
 
 // The words, in the chosen language with the extension's English fallback.
-type Words = { title: string; body: string; buttons: string[] };
+type WordsButton = { label: string; logo: ReturnType<typeof buttonLogo> };
+type Words = { title: string; body: string; buttons: WordsButton[] };
 
 export function Preview({
   message,
@@ -130,8 +134,8 @@ export function Preview({
     body: localizedAnnouncementText(message.body, locale),
     // A button with no label is dropped on save, so it is not drawn.
     buttons: message.buttons
-      .map((label) => localizedAnnouncementText(label, locale))
-      .filter(Boolean)
+      .map((b) => ({ label: localizedAnnouncementText(b.label, locale), logo: buttonLogo(b.url.trim()) }))
+      .filter((b) => b.label)
       .slice(0, ANNOUNCEMENT_BUTTONS_MAX),
   };
   const c = PANEL[theme];
@@ -442,12 +446,12 @@ function PreviewImage({ m, style }: { m: PreviewMessage; style: CSSProperties })
 
 function MessageButton({
   label,
+  logo,
   accent,
   main,
   c,
   big = false,
-}: {
-  label: string;
+}: WordsButton & {
   accent: string;
   main: boolean;
   c: Palette;
@@ -455,7 +459,7 @@ function MessageButton({
 }) {
   return (
     <span
-      className="inline-block max-w-[180px] truncate"
+      className="inline-flex max-w-[180px] items-center gap-1.5"
       style={{
         padding: big ? "8px 16px" : "6px 14px",
         borderRadius: 8,
@@ -466,7 +470,17 @@ function MessageButton({
         fontWeight: 600,
       }}
     >
-      {label}
+      {logo === "chrome" && <ChromeLogo />}
+      {logo === "trustpilot" && (
+        <svg
+          viewBox="0 0 24 24"
+          className={`h-[1.15em] w-[1.15em] shrink-0 fill-current ${main ? "" : "text-[#00B67A]"}`}
+          aria-hidden="true"
+        >
+          <path d={SOURCE_ICONS.trustpilot.path} />
+        </svg>
+      )}
+      <span className="truncate">{label}</span>
     </span>
   );
 }
@@ -507,7 +521,7 @@ function Banner({ m, w, accent, c }: { m: PreviewMessage; w: Words; accent: stri
         {w.buttons.length > 0 && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
             {w.buttons.map((b, i) => (
-              <MessageButton key={i} label={b} accent={accent} main={i === 0} c={c} />
+              <MessageButton key={i} {...b} accent={accent} main={i === 0} c={c} />
             ))}
           </div>
         )}
@@ -570,7 +584,7 @@ function Popup({ m, w, accent, c }: { m: PreviewMessage; w: Words; accent: strin
       >
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 10 }}>
           {w.buttons.map((b, i) => (
-            <MessageButton key={i} label={b} accent={accent} main={i === 0} c={c} big />
+            <MessageButton key={i} {...b} accent={accent} main={i === 0} c={c} big />
           ))}
         </div>
         <span

@@ -8,7 +8,7 @@ import { SOCIALS } from "@/components/home/SocialLinks";
 const socialPath = (name: string) => SOCIALS.find((s) => s.name === name)!.path;
 
 // Brand marks for signup sources; anything else falls back to its label.
-const SOURCE_ICONS: Record<string, { path: string; color: string; name: string }> = {
+export const SOURCE_ICONS: Record<string, { path: string; color: string; name: string }> = {
   google: {
     name: "Google",
     color: "text-[#4285F4]",
