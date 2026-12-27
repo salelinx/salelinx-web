@@ -144,8 +144,10 @@ export async function Hero() {
           <div className="hero-devices relative aspect-[2000/1260] h-[84%] shrink-0 sm:aspect-[3000/1240] sm:h-full">
             <PhoneShadow side="left" className={OUT_LEFT} />
             <PhoneShadow side="right" className={OUT_RIGHT} />
-            <DeviceLayer name="base" />
-            <LaptopScreen />
+            <div className="absolute inset-0 sm:origin-[50%_70%] sm:scale-[1.03]">
+              <DeviceLayer name="base" />
+              <LaptopScreen />
+            </div>
             <DeviceLayer name="left" className={`hero-phone ${OUT_LEFT}`} />
             <DeviceLayer name="right" className={`hero-phone ${OUT_RIGHT}`} style={{ animationDelay: '-2.6s' }} />
           </div>
