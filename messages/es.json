@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "Vende en Depop, Vinted y eBay desde un solo lugar.",
     "sectionProduct": "Producto",
+    "sectionTools": "Herramientas",
     "sectionResources": "Recursos",
     "sectionLegal": "Legal",
     "linkFeatures": "Funciones",
@@ -166,6 +167,12 @@
         }
       }
     },
+    "guides": {
+      "title": "Guías para vendedores",
+      "taxCta": "Calcular mis impuestos",
+      "feeCalculators": "Calculadoras de comisiones",
+      "all": "Ver todas las guías"
+    },
     "finalCta": {
       "title": "Gestiona todas tus tiendas desde un solo panel",
       "body": "Se instala en un clic. Básico es gratis y sin tarjeta, y Starter tiene una prueba gratuita de 14 días.",
@@ -199,7 +206,7 @@
       "next": "Función siguiente"
     },
     "toolWall": {
-      "title": "17 herramientas\n1 panel",
+      "title": "20 herramientas\n1 panel",
       "body": "Funciona en <depop>Depop</depop>, <vinted>Vinted</vinted> y <ebay>eBay</ebay>,\njusto donde ya vendes",
       "groups": {
         "list": "Publica",
@@ -224,7 +231,10 @@
         "messages": "Todos los chats con compradores en una sola bandeja",
         "restocker": "Vendido en una tienda, retirado de las demás",
         "labels": "Une todas las etiquetas del día en un solo PDF",
-        "analytics": "Lo que ganaste de verdad, tras el coste de los artículos y los gastos"
+        "analytics": "Lo que ganaste de verdad, tras el coste de los artículos y los gastos",
+        "createListing": "Escribe un anuncio una vez y créalo en todas tus tiendas a la vez",
+        "csvImport": "Convierte una hoja de stock en anuncios",
+        "backup": "Guarda una copia de tus anuncios y sus fotos, incluso si uno se retira"
       }
     },
     "faqMore": "Ver todas las preguntas",
@@ -717,7 +727,7 @@
             "detail": "Categorías, tallas y etiquetas pasan entre Depop, Vinted y eBay, con las características de eBay rellenadas por ti. Los precios se convierten si tus tiendas usan monedas distintas, sin tablas de mapeo que configurar."
           },
           "csvImport": {
-            "name": "Importacion CSV",
+            "name": "Importación CSV",
             "label": "Importa en bloque desde un CSV",
             "detail": "¿Ya tienes una lista de stock en una hoja de cálculo? Súbela y SaleLinx asigna los campos automáticamente."
           },
@@ -820,6 +830,9 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "Crear anuncio"
+      },
       "listings": {
         "name": "Mis anuncios",
         "detail": "Todos tus anuncios de Depop, Vinted y eBay, uno al lado del otro. Ordena y filtra por precio, fecha o estado, edita rápido cualquier artículo o cambia un lote entero de una vez, arregla las fotos con el editor integrado, programa borradores para publicarlos más tarde y exporta todo a CSV."

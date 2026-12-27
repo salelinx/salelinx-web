@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getAllFAQItems } from '@/lib/faq';
@@ -20,6 +21,34 @@ const ITEM = 'overflow-hidden rounded-2xl bg-cream';
 const ROW = 'flex items-center justify-between gap-6 px-5 py-4 text-lg font-semibold sm:px-6 sm:py-5';
 const ANSWER = 'px-5 pb-5 leading-relaxed text-muted sm:px-6 sm:pb-6';
 
+export function FaqRow({
+  name,
+  open,
+  q,
+  children,
+}: {
+  name: string;
+  open: boolean;
+  q: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <li className={ITEM}>
+      <details name={name} open={open} className="group disclosure faq-disclosure">
+        <summary
+          className={`${ROW} cursor-pointer list-none transition-colors hover:bg-white [&::-webkit-details-marker]:hidden`}
+        >
+          {q}
+          <span className="shrink-0 text-2xl font-normal leading-none transition-transform group-open:rotate-45" aria-hidden>
+            +
+          </span>
+        </summary>
+        <div className={ANSWER}>{children}</div>
+      </details>
+    </li>
+  );
+}
+
 export async function HomeFaq() {
   const [t, tHome, locale] = await Promise.all([
     getTranslations('Faq'),
@@ -35,11 +64,11 @@ export async function HomeFaq() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd({ locale, items, path: '/' })) }}
       />
-      <FaqClouds />
       {/* Same padding as every other section. It used to keep a larger bottom
           as the end of the page; the roadmap comes after it now and carries
           that instead. */}
       <div className="relative mx-auto w-full max-w-3xl px-6 py-14 sm:py-20">
+      <FaqClouds />
       <SectionHeading title={t('title')} />
 
       {/* One answer open at a time, and an invisible copy holding room for the
@@ -69,19 +98,9 @@ export async function HomeFaq() {
         <div className="self-start [grid-area:1/1]">
           <ul className={LIST}>
             {items.map((item, i) => (
-              <li key={item.id} className={ITEM}>
-                <details name="home-faq" open={i === 0} className="group disclosure faq-disclosure">
-                  <summary
-                    className={`${ROW} cursor-pointer list-none transition-colors hover:bg-white [&::-webkit-details-marker]:hidden`}
-                  >
-                    <span dangerouslySetInnerHTML={{ __html: item.q }} />
-                    <span className="shrink-0 text-2xl font-normal leading-none transition-transform group-open:rotate-45" aria-hidden>
-                      +
-                    </span>
-                  </summary>
-                  <div className={ANSWER}>{item.a}</div>
-                </details>
-              </li>
+              <FaqRow key={item.id} name="home-faq" open={i === 0} q={<span dangerouslySetInnerHTML={{ __html: item.q }} />}>
+                {item.a}
+              </FaqRow>
             ))}
           </ul>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { CONTAINER } from '@/components/home/SectionHeading';
 import { RoadmapSection } from '@/components/features/RoadmapSection';
 import { pageMetadata } from '@/lib/site';
 
@@ -27,7 +28,7 @@ export default async function RoadmapPage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-6">
+    <main className={`home-page ${CONTAINER}`}>
       <RoadmapSection standalone />
     </main>
   );

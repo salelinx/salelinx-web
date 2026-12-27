@@ -86,6 +86,12 @@ function Row({ className = 'ring-1 ring-black/10', children }: { className?: str
   return <div className={`flex items-center gap-2.5 rounded-xl px-2.5 py-[7px] ${className}`}>{children}</div>;
 }
 
+const TOGGLE = (
+  <span className="flex h-6 w-10 shrink-0 justify-end rounded-full bg-[#0b6b49] p-[3px]">
+    <i className="size-[18px] rounded-full bg-white" />
+  </span>
+);
+
 const MONTHS = [
   [10, 12, 2], [11, 13, 2], [12, 14, 3], [11, 13, 3], [14, 16, 4], [13, 16, 4],
   [12, 13, 3], [14, 14, 5], [16, 17, 5], [17, 20, 6], [20, 22, 7], [20, 21, 8],
@@ -250,9 +256,7 @@ export const TOOL_DEMOS = {
     <div className="grid gap-2.5">
       <div className="flex items-center justify-between text-[15px] font-semibold">
         Accept at 90% or more
-        <span className="flex h-6 w-10 justify-end rounded-full bg-[#0b6b49] p-[3px]">
-          <i className="size-[18px] rounded-full bg-white" />
-        </span>
+        {TOGGLE}
       </div>
       <div className="relative mb-2 h-2 rounded-full bg-black/10">
         <i className="absolute inset-y-0 left-[72%] right-0 rounded-full bg-[#0b6b49]" />
@@ -385,6 +389,55 @@ export const TOOL_DEMOS = {
           </ShopCard>
         </div>
       ))}
+    </div>
+  ),
+  createListing: (
+    <div className="flex items-center gap-4">
+      <Photo item="linen" className="h-[170px] w-[130px] rounded-xl ring-1 ring-black/10" />
+      <div className="grid flex-1 gap-[7px]">
+        <span className="font-medium">
+          {ITEMS.linen.name} <b className="ml-1">{ITEMS.linen.price}</b>
+        </span>
+        {BRANDS.map((brand) => (
+          <Row key={brand}>
+            <Shop brand={brand} />
+            <span className={`${CHIP} ${GOOD} ml-auto`}>Draft made</span>
+          </Row>
+        ))}
+      </div>
+    </div>
+  ),
+  csvImport: (
+    <div className="grid gap-[7px]">
+      <Row className="bg-black/5">
+        <Icon name="upload" className="size-5 shrink-0" />
+        <span className="flex-1 font-semibold">stock.csv</span>
+        <span className={NOTE}>142 items found</span>
+      </Row>
+      {(['knit', 'shades', 'star'] as const).map((item) => (
+        <Row key={item}>
+          <Photo item={item} className="size-[38px] rounded-lg" />
+          <span className="min-w-0 flex-1 truncate font-medium">{ITEMS[item].name}</span>
+          <Shop brand="vinted" />
+          <span className={`${CHIP} ${GOOD}`}>Draft</span>
+        </Row>
+      ))}
+    </div>
+  ),
+  backup: (
+    <div className="grid gap-[7px]">
+      {([['jacket', 'depop'], ['cream', 'vinted'], ['belt', 'ebay']] as const).map(([item, brand]) => (
+        <Row key={item}>
+          <Photo item={item} className="size-[38px] rounded-lg" />
+          <span className="min-w-0 flex-1 truncate font-medium">{ITEMS[item].name}</span>
+          <Shop brand={brand} />
+          {TOGGLE}
+        </Row>
+      ))}
+      <span className={`${NOTE} mt-1 flex items-center gap-2`}>
+        <Icon name="cloud" className="size-[18px] shrink-0 text-[#0b6b49]" />
+        Photos and details saved to your account
+      </span>
     </div>
   ),
 } satisfies Record<string, ReactNode>;

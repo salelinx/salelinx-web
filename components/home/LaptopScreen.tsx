@@ -5,7 +5,7 @@ import { GLYPH, type Brand } from '@/components/BrandWordmark';
 import { Icon, type IconName } from '@/components/Icon';
 import { usePrefersReducedMotion } from './scene-hooks';
 
-const ITEMS = [
+export const ITEMS = [
   { name: 'Navy Harrington Jacket', price: '£48.00', src: '/home/items/jacket.webp' },
   { name: 'Cream Roll Neck', price: '£22.00', src: '/home/items/cream.webp' },
   { name: 'Western Buckle Belt', price: '£26.00', src: '/products/western-belt.jpg' },
@@ -16,7 +16,7 @@ const ITEMS = [
   { name: 'Star Beanie', price: '£15.00', src: '/products/star-beanie.jpg' },
 ];
 const PICKED = ITEMS.slice(0, 3);
-const PICK_AT = [0.9, 1.6, 2.3];
+export const PICK_AT = [0.9, 1.6, 2.3];
 const COPY_AT = [4.1, 5.1, 6.1];
 const COPY_S = 0.9;
 const DONE_AT = 7.2;
@@ -47,11 +47,11 @@ const TOTALS = MONTHS.map((_, i) => REVENUE.depop[i] + REVENUE.vinted[i] + REVEN
 const PEAK = Math.max(...TOTALS);
 const RUNNING = TOTALS.map((_, i) => TOTALS.slice(0, i + 1).reduce((a, b) => a + b));
 
-const play = (name: string, delay: number, seconds = 0.4, ease = 'cubic-bezier(0.2,0.8,0.2,1)'): CSSProperties => ({
+export const play = (name: string, delay: number, seconds = 0.4, ease = 'cubic-bezier(0.2,0.8,0.2,1)'): CSSProperties => ({
   animation: `${name} ${seconds}s ${ease} ${delay}s both`,
 });
 
-function Logo({ brand, size = 24 }: { brand: Brand; size?: number }) {
+export function Logo({ brand, size = 24 }: { brand: Brand; size?: number }) {
   if (brand === 'ebay') {
     return (
       <svg viewBox={GLYPH.ebay.wordmark.viewBox} style={{ height: size * 0.62 }}>
@@ -71,12 +71,12 @@ function Logo({ brand, size = 24 }: { brand: Brand; size?: number }) {
   );
 }
 
-function Photo({ src, className, style }: { src: string; className: string; style?: CSSProperties }) {
+export function Photo({ src, className, style }: { src: string; className: string; style?: CSSProperties }) {
   // eslint-disable-next-line @next/next/no-img-element -- small local photo inside a scaled screen
   return <img src={src} alt="" className={`object-cover ${className}`} style={style} />;
 }
 
-function Tick({ delay, className }: { delay: number; className: string }) {
+export function Tick({ delay, className }: { delay: number; className: string }) {
   return (
     <span
       className={`grid size-7 place-items-center rounded-full bg-[#0b6b49] ${className}`}
@@ -89,7 +89,7 @@ function Tick({ delay, className }: { delay: number; className: string }) {
   );
 }
 
-function Title({ from, to, at, className }: { from: string; to: string; at: number; className: string }) {
+export function Title({ from, to, at, className }: { from: string; to: string; at: number; className: string }) {
   return (
     <div className={`relative flex h-9 shrink-0 items-center font-bold tracking-tight ${className}`}>
       <span style={play('laptop-out', at, 0.25, 'ease')}>{from}</span>
@@ -104,7 +104,7 @@ function Title({ from, to, at, className }: { from: string; to: string; at: numb
   );
 }
 
-function Cursor({ className, style }: { className: string; style?: CSSProperties }) {
+export function Cursor({ className, style }: { className: string; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" className={`absolute w-9 drop-shadow-md ${className}`} style={style}>
       <path d="M5 2.5v17l4.6-4.3 2.9 6.6 3-1.3-2.9-6.5h6.3z" fill="#111" stroke="#fff" strokeWidth={1.5} />
@@ -112,15 +112,17 @@ function Cursor({ className, style }: { className: string; style?: CSSProperties
   );
 }
 
-type SceneProps = { onDone: () => void };
+export type SceneProps = { onDone: () => void };
 
-function Frame({
+export function Frame({
   active,
   seconds,
   onDone,
   children,
   over,
-}: SceneProps & { active: string; seconds: number; children: ReactNode; over?: ReactNode }) {
+  extra,
+}: SceneProps & { active: string; seconds: number; children: ReactNode; over?: ReactNode; extra?: IconName }) {
+  const nav: typeof NAV = extra ? [...NAV.slice(0, 2), [active, extra], ...NAV.slice(2)] : NAV;
   return (
     <div className="absolute inset-0 flex flex-col bg-white" style={play('laptop-fade', 0, 0.5, 'ease')}>
       <div className="flex h-10 shrink-0 items-center gap-2 bg-[#e4e5ea] px-4">
@@ -137,10 +139,10 @@ function Frame({
             <Photo src="/salelinx-logo.png" className="h-6 w-auto" />
             SaleLinx
           </div>
-          {NAV.map(([label, icon]) => (
+          {nav.map(([label, icon]) => (
             <div
               key={label}
-              className={`mb-1 flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] ${
+              className={`mb-1 flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg px-2.5 text-[13.5px] ${
                 label === active ? 'bg-white font-semibold ring-1 ring-black/10' : 'text-[#6d6c76]'
               }`}
             >
@@ -159,13 +161,13 @@ function Frame({
   );
 }
 
-const HEADER: Record<Brand, string> = {
+export const HEADER: Record<Brand, string> = {
   vinted: 'bg-vinted [&_path]:fill-white',
   depop: 'bg-depop [&_path]:fill-white',
   ebay: 'bg-ebay [&_path]:fill-ink',
 };
 
-function ShopCard({ brand, className, children }: { brand: Brand; className: string; children: ReactNode }) {
+export function ShopCard({ brand, className, children }: { brand: Brand; className: string; children: ReactNode }) {
   return (
     <div className="rounded-2xl ring-1 ring-black/10">
       <div className={`grid h-[60px] place-items-center rounded-t-2xl ${HEADER[brand]}`}>
@@ -233,23 +235,25 @@ function CopyAcross() {
   );
 }
 
-function ListingGrid({ children }: { children: ReactNode }) {
+export function ListingGrid({ children }: { children: ReactNode }) {
   return <div className="grid min-h-0 flex-1 grid-cols-4 grid-rows-2 gap-3.5">{children}</div>;
 }
 
-function ListingCard({
+export function ListingCard({
   item,
   brands,
   price = item.price,
+  style,
   children,
 }: {
   item: (typeof ITEMS)[number];
   brands: Brand[];
   price?: ReactNode;
+  style?: CSSProperties;
   children?: ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-0 flex-col rounded-xl ring-1 ring-black/10">
+    <div className="relative flex min-h-0 flex-col rounded-xl ring-1 ring-black/10" style={style}>
       <Photo src={item.src} className="min-h-0 w-full flex-1 rounded-t-xl" />
       <div className="px-3 py-2 leading-tight">
         <div className="truncate text-[13.5px]">{item.name}</div>
@@ -267,7 +271,24 @@ function ListingCard({
   );
 }
 
-function CrosslistScene({ onDone }: SceneProps) {
+export function PickCount() {
+  return (
+    <span className="relative grid size-7 place-items-center rounded-full bg-white/20">
+      0
+      {PICK_AT.map((at, i) => (
+        <b
+          key={at}
+          className="absolute inset-0 grid place-items-center rounded-full bg-white text-[#0b6b49]"
+          style={play('laptop-pop', at, 0.3)}
+        >
+          {i + 1}
+        </b>
+      ))}
+    </span>
+  );
+}
+
+export function CrosslistScene({ onDone }: SceneProps) {
   return (
     <Frame
       active="Crosslist"
@@ -296,18 +317,7 @@ function CrosslistScene({ onDone }: SceneProps) {
           style={play('laptop-press', 3.15, 0.3)}
         >
           Crosslist
-          <span className="relative grid size-7 place-items-center rounded-full bg-white/20">
-            0
-            {PICK_AT.map((at, i) => (
-              <b
-                key={at}
-                className="absolute inset-0 grid place-items-center rounded-full bg-white text-[#0b6b49]"
-                style={play('laptop-pop', at, 0.3)}
-              >
-                {i + 1}
-              </b>
-            ))}
-          </span>
+          <PickCount />
         </span>
       </div>
       <ListingGrid>
@@ -417,7 +427,7 @@ const EDITS: { brand: Brand; price: string }[] = [
 const APPLY_AT = 2.7;
 const EDITED_AT = 4.9;
 
-function BulkEditScene({ onDone }: SceneProps) {
+export function BulkEditScene({ onDone }: SceneProps) {
   return (
     <Frame
       active="My Listings"
@@ -503,7 +513,7 @@ const CHATS_DONE_AT = 6.8;
 const typedAt = (open: number) => open + 0.5;
 const sentAt = (open: number) => typedAt(open) + TYPE_S + 0.2;
 
-function MessagesScene({ onDone }: SceneProps) {
+export function MessagesScene({ onDone }: SceneProps) {
   return (
     <Frame active="Messages" seconds={8.4} onDone={onDone}>
       <Title from="Every chat in one inbox" to="All 3 buyers answered" at={CHATS_DONE_AT} className="text-[23px]" />
@@ -602,7 +612,7 @@ const OFFERS: { brand: Brand; offer: string; answer: string; at: number }[] = [
   { brand: 'ebay', offer: '£23.00', answer: 'Accepted', at: 4.8 },
 ];
 
-function OffersScene({ onDone }: SceneProps) {
+export function OffersScene({ onDone }: SceneProps) {
   return (
     <Frame active="Offers" seconds={7.2} onDone={onDone}>
       <Title from="Offers from every shop" to="3 offers answered" at={5.5} className="text-[23px]" />
@@ -698,7 +708,7 @@ function Meter({ fill, delay }: { fill: number; delay: number }) {
   );
 }
 
-function AnalyticsScene({ onDone }: SceneProps) {
+export function AnalyticsScene({ onDone }: SceneProps) {
   return (
     <Frame active="Analytics" seconds={7.5} onDone={onDone}>
       <div className="flex h-9 items-center justify-between">
@@ -773,7 +783,15 @@ function AnalyticsScene({ onDone }: SceneProps) {
 
 const SCENES = [CrosslistScene, AnalyticsScene, BulkEditScene, MessagesScene, OffersScene, SoldScene];
 
-export function LaptopScreen() {
+export function Stage({
+  scenes,
+  still = 0,
+  flat,
+}: {
+  scenes: ((props: SceneProps) => ReactNode)[];
+  still?: number;
+  flat?: boolean;
+}) {
   const stage = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [turn, setTurn] = useState(0);
@@ -786,18 +804,25 @@ export function LaptopScreen() {
   }, []);
 
   // The outgoing scene stays underneath while the next one fades in over it.
-  const scenes = reduced ? [SCENES.indexOf(AnalyticsScene)] : [turn - 1, turn].filter((n) => n >= 0);
+  const shown = reduced ? [still] : [turn - 1, turn].filter((n) => n >= 0);
 
   return (
     <div ref={stage} aria-hidden dir="ltr" className="pointer-events-none absolute inset-0 select-none">
       {width > 0 && (
-        <div className="laptop-screen text-ink" style={{ '--stage': width / 1000 } as CSSProperties}>
-          {scenes.map((n) => {
-            const Scene = SCENES[n % SCENES.length];
+        <div
+          className={`laptop-screen text-ink ${flat ? 'laptop-flat' : ''}`}
+          style={{ '--stage': width / 1000 } as CSSProperties}
+        >
+          {shown.map((n) => {
+            const Scene = scenes[n % scenes.length];
             return <Scene key={n} onDone={() => setTurn(n + 1)} />;
           })}
         </div>
       )}
     </div>
   );
+}
+
+export function LaptopScreen() {
+  return <Stage scenes={SCENES} still={SCENES.indexOf(AnalyticsScene)} />;
 }

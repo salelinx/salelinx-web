@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "Sell across Depop, Vinted and eBay from one place.",
     "sectionProduct": "Product",
+    "sectionTools": "Tools",
     "sectionResources": "Resources",
     "sectionLegal": "Legal",
     "linkFeatures": "Features",
@@ -166,6 +167,12 @@
         }
       }
     },
+    "guides": {
+      "title": "Guides and calculators",
+      "taxCta": "Work out my tax",
+      "feeCalculators": "Fee calculators",
+      "all": "See all guides"
+    },
     "finalCta": {
       "title": "Run all your shops from one panel",
       "body": "Install in a click. Basic is free with no card, and Starter has a 14-day free trial.",
@@ -199,7 +206,7 @@
       "next": "Next feature"
     },
     "toolWall": {
-      "title": "17 tools\n1 panel",
+      "title": "20 tools\n1 panel",
       "body": "It runs on <depop>Depop</depop>, <vinted>Vinted</vinted> and <ebay>eBay</ebay>,\nright where you already sell",
       "groups": {
         "list": "List it",
@@ -224,7 +231,10 @@
         "messages": "Every buyer chat in one inbox",
         "restocker": "Sold on one shop, taken down from the others",
         "labels": "Merges a whole day's labels into one PDF",
-        "analytics": "What you really made, after item costs and expenses"
+        "analytics": "What you really made, after item costs and expenses",
+        "createListing": "Write a listing once and make it on all your shops at once",
+        "csvImport": "Turns a spreadsheet of stock into listings",
+        "backup": "Keeps a copy of your listings and photos, even after one is removed"
       }
     },
     "faqMore": "See all questions",
@@ -820,6 +830,9 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "Create listing"
+      },
       "listings": {
         "name": "My Listings",
         "detail": "Every Depop, Vinted and eBay listing side by side. Sort and filter by price, date or status, quick-edit any item or change a whole batch at once, tidy photos with the built-in editor, schedule drafts to post later, and export everything to CSV."

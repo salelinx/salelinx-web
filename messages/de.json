@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "Verkaufe auf Depop, Vinted und eBay von einem Ort aus.",
     "sectionProduct": "Produkt",
+    "sectionTools": "Tools",
     "sectionResources": "Ressourcen",
     "sectionLegal": "Rechtliches",
     "linkFeatures": "Funktionen",
@@ -166,6 +167,12 @@
         }
       }
     },
+    "guides": {
+      "title": "Ratgeber für Verkäufer",
+      "taxCta": "Meine Steuer berechnen",
+      "feeCalculators": "Gebührenrechner",
+      "all": "Alle Ratgeber ansehen"
+    },
     "finalCta": {
       "title": "Alle deine Shops aus einem Panel führen",
       "body": "Mit einem Klick installiert. Basis ist kostenlos und ohne Karte, Starter kannst du 14 Tage kostenlos testen.",
@@ -199,7 +206,7 @@
       "next": "Nächste Funktion"
     },
     "toolWall": {
-      "title": "17 Tools\n1 Panel",
+      "title": "20 Tools\n1 Panel",
       "body": "Läuft auf <depop>Depop</depop>, <vinted>Vinted</vinted> und <ebay>eBay</ebay>,\ngenau dort, wo du schon verkaufst",
       "groups": {
         "list": "Einstellen",
@@ -224,7 +231,10 @@
         "messages": "Alle Käufer-Chats in einem Posteingang",
         "restocker": "In einem Shop verkauft, in den anderen entfernt",
         "labels": "Fasst alle Etiketten des Tages in einem PDF zusammen",
-        "analytics": "Was du wirklich verdient hast, nach Einkaufskosten und Ausgaben"
+        "analytics": "Was du wirklich verdient hast, nach Einkaufskosten und Ausgaben",
+        "createListing": "Schreibe ein Inserat einmal und erstelle es in all deinen Shops gleichzeitig",
+        "csvImport": "Macht aus einer Bestandsliste Inserate",
+        "backup": "Bewahrt eine Kopie deiner Inserate samt Fotos auf, auch wenn eines entfernt wird"
       }
     },
     "faqMore": "Alle Fragen ansehen",
@@ -820,6 +830,9 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "Inserat erstellen"
+      },
       "listings": {
         "name": "Meine Inserate",
         "detail": "Alle Vinted-, Depop- und eBay-Inserate nebeneinander. Sortiere und filtere nach Preis, Datum oder Status, bearbeite jeden Artikel schnell oder ändere einen ganzen Stapel auf einmal, bring Fotos mit dem integrierten Editor in Form, plane Entwürfe für später und exportiere alles als CSV."

@@ -65,14 +65,6 @@ export async function Footer() {
                   {t('linkRoadmap')}
                 </Link>
               </li>
-              {LANDING_PAGES.map(({ slug, navLabel }) => (
-                <li key={slug}>
-                  <Link href={`/features/${slug}`} className={linkClass}>
-                    {/* French or German where the page is translated. */}
-                    {getLandingPage(slug, locale)?.navLabel ?? navLabel}
-                  </Link>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -147,7 +139,24 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-ink/10 pt-6 text-sm text-muted">
+        <div className="mt-12 border-t border-ink/10 pt-8">
+          <h3 className="text-[0.9375rem] font-semibold text-ink">{t('sectionTools')}</h3>
+          <ul className="mt-4 columns-1 gap-8 text-[0.9375rem] sm:columns-2 lg:columns-4">
+            {LANDING_PAGES.map((english) => {
+              // French or German where the page is translated.
+              const page = getLandingPage(english.slug, locale) ?? english;
+              return (
+                <li key={page.slug} className="mb-2.5 break-inside-avoid">
+                  <Link href={`/features/${page.slug}`} className={linkClass}>
+                    {page.footerLabel ?? page.navLabel}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="mt-10 border-t border-ink/10 pt-6 text-sm text-muted">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>{t('copyright', { year })}</span>
             <span>{t('builtFor')}</span>

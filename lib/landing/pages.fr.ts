@@ -11,12 +11,13 @@ export const LANDING_PAGES_FR: LandingPage[] = [
   {
     slug: 'crosslist',
     navLabel: 'Crosslister Vinted, Depop et eBay',
+    footerLabel: 'Crosslister',
     metaTitle: 'Crosslister entre Vinted, Depop et eBay en un clic',
     metaDescription:
       'Copiez vos annonces entre Vinted, Depop et eBay, dans tous les sens et en lot. Photos, titre, prix, taille, marque et catégorie repris. Essai gratuit de 14 jours.',
     title: 'Crosslistez entre Vinted, Depop et eBay, dans tous les sens',
     intro:
-      "SaleLinx copie n'importe quelle annonce que vous avez déjà sur Vinted, Depop ou eBay vers les deux autres. Choisissez les articles, cliquez une fois, et SaleLinx les crée en arrière-plan : en brouillon sur Vinted et Depop, ou en annonce eBay en ligne une fois que vous avez vu les frais eBay. Pas de formulaire à remplir, pas d'éditeur à surveiller, et pas de limite au nombre d'articles par lot.",
+      'Choisissez des annonces sur Vinted, Depop ou eBay et copiez-les vers vos autres boutiques en un clic. Aucun formulaire à remplir, et un lot peut avoir la taille que vous voulez.',
     steps: [
       "Installez l'extension Chrome SaleLinx et connectez-vous à Vinted et Depop. Pour eBay, reliez votre compte une fois dans les Paramètres, sans onglet ouvert.",
       "Ouvrez l'onglet Crosslist et choisissez d'où et vers où copier : Vinted, Depop ou eBay, dans n'importe quel sens.",
@@ -70,7 +71,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
       'Copiez vos annonces Vinted vers eBay en lot. Photos, taille, marque et état repris, catégorie eBay et caractéristiques remplies, frais eBay affichés avant publication.',
     title: 'Copiez vos annonces Vinted vers eBay',
     intro:
-      "Beaucoup de vendeurs Vinted toucheraient plus d'acheteurs sur eBay, mais ressaisir chaque annonce dans le formulaire d'eBay prend plus de temps que cela n'en vaut la peine. SaleLinx copie les annonces Vinted que vous choisissez directement sur votre compte eBay. Il trouve la catégorie eBay, remplit les caractéristiques demandées par eBay, envoie les photos d'origine et vous montre les frais eBay de chaque article avant toute publication.",
+      'Copiez vos annonces Vinted vers eBay sans les retaper. La catégorie eBay, les caractéristiques et les photos sont remplies, et vous voyez les frais eBay avant toute publication.',
     steps: [
       "Installez l'extension Chrome SaleLinx, connectez-vous à Vinted et reliez votre compte eBay une fois dans les Paramètres, en choisissant votre site eBay.",
       "Ouvrez l'onglet Crosslist, avec Vinted comme source et eBay comme destination.",
@@ -116,7 +117,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
       "Modifiez de nombreuses annonces eBay à la fois. Changez les prix d'un montant ou d'un pourcentage, réécrivez titres et descriptions, changez les photos, en une fois.",
     title: 'Modifiez vos annonces eBay en lot',
     intro:
-      "L'éditeur d'eBay ouvre une annonce à la fois. SaleLinx charge vos annonces eBay dans une seule grille, à côté de votre stock Vinted et Depop : sélectionnez un lot, modifiez-le d'un coup et envoyez tous les changements à eBay en un seul enregistrement.",
+      "L'éditeur d'eBay ouvre une seule annonce à la fois. Ici, vous sélectionnez un lot, vous le modifiez d'un coup et tout part vers eBay en un seul enregistrement.",
     steps: [
       "Installez l'extension Chrome SaleLinx et reliez votre compte eBay une fois dans les Paramètres.",
       "Ouvrez Mes annonces et filtrez sur eBay. Vos annonces actives, et celles vendues ou terminées depuis 60 jours, s'affichent.",
@@ -158,7 +159,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
       'Acceptez automatiquement les offres Vinted et Depop qui atteignent votre pourcentage et votre prix minimum. Vérification toutes les 5 à 60 minutes.',
     title: 'Acceptez automatiquement les offres sur Vinted et Depop',
     intro:
-      "Un acheteur qui attend des heures une réponse achète souvent ailleurs. SaleLinx vérifie vos offres en attente au rythme que vous fixez et accepte celles qui respectent vos règles : les bonnes offres deviennent des ventes tout de suite, et vous ne traitez que celles qui méritent une contre-offre.",
+      'Un acheteur qui attend une réponse pendant des heures achète souvent ailleurs. Les offres qui respectent vos règles sont acceptées pour vous, et vous ne gérez que celles qui demandent une contre-offre.',
     steps: [
       "Installez l'extension Chrome SaleLinx et connectez-vous à Vinted et Depop.",
       "Ouvrez l'onglet Offres auto et activez l'acceptation automatique.",
@@ -199,7 +200,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
       'Programmez des baisses de prix sur le stock Vinted et Depop qui tarde à partir. Fixez un pourcentage, un intervalle et un prix minimum, SaleLinx fait le reste.',
     title: 'Des baisses de prix automatiques pour Vinted et Depop',
     intro:
-      "Le stock qui dort a besoin d'un coup de pouce, et chaque changement de prix remet une annonce sous les yeux des acheteurs. SaleLinx baisse le prix des articles que vous choisissez, au rythme que vous fixez, sans jamais descendre sous le prix plancher que vous avez défini.",
+      "Baissez les prix du stock qui ne part pas, au rythme que vous fixez. Chaque baisse remet l'annonce devant les acheteurs, sans jamais passer sous votre prix minimum.",
     steps: [
       "Installez l'extension Chrome SaleLinx et connectez-vous à Vinted et Depop.",
       "Ouvrez l'onglet Baisses de prix et ajoutez les annonces à suivre.",

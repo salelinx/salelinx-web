@@ -1,54 +1,47 @@
-import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
-import { BrandWordmark, type Brand } from '@/components/BrandWordmark';
+import { Wordmark } from '@/components/BrandWordmark';
 import { Icon, type IconName } from '@/components/Icon';
 import { Link } from '@/i18n/navigation';
 import { CONTAINER } from './SectionHeading';
 import { TOOL_DEMOS, type Tool } from './ToolDemos';
 
 const TOOLS: Record<Tool, { icon: IconName; name: string; href: string }> = {
-  crosslist: { icon: 'crosslist-arrows', name: 'list.crosslist', href: '/docs/inventory/crosslist' },
-  listings: { icon: 'grid', name: 'list.listings', href: '/docs/inventory/listings' },
-  bulkEdit: { icon: 'pencil', name: 'chapter.listings.items.bulkEdit', href: '/docs/inventory/bulk-editor' },
-  shopDesigner: { icon: 'layout', name: 'list.shopDesigner', href: '/docs/inventory/shop-designer' },
-  linking: { icon: 'link', name: 'list.linking', href: '/docs/automate/linking' },
-  refresh: { icon: 'refresh', name: 'list.refresh', href: '/docs/inventory/refresh' },
-  relist: { icon: 'relist', name: 'list.relist', href: '/docs/inventory/relist' },
-  followBot: { icon: 'users', name: 'chapter.visibility.items.followBot', href: '/docs/inventory/bots' },
-  priceDrops: { icon: 'clock', name: 'list.priceDrops', href: '/docs/automate/price-drops' },
-  deadStock: { icon: 'search', name: 'list.deadStock', href: '/docs/automate/dead-stock' },
-  offers: { icon: 'tag', name: 'list.offers', href: '/docs/buyers/offers' },
-  autoAccept: { icon: 'zap', name: 'chapter.sales.items.autoOffers', href: '/docs/automate/auto-offers' },
-  autoOffers: { icon: 'send', name: 'list.autoOffers', href: '/docs/automate/send-offers' },
-  messages: { icon: 'message', name: 'list.messages', href: '/docs/buyers/messages' },
-  restocker: { icon: 'rotate', name: 'list.restocker', href: '/docs/automate/restocker' },
-  labels: { icon: 'truck', name: 'list.labels', href: '/docs/buyers/labels' },
+  crosslist: { icon: 'crosslist-arrows', name: 'list.crosslist', href: '/features/crosslist' },
+  createListing: { icon: 'cube', name: 'list.createListing', href: '/features/create-listing' },
+  csvImport: { icon: 'upload', name: 'chapter.crosslisting.items.csvImport', href: '/features/csv-import' },
+  listings: { icon: 'grid', name: 'list.listings', href: '/features/my-listings' },
+  bulkEdit: { icon: 'pencil', name: 'chapter.listings.items.bulkEdit', href: '/features/bulk-edit' },
+  shopDesigner: { icon: 'layout', name: 'list.shopDesigner', href: '/features/shop-designer' },
+  linking: { icon: 'link', name: 'list.linking', href: '/features/link-listings' },
+  refresh: { icon: 'refresh', name: 'list.refresh', href: '/features/depop-auto-refresh' },
+  relist: { icon: 'relist', name: 'list.relist', href: '/features/relist-depop-vinted' },
+  followBot: { icon: 'users', name: 'chapter.visibility.items.followBot', href: '/features/depop-vinted-follow-bot' },
+  priceDrops: { icon: 'clock', name: 'list.priceDrops', href: '/features/automatic-price-drops' },
+  deadStock: { icon: 'search', name: 'list.deadStock', href: '/features/dead-stock' },
+  offers: { icon: 'tag', name: 'list.offers', href: '/features/offers' },
+  autoAccept: { icon: 'zap', name: 'chapter.sales.items.autoOffers', href: '/features/auto-accept-offers' },
+  autoOffers: { icon: 'send', name: 'list.autoOffers', href: '/features/send-offers' },
+  messages: { icon: 'message', name: 'list.messages', href: '/features/messages' },
+  restocker: { icon: 'rotate', name: 'list.restocker', href: '/features/restocker' },
+  labels: { icon: 'truck', name: 'list.labels', href: '/features/print-shipping-labels' },
   analytics: { icon: 'chart', name: 'list.analytics', href: '/features/analytics' },
+  backup: { icon: 'cloud', name: 'chapter.listings.items.backup', href: '/features/cloud-backup' },
 };
 
 const GROUPS: { id: string; tools: Tool[] }[] = [
-  { id: 'list', tools: ['crosslist', 'listings', 'bulkEdit', 'shopDesigner', 'linking'] },
-  { id: 'seen', tools: ['refresh', 'relist', 'followBot', 'priceDrops', 'deadStock'] },
-  { id: 'sell', tools: ['offers', 'autoAccept', 'autoOffers', 'messages'] },
-  { id: 'after', tools: ['restocker', 'labels', 'analytics'] },
+  { id: 'list', tools: ['crosslist', 'listings', 'bulkEdit', 'createListing', 'csvImport'] },
+  { id: 'seen', tools: ['relist', 'followBot', 'refresh', 'shopDesigner', 'deadStock'] },
+  { id: 'sell', tools: ['messages', 'offers', 'autoOffers', 'autoAccept', 'priceDrops'] },
+  { id: 'after', tools: ['linking', 'analytics', 'backup', 'labels', 'restocker'] },
 ];
 
 const COLUMNS: Tool[][] = [
-  ['analytics', 'followBot', 'refresh', 'shopDesigner', 'deadStock', 'autoAccept'],
-  ['offers', 'crosslist', 'bulkEdit', 'labels', 'linking', 'relist'],
-  ['restocker', 'messages', 'priceDrops', 'autoOffers', 'listings'],
+  ['analytics', 'followBot', 'refresh', 'shopDesigner', 'deadStock', 'autoAccept', 'csvImport'],
+  ['offers', 'crosslist', 'bulkEdit', 'labels', 'linking', 'relist', 'backup'],
+  ['restocker', 'messages', 'createListing', 'priceDrops', 'autoOffers', 'listings'],
 ];
 
-function Wordmark({ brand, height, children }: { brand: Brand; height: string; children: ReactNode }) {
-  return (
-    <>
-      <span className="sr-only">{children}</span>
-      <span aria-hidden>
-        <BrandWordmark brand={brand} variant="wordmark" height={height} className="[&_path]:fill-white" />
-      </span>
-    </>
-  );
-}
+const WHITE = '[&_path]:fill-white';
 
 export async function ToolWall() {
   const [t, tFeatures] = await Promise.all([getTranslations('Home.toolWall'), getTranslations('Features')]);
@@ -64,9 +57,9 @@ export async function ToolWall() {
             </h2>
             <p className="mt-4 whitespace-pre-line text-balance text-[1.0625rem] leading-normal text-[#d5cfc4] sm:text-xl lg:text-lg xl:text-xl">
               {t.rich('body', {
-                depop: (name) => <Wordmark brand="depop" height="0.95em">{name}</Wordmark>,
-                vinted: (name) => <Wordmark brand="vinted" height="1.1em">{name}</Wordmark>,
-                ebay: (name) => <Wordmark brand="ebay" height="1.15em">{name}</Wordmark>,
+                depop: (name) => <Wordmark brand="depop" className={WHITE}>{name}</Wordmark>,
+                vinted: (name) => <Wordmark brand="vinted" className={WHITE}>{name}</Wordmark>,
+                ebay: (name) => <Wordmark brand="ebay" className={WHITE}>{name}</Wordmark>,
               })}
             </p>
           </div>
@@ -87,21 +80,21 @@ export async function ToolWall() {
         </div>
       </div>
 
-      <div className={`${CONTAINER} flex snap-x scroll-px-4 gap-8 overflow-x-auto pt-10 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4`}>
+      <div className={`${CONTAINER} flex snap-x scroll-px-4 gap-8 overflow-x-auto pt-10 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-y-0 lg:grid-cols-4`}>
         {GROUPS.map(({ id, tools }) => (
-          <div key={id} className="max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start">
+          <div key={id} className="max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:max-lg:nth-[n+3]:pt-10">
             <h3 className="mb-2 text-[1.375rem] font-[650] tracking-[-0.02em] rtl:tracking-normal">{t(`groups.${id}`)}</h3>
-            <ul>
+            <ul className="sm:row-span-5 sm:grid sm:grid-rows-subgrid">
               {tools.map((tool) => (
                 <li key={tool}>
                   <Link
                     href={TOOLS[tool].href}
-                    className="-mx-3 flex gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-white/[0.07]"
+                    className="-mx-3 flex h-full gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-white/[0.07]"
                   >
                     <Icon name={TOOLS[tool].icon} className="mt-0.5 size-5 shrink-0" />
                     <span>
                       <span className="block font-semibold">{name(tool)}</span>
-                      <span className="mt-0.5 block text-pretty text-[0.9375rem] leading-snug text-[#b8b1a5]">{t(`tools.${tool}`)}</span>
+                      <span className="mt-0.5 block text-pretty text-[0.8125rem] leading-snug text-[#b8b1a5]">{t(`tools.${tool}`)}</span>
                     </span>
                   </Link>
                 </li>

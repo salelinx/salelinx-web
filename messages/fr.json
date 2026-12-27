@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "Vendez sur Depop, Vinted et eBay depuis un seul endroit.",
     "sectionProduct": "Produit",
+    "sectionTools": "Outils",
     "sectionResources": "Ressources",
     "sectionLegal": "Légal",
     "linkFeatures": "Fonctionnalités",
@@ -166,6 +167,12 @@
         }
       }
     },
+    "guides": {
+      "title": "Guides pour vendeurs",
+      "taxCta": "Calculer mon impôt",
+      "feeCalculators": "Calculateurs de frais",
+      "all": "Voir tous les guides"
+    },
     "finalCta": {
       "title": "Pilotez toutes vos boutiques depuis un seul panneau",
       "body": "Installation en un clic. Basique est gratuit et sans carte, et Starter a un essai gratuit de 14 jours.",
@@ -199,7 +206,7 @@
       "next": "Fonctionnalité suivante"
     },
     "toolWall": {
-      "title": "17 outils\n1 panneau",
+      "title": "20 outils\n1 panneau",
       "body": "Sur <depop>Depop</depop>, <vinted>Vinted</vinted> et <ebay>eBay</ebay>,\nlà où vous vendez déjà",
       "groups": {
         "list": "Mettre en ligne",
@@ -224,7 +231,10 @@
         "messages": "Toutes les conversations avec vos acheteurs au même endroit",
         "restocker": "Vendu dans une boutique, retiré des autres",
         "labels": "Réunit toutes les étiquettes du jour dans un seul PDF",
-        "analytics": "Ce que vous avez vraiment gagné, après le coût des articles et vos dépenses"
+        "analytics": "Ce que vous avez vraiment gagné, après le coût des articles et vos dépenses",
+        "createListing": "Rédigez une annonce une fois et créez-la dans toutes vos boutiques en même temps",
+        "csvImport": "Transforme un fichier de stock en annonces",
+        "backup": "Garde une copie de vos annonces et de leurs photos, même après un retrait"
       }
     },
     "faqMore": "Voir toutes les questions",
@@ -820,6 +830,9 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "Créer une annonce"
+      },
       "listings": {
         "name": "Mes annonces",
         "detail": "Toutes vos annonces Depop, Vinted et eBay côte à côte. Triez et filtrez par prix, date ou statut, modifiez rapidement un article ou tout un lot d'un coup, retouchez vos photos avec l'éditeur intégré, programmez des brouillons à publier plus tard et exportez le tout en CSV."

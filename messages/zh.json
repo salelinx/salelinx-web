@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "在一个地方同时经营 Depop、Vinted 和 eBay。",
     "sectionProduct": "产品",
+    "sectionTools": "工具",
     "sectionResources": "资源",
     "sectionLegal": "法律",
     "linkFeatures": "功能",
@@ -166,6 +167,12 @@
         }
       }
     },
+    "guides": {
+      "title": "卖家指南",
+      "taxCta": "计算我的税额",
+      "feeCalculators": "费用计算器",
+      "all": "查看全部指南"
+    },
     "finalCta": {
       "title": "在一个面板里管理你所有的店铺",
       "body": "一键安装。基础版免费且无需绑卡，Starter 可免费试用 14 天。",
@@ -199,7 +206,7 @@
       "next": "下一个功能"
     },
     "toolWall": {
-      "title": "17 个工具\n1 个面板",
+      "title": "20 个工具\n1 个面板",
       "body": "在 <depop>Depop</depop>、<vinted>Vinted</vinted> 和 <ebay>eBay</ebay> 上运行，\n就在你本来销售的地方",
       "groups": {
         "list": "上架",
@@ -224,7 +231,10 @@
         "messages": "所有买家聊天集中在一个收件箱",
         "restocker": "在一个店铺售出，其他店铺自动下架",
         "labels": "把一整天的面单合并成一个 PDF",
-        "analytics": "扣除商品成本和支出后，你真正赚到的钱"
+        "analytics": "扣除商品成本和支出后，你真正赚到的钱",
+        "createListing": "商品只写一次，同时发布到你的所有店铺",
+        "csvImport": "把库存表格导入为商品",
+        "backup": "保存商品和照片的副本，即使商品被下架也还在"
       }
     },
     "faqMore": "查看全部问题",
@@ -820,6 +830,9 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "创建商品"
+      },
       "listings": {
         "name": "我的商品",
         "detail": "Depop、Vinted 和 eBay 的所有商品并排显示。按价格、日期或状态排序和筛选，快速编辑单件商品或一次批量修改，用内置编辑器整理照片，安排草稿稍后发布，还能把全部商品导出为 CSV。"

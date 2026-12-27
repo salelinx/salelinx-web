@@ -15,6 +15,7 @@ import { TIER_PRICES } from '@/lib/pricing';
 import { Hero } from '@/components/home/Hero';
 import { ToolWall } from '@/components/home/ToolWall';
 import { HomeFaq } from '@/components/home/HomeFaq';
+import { HomeGuides } from '@/components/home/HomeGuides';
 import { FinalCta } from '@/components/home/FinalCta';
 import { CONTAINER } from '@/components/home/SectionHeading';
 import { RoadmapSection } from '@/components/features/RoadmapSection';
@@ -169,17 +170,13 @@ export default async function Home({
       <div className={CONTAINER}>
         <PricingSection tiers={tiers} />
       </div>
-      {/* FAQ after the closing CTA rather than before it: the CTA lands
-          straight after pricing, and the questions are there for anyone
-          still deciding. */}
-      <FinalCta />
+      <HomeGuides />
       <HomeFaq />
-      {/* Roadmap closes the page, under the FAQ, like pricing above it. Nav
-          links go to the /roadmap page instead (real URLs for sitelinks);
-          both render the same cards from roadmap_items. */}
+      {/* Nav links go to the /roadmap page instead (real URLs for sitelinks). */}
       <div className={CONTAINER}>
         <RoadmapSection />
       </div>
+      <FinalCta />
     </main>
   );
 }

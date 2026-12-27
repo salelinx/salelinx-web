@@ -45,6 +45,18 @@ function DeviceLayer({
   );
 }
 
+export function AlsoOn({ label, chromeLabel, className }: { label: string; chromeLabel: string; className: string }) {
+  return (
+    <div className={`flex items-center justify-center text-sm text-muted ${className}`}>
+      <span className="me-1">{label}</span>
+      <OtherInstallLogos
+        chromeLabel={chromeLabel}
+        className="p-2 text-ink transition-opacity hover:opacity-70 [&_svg]:size-5"
+      />
+    </div>
+  );
+}
+
 export async function Hero() {
   const t = await getTranslations('Home');
 
@@ -56,7 +68,17 @@ export async function Hero() {
             {t('heroTitle')}
           </h1>
           <p className="mx-auto mt-[min(1rem,1.8svh)] max-w-[760px] text-pretty text-[1.0625rem] leading-normal text-muted sm:text-[min(1.25rem,2.8svh)]">
-            {t('heroSubtitle')}
+            {t('heroSubtitle')
+              .split(/\b(Depop|Vinted|eBay)\b/)
+              .map((part, i) =>
+                i % 2 ? (
+                  <span key={i} className="font-semibold text-ink">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
           </p>
           <div className="mt-[min(1.5rem,2.8svh)] flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <AuthSwitch
@@ -69,13 +91,7 @@ export async function Hero() {
             />
             <DeviceInstallButton label={t('ctaAddToChrome')} className={OUTLINE} />
           </div>
-          <div className="mt-[min(0.5rem,1svh)] flex items-center justify-center text-sm text-muted">
-            <span className="me-1">{t('alsoOn')}</span>
-            <OtherInstallLogos
-              chromeLabel={t('chromeOnComputer')}
-              className="p-2 text-ink transition-opacity hover:opacity-70 [&_svg]:size-5"
-            />
-          </div>
+          <AlsoOn label={t('alsoOn')} chromeLabel={t('chromeOnComputer')} className="mt-[min(0.5rem,1svh)]" />
         </div>
 
         <div className="relative mt-[min(1rem,1.8svh)] flex h-[92vw] [container-type:size] min-h-0 shrink justify-center overflow-x-clip sm:mt-2 sm:h-[min(34vw,486px)]">

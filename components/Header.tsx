@@ -50,6 +50,12 @@ export async function Header() {
           >
             {t("navRoadmap")}
           </Link>
+          <Link
+            href="/blog"
+            className="hidden text-zinc-900 underline-offset-4 hover:underline lg:block dark:text-zinc-100"
+          >
+            {t("navBlog")}
+          </Link>
         </nav>
 
         <nav className="ms-auto hidden items-center gap-5 text-[0.9375rem] font-medium text-zinc-900 md:flex lg:gap-6">

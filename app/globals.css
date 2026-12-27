@@ -1033,36 +1033,25 @@ span.restock-at-risk {
 /* Homepage FAQ: question bubbles drift slowly in the gutters. */
 @keyframes faqBubbleFloat {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -14px, 0); }
+  50% { transform: translate3d(0, -12px, 0) rotate(3deg); }
+}
+@keyframes faqDot {
+  0%, 60%, 100% { opacity: 0.35; }
+  30% { opacity: 1; }
 }
 .faq-bubble {
   animation: faqBubbleFloat 7s ease-in-out infinite;
   will-change: transform;
 }
-.faq-cloud {
-  transition: translate 2400ms cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-.faq-cloud-pop {
-  transition:
-    scale 1800ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 1400ms ease-out;
-}
-.faq-cloud-pop.is-hidden {
-  scale: 0.7;
-  opacity: 0;
-}
-.faq-cloud-pop.is-leaving {
-  transition:
-    scale 1200ms ease-in-out,
-    opacity 1000ms ease-in-out;
+.faq-dot {
+  animation: faqDot 1.8s ease-in-out infinite;
 }
 .faq-disclosure::details-content {
   transition-duration: 450ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  .faq-bubble { animation: none; }
-  .faq-cloud,
-  .faq-cloud-pop { transition: none; }
+  .faq-bubble,
+  .faq-dot { animation: none; }
 }
 
 .confetti-piece {
@@ -1331,6 +1320,10 @@ span.restock-at-risk {
     transform: scale(var(--stage)) matrix3d(0.4017235, 0, 0, 0, -0.02907773, 0.3829772, 0, -0.00005815546, 0, 0, 1, 0, 299.1383, 13.14249, 0, 1);
   }
 }
+.laptop-screen.laptop-flat {
+  transform: scale(var(--stage));
+  box-shadow: 0 0 0 1px rgb(29 26 22 / 0.08), 0 40px 80px -30px rgb(29 26 22 / 0.45);
+}
 .laptop-cursor { animation: laptop-cursor 9s ease-in-out both; }
 .laptop-answer { animation: laptop-answer 5s ease-in-out 0.9s both; }
 .laptop-march { animation: laptop-march 0.7s linear infinite; }
@@ -1347,6 +1340,7 @@ span.restock-at-risk {
 @keyframes laptop-grow-y { from { transform: scaleY(0); } }
 @keyframes laptop-march { to { stroke-dashoffset: -14; } }
 @keyframes laptop-remove { to { opacity: 0.25; filter: grayscale(1); } }
+@keyframes laptop-move { to { transform: translate(var(--x, 0px), var(--y, 0px)); } }
 @keyframes laptop-fly {
   0% { opacity: 0; transform: none; }
   10% { opacity: 1; }
@@ -1370,6 +1364,9 @@ span.restock-at-risk {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-devices, .hero-phone, .laptop-screen * { animation: none !important; }
+  .laptop-flat :is([style*='laptop-out'], .laptop-cursor, .laptop-answer) { opacity: 0; }
+  .laptop-flat :is([style*='laptop-fly'], [style*='laptop-move']) { transform: translate(var(--x, 0px), var(--y, 0px)); }
+  .laptop-flat [style*='laptop-remove'] { opacity: 0.25; filter: grayscale(1); }
 }
 
 /* Calculators (/tools): a result block that changes kind (no tax, tax due,

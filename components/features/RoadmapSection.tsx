@@ -2,10 +2,12 @@ import { getTranslations } from 'next-intl/server';
 import { SectionHeading } from '@/components/home/SectionHeading';
 import { RoadmapColumn } from '@/components/roadmap/RoadmapColumn';
 import { getCachedRoadmapItems } from '@/lib/roadmap/data';
-import { ROADMAP_STATUSES, itemsByStatus } from '@/lib/roadmap/types';
+import { itemsByStatus, type RoadmapStatus } from '@/lib/roadmap/types';
+
+const ORDER: RoadmapStatus[] = ['shipped', 'building', 'exploring'];
 
 // The public roadmap. `standalone` is the /roadmap page (h1); the default is
-// the last homepage section, under the FAQ. Same split as PricingSection.
+// the homepage section, under the FAQ. Same split as PricingSection.
 // Cards come from roadmap_items and are edited in /admin/roadmap; the header,
 // column and tag labels stay in messages/*.json under Roadmap.
 export async function RoadmapSection({ standalone = false }: { standalone?: boolean } = {}) {
@@ -15,7 +17,7 @@ export async function RoadmapSection({ standalone = false }: { standalone?: bool
   ]);
 
   // Read failed. The homepage leaves the section out rather than show three
-  // empty columns, which would read as "nothing planned"; the /roadmap page
+  // empty groups, which would read as "nothing planned"; the /roadmap page
   // keeps its heading and drops only the board.
   if (!items && !standalone) return null;
 
@@ -25,11 +27,11 @@ export async function RoadmapSection({ standalone = false }: { standalone?: bool
       className={`py-14 sm:py-20 ${standalone ? '' : 'scroll-mt-20'}`}
     >
       {standalone ? (
-        <div className="pb-12">
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+        <div className="pb-10 text-ink sm:pb-14">
+          <h1 className="text-balance text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] sm:text-[3.5rem] rtl:tracking-normal">
             {t('sectionHeader.title')}
           </h1>
-          <p className="mt-5 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 max-w-xl text-pretty text-[1.0625rem] leading-normal text-muted sm:text-lg">
             {t('sectionHeader.body')}
           </p>
         </div>
@@ -38,8 +40,22 @@ export async function RoadmapSection({ standalone = false }: { standalone?: bool
       )}
 
       {items && (
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-4">
-          {ROADMAP_STATUSES.map((status) => (
+        <div className="relative lg:mt-7 lg:grid lg:grid-cols-3">
+          <svg
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 hidden h-px w-full translate-x-7 overflow-visible lg:block rtl:-translate-x-7 rtl:-scale-x-100"
+            fill="none"
+            strokeWidth="8"
+            strokeLinecap="round"
+          >
+            <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+              <path d="M2 1.5 9 5 2 8.5Z" className="fill-depop stroke-depop" strokeWidth="1.5" strokeLinejoin="round" />
+            </marker>
+            <line x1="0" x2="33.333%" className="stroke-vinted" />
+            <line x1="33.333%" x2="66.667%" className="stroke-ebay" strokeDasharray="0.1 20" />
+            <line x1="66.667%" x2="100%" className="stroke-depop" strokeDasharray="0.1 20" markerEnd="url(#roadmap-arrow)" />
+          </svg>
+          {ORDER.map((status) => (
             <RoadmapColumn
               key={status}
               status={status}

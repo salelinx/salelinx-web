@@ -6,7 +6,7 @@ import { AuthSwitch } from '@/components/AuthSwitch';
 import { CONTAINER } from './SectionHeading';
 import { ShopBlocks } from './ShopBlocks';
 
-const BUTTON =
+export const BUTTON =
   'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-base font-medium transition-colors max-sm:grow sm:h-[3.25rem]';
 const OUTLINE = `${BUTTON} ring-1 ring-inset ring-white/25 hover:bg-white/10`;
 
