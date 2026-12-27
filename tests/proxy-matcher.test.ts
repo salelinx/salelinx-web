@@ -45,6 +45,7 @@ describe("proxy matcher", () => {
   it("still skips the paths that were excluded before", () => {
     expect(runsMiddleware("/robots.txt")).toBe(false);
     expect(runsMiddleware("/sitemap.xml")).toBe(false);
+    expect(runsMiddleware("/feed.xml")).toBe(false);
     expect(runsMiddleware("/favicon.ico")).toBe(false);
     expect(runsMiddleware("/_next/static/chunks/main.js")).toBe(false);
     expect(runsMiddleware("/_next/image")).toBe(false);

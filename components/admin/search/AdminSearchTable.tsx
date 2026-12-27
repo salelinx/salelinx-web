@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { AdminRefreshButton } from "@/components/admin/AdminRefreshButton";
+import { SearchTabs } from "@/components/admin/search/SearchTabs";
 
 type SortKey = "clicks" | "impressions" | "ctr" | "position";
 
@@ -28,11 +29,6 @@ type Props = {
   summary: string;
   error?: string;
 };
-
-const VIEWS = [
-  { key: "pages", label: "Pages" },
-  { key: "searches", label: "Searches" },
-] as const;
 
 export function AdminSearchTable({
   rows,
@@ -71,22 +67,7 @@ export function AdminSearchTable({
           </span>
         </h1>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <div className="flex overflow-hidden rounded-md border border-[var(--admin-border)] text-xs">
-            {VIEWS.map((v) => (
-              <Link
-                key={v.key}
-                href={`/admin/search?view=${v.key}&days=${days}`}
-                className={
-                  "px-2.5 py-1.5 " +
-                  (v.key === view
-                    ? "bg-zinc-900 text-white"
-                    : "bg-white text-zinc-600 hover:bg-zinc-50")
-                }
-              >
-                {v.label}
-              </Link>
-            ))}
-          </div>
+          <SearchTabs view={view} days={days} />
           <div className="flex overflow-hidden rounded-md border border-[var(--admin-border)] text-xs">
             {periods.map((p) => (
               <Link

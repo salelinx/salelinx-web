@@ -638,6 +638,13 @@ export function ctaUrlOk(url: string): boolean {
   return ctaHostAllowed(parsed.hostname);
 }
 
+// Must match buttonLogo() in the extension's src/shared/announcements.ts.
+export function buttonLogo(url: string): 'chrome' | 'trustpilot' | null {
+  if (url.startsWith('https://chromewebstore.google.com/')) return 'chrome';
+  if (url === 'https://salelinx.com/trustpilot') return 'trustpilot';
+  return null;
+}
+
 // ---------------------------------------------------------------------------
 // Versions
 // ---------------------------------------------------------------------------
