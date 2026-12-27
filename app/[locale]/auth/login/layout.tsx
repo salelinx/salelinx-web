@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/site';
-import { AuthSplit } from '@/components/auth/AuthSplit';
 
 // The page is a Client Component, so its metadata lives here.
 export async function generateMetadata({
@@ -24,5 +23,5 @@ export default function LoginLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AuthSplit>{children}</AuthSplit>;
+  return children;
 }

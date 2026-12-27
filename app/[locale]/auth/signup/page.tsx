@@ -10,7 +10,7 @@ import { TERMS_VERSION } from "@/lib/site";
 import { marketingChoiceMetadata } from "@/lib/marketing-choice";
 import { readSignupSource } from "@/lib/signup-source";
 import { useAuthPreview } from "@/components/auth/AuthPreview";
-import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_SPLIT_MAIN } from "@/components/auth/styles";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
@@ -96,7 +96,7 @@ export default function SignupPage() {
 
   if (status === "done" || preview === "done") {
     return (
-      <main className={AUTH_SPLIT_MAIN}>
+      <main className={AUTH_MAIN}>
         <h1 className={AUTH_H1}>
           {t("checkEmailTitle")}
         </h1>
@@ -110,7 +110,7 @@ export default function SignupPage() {
   }
 
   return (
-    <main className={AUTH_SPLIT_MAIN}>
+    <main className={AUTH_MAIN}>
       <h1 className={AUTH_H1}>
         {t("signup.title")}
       </h1>

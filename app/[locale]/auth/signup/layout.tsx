@@ -3,7 +3,6 @@ import { getTranslations } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { isSignedIn } from '@/lib/auth/session';
 import { pageMetadata } from '@/lib/site';
-import { AuthSplit } from '@/components/auth/AuthSplit';
 
 // The page is a Client Component, so its metadata lives here.
 export async function generateMetadata({
@@ -32,5 +31,5 @@ export default async function SignupLayout({
     const { locale } = await params;
     redirect({ href: '/account', locale });
   }
-  return <AuthSplit>{children}</AuthSplit>;
+  return children;
 }

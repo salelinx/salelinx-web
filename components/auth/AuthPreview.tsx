@@ -39,7 +39,7 @@ export function useAuthPreview() {
 export function AuthPreviewSwitcher() {
   const url = useUrl();
   return (
-    <details open className="fixed bottom-16 left-4 z-50 w-60 rounded-2xl bg-ink p-3 text-sm text-white">
+    <details open className="fixed bottom-16 left-4 z-50 w-60 rounded-2xl bg-ink p-3 text-start text-sm text-white">
       <summary className="cursor-pointer font-medium">Auth screens (dev only)</summary>
       <ul className="mt-2">
         {SCREENS.map(([label, href]) => (
