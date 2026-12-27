@@ -11,7 +11,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'Auth.forgotPassword' });
   return {
     title: t('title'),
-    robots: { index: false, follow: false },
+    robots: { index: false, follow: true },
   };
 }
 

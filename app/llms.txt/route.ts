@@ -11,6 +11,7 @@ import { LANDING_PAGES } from '@/lib/landing/pages';
 import { listPosts } from '@/lib/blog/posts';
 import { ARTICLE_MODULES_BY_LOCALE } from '@/lib/docs/manifest';
 import { TOOL_PAGES } from '@/lib/tools/pages';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import { TIER_PRICES } from '@/lib/pricing';
 
 export const dynamic = 'force-static';
@@ -53,6 +54,11 @@ export async function GET() {
     '',
     '## Plans and prices',
     '',
+    `- ${t.markup('basicNote', {
+      strong: (chunks) => chunks,
+      crosslists: BASIC_LIMITS.crosslists_per_month,
+      relists: BASIC_LIMITS.relists_per_month,
+    })}`,
     `- ${t('trial.name')}: ${t('trial.tagline')} ${t('trial.thenPrice', { price: TIER_PRICES.starter.gbp })}.`,
     ...PLANS.map(([name, p]) => `- ${name}: ${p.gbp}, ${p.eur} or ${p.usd} a month`),
     `- ${t('vatNote')}`,
