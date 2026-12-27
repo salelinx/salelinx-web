@@ -23,7 +23,7 @@ import { MobileAnswerBar, useAnswerBar } from './MobileAnswerBar';
 // the person's income.
 export const TAX_PREFILL_KEY = 'slx-tax-prefill';
 
-const INK = '#18181b';
+const INK = '#1d1a16';
 
 export function TaxCalculator() {
   const [inputs, setInputs] = useState<TaxInputs>(DEFAULT_TAX_INPUTS);
@@ -72,9 +72,9 @@ export function TaxCalculator() {
 
   return (
     <div ref={panelRef}>
-      <div className="overflow-clip rounded-[1.75rem] border border-zinc-200 bg-white shadow-[0_1px_0_rgba(0,0,0,0.02),0_30px_60px_-30px_rgba(24,24,27,0.18)]">
+      <div className="overflow-clip rounded-3xl bg-cream sm:rounded-[30px]">
         <div className="grid lg:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)]">
-          <div className="border-b border-zinc-200 bg-zinc-50/60 lg:border-e lg:border-b-0">
+          <div className="border-b border-ink/10 bg-ink/[0.03] lg:border-e lg:border-b-0">
             <form
               onSubmit={(e) => e.preventDefault()}
               className="space-y-6 p-6 sm:p-8 lg:sticky lg:top-16 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]"
@@ -156,10 +156,10 @@ export function TaxCalculator() {
             ) : null}
           </section>
         </div>
-        <div className="border-t border-zinc-200 px-6 py-4 text-[0.8125rem] leading-relaxed text-zinc-500 sm:px-8">
+        <div className="border-t border-ink/10 px-6 py-4 text-[0.8125rem] leading-relaxed text-muted sm:px-8">
           <p>
             An estimate, not tax advice. Rates for {year.short} checked {TAX_CHECKED} against{' '}
-            <a href={TAX_SOURCES.incomeTax} target="_blank" rel="noopener noreferrer" className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-900">
+            <a href={TAX_SOURCES.incomeTax} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
               GOV.UK
             </a>
             . It assumes your other income is taxed through PAYE with a standard tax code, and leaves out
@@ -203,11 +203,11 @@ function Answer({
           Selling things you owned and used yourself is not trading, so there is usually no tax and nothing
           to tell HMRC, however many you sell. The exception is a single item or set sold for more than
           £6,000, where{' '}
-          <a href="https://www.gov.uk/capital-gains-tax-personal-possessions" target="_blank" rel="noopener noreferrer" className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950">
+          <a href="https://www.gov.uk/capital-gains-tax-personal-possessions" target="_blank" rel="noopener noreferrer" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
             Capital Gains Tax
           </a>{' '}
           can apply. Platforms may still report your sales; see{' '}
-          <Link href="/blog/does-vinted-report-to-hmrc" className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950">
+          <Link href="/blog/does-vinted-report-to-hmrc" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
             what the 30 sales rule means
           </Link>
           .
@@ -258,7 +258,7 @@ function Answer({
       figure = formatGbp(r.total);
       body = (
         <>
-          <span className="font-medium text-zinc-950">{formatPercent(r.shareOfProfit)} of your {formatGbpWhole(r.profit)} profit</span>
+          <span className="font-medium text-ink">{formatPercent(r.shareOfProfit)} of your {formatGbpWhole(r.profit)} profit</span>
           , about {formatGbp(r.total / 12)} a month.{' '}
           {r.class4 > 0
             ? `Income Tax ${formatGbp(r.incomeTax)} plus National Insurance ${formatGbp(r.class4)}.`
@@ -272,7 +272,7 @@ function Answer({
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {label}: {figure}.
       </p>
-      <p className="text-[0.9375rem] text-zinc-500">{label}</p>
+      <p className="text-[0.9375rem] text-muted">{label}</p>
       <p
         ref={figureRef}
         aria-hidden
@@ -280,7 +280,7 @@ function Answer({
       >
         {formatGbp(shown)}
       </p>
-      <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-zinc-600">{body}</p>
+      <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-muted">{body}</p>
     </div>
   );
 }
@@ -296,7 +296,7 @@ function ProfitBar({ result: r }: { result: TaxResult }) {
         <BarSeg width={pct(r.incomeTax)} style={hatch(INK, 75)} />
         <BarSeg width={pct(r.class4)} style={hatch(INK, 35)} />
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-zinc-500">
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
         <li className="flex items-center gap-2">
           <span aria-hidden className="inline-block h-2.5 w-4 rounded-[3px]" style={{ background: INK }} />
           You keep {formatGbp(keep)}
@@ -332,12 +332,12 @@ function Row({
   indent?: boolean;
 }) {
   return (
-    <div className={`flex items-baseline justify-between gap-6 py-1.5 ${strong ? 'border-t border-zinc-200 pt-2.5' : ''} ${indent ? 'ps-4' : ''}`}>
-      <dt className={strong ? 'font-semibold text-zinc-950' : 'text-zinc-700'}>
+    <div className={`flex items-baseline justify-between gap-6 py-1.5 ${strong ? 'border-t border-ink/10 pt-2.5' : ''} ${indent ? 'ps-4' : ''}`}>
+      <dt className={strong ? 'font-semibold text-ink' : 'text-ink/80'}>
         {label}
-        {detail ? <span className="block text-xs text-zinc-500">{detail}</span> : null}
+        {detail ? <span className="block text-xs text-muted">{detail}</span> : null}
       </dt>
-      <dd className={`shrink-0 tabular-nums ${strong ? 'font-semibold text-zinc-950' : 'text-zinc-700'}`}>
+      <dd className={`shrink-0 tabular-nums ${strong ? 'font-semibold text-ink' : 'text-ink/80'}`}>
         {sign ? '− ' : ''}
         {formatGbp(amount)}
       </dd>
@@ -356,7 +356,7 @@ function Breakdown({ result: r, inputs }: { result: TaxResult; inputs: TaxInputs
   return (
     <div className="mt-9 grid gap-x-10 gap-y-7 text-sm md:grid-cols-2">
       <div>
-        <h3 className="mb-1 text-xs font-medium text-zinc-500">Taxable profit</h3>
+        <h3 className="mb-1 text-xs font-medium text-muted">Taxable profit</h3>
         <dl>
           <Row label="Sales" amount={inputs.sales} />
           {r.deduction === 'allowance' ? (
@@ -368,7 +368,7 @@ function Breakdown({ result: r, inputs }: { result: TaxResult; inputs: TaxInputs
         </dl>
       </div>
       <div>
-        <h3 className="mb-1 text-xs font-medium text-zinc-500">
+        <h3 className="mb-1 text-xs font-medium text-muted">
           Income Tax{inputs.region === 'scotland' ? ', Scottish rates' : ''}
         </h3>
         <dl>
@@ -386,14 +386,14 @@ function Breakdown({ result: r, inputs }: { result: TaxResult; inputs: TaxInputs
           <Row label="Income Tax" amount={r.incomeTax} strong />
         </dl>
         {r.allowanceLost > 0 ? (
-          <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
+          <p className="mt-1.5 text-xs leading-relaxed text-muted">
             Includes {formatGbpWhole(r.allowanceLost)} of Personal Allowance lost, because your income is over{' '}
             {formatGbpWhole(year.taperFrom)}.
           </p>
         ) : null}
       </div>
       <div>
-        <h3 className="mb-1 text-xs font-medium text-zinc-500">Class 4 National Insurance</h3>
+        <h3 className="mb-1 text-xs font-medium text-muted">Class 4 National Insurance</h3>
         <dl>
           {r.class4 === 0 ? (
             <Row label="Nothing to pay" detail={`Profit is under ${formatGbpWhole(lower)}`} amount={0} />
@@ -407,7 +407,7 @@ function Breakdown({ result: r, inputs }: { result: TaxResult; inputs: TaxInputs
         </dl>
       </div>
       <div>
-        <h3 className="mb-1 text-xs font-medium text-zinc-500">Total for {year.short}</h3>
+        <h3 className="mb-1 text-xs font-medium text-muted">Total for {year.short}</h3>
         <dl>
           <Row label="Income Tax" amount={r.incomeTax} />
           <Row label="National Insurance" amount={r.class4} />
@@ -426,7 +426,7 @@ function Timeline({ result: r }: { result: TaxResult }) {
       date: year.registerBy,
       text: (
         <>
-          <a href={TAX_SOURCES.register} target="_blank" rel="noopener noreferrer" className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950">
+          <a href={TAX_SOURCES.register} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
             Register for Self Assessment
           </a>{' '}
           if you have not before.
@@ -437,9 +437,9 @@ function Timeline({ result: r }: { result: TaxResult }) {
       date: year.fileAndPayBy,
       text: poa.due ? (
         <>
-          File online and pay <span className="font-medium text-zinc-950 tabular-nums">{formatGbp(poa.firstBill)}</span>:
+          File online and pay <span className="font-medium text-ink tabular-nums">{formatGbp(poa.firstBill)}</span>:
           the {formatGbp(r.total)} bill plus a first{' '}
-          <a href={TAX_SOURCES.paymentsOnAccount} target="_blank" rel="noopener noreferrer" className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950">
+          <a href={TAX_SOURCES.paymentsOnAccount} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
             payment on account
           </a>{' '}
           of {formatGbp(poa.each)} towards next year.
@@ -447,7 +447,7 @@ function Timeline({ result: r }: { result: TaxResult }) {
       ) : (
         <>
           File online and pay{' '}
-          {r.total > 0 ? <span className="font-medium text-zinc-950 tabular-nums">{formatGbp(r.total)}</span> : 'anything owed'}.
+          {r.total > 0 ? <span className="font-medium text-ink tabular-nums">{formatGbp(r.total)}</span> : 'anything owed'}.
         </>
       ),
     },
@@ -462,11 +462,11 @@ function Timeline({ result: r }: { result: TaxResult }) {
   return (
     <div className="mt-9">
       <h3 className="text-sm font-semibold">What to do and when</h3>
-      <ol className="mt-3 border-t border-zinc-200">
+      <ol className="mt-3 border-t border-ink/10">
         {steps.map((s) => (
-          <li key={s.date} className="grid gap-1 border-b border-zinc-200 py-3 text-sm sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-            <span className="font-medium text-zinc-950 tabular-nums">{s.date}</span>
-            <span className="text-zinc-600">{s.text}</span>
+          <li key={s.date} className="grid gap-1 border-b border-ink/10 py-3 text-sm sm:grid-cols-[9.5rem_1fr] sm:gap-4">
+            <span className="font-medium text-ink tabular-nums">{s.date}</span>
+            <span className="text-muted">{s.text}</span>
           </li>
         ))}
       </ol>
@@ -527,7 +527,7 @@ function Notes({
     notes.push(
       <>
         Sales this size bring you into{' '}
-        <a href={TAX_SOURCES.mtd} target="_blank" rel="noopener noreferrer" className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950">
+        <a href={TAX_SOURCES.mtd} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
           Making Tax Digital
         </a>{' '}
         from {r.mtdFrom}: digital records and quarterly updates.
@@ -547,9 +547,9 @@ function Notes({
   return (
     <div className="mt-9">
       <h3 className="text-sm font-semibold">Worth knowing</h3>
-      <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-zinc-600">
+      <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
         {notes.map((n, i) => (
-          <li key={i} className="relative ps-4 before:absolute before:start-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-zinc-400">
+          <li key={i} className="relative ps-4 before:absolute before:start-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-ink/30">
             {n}
           </li>
         ))}

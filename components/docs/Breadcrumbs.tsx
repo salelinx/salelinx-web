@@ -9,7 +9,7 @@ export async function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   return (
     <nav
       aria-label={t('breadcrumbAria')}
-      className="flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400"
+      className="flex items-center gap-1.5 text-sm text-muted"
     >
       {trail.map((crumb, i) => {
         const isLast = i === trail.length - 1;
@@ -18,17 +18,17 @@ export async function Breadcrumbs({ trail }: { trail: Crumb[] }) {
             {crumb.href && !isLast ? (
               <Link
                 href={crumb.href}
-                className="hover:text-black dark:hover:text-white"
+                className="hover:text-ink"
               >
                 {crumb.label}
               </Link>
             ) : (
-              <span className={isLast ? 'text-black dark:text-white' : ''}>
+              <span className={isLast ? 'text-ink' : ''}>
                 {crumb.label}
               </span>
             )}
             {!isLast ? (
-              <Icon name="arrow-right" className="h-3.5 w-3.5 text-zinc-400" />
+              <Icon name="arrow-right" className="h-3.5 w-3.5 text-ink/40" />
             ) : null}
           </span>
         );

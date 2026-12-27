@@ -4,16 +4,18 @@ import { AuthSwitch } from '@/components/AuthSwitch';
 import { BLOG_COPY } from '@/lib/blog/copy';
 import type { BlogLocale } from '@/lib/blog/types';
 
+const BUTTON = 'inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium transition-colors';
+
 // End-of-post call to action. Same split as the /features/[slug] landing
 // pages: signed-out readers get the trial, signed-in ones the install button.
 export function PostCta({ locale = 'en' }: { locale?: BlogLocale }) {
   const c = BLOG_COPY[locale].cta;
   return (
-    <aside className="mt-14 rounded-2xl border border-black/10 bg-black/[0.02] p-6 sm:p-8 dark:border-white/15 dark:bg-white/[0.03]">
-      <h2 className="text-2xl font-semibold tracking-tight text-balance">
+    <aside className="mt-14 rounded-3xl bg-ink p-6 text-white sm:rounded-[30px] sm:p-10">
+      <h2 className="text-[1.75rem] font-[650] leading-tight tracking-[-0.02em] text-balance">
         {c.title}
       </h2>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 text-white/70">
         {c.body}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
@@ -21,13 +23,13 @@ export function PostCta({ locale = 'en' }: { locale?: BlogLocale }) {
           signedIn={
             <InstallExtensionButton
               label={c.install}
-              className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
+              className={`${BUTTON} bg-white text-ink hover:bg-white/85`}
             />
           }
           signedOut={
             <Link
               href="/auth/signup"
-              className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
+              className={`${BUTTON} bg-white text-ink hover:bg-white/85`}
             >
               {c.trial}
             </Link>
@@ -35,7 +37,7 @@ export function PostCta({ locale = 'en' }: { locale?: BlogLocale }) {
         />
         <Link
           href="/pricing"
-          className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium dark:border-white/20"
+          className={`${BUTTON} ring-1 ring-inset ring-white/25 hover:bg-white/10`}
         >
           {c.pricing}
         </Link>
