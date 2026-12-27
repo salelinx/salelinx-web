@@ -47,7 +47,7 @@ A visitor with no locale in the URL gets one predicted for them, in this order:
 
 1. `NEXT_LOCALE` cookie - a previous explicit choice from the language switcher, so it always wins.
 2. `Accept-Language` - the languages set in their browser. Handled by next-intl.
-3. Country - only when steps 1 and 2 name nothing we publish. `proxy.ts` reads Vercel's `x-vercel-ip-country` and maps it through `lib/i18n/geo.ts`.
+3. Country - only when steps 1 and 2 name nothing we publish. `proxy.ts` reads Vercel's `x-vercel-ip-country` and maps it through `lib/i18n/geo.ts`. Skipped when `Accept-Language` is missing or just `*`, as crawlers send it, so they get the URL they asked for.
 
 Step 3 is a fallback on purpose: browser language is what someone chose, country is only where they are, and the two disagree often (an English speaker living in Berlin). The country map skips places with no single dominant language among our four (Belgium, Switzerland, Canada). `x-vercel-ip-country` is absent in local dev, so step 3 only ever fires in production; send the header by hand with curl to test it.
 
@@ -138,7 +138,7 @@ lib/
 ├── faq/                     FAQ entries, one data file per locale (data.en.tsx, .fr, .es, .de)
 ├── admin/                   Admin-console helpers (reauth, period, usage caps, formatting)
 ├── i18n/locales.ts          Supported locales
-├── site.ts                  pageMetadata() - canonical/hreflang/OG builder for public pages; pass contentLocales for pages whose body is not translated into every locale (English-only legal pages, docs in ar/zh) so fallback locales canonicalize to the default-locale URL instead of claiming hreflang, and segmentOgImage on pages whose route segment ships an opengraph-image.tsx (docs articles) so the generated image is not shadowed by the generic /og.png
+├── site.ts                  pageMetadata() - canonical/hreflang/OG builder for public pages; pass contentLocales for pages whose body is not translated into every locale (English-only legal pages, docs in ar/zh) so fallback locales canonicalize to the default-locale URL instead of claiming hreflang, and segmentOgImage on pages whose route segment ships an opengraph-image.tsx (docs articles) so the generated image is not shadowed by the generic /og.png; `image` gives a page its own link preview (2400x1260, in public/og/)
 └── types/tiers.ts           TierConfig / GateResult (synced with extension)
 
 There is no server-side Stripe client here: all Stripe code lives in supabase/functions/.

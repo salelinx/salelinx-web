@@ -5,7 +5,7 @@ export const metadata = {
   category: 'automate',
   slug: 'linking',
   order: 3,
-  updated: '2026-10-13',
+  updated: '2026-12-26',
   tags: ['vincular', 'restocker', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -13,20 +13,20 @@ export const metadata = {
 
 # Vincular
 
-La pestaña **Vincular** empareja un anuncio de Depop con su
-equivalente de Vinted para que el resto de SaleLinx sepa que son el
-mismo artículo físico. Una vez vinculados, el
-[Restocker](/docs/automate/restocker) mantiene su stock sincronizado y
-retira el otro lado cuando el artículo se agota, y
-[Mis anuncios](/docs/inventory/listings) muestra la pareja en una sola
-fila con los dos logos.
+La pestaña **Vincular** empareja los anuncios de un mismo artículo en
+Depop, Vinted y eBay para que el resto de SaleLinx sepa que son el mismo
+artículo físico. Cuando uno se vende, SaleLinx retira los demás. Lo
+comprueba cada 5&nbsp;minutos aproximadamente en Depop y Vinted, y cada 15
+en eBay, mientras Chrome esté abierto, así que no es instantáneo. El
+[Restocker](/docs/automate/restocker) también mantiene sincronizado el
+stock de Depop y Vinted, y [Mis anuncios](/docs/inventory/listings)
+muestra los anuncios vinculados en una sola fila.
 
-Hacer crosslist no vincula el original y la copia. Después de un
-[Crosslist](/docs/inventory/crosslist), empareja los dos anuncios aquí
-(o desde Mis anuncios). Lo mismo vale para los artículos que
-publicaste tú en las dos marketplaces y para las parejas cuyo vínculo
-se eliminó. Los dos anuncios tienen que estar guardados en la nube, y
-necesitas una pestaña de Depop y otra de Vinted abiertas.
+Un [Crosslist](/docs/inventory/crosslist) vincula el original y la copia
+por ti. Usa esta pestaña (o Mis anuncios) para los artículos que
+publicaste tú en varias marketplaces y para los anuncios cuyo vínculo se
+eliminó. Necesitas una pestaña de Depop y otra de Vinted abiertas.
+Vincular y retirar anuncios está incluido en los planes Pro y Business.
 
 <Callout>
 Traducción completa al español próximamente. Consulta la

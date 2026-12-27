@@ -16,12 +16,12 @@ export const LANDING_PAGES_DE: LandingPage[] = [
       'Kopiere Anzeigen zwischen Vinted, Depop und eBay in jede Richtung und in großen Mengen. Fotos, Titel, Preis, Größe, Marke und Kategorie werden übernommen.',
     title: 'Crosslisting zwischen Vinted, Depop und eBay, in jede Richtung',
     intro:
-      'SaleLinx kopiert jede Anzeige, die du schon auf Vinted, Depop oder eBay hast, auf die beiden anderen Plattformen. Wähle die Artikel aus, klicke einmal, und SaleLinx legt sie im Hintergrund an: als Entwurf auf Vinted und Depop oder als aktive eBay-Anzeige, nachdem du die eBay-Gebühr gesehen hast. Kein Formular zum Ausfüllen, kein Editor zum Beaufsichtigen und keine Obergrenze dafür, wie viele Artikel du auf einmal schickst.',
+      'SaleLinx kopiert jede Anzeige, die du schon auf Vinted, Depop oder eBay hast, auf die beiden anderen Plattformen. Wähle die Artikel aus, klicke einmal, und SaleLinx legt die Kopien im Hintergrund an, als Entwurf, den du prüfst. Kein Formular zum Ausfüllen, kein Editor zum Beaufsichtigen und keine Obergrenze dafür, wie viele Artikel du auf einmal schickst.',
     steps: [
-      'Installiere die Chrome-Erweiterung SaleLinx und melde dich bei Vinted und Depop an. eBay verbindest du einmal in den Einstellungen, ganz ohne offenen Tab.',
+      'Installiere die Chrome-Erweiterung SaleLinx und melde dich bei Vinted und Depop an. eBay verbindest du einmal in den Einstellungen; lass beim Kopieren zu eBay einen Tab mit deiner eBay-Seite offen.',
       'Öffne den Tab Crosslist und wähle, von wo nach wo kopiert wird: Vinted, Depop oder eBay, in jede Richtung.',
       'Markiere die gewünschten Anzeigen. Der Filter für nicht verknüpfte Anzeigen blendet aus, was du schon kopiert hast, damit nichts doppelt landet.',
-      'Klicke auf Crosslist. Kopien auf Vinted und Depop werden als Entwurf gespeichert, den du prüfst und veröffentlichst. Kopien auf eBay gehen als Festpreisanzeigen online, nachdem SaleLinx dir für jeden Artikel die eBay-Gebühr gezeigt hat.',
+      'Prüfe jeden Artikel in der Übersicht und klicke auf Crosslist. Jede Kopie wird als Entwurf gespeichert, auch auf eBay, außer du schaltest „Sofort posten“ ein. SaleLinx zeigt dir die eBay-Gebühr, bevor dort etwas online geht.',
     ],
     points: [
       {
@@ -29,8 +29,8 @@ export const LANDING_PAGES_DE: LandingPage[] = [
         body: 'Vinted, Depop und eBay haben unterschiedliche Kategorien, Größensysteme und Zustandsangaben, und eBay verlangt zusätzlich Artikelmerkmale. SaleLinx übersetzt alles, füllt die Merkmale aus und rechnet den Preis um, wenn deine Shops verschiedene Währungen nutzen. Würde eBay einen Artikel trotzdem ablehnen, zeigt seine Zeile, was noch fehlt.',
       },
       {
-        title: 'Verknüpfte Anzeigen bleiben synchron',
-        body: 'Jeder kopierte Artikel ist mit seinem Original verknüpft. Bei Vinted- und Depop-Paaren nimmt der Restocker die andere Anzeige herunter, sobald eine verkauft ist, damit du nie denselben Artikel zweimal verkaufst. eBay-Paare sind verknüpft, werden aber noch nicht automatisch heruntergenommen.',
+        title: 'Auf einer Plattform verkauft, auf den anderen weg',
+        body: 'Mit Pro und Business ist jede Kopie mit ihrem Original verknüpft. Wird der Artikel auf Vinted, Depop oder eBay verkauft, nimmt SaleLinx die anderen Anzeigen herunter, damit du ihn nicht zweimal verkaufst. Es prüft alle paar Minuten, solange Chrome offen ist, also nicht sofort.',
       },
       {
         title: 'Einen ganzen Shop umziehen',
@@ -48,11 +48,15 @@ export const LANDING_PAGES_DE: LandingPage[] = [
       },
       {
         q: 'Wie funktioniert das Kopieren zu eBay?',
-        a: 'Verbinde dein eBay-Konto einmal in den Einstellungen, dann braucht eBay nie einen offenen Tab. eBay kennt keine Entwürfe, daher gehen Kopien als Festpreisanzeigen online, und SaleLinx zeigt vor dem Veröffentlichen für jeden Artikel die eBay-Gebühr. Fehlt eBay eine Angabe, die das Original nicht hat, kannst du sie in der Zeile ergänzen.',
+        a: 'Verbinde dein eBay-Konto einmal in den Einstellungen und lass einen Tab mit deiner eBay-Seite offen, angemeldet. Kopien werden als eBay-Entwürfe gespeichert. Schaltest du „Sofort posten“ ein, gehen sie als Festpreisanzeigen online, und SaleLinx zeigt vorher die eBay-Gebühr und was noch fehlt.',
       },
       {
         q: 'Verlieren meine Fotos an Qualität?',
         a: 'Nein. Es werden die Originaldateien auf die andere Plattform hochgeladen, keine Screenshots.',
+      },
+      {
+        q: 'Was kostet das Crosslisting?',
+        a: 'Du kannst kostenlos anfangen: Das Basic-Paket enthält ein paar Crosslists im Monat, ohne Karte. Bezahlte Pakete beginnen bei 8,99 € im Monat, mit 14 Tagen kostenlosem Test. Das Herunternehmen verkaufter Artikel gehört zu Pro und Business.',
       },
       {
         q: 'Gibt es eine Grenze, wie viele Artikel ich kopieren kann?',
@@ -72,10 +76,10 @@ export const LANDING_PAGES_DE: LandingPage[] = [
     intro:
       'Viele Vinted-Verkäufer könnten auf eBay mehr Käufer erreichen, aber jede Anzeige noch einmal in eBays Formular einzutippen, lohnt sich kaum. SaleLinx kopiert die Vinted-Anzeigen, die du auswählst, direkt in dein eBay-Konto. Es ermittelt die eBay-Kategorie, füllt die Artikelmerkmale aus, die eBay verlangt, lädt die Originalfotos hoch und zeigt dir vor dem Veröffentlichen für jeden Artikel die eBay-Gebühr.',
     steps: [
-      'Installiere die Chrome-Erweiterung SaleLinx, melde dich bei Vinted an und verbinde dein eBay-Konto einmal in den Einstellungen, mit deiner eBay-Seite.',
+      'Installiere die Chrome-Erweiterung SaleLinx, melde dich bei Vinted an und verbinde dein eBay-Konto einmal in den Einstellungen, mit deiner eBay-Seite. Lass auf beiden Seiten einen Tab offen.',
       'Öffne den Tab Crosslist, mit Vinted als Quelle und eBay als Ziel.',
       'Markiere die gewünschten Anzeigen. Der Filter für nicht verknüpfte Anzeigen blendet aus, was schon auf eBay ist.',
-      'Prüfe die Übersicht mit der eBay-Gebühr und allem, was eBay ablehnen würde, und klicke auf Crosslist. eBay kennt keine Entwürfe, daher gehen die Kopien als Festpreisanzeigen online.',
+      'Prüfe jeden Artikel in der Übersicht und klicke auf Crosslist. Die Kopien werden als eBay-Entwürfe gespeichert. Schalte „Sofort posten“ ein, um sie zum Festpreis online zu stellen, nachdem du die eBay-Gebühr gesehen hast.',
     ],
     points: [
       {
@@ -94,7 +98,7 @@ export const LANDING_PAGES_DE: LandingPage[] = [
     faq: [
       {
         q: 'Muss eBay in einem Tab offen sein?',
-        a: 'Nein. eBay wird über eBays eigene Anmeldung verbunden, daher braucht nur Vinted einen offenen Tab, während SaleLinx deine Anzeigen liest.',
+        a: 'Ja, während du dorthin kopierst. eBay-Entwürfe werden über deine eBay-Seite gespeichert, also lass dort einen Tab offen, angemeldet, und einen auf Vinted. Fehlt einer, bietet der Crosslist-Tab einen Knopf zum Öffnen an.',
       },
       {
         q: 'Berechnet eBay mir Gebühren für die Anzeigen?',
@@ -113,7 +117,7 @@ export const LANDING_PAGES_DE: LandingPage[] = [
     navLabel: 'eBay-Massenbearbeitung',
     metaTitle: 'eBay-Anzeigen gesammelt bearbeiten: Preise, Titel und Fotos',
     metaDescription:
-      'Bearbeite viele eBay-Anzeigen auf einmal. Ändere Preise um einen Betrag oder Prozentsatz, schreibe Titel und Beschreibungen neu und tausche Fotos, mit einem Speichern.',
+      'Bearbeite viele eBay-Anzeigen auf einmal. Ändere Preise um Betrag oder Prozentsatz, schreibe Titel und Beschreibungen neu, tausche Fotos und speichere einmal.',
     title: 'Bearbeite deine eBay-Anzeigen gesammelt',
     intro:
       'eBays eigener Editor öffnet immer nur eine Anzeige. SaleLinx lädt deine eBay-Anzeigen in ein Raster neben deinen Vinted- und Depop-Bestand, damit du eine Auswahl gemeinsam änderst und alle Änderungen mit einem Speichern an eBay schickst.',
@@ -196,7 +200,7 @@ export const LANDING_PAGES_DE: LandingPage[] = [
     navLabel: 'Automatische Preissenkungen',
     metaTitle: 'Automatische Preissenkungen für Vinted und Depop',
     metaDescription:
-      'Plane Preissenkungen für Vinted- und Depop-Bestand, der sich langsam verkauft. Lege Prozentsatz, Intervall und Mindestpreis fest, SaleLinx senkt die Preise für dich.',
+      'Plane Preissenkungen für Vinted- und Depop-Bestand, der sich langsam verkauft. Lege Prozentsatz, Intervall und Mindestpreis fest, SaleLinx senkt die Preise.',
     title: 'Automatische Preissenkungen für Vinted und Depop',
     intro:
       'Langsamer Bestand braucht einen Anstoß, und jede Preisänderung bringt eine Anzeige wieder vor die Käufer. SaleLinx senkt die Preise der Artikel, die du auswählst, in deinem Rhythmus und nie unter den Mindestpreis, den du festlegst.',

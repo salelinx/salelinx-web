@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -41,6 +42,7 @@ export async function generateMetadata({
     // English, plus French and German where lib/landing/pages.<locale>.ts
     // has the page. Other locales canonicalize to the English URL.
     contentLocales: landingContentLocales(slug),
+    image: page.image,
   });
 }
 
@@ -136,6 +138,16 @@ export default async function LandingPage({
             {c.pricing}
           </Link>
         </div>
+        {page.image && (
+          <Image
+            src={page.image.src}
+            alt={page.image.alt}
+            width={720}
+            height={378}
+            quality={90}
+            className="mt-12 h-auto w-full rounded-2xl border border-black/10 dark:border-white/15"
+          />
+        )}
       </section>
 
       <section className="border-t border-black/10 py-12 dark:border-white/10">

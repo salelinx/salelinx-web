@@ -108,7 +108,7 @@ export default async function AuthorPage({
           <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map(({ post, locale: postLocale }) => (
               <li key={`${postLocale}-${post.slug}`} lang={postLocale}>
-                <PostCard post={post} headingLevel="h3" locale={postLocale} linkLocale={postLocale} />
+                <PostCard post={post} headingLevel="h3" locale={postLocale} linkLocale={postLocale === 'en' ? undefined : postLocale} />
               </li>
             ))}
           </ul>
