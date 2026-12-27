@@ -46,9 +46,22 @@ function DeviceLayer({
   );
 }
 
-const FLOAT = 'hero-phone sm:drop-shadow-[0_1.25rem_1.5rem_rgb(0_0_0/0.3)]';
-const OUT_LEFT = `${FLOAT} sm:translate-x-[calc(34.3%-33.33cqw)]`;
-const OUT_RIGHT = `${FLOAT} sm:translate-x-[calc(33.33cqw-34.3%)]`;
+const OUT_LEFT = 'sm:translate-x-[calc(34.3%-33.33cqw)]';
+const OUT_RIGHT = 'sm:translate-x-[calc(33.33cqw-34.3%)]';
+
+function PhoneShadow({ x, className, delay }: { x: number; className: string; delay?: string }) {
+  const at = `${x}% 84%`;
+  return (
+    <div
+      className={`hero-shadow absolute inset-0 hidden sm:block ${className}`}
+      style={{
+        background: `radial-gradient(ellipse 8% 3.2% at ${at}, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.14) 55%, transparent)`,
+        transformOrigin: at,
+        animationDelay: delay,
+      }}
+    />
+  );
+}
 
 export function AlsoOn({ label, chromeLabel, className }: { label: string; chromeLabel: string; className: string }) {
   return (
@@ -133,8 +146,10 @@ export async function Hero() {
               <DeviceLayer name="base" />
               <LaptopScreen />
             </div>
-            <DeviceLayer name="left" className={OUT_LEFT} />
-            <DeviceLayer name="right" className={OUT_RIGHT} style={{ animationDelay: '-2.6s' }} />
+            <PhoneShadow x={15.7} className={OUT_LEFT} />
+            <PhoneShadow x={84.3} className={OUT_RIGHT} delay="-2.6s" />
+            <DeviceLayer name="left" className={`hero-phone ${OUT_LEFT}`} />
+            <DeviceLayer name="right" className={`hero-phone ${OUT_RIGHT}`} style={{ animationDelay: '-2.6s' }} />
           </div>
         </div>
       </section>
