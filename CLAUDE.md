@@ -28,7 +28,8 @@ docs/
 ├── AFFILIATES.md       Affiliate program: partner codes and links, commission lines, payouts
 ├── ENVIRONMENTS.md     Dev and prod: projects, who can see dev, how a change reaches prod
 ├── SOCIAL.md           Admin Social group: planner, marketing-publish, experiments, deeper stats
-└── GDPR.md             Data inventory (ROPA), retention, deletion/export runbooks, breach process
+├── GDPR.md             Data inventory (ROPA), retention, deletion/export runbooks, breach process
+└── BRAND.md            Brand book: look, wording, colours and type; tokens and assets in docs/brand/
 ```
 
 ## After making changes
