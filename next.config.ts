@@ -117,7 +117,13 @@ const nextConfig: NextConfig = {
         },
       ],
     );
-    return [...shortLinks, ...movedLandingPages];
+    // Announcement buttons can link to salelinx.com but not to trustpilot.com.
+    const trustpilot = {
+      source: "/trustpilot",
+      destination: "https://www.trustpilot.com/evaluate/salelinx.com",
+      permanent: false,
+    };
+    return [...shortLinks, trustpilot, ...movedLandingPages];
   },
   poweredByHeader: false,
   images: {
