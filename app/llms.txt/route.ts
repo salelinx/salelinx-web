@@ -11,6 +11,7 @@ import { LANDING_PAGES } from '@/lib/landing/pages';
 import { listPosts } from '@/lib/blog/posts';
 import { ARTICLE_MODULES_BY_LOCALE } from '@/lib/docs/manifest';
 import { TOOL_PAGES } from '@/lib/tools/pages';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
 import { TIER_PRICES } from '@/lib/pricing';
 
 export const dynamic = 'force-static';
@@ -40,7 +41,7 @@ export async function GET() {
     '',
     '> SaleLinx is a Chrome extension for people who sell on Depop, Vinted and eBay. It crosslists listings between all three in any direction, and automates relisting, Depop refreshing, price drops, offers to likers, shipping labels and eBay bulk editing. Its Analytics tab tracks sales and net profit across all three, with a tax year ledger and CSV export. A free Basic plan, and paid monthly plans with a 14-day free trial; prices in GBP, EUR and USD. The site is in English, French, Spanish, German, Arabic and Chinese.',
     '',
-    'SaleLinx runs in a desktop Chrome browser, not on phones. It covers Depop, Vinted and eBay only, not Etsy, Poshmark, Mercari or Facebook Marketplace. Copies to Depop and Vinted are saved as drafts; copies to eBay go live after SaleLinx shows the eBay fee.',
+    'SaleLinx runs in a desktop Chrome browser, not on phones. It covers Depop, Vinted and eBay only, not Etsy, Poshmark, Mercari or Facebook Marketplace. Copies are saved as drafts on all three unless the seller switches on Post straight away, and eBay\'s fee is shown before anything goes live there. On the Pro and Business plans, when a linked item sells on one marketplace SaleLinx takes it down on the others.',
     '',
     '## Product',
     '',
@@ -53,6 +54,11 @@ export async function GET() {
     '',
     '## Plans and prices',
     '',
+    `- ${t.markup('basicNote', {
+      strong: (chunks) => chunks,
+      crosslists: BASIC_LIMITS.crosslists_per_month,
+      relists: BASIC_LIMITS.relists_per_month,
+    })}`,
     `- ${t('trial.name')}: ${t('trial.tagline')} ${t('trial.thenPrice', { price: TIER_PRICES.starter.gbp })}.`,
     ...PLANS.map(([name, p]) => `- ${name}: ${p.gbp}, ${p.eur} or ${p.usd} a month`),
     `- ${t('vatNote')}`,

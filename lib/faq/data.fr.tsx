@@ -364,9 +364,9 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
             regardez. Cliquez sur <strong>Ouvrir Depop</strong> ou{' '}
             <strong>Ouvrir Vinted</strong> dans le message, ou ouvrez le site
             vous-même ; le crosslisting entre Depop et Vinted a besoin des
-            deux. eBay n'a jamais besoin d'onglet, car il se connecte via la
-            page de connexion d'eBay : le crosslisting vers ou depuis eBay n'a
-            donc besoin que de l'onglet Depop ou Vinted. Si un onglet est
+            deux. Le crosslisting vers eBay a aussi besoin d'un onglet ouvert
+            sur votre site eBay, connecté, car les brouillons eBay y sont
+            enregistrés. Si un onglet est
             ouvert mais que SaleLinx vous demande de le recharger (par exemple
             après que Chrome l'a mis en veille pour économiser la mémoire),
             cliquez sur <strong>Recharger l'onglet Depop</strong> ou{' '}
@@ -475,8 +475,8 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
               <li>
                 Les deux marketplaces entre lesquelles vous copiez sont liées.
                 Pour Depop et Vinted, un onglet de chacune est aussi ouvert et
-                connecté au compte lié ; eBay n'a pas besoin d'onglet. Le
-                panneau vous indique ce qui manque.
+                connecté au compte lié. Pour copier vers eBay, il en faut
+                aussi un sur votre site eBay. Le panneau vous indique ce qui manque.
               </li>
               <li>
                 Regardez la <Link href="/docs/getting-started/queue" className="underline underline-offset-4">file d'attente</Link> en bas de la barre latérale du
@@ -615,7 +615,7 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
       {
         id: 'ebay-fees',
         q: 'Le crosslisting vers eBay est-il payant ?',
-        a: <p>eBay applique ses frais d'insertion habituels, comme pour une annonce créée à la main. SaleLinx affiche les frais eBay de chaque article avant toute publication, pour que vous puissiez revenir en arrière ou retirer des articles. Les annonces eBay sont publiées directement, car eBay n'a pas de brouillons.</p>,
+        a: <p>eBay applique ses frais d'insertion habituels, comme pour une annonce créée à la main. Les copies sont enregistrées en brouillon sur eBay, sauf si vous activez <strong>Publier tout de suite</strong>, et SaleLinx affiche les frais eBay avant toute mise en ligne, pour que vous puissiez revenir en arrière ou retirer des articles.</p>,
         keywords: ['ebay', 'frais', 'prix', 'crosslist'],
       },
       {
@@ -623,9 +623,10 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
         q: 'Faut-il garder un onglet eBay ouvert ?',
         a: (
           <p>
-            Non. eBay se connecte via la page de connexion d'eBay, donc
-            SaleLinx accède à vos annonces eBay sans qu'un onglet eBay soit
-            ouvert. Vous ouvrez quand même le panneau lui-même depuis une page
+            Seulement pour crosslister vers eBay. Les brouillons sont
+            enregistrés via votre site eBay : gardez-y un onglet ouvert,
+            connecté. Pour lire vos annonces eBay, SaleLinx passe par la
+            connexion d'eBay, sans onglet. Vous ouvrez le panneau lui-même depuis une page
             Depop, Vinted ou eBay.
           </p>
         ),

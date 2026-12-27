@@ -5,7 +5,7 @@ export const metadata = {
   category: 'automate',
   slug: 'linking',
   order: 3,
-  updated: '2026-10-13',
+  updated: '2026-12-26',
   tags: ['verknüpfung', 'restocker', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -13,19 +13,21 @@ export const metadata = {
 
 # Verknüpfung
 
-Der Tab **Verknüpfung** verbindet eine Depop-Anzeige mit ihrem
-Vinted-Gegenstück, damit der Rest von SaleLinx weiß, dass es derselbe
-physische Artikel ist. Verknüpfte Paare hält der
-[Restocker](/docs/automate/restocker) beim Bestand im Gleichschritt,
-und [Meine Anzeigen](/docs/inventory/listings) zeigt sie als eine
-Zeile mit beiden Marktplatz-Logos.
+Der Tab **Verknüpfung** verbindet die Anzeigen desselben Artikels auf
+Depop, Vinted und eBay, damit der Rest von SaleLinx weiß, dass es
+derselbe physische Artikel ist. Wird eine verkauft, nimmt SaleLinx die
+anderen herunter. Es prüft Depop und Vinted etwa alle 5&nbsp;Minuten und
+eBay etwa alle 15, solange Chrome offen ist, also nicht sofort. Der
+[Restocker](/docs/automate/restocker) hält außerdem den Bestand auf Depop
+und Vinted im Gleichschritt, und
+[Meine Anzeigen](/docs/inventory/listings) zeigt verknüpfte Anzeigen als
+eine Zeile.
 
-Crosslisting verknüpft das Original und die neue Kopie nicht für
-dich. Nach einem [Crosslist](/docs/inventory/crosslist) verknüpfst du
-die beiden Anzeigen hier (oder in Meine Anzeigen). Dasselbe gilt für
-Artikel, die du selbst auf beiden Marktplätzen eingestellt hast, und
-für Paare, deren Verknüpfung entfernt wurde. Beide Anzeigen müssen in
-der Cloud gespeichert sein.
+Ein [Crosslist](/docs/inventory/crosslist) verknüpft das Original und die
+Kopie für dich. Nutze diesen Tab (oder Meine Anzeigen) für Artikel, die
+du selbst auf mehreren Marktplätzen eingestellt hast, und für Anzeigen,
+deren Verknüpfung entfernt wurde. Verknüpfen und Herunternehmen gehören
+zu Pro und Business.
 
 <Callout>
 Vollständige deutsche Übersetzung folgt. Details zu den

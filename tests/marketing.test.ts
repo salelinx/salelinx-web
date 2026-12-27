@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   buildMarketingReport,
   daysBefore,
@@ -10,6 +10,7 @@ import {
   parseTikTokVideos,
   parseYouTubeVideos,
 } from "../supabase/functions/marketing-sync/parse";
+import { syncFacebook, syncInstagram } from "../supabase/functions/marketing-sync/platforms";
 
 const video = (id: string, published: string) => ({
   platform: "youtube" as const,
@@ -166,5 +167,44 @@ describe("platform parsing", () => {
       views: 900,
       publishedAt: "2025-10-25T00:00:00.000Z",
     });
+  });
+});
+
+describe("reading insights from Meta", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  // Answers the account, a list of 120 posts, and insights for the metrics `accepts` allows.
+  function stubMeta(accepts: (metric: string) => boolean) {
+    const seen = { calls: 0, now: 0, peak: 0 };
+    const posts = Array.from({ length: 120 }, (_, i) => ({ id: String(i) }));
+    vi.stubGlobal("fetch", async (url: string) => {
+      const metric = new URL(url).searchParams.get("metric");
+      if (!metric) return Response.json(/media|video_reels/.test(url) ? { data: posts } : { id: "1" });
+      seen.calls++;
+      seen.peak = Math.max(seen.peak, ++seen.now);
+      await new Promise((r) => setTimeout(r, 1));
+      seen.now--;
+      if (!accepts(metric)) return Response.json({ error: { message: "no" } }, { status: 400 });
+      const id = Number(new URL(url).pathname.split("/")[2]);
+      return Response.json({ data: [{ name: metric.split(",")[0], values: [{ value: id }] }] });
+    });
+    return seen;
+  }
+
+  it("reads five at once, and gives each Reel its own figures after a refusal", async () => {
+    const seen = stubMeta((metric) => metric === "blue_reels_play_count");
+    const { videos } = await syncFacebook("t", "1");
+    expect(seen).toEqual({ calls: 200, now: 0, peak: 5 });
+    expect(videos).toHaveLength(120);
+    expect(videos.map((v) => v.views)).toEqual(
+      Array.from({ length: 120 }, (_, i) => (i < 100 ? i : null)),
+    );
+  });
+
+  it("still lists a post Meta gives no insights for", async () => {
+    stubMeta(() => false);
+    const { videos } = await syncInstagram("t", "1");
+    expect(videos).toHaveLength(120);
+    expect(videos.every((v) => v.views === null)).toBe(true);
   });
 });

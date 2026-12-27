@@ -304,7 +304,6 @@
     },
     "forgotPassword": {
       "title": "Reset password",
-      "metaDescription": "Request a reset link and get back into your SaleLinx account.",
       "subtitle": "Enter your email and we'll send a reset link.",
       "submitIdle": "Send reset link",
       "submitSubmitting": "Sending…",
@@ -590,7 +589,7 @@
     },
     "affiliateTerms": {
       "title": "Affiliate Program Terms",
-      "metaDescription": "The conditions of the SaleLinx affiliate program: the partner discount, how affiliates earn a share of each payment, the 30-day hold, payouts and fair-use rules."
+      "metaDescription": "The conditions of the SaleLinx affiliate program: partner discount, how affiliates earn a share of each payment, the 30-day hold, payouts and fair-use rules."
     }
   },
   "Partner": {
@@ -619,7 +618,7 @@
   },
   "Features": {
     "metaTitle": "Features: crosslist, relist and automate Depop, Vinted and eBay",
-    "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels, sales analytics and more.",
+    "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels and analytics.",
     "hero": {
       "title": "Everything SaleLinx does for you."
     },
@@ -638,7 +637,7 @@
         "crosslist": {
           "short": "Crosslist",
           "title": "Crosslist Depop, Vinted and eBay in one click",
-          "body": "Pick a listing, hit crosslist, and the other marketplace's form fills itself in. Categories, sizes and conditions are translated for you, so the copy is waiting on Depop or Vinted as a draft in seconds, or goes live on eBay once you've seen the fees.",
+          "body": "Pick a listing, hit crosslist, and the other marketplace's form fills itself in. Categories, sizes and conditions are translated for you, so the copy is waiting on Depop, Vinted or eBay as a draft in seconds.",
           "works": "<depop></depop> + <vinted></vinted>"
         },
         "relist": {
@@ -1065,7 +1064,7 @@
       "selfHelpBody": "Status here reflects problems affecting many sellers at once. A problem affecting only your account usually has one of these causes:",
       "selfHelpCaptcha": "Depop or Vinted is showing a CAPTCHA or has temporarily restricted your session. Open that site in a tab, solve any challenge, then retry.",
       "selfHelpLogin": "Your marketplace login has expired. Sign in to Depop or Vinted again in a normal browser tab. For eBay, reconnect your account in the extension's Settings, under Marketplace accounts.",
-      "selfHelpTab": "No Depop or Vinted tab is open. SaleLinx runs Depop and Vinted actions through a logged-in tab, so keep one open while it works. eBay never needs a tab.",
+      "selfHelpTab": "No Depop or Vinted tab is open. SaleLinx runs Depop and Vinted actions through a logged-in tab, so keep one open while it works. eBay needs one only while you crosslist to it.",
       "selfHelpContact": "Still stuck? Contact support and we'll take a look.",
       "inferredNote": "Feature status is inferred from anonymous, aggregated usage across SaleLinx installs. It is not an official status feed from Depop, Vinted or eBay, and a feature with little recent usage may show as operational.",
       "featureColumn": "Feature",

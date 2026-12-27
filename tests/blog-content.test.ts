@@ -1,7 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FAQ_HEADINGS, parseFaq } from '@/lib/blog/faq';
+import { BLOG_COPY } from '@/lib/blog/copy';
+import { FAQ_HEADINGS, headingId, parseFaq, parseHeadings } from '@/lib/blog/faq';
+import { TOPICS, relatedSlugs } from '@/lib/blog/topics';
 
 // Static checks over content/blog/. The MDX modules themselves cannot load
 // under plain vitest (no MDX loader), so this reads the sources as text, the
@@ -71,6 +73,16 @@ describe('blog posts', () => {
     for (const slug of slugs) expect(files).toContain(`${slug}.mdx`);
   });
 
+  it('puts every English guide in exactly one topic, with two others to suggest', () => {
+    const slugs = files.map((f) => f.replace(/\.mdx$/, ''));
+    expect(TOPICS.flat().sort()).toEqual(slugs.sort());
+    for (const slug of slugs) {
+      const related = relatedSlugs(slug);
+      expect(related.length).toBeGreaterThanOrEqual(2);
+      expect(related).not.toContain(slug);
+    }
+  });
+
   for (const locale of LOCALES) for (const file of filesIn(locale)) {
     describe(`${locale}/${file}`, () => {
       const source = readFileSync(path.join(ROOT, 'content', 'blog', locale, file), 'utf8');
@@ -101,6 +113,13 @@ describe('blog posts', () => {
           expect(question).toMatch(/\?$/);
           expect(answer).not.toMatch(/[<>]|\]\(|&[a-z]+;/);
         }
+      });
+
+      it('has one short answer box for the contents list to follow, and linkable headings', () => {
+        expect(body.split(`title="${BLOG_COPY[locale].shortAnswer}"`)).toHaveLength(2);
+        const ids = parseHeadings(body).map(headingId);
+        expect(new Set(ids).size).toBe(ids.length);
+        expect(body).not.toMatch(/^## .*[<\[*`]/m);
       });
 
       it('states a reading time that matches the body', () => {

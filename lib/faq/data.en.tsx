@@ -350,9 +350,8 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             doesn&rsquo;t have to be the tab you&rsquo;re looking at. Click{' '}
             <strong>Open Depop</strong> or <strong>Open Vinted</strong>{' '}in the
             message, or open the site yourself; crosslisting between Depop and
-            Vinted needs both. eBay never needs a tab, because it connects
-            through eBay&rsquo;s own sign-in, so crosslisting to or from eBay
-            only needs the Depop or Vinted tab. If a
+            Vinted needs both. Crosslisting to eBay also needs a tab open on your
+            eBay site, signed in, because eBay drafts are saved there. If a
             tab is open but SaleLinx asks you to reload it (for example after
             Chrome put the tab to sleep to save memory), click{' '}
             <strong>Reload Depop tab</strong> or{' '}
@@ -454,7 +453,8 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
               <li>
                 Both marketplaces you&rsquo;re copying between are linked. For
                 Depop and Vinted, a tab for each is also open and signed in to
-                the linked account; eBay needs no tab. The panel tells you
+                the linked account. Copying to eBay needs a tab on your eBay
+                site too. The panel tells you
                 which one is missing.
               </li>
               <li>
@@ -594,7 +594,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
       {
         id: 'ebay-fees',
         q: 'Does crosslisting to eBay cost anything?',
-        a: <p>eBay charges its normal listing fees, the same as listing by hand. SaleLinx shows eBay&rsquo;s fee for every item before anything is posted, so you can go back or remove items first. eBay listings go live straight away, because eBay has no drafts.</p>,
+        a: <p>eBay charges its normal listing fees, the same as listing by hand. Copies are saved as eBay drafts unless you switch on <strong>Post straight away</strong>, and SaleLinx shows eBay&rsquo;s fee before anything goes live, so you can go back or remove items first.</p>,
         keywords: ['ebay', 'fees', 'cost', 'crosslist'],
       },
       {
@@ -602,8 +602,9 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
         q: 'Do I need an eBay tab open?',
         a: (
           <p>
-            No. eBay connects through eBay&rsquo;s own sign-in, so SaleLinx
-            reaches your eBay listings without an eBay tab open. You still open
+            Only when you crosslist to eBay. Its drafts are saved through your
+            eBay site, so keep a tab open there, signed in. SaleLinx reads your
+            eBay listings through eBay&rsquo;s own sign-in, with no tab. You open
             the panel itself from a Depop, Vinted or eBay page.
           </p>
         ),

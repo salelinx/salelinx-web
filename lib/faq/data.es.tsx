@@ -356,10 +356,10 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
             Vale cualquier ventana y no tiene que ser la pestaña que estás
             mirando. Haz clic en <strong>Abrir Depop</strong> o{' '}
             <strong>Abrir Vinted</strong> en el mensaje, o abre el sitio tú
-            mismo; el crosslisting entre Depop y Vinted necesita las dos. eBay
-            nunca necesita una pestaña, porque se conecta mediante el propio
-            inicio de sesión de eBay, así que el crosslisting hacia o desde
-            eBay solo necesita la pestaña de Depop o Vinted. Si hay una
+            mismo; el crosslisting entre Depop y Vinted necesita las dos. El
+            crosslisting hacia eBay también necesita una pestaña abierta en tu
+            sitio de eBay, con sesión iniciada, porque los borradores de eBay se
+            guardan ahí. Si hay una
             pestaña abierta pero SaleLinx te pide recargarla
             (por ejemplo, después de que Chrome la suspendiera para ahorrar
             memoria), haz clic en <strong>Recargar pestaña de Depop</strong> o{' '}
@@ -466,8 +466,8 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
               <li>
                 Las dos marketplaces entre las que copias están vinculadas.
                 Para Depop y Vinted, también hay una pestaña de cada una
-                abierta con sesión iniciada en la cuenta vinculada; eBay no
-                necesita pestaña. El panel te dice cuál falta.
+                abierta con sesión iniciada en la cuenta vinculada. Para
+                copiar a eBay también necesitas una en tu sitio de eBay. El panel te dice cuál falta.
               </li>
               <li>
                 Mira la <Link href="/docs/getting-started/queue" className="underline underline-offset-4">cola</Link> en la parte inferior de la barra lateral del
@@ -603,7 +603,7 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
       {
         id: 'ebay-fees',
         q: '¿Publicar en eBay con crosslisting tiene coste?',
-        a: <p>eBay cobra sus comisiones habituales por anuncio, igual que si lo publicaras a mano. SaleLinx te muestra la comisión de eBay de cada artículo antes de publicar nada, para que puedas volver atrás o quitar artículos. Los anuncios de eBay se publican al momento, porque eBay no tiene borradores.</p>,
+        a: <p>eBay cobra sus comisiones habituales por anuncio, igual que si lo publicaras a mano. Las copias se guardan como borradores de eBay, salvo que actives <strong>Publicar ya</strong>, y SaleLinx te muestra la comisión de eBay antes de publicar nada, para que puedas volver atrás o quitar artículos.</p>,
         keywords: ['ebay', 'comisiones', 'coste', 'crosslist'],
       },
       {
@@ -611,9 +611,10 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
         q: '¿Necesito tener abierta una pestaña de eBay?',
         a: (
           <p>
-            No. eBay se conecta mediante el propio inicio de sesión de eBay,
-            así que SaleLinx accede a tus anuncios de eBay sin ninguna pestaña
-            de eBay abierta. Eso sí, el panel se sigue abriendo desde una
+            Solo para hacer crosslisting a eBay. Los borradores se guardan a
+            través de tu sitio de eBay, así que mantén ahí una pestaña abierta,
+            con sesión iniciada. Para leer tus anuncios de eBay, SaleLinx usa el
+            inicio de sesión de eBay, sin pestaña. El panel se abre desde una
             página de Depop, Vinted o eBay.
           </p>
         ),

@@ -1,5 +1,6 @@
 import { LANDING_PAGES_DE } from './pages.de';
 import { LANDING_PAGES_FR } from './pages.fr';
+import type { PreviewImage } from '@/lib/site';
 
 export type LandingPage = {
   slug: string;
@@ -14,24 +15,30 @@ export type LandingPage = {
   faq: { q: string; a: string }[];
   doc: { label: string; path: string };
   guides?: string[];
+  // English text in the picture, so the French and German pages have none.
+  image?: PreviewImage;
 };
 
 export const LANDING_PAGES: LandingPage[] = [
   {
     slug: 'crosslist',
+    image: {
+      src: '/og/crosslist.png',
+      alt: 'The SaleLinx Crosslist tab copying Vinted listings to Depop, with eBay connected too',
+    },
     navLabel: 'Depop, Vinted and eBay crosslister',
     footerLabel: 'Crosslister',
     metaTitle: 'Crosslist between Depop, Vinted and eBay in one click',
     metaDescription:
-      'Copy listings between Depop, Vinted and eBay in any direction, in bulk. Photos, title, price, size, brand and category carried over. Free 14-day trial.',
+      'Copy listings between Depop, Vinted and eBay in any direction, in bulk. Photos, title, price, size, brand and category carried over. Free plan, no card.',
     title: 'Crosslist between Depop, Vinted and eBay, in any direction',
     intro:
       'Pick listings on Depop, Vinted or eBay and copy them to your other shops in one click. No forms to fill in, and a batch can be any size.',
     steps: [
-      'Install the SaleLinx Chrome extension and sign in to Depop and Vinted. For eBay, connect your account once in Settings, with no tab needed.',
+      'Install the SaleLinx Chrome extension and sign in to Depop and Vinted. For eBay, connect your account once in Settings and keep a tab open on your eBay site while you copy to it.',
       'Open the Crosslist tab and pick where to copy From and To: Depop, Vinted or eBay, in any direction.',
       'Tick the listings you want. Switch the filter to Unlinked to hide anything you have already crosslisted, so nothing is copied twice.',
-      'Click Crosslist. Copies to Depop and Vinted are saved as drafts for you to check and post. Copies to eBay are posted as live fixed-price listings, after SaleLinx shows you eBay\'s fee for every item.',
+      'Check each item in the review step, then click Crosslist. Every copy is saved as a draft, on eBay too, unless you switch on Post straight away. SaleLinx shows you eBay\'s fee before anything goes live there.',
     ],
     points: [
       {
@@ -39,8 +46,8 @@ export const LANDING_PAGES: LandingPage[] = [
         body: 'Depop, Vinted and eBay use different category trees, size systems and condition labels, and eBay also asks for item specifics. SaleLinx translates each one, fills in the specifics, and converts the price if your shops use different currencies. If eBay would still refuse an item, its row shows a Fill in button for what is missing.',
       },
       {
-        title: 'Linked listings stay in sync',
-        body: 'Every crosslisted item is linked to its original. For Depop and Vinted pairs, when one sells the Restocker takes the other down, so you never sell the same item twice. eBay pairs are linked but not restocked yet.',
+        title: 'Sold on one, taken down on the others',
+        body: 'On Pro and Business, each copy is linked to its original. When the item sells on Depop, Vinted or eBay, SaleLinx takes the other listings down so you do not sell it twice. It checks every few minutes while Chrome is open, so it is not instant.',
       },
       {
         title: 'Bulk-move a whole shop',
@@ -54,11 +61,15 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         q: 'How does crosslisting to eBay work?',
-        a: 'Connect your eBay account once in Settings, and eBay never needs a tab open. eBay has no drafts, so copies go live as fixed-price listings, and SaleLinx shows eBay\'s fee for every item before anything is posted. If eBay needs a detail the original does not have, the row shows a Fill in button.',
+        a: 'Connect your eBay account once in Settings and keep a tab open on your eBay site, signed in. Copies are saved as eBay drafts. If you switch on Post straight away, they go live as fixed-price listings, and SaleLinx first shows eBay\'s fee and a Fill in button for anything eBay would refuse.',
       },
       {
         q: 'Will my photos lose quality?',
         a: 'No. The original photo files are uploaded to the other marketplace, not screenshots.',
+      },
+      {
+        q: 'How much does the crosslister cost?',
+        a: 'You can start free: the Basic plan includes a few crosslists a month and needs no card. Paid plans start at £7.99 a month with a 14-day free trial, and the pricing page shows euros and dollars too. Taking listings down when an item sells is on Pro and Business.',
       },
       {
         q: 'Is there a limit on how many items I can crosslist?',
@@ -66,7 +77,12 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     doc: { label: 'Crosslist guide', path: '/docs/inventory/crosslist' },
-    guides: ['crosslist-vinted-to-ebay', 'best-crosslisting-apps-uk', 'depop-vs-vinted-uk'],
+    guides: [
+      'crosslist-vinted-to-ebay',
+      'crosslist-vinted-to-depop',
+      'best-crosslisting-apps-uk',
+      'depop-vs-vinted-uk',
+    ],
   },
   {
     slug: 'vinted-to-ebay',
@@ -79,10 +95,10 @@ export const LANDING_PAGES: LandingPage[] = [
     intro:
       'Copy your Vinted listings to eBay without retyping them. The eBay category, item specifics and photos are filled in, and you see eBay\'s fee before anything is posted.',
     steps: [
-      'Install the SaleLinx Chrome extension, sign in to Vinted and connect your eBay account once in Settings.',
+      'Install the SaleLinx Chrome extension, sign in to Vinted and connect your eBay account once in Settings. Keep a tab open on both sites.',
       'Open the Crosslist tab and set From to Vinted and To to eBay.',
       'Tick the listings you want. The Unlinked filter hides anything already on eBay.',
-      'Check the review step, which shows eBay\'s fee and anything eBay would refuse, then click Crosslist. eBay has no drafts, so the copies go live as fixed-price listings.',
+      'Check each item in the review step, then click Crosslist. The copies are saved as eBay drafts. Switch on Post straight away to list them live at a fixed price, once you have seen eBay\'s fee.',
     ],
     points: [
       {
@@ -101,7 +117,7 @@ export const LANDING_PAGES: LandingPage[] = [
     faq: [
       {
         q: 'Does eBay need a tab open?',
-        a: 'No. eBay connects through eBay\'s own sign-in, so only Vinted needs a tab open while SaleLinx reads your listings.',
+        a: 'Yes, while you copy to it. eBay drafts are saved through your eBay site, so keep a tab open there, signed in, and one on Vinted. If one is missing, the Crosslist tab offers a button to open it.',
       },
       {
         q: 'Will eBay charge me for the listings?',
@@ -126,10 +142,10 @@ export const LANDING_PAGES: LandingPage[] = [
     intro:
       'Put your Depop shop on eBay in one pass. Titles, categories and sizes are turned into what eBay asks for.',
     steps: [
-      'Install the SaleLinx Chrome extension, sign in to Depop and connect your eBay account once in Settings.',
+      'Install the SaleLinx Chrome extension, sign in to Depop and connect your eBay account once in Settings. Keep a tab open on both sites.',
       'Open the Crosslist tab and set From to Depop and To to eBay.',
       'Tick the listings you want, or switch the filter to Unlinked and select the whole shop.',
-      'Check eBay\'s fee for each item in the review step, then click Crosslist. The copies go live on eBay as fixed-price listings.',
+      'Check each item in the review step, then click Crosslist. The copies are saved as eBay drafts. Switch on Post straight away to list them live at a fixed price, once you have seen eBay\'s fee.',
     ],
     points: [
       {
@@ -142,7 +158,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         title: 'Every copy linked',
-        body: 'Each eBay copy is linked to its Depop original, so the Unlinked filter always shows what is still left to move.',
+        body: 'On Pro and Business, each eBay copy is linked to its Depop original, so the Unlinked filter always shows what is still left to move.',
       },
     ],
     faq: [
@@ -554,6 +570,10 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: 'relist-depop-vinted',
+    image: {
+      src: '/og/relist.png',
+      alt: 'The SaleLinx Relist tab listing three month old Depop items to relist at a lower price',
+    },
     navLabel: 'Bulk relist tool',
     metaTitle: 'Bulk relist on Depop and Vinted',
     metaDescription:

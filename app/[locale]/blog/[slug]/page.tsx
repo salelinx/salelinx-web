@@ -6,10 +6,12 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Breadcrumbs } from '@/components/docs/Breadcrumbs';
+import { Callout } from '@/components/docs/mdx/Callout';
+import { OnThisPage } from '@/components/blog/OnThisPage';
 import { PostCard } from '@/components/blog/PostCard';
 import { PostCta } from '@/components/blog/PostCta';
 import { BLOG_COPY } from '@/lib/blog/copy';
-import { FAQ_HEADINGS, parseFaq } from '@/lib/blog/faq';
+import { FAQ_HEADINGS, parseFaq, parseHeadings } from '@/lib/blog/faq';
 import { authorPath, postJsonLd } from '@/lib/blog/jsonld';
 import {
   AUTHORS,
@@ -86,10 +88,11 @@ export default async function BlogPostPage({
   const meta = post.metadata;
   const MDX = post.default;
   const related = relatedPosts(meta, 2, postLocale);
-  const faq = parseFaq(
-    readFileSync(path.join(process.cwd(), 'content/blog', postLocale, `${slug}.mdx`), 'utf8'),
-    FAQ_HEADINGS[postLocale],
+  const source = readFileSync(
+    path.join(process.cwd(), 'content/blog', postLocale, `${slug}.mdx`),
+    'utf8',
   );
+  const faq = parseFaq(source, FAQ_HEADINGS[postLocale]);
 
   return (
     <main lang={postLocale} className="reading-column mx-auto w-full max-w-3xl px-6 pt-12 pb-20">
@@ -141,7 +144,18 @@ export default async function BlogPostPage({
         </figure>
 
         <div className="mt-8">
-          <MDX />
+          <MDX
+            components={{
+              Callout: (props) => (
+                <>
+                  <Callout {...props} />
+                  {props.title === c.shortAnswer ? (
+                    <OnThisPage title={c.onThisPage} headings={parseHeadings(source)} />
+                  ) : null}
+                </>
+              ),
+            }}
+          />
         </div>
       </article>
 

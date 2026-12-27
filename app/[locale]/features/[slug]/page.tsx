@@ -48,6 +48,7 @@ export async function generateMetadata({
     // English, plus French and German where lib/landing/pages.<locale>.ts
     // has the page. Other locales canonicalize to the English URL.
     contentLocales: landingContentLocales(slug),
+    image: page.image,
   });
 }
 

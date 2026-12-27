@@ -30,6 +30,8 @@ type BlogCopy = {
   disclosure: string;
   photo: string;
   onUnsplash: string;
+  shortAnswer: string;
+  onThisPage: string;
   keepReading: string;
   cta: { title: string; body: string; trial: string; install: string; pricing: string };
   helps: { title: string; button: string; shots: Record<PanelShot, string> };
@@ -68,6 +70,8 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
       'We make SaleLinx, the crosslisting extension, so read our product mentions with that in mind.',
     photo: 'Photo:',
     onUnsplash: 'on Unsplash',
+    shortAnswer: 'The short answer',
+    onThisPage: 'On this page',
     keepReading: 'Keep reading',
     cta: {
       title: 'Spend less time listing and more time sourcing',
@@ -132,6 +136,8 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
       'Nous développons SaleLinx, l’extension de crosslisting : gardez-le en tête quand nous en parlons.',
     photo: 'Photo :',
     onUnsplash: 'sur Unsplash',
+    shortAnswer: 'En bref',
+    onThisPage: 'Sur cette page',
     keepReading: 'À lire aussi',
     cta: {
       title: 'Moins de temps à publier, plus de temps à chiner',
@@ -196,6 +202,8 @@ export const BLOG_COPY: Record<BlogLocale, BlogCopy> = {
       'Wir entwickeln SaleLinx, die Crosslisting-Erweiterung. Behalte das im Hinterkopf, wenn wir sie erwähnen.',
     photo: 'Foto:',
     onUnsplash: 'auf Unsplash',
+    shortAnswer: 'Kurz gesagt',
+    onThisPage: 'Auf dieser Seite',
     keepReading: 'Weiterlesen',
     cta: {
       title: 'Weniger Zeit mit Einstellen, mehr Zeit zum Einkaufen',

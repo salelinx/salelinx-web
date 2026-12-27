@@ -362,10 +362,9 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
             Fenster geht, und es muss nicht der Tab sein, den du gerade
             ansiehst. Klicke in der Meldung auf <strong>Depop öffnen</strong>{' '}
             oder <strong>Vinted öffnen</strong> oder öffne die Seite selbst;
-            das Crosslisting zwischen Depop und Vinted braucht beide. eBay
-            braucht nie einen Tab, weil es über die eigene Anmeldung von eBay
-            verbunden ist. Für das Crosslisting zu oder von eBay reicht daher
-            der Depop- oder Vinted-Tab. Ist ein Tab offen, aber SaleLinx bittet
+            das Crosslisting zwischen Depop und Vinted braucht beide. Für
+            das Crosslisting zu eBay muss außerdem ein Tab mit deiner eBay-Seite
+            offen sein, angemeldet, weil eBay-Entwürfe dort gespeichert werden. Ist ein Tab offen, aber SaleLinx bittet
             dich, ihn neu zu laden (etwa nachdem Chrome ihn zum Speichersparen
             schlafen gelegt hat), klicke auf{' '}
             <strong>Depop-Tab neu laden</strong> oder{' '}
@@ -473,8 +472,8 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
               <li>
                 Beide Marktplätze, zwischen denen du kopierst, sind verknüpft.
                 Für Depop und Vinted ist außerdem je ein Tab offen und mit dem
-                verknüpften Konto angemeldet; eBay braucht keinen Tab. Das
-                Panel sagt dir, was fehlt.
+                verknüpften Konto angemeldet. Zum Kopieren zu eBay brauchst
+                du auch einen Tab mit deiner eBay-Seite. Das Panel sagt dir, was fehlt.
               </li>
               <li>
                 Sieh dir die <Link href="/docs/getting-started/queue" className="underline underline-offset-4">Warteschlange</Link> unten in der Seitenleiste des Panels
@@ -613,7 +612,7 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
       {
         id: 'ebay-fees',
         q: 'Kostet Crosslisting zu eBay etwas?',
-        a: <p>eBay berechnet seine normalen Angebotsgebühren, genau wie beim Einstellen per Hand. SaleLinx zeigt die eBay-Gebühr für jeden Artikel, bevor etwas veröffentlicht wird, damit du zurückgehen oder Artikel entfernen kannst. eBay-Anzeigen gehen sofort live, weil eBay keine Entwürfe kennt.</p>,
+        a: <p>eBay berechnet seine normalen Angebotsgebühren, genau wie beim Einstellen per Hand. Kopien werden als eBay-Entwürfe gespeichert, außer du schaltest <strong>Sofort posten</strong> ein. SaleLinx zeigt die eBay-Gebühr, bevor etwas live geht, damit du zurückgehen oder Artikel entfernen kannst.</p>,
         keywords: ['ebay', 'gebühren', 'kosten', 'crosslist'],
       },
       {
@@ -621,9 +620,10 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
         q: 'Muss ich einen eBay-Tab offen haben?',
         a: (
           <p>
-            Nein. eBay ist über die eigene Anmeldung von eBay verbunden, daher
-            erreicht SaleLinx deine eBay-Anzeigen auch ohne offenen eBay-Tab.
-            Das Panel selbst öffnest du aber weiterhin auf einer Depop-, Vinted-
+            Nur beim Crosslisting zu eBay. Die Entwürfe werden über deine
+            eBay-Seite gespeichert, also lass dort einen Tab offen, angemeldet.
+            Deine eBay-Anzeigen liest SaleLinx über die eigene Anmeldung von
+            eBay, ohne Tab. Das Panel selbst öffnest du auf einer Depop-, Vinted-
             oder eBay-Seite.
           </p>
         ),
