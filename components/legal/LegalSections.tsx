@@ -23,17 +23,17 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
           id={section.id}
           className="mt-10 scroll-mt-24"
         >
-          <h2 className="text-xl font-semibold">{section.heading}</h2>
+          <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{section.heading}</h2>
           {section.paragraphs?.map((p) => (
             <p
               key={p.slice(0, 40)}
-              className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
+              className="mt-3 text-sm leading-relaxed text-muted"
             >
               {p}
             </p>
           ))}
           {section.bullets && (
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
               {section.bullets.map((b) => (
                 <li key={b.slice(0, 40)}>{b}</li>
               ))}
@@ -42,7 +42,7 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
           {section.trailing?.map((p) => (
             <p
               key={p.slice(0, 40)}
-              className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
+              className="mt-3 text-sm leading-relaxed text-muted"
             >
               {p}
             </p>

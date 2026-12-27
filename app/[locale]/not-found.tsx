@@ -18,18 +18,18 @@ export default function NotFound() {
   const t = useTranslations('NotFound');
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-20 text-center">
-      <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400">404</p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+    <main className="home-page mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-20 text-center text-ink">
+      <p className="text-sm font-medium text-muted">404</p>
+      <h1 className="mt-3 text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal">
         {t('title')}
       </h1>
-      <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-4 text-sm text-muted">
         {t('body')}
       </p>
 
       <Link
         href="/"
-        className="mt-8 block w-full rounded-lg bg-black px-4 py-3 text-center text-white dark:bg-white dark:text-black"
+        className="mt-8 flex h-12 w-full items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
       >
         {t('goHome')}
       </Link>

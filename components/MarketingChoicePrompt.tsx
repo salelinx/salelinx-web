@@ -94,19 +94,19 @@ export function MarketingChoicePrompt() {
   }
 
   const buttonClass =
-    'rounded-full bg-black px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-60 dark:bg-white dark:text-black dark:hover:bg-zinc-200';
+    'rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-ink/85 disabled:opacity-60';
 
   return (
     <BlockingWall label={t('title')}>
-      <div className="m-auto w-full max-w-md rounded-2xl border border-black/10 bg-white p-4 shadow-2xl shadow-black/10 motion-safe:animate-[popIn_0.45s_ease-out] dark:border-white/15 dark:bg-zinc-900 dark:shadow-black/40">
-        <h2 className="text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400">
+      <div className="m-auto w-full max-w-md rounded-3xl bg-cream p-5 shadow-2xl shadow-black/10 motion-safe:animate-[popIn_0.45s_ease-out]">
+        <h2 className="text-center text-lg font-[650] tracking-[-0.02em] text-ink rtl:tracking-normal">
           {t('title')}
         </h2>
-        <p className="mt-2 text-center text-sm leading-snug text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-center text-sm leading-snug text-muted">
           {t('body')}{' '}
           <Link
             href="/legal/privacy"
-            className="underline underline-offset-2 transition hover:text-black dark:hover:text-white"
+            className="underline underline-offset-2 transition hover:text-ink"
           >
             {t('privacyLink')}
           </Link>

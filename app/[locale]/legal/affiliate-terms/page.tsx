@@ -137,14 +137,14 @@ export default async function AffiliateTermsPage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Legal.affiliateTerms" });
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+    <main className="home-page mx-auto w-full max-w-3xl px-6 py-16 text-ink">
+      <h1 className="text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-4xl">
         {t("title")}
       </h1>
-      <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="mt-2 text-sm text-muted">
         Last updated: {LAST_UPDATED}
       </p>
-      <p className="mt-6 text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="mt-6 text-sm text-muted">
         These terms are provided in English.
       </p>
       <LegalSections sections={SECTIONS} />

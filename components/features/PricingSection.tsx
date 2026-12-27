@@ -250,7 +250,7 @@ export async function PricingSection({
           <h1 className="text-balance mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             {t("sectionHeader.title")}
           </h1>
-          <p className="mt-5 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
+          <p className="mt-5 max-w-2xl text-base text-muted">
             {t("sectionHeader.body")}
           </p>
         </div>

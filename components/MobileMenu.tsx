@@ -123,13 +123,13 @@ export function MobileMenu({ labels }: Props) {
   // a left edge to read down; before, only "Add to Chrome" had one, which made
   // that row look like a mistake.
   const rowClass =
-    "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] text-zinc-700 transition-colors hover:bg-black/[0.04] dark:text-zinc-200 dark:hover:bg-white/[0.06]";
+    "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[14px] text-ink/80 transition-colors hover:bg-white";
   const activeRowClass =
-    "flex items-center gap-2.5 rounded-lg bg-black/[0.05] px-2.5 py-2 text-[14px] font-medium text-zinc-900 dark:bg-white/[0.08] dark:text-white";
+    "flex items-center gap-2.5 rounded-xl bg-white px-2.5 py-2 text-[14px] font-medium text-ink";
   const iconClass =
-    "h-[17px] w-[17px] shrink-0 text-zinc-400 dark:text-zinc-500";
+    "h-[17px] w-[17px] shrink-0 text-ink/40";
   const sectionClass =
-    "px-2.5 pb-1 pt-3 font-mono text-[9.5px] uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-600";
+    "px-2.5 pb-1 pt-3 text-xs font-medium text-ink/40";
 
   const isActive = (href: string) => pathname === href;
   const row = (href: string) => (isActive(href) ? activeRowClass : rowClass);
@@ -153,7 +153,7 @@ export function MobileMenu({ labels }: Props) {
         aria-controls="mobile-menu-panel"
         ref={buttonRef}
         onClick={() => (open ? close() : setOpen(true))}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-zinc-900 transition hover:bg-black/[0.04] md:hidden dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink transition hover:bg-ink/[0.04] md:hidden"
       >
         <svg
           width="18"
@@ -186,7 +186,7 @@ export function MobileMenu({ labels }: Props) {
             id="mobile-menu-panel"
             ref={panelRef}
             role="dialog"
-            className={`popover-pop${closing ? " is-closing" : ""} fixed end-3 top-[60px] z-50 max-h-[calc(100dvh-70px)] w-[15.5rem] origin-top-right overflow-y-auto rounded-2xl border border-black/10 bg-white shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28)] md:hidden dark:border-white/12 dark:bg-zinc-950`}
+            className={`popover-pop${closing ? " is-closing" : ""} fixed end-3 top-[60px] z-50 max-h-[calc(100dvh-70px)] w-[15.5rem] origin-top-right overflow-y-auto rounded-2xl bg-cream ring-1 ring-ink/10 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28)] md:hidden`}
           >
             <nav className="flex flex-col p-1.5 pb-2.5">
               {NAV.map((item) => (
@@ -225,19 +225,19 @@ export function MobileMenu({ labels }: Props) {
                 {isAuthed ? (
                   <InstallExtensionButton
                     label={labels.addToChrome}
-                    className="flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-3 py-2.5 text-[14px] font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-[14px] font-medium text-white transition-opacity hover:opacity-90"
                   />
                 ) : (
                   <>
                     <Link
                       href="/auth/signup"
-                      className="rounded-lg bg-zinc-900 px-3 py-2.5 text-center text-[14px] font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
+                      className="rounded-xl bg-ink px-3 py-2.5 text-center text-[14px] font-medium text-white transition-opacity hover:opacity-90"
                     >
                       {labels.getStarted}
                     </Link>
                     <InstallExtensionButton
                       label={labels.addToChrome}
-                      className="flex items-center justify-center gap-2 rounded-lg border border-black/10 px-3 py-2.5 text-[14px] font-medium text-zinc-800 transition-colors hover:bg-black/[0.04] dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
+                      className="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[14px] font-medium text-ink/80 ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
                     />
                   </>
                 )}
@@ -247,8 +247,8 @@ export function MobileMenu({ labels }: Props) {
                   rather than destinations, and neither earns a full-width
                   control. Sign out was a bordered block the same size as Get
                   started, which gave leaving the same weight as joining. */}
-              <div className="mt-3 flex items-center justify-between border-t border-black/[0.06] px-2.5 pt-2.5 dark:border-white/10">
-                <span className="text-[13px] text-zinc-500 dark:text-zinc-400">
+              <div className="mt-3 flex items-center justify-between border-t border-ink/[0.06] px-2.5 pt-2.5">
+                <span className="text-[13px] text-muted">
                   {tLang("label")}
                 </span>
                 <div className="flex items-center gap-3">
@@ -256,7 +256,7 @@ export function MobileMenu({ labels }: Props) {
                     <form action="/auth/signout" method="post">
                       <button
                         type="submit"
-                        className="text-[13px] text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                        className="text-[13px] text-muted transition-colors hover:text-ink"
                       >
                         {labels.signOut}
                       </button>

@@ -303,11 +303,11 @@ export function CookieConsent() {
   // ICO expects Accept all and Reject all to be equally prominent, so the
   // buttons deliberately share the same style.
   const buttonClass = blocking
-    ? 'rounded-full bg-black px-4 py-3 text-base font-medium text-white transition hover:bg-zinc-800'
-    : 'rounded-full border border-black/15 bg-white px-3 py-1.5 text-[13px] font-medium text-zinc-900 transition hover:border-black/30 hover:bg-zinc-50';
+    ? 'rounded-xl bg-ink px-4 py-3 text-base font-medium text-white transition hover:bg-ink/85'
+    : 'rounded-xl bg-white px-3 py-1.5 text-[13px] font-medium text-ink ring-1 ring-inset ring-ink/15 transition hover:ring-ink/30';
   const textSize = blocking ? 'text-base' : 'text-[13px]';
   const linkClass =
-    'font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-2 transition hover:decoration-zinc-900';
+    'font-medium text-ink underline decoration-ink/20 underline-offset-2 transition hover:decoration-ink';
 
   const card = (
     <div
@@ -316,17 +316,17 @@ export function CookieConsent() {
       aria-label={blocking ? undefined : t('title')}
       className={
         blocking
-          ? 'm-auto w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl shadow-black/15 motion-safe:animate-[wallCardIn_0.35s_ease-out] sm:p-8'
-          : 'fixed inset-x-2 bottom-2 z-50 max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-2xl border border-black/10 bg-white/95 p-3.5 shadow-lg shadow-black/[0.08] backdrop-blur-md motion-safe:animate-[popIn_0.6s_ease-out_1s_backwards] sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[360px]'
+          ? 'm-auto w-full max-w-lg rounded-3xl bg-cream p-6 shadow-2xl shadow-black/15 motion-safe:animate-[wallCardIn_0.35s_ease-out] sm:p-8'
+          : 'fixed inset-x-2 bottom-2 z-50 max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-2xl bg-cream p-3.5 shadow-lg shadow-black/[0.08] ring-1 ring-ink/10 motion-safe:animate-[popIn_0.6s_ease-out_1s_backwards] sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[360px]'
       }
     >
       {blocking ? (
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-zinc-900">{t('title')}</h2>
+        <h2 className="mb-3 text-xl font-[650] tracking-[-0.025em] text-ink rtl:tracking-normal">{t('title')}</h2>
       ) : null}
-      <p className={`${textSize} leading-snug text-zinc-600`}>
+      <p className={`${textSize} leading-snug text-muted`}>
         {t('body')}
       </p>
-      <p className={`mt-1.5 ${textSize} leading-snug text-zinc-400`}>
+      <p className={`mt-1.5 ${textSize} leading-snug text-ink/40`}>
         <Link href="/legal/privacy#cookies" className={linkClass}>
           {t('privacyLink')}
         </Link>
@@ -341,7 +341,7 @@ export function CookieConsent() {
       </p>
 
       {choosing ? (
-        <div className="mt-3 divide-y divide-black/[0.06] overflow-hidden rounded-xl border border-black/[0.08] bg-zinc-50/80">
+        <div className="mt-3 divide-y divide-ink/[0.06] overflow-hidden rounded-xl bg-white ring-1 ring-inset ring-ink/10">
           <ConsentRow
             label={t('essentialLabel')}
             description={t('essentialDesc')}
@@ -384,7 +384,7 @@ export function CookieConsent() {
         <button
           type="button"
           onClick={() => decide(toggles.analytics, toggles.ads, toggles.stats)}
-          className="mt-2 w-full rounded-full px-3 py-1.5 text-[13px] font-medium text-zinc-600 transition hover:bg-black/[0.04] hover:text-zinc-900"
+          className="mt-2 w-full rounded-xl px-3 py-1.5 text-[13px] font-medium text-muted transition hover:bg-white hover:text-ink"
         >
           {t('save')}
         </button>
@@ -411,8 +411,8 @@ function ConsentRow({
 }) {
   const text = (
     <span className="min-w-0">
-      <span className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">{label}</span>
-      <span className="mt-0.5 block text-xs leading-snug text-zinc-600 dark:text-zinc-400">
+      <span className="block text-sm font-medium text-ink">{label}</span>
+      <span className="mt-0.5 block text-xs leading-snug text-muted">
         {description}
       </span>
     </span>
@@ -422,7 +422,7 @@ function ConsentRow({
     return (
       <div className="flex items-start justify-between gap-4 px-3.5 py-2.5">
         {text}
-        <span className="mt-0.5 shrink-0 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        <span className="mt-0.5 shrink-0 text-xs font-medium text-muted">
           {alwaysOn}
         </span>
       </div>
@@ -433,7 +433,7 @@ function ConsentRow({
   // drawn from its checked and focus state. The knob moves with
   // inset-inline-start so it slides the right way in RTL locales too.
   return (
-    <label className="relative flex cursor-pointer items-start justify-between gap-4 px-3.5 py-2.5 transition hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
+    <label className="relative flex cursor-pointer items-start justify-between gap-4 px-3.5 py-2.5 transition hover:bg-ink/[0.02]">
       {text}
       <input
         type="checkbox"
@@ -444,7 +444,7 @@ function ConsentRow({
       />
       <span
         aria-hidden
-        className="relative h-5 w-9 shrink-0 rounded-full bg-zinc-300 transition-colors peer-checked:bg-black peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-black after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow-sm after:transition-[inset-inline-start] peer-checked:after:start-[1.125rem] motion-reduce:transition-none motion-reduce:after:transition-none dark:bg-zinc-600 dark:peer-checked:bg-white dark:peer-focus-visible:outline-white dark:peer-checked:after:bg-zinc-900"
+        className="relative h-5 w-9 shrink-0 rounded-full bg-ink/20 transition-colors peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow-sm after:transition-[inset-inline-start] peer-checked:after:start-[1.125rem] motion-reduce:transition-none motion-reduce:after:transition-none"
       />
     </label>
   );

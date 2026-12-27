@@ -24,7 +24,7 @@ export async function generateMetadata({
   });
 }
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const LABEL = 'text-sm font-medium';
 
 export default async function InvitedPage({
   params,
@@ -42,31 +42,31 @@ export default async function InvitedPage({
   ];
 
   return (
-    <main>
+    <main className="home-page text-ink">
       <section className="mx-auto w-full max-w-7xl px-6 pt-10 pb-16 text-center sm:pt-14">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('eyebrow')}</span>
-        <h1 className="mx-auto mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
+        <span className={`${LABEL} text-muted`}>{t('eyebrow')}</span>
+        <h1 className="mx-auto mt-3 max-w-4xl text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] rtl:tracking-normal sm:text-[3.5rem]">
           {t('title')}
         </h1>
-        <p className="mx-auto mt-8 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+        <p className="mx-auto mt-8 max-w-2xl text-lg text-muted">
           {t('description')}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/auth/signup"
-            className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
+            className="inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
           >
             {t('claimCta')}
           </Link>
           <Link
             href="/features"
-            className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium dark:border-white/20"
+            className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
           >
             {t('exploreCta')}
           </Link>
         </div>
-        <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">{t('note')}</p>
-        <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-6 text-sm text-muted">{t('note')}</p>
+        <p className="mt-2 text-xs text-muted">
           {t('termsNote')}{' '}
           <Link href="/legal/referral-terms" className="underline">
             {t('termsLink')}
@@ -79,12 +79,12 @@ export default async function InvitedPage({
           {steps.map((step) => (
             <div
               key={step.num}
-              className="rounded-2xl border border-black/10 p-6 text-start dark:border-white/10"
+              className="rounded-3xl bg-cream p-6 text-start"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-sm font-semibold text-white dark:bg-white dark:text-black">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-sm font-semibold text-white">
                 {step.num}
               </span>
-              <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="mt-4 text-sm text-muted">
                 {step.text}
               </p>
             </div>

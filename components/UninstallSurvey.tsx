@@ -45,7 +45,7 @@ export function UninstallSurvey() {
 
   if (state === 'done') {
     return (
-      <p className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+      <p className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm font-medium text-emerald-700">
         {t('thanks')}
       </p>
     );
@@ -62,8 +62,8 @@ export function UninstallSurvey() {
             aria-pressed={reason === r}
             className={`rounded-full border px-4 py-2 text-sm transition-colors ${
               reason === r
-                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900'
-                : 'border-zinc-300 text-zinc-700 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500'
+                ? 'border-ink bg-ink text-white'
+                : 'border-ink/20 text-ink/80 hover:border-ink/50'
             }`}
           >
             {t(`reason.${r}`)}
@@ -77,7 +77,7 @@ export function UninstallSurvey() {
         maxLength={500}
         rows={3}
         placeholder={t('commentPlaceholder')}
-        className="w-full rounded-xl border border-zinc-300 bg-transparent px-4 py-3 text-sm placeholder:text-zinc-400 focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:placeholder:text-zinc-500"
+        className="w-full rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15 placeholder:text-ink/40 focus:outline-none focus:ring-ink/50"
       />
 
       <div className="flex items-center gap-3">
@@ -85,12 +85,12 @@ export function UninstallSurvey() {
           type="button"
           onClick={submit}
           disabled={!reason || state === 'sending'}
-          className="rounded-full bg-zinc-900 px-6 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-40 dark:bg-white dark:text-zinc-900"
+          className="inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-40"
         >
           {state === 'sending' ? t('sending') : t('send')}
         </button>
         {state === 'error' && (
-          <p className="text-sm text-red-600 dark:text-red-400">
+          <p className="text-sm text-red-600">
             {t('error')}
           </p>
         )}

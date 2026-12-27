@@ -16,14 +16,14 @@ export async function Header() {
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-6 px-4 sm:px-6 md:h-[76px] lg:px-14">
         <div className="flex items-center">
           <Link href="/" className="inline-flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element -- small fixed-size logo with dark:invert; next/image adds no value here */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- small fixed-size logo; next/image adds no value here */}
             <img
               src="/salelinx-logo.png"
               alt=""
               aria-hidden="true"
               width={21}
               height={28}
-              className="relative -top-0.5 h-7 w-auto object-contain dark:invert"
+              className="relative -top-0.5 h-7 w-auto object-contain"
             />
             <span className="text-[1.1875rem] font-semibold tracking-tight">
               SaleLinx
@@ -34,38 +34,38 @@ export async function Header() {
         <nav className="hidden items-center gap-6 text-[0.9375rem] font-medium md:flex lg:ms-4 lg:gap-8">
           <Link
             href="/features"
-            className="text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
+            className="text-ink underline-offset-4 hover:underline"
           >
             {t("navFeatures")}
           </Link>
           <Link
             href="/pricing"
-            className="text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
+            className="text-ink underline-offset-4 hover:underline"
           >
             {t("navPricing")}
           </Link>
           <Link
             href="/roadmap"
-            className="text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
+            className="text-ink underline-offset-4 hover:underline"
           >
             {t("navRoadmap")}
           </Link>
           <Link
             href="/blog"
-            className="hidden text-zinc-900 underline-offset-4 hover:underline lg:block dark:text-zinc-100"
+            className="hidden text-ink underline-offset-4 hover:underline lg:block"
           >
             {t("navBlog")}
           </Link>
         </nav>
 
-        <nav className="ms-auto hidden items-center gap-5 text-[0.9375rem] font-medium text-zinc-900 md:flex lg:gap-6">
+        <nav className="ms-auto hidden items-center gap-5 text-[0.9375rem] font-medium text-ink md:flex lg:gap-6">
           <AuthSwitch
             signedIn={
               <>
                 <div className="group relative hidden md:block">
                   <Link
                     href="/help"
-                    className="transition-colors duration-200 hover:text-black dark:hover:text-white"
+                    className="transition-colors duration-200 hover:text-ink"
                   >
                     {t("support")}
                   </Link>
@@ -81,13 +81,13 @@ export async function Header() {
                 <div className="group relative">
                   <Link
                     href="/account"
-                    className="transition-colors duration-200 hover:text-black dark:hover:text-white"
+                    className="transition-colors duration-200 hover:text-ink"
                   >
                     {t("account")}
                   </Link>
                   {/* pt-2 keeps the hover area contiguous between trigger and panel */}
                   <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                    <div className="w-52 rounded-xl border border-black/10 bg-white p-1.5 shadow-lg dark:border-white/10 dark:bg-zinc-900">
+                    <div className="w-52 rounded-2xl bg-cream p-1.5 shadow-lg ring-1 ring-ink/10">
                       {(
                         [
                           ["#plan", t("accountPlan")],
@@ -99,7 +99,7 @@ export async function Header() {
                         <Link
                           key={hash}
                           href={`/account${hash}`}
-                          className="block rounded-lg px-3 py-2 text-zinc-700 hover:bg-black/5 hover:text-black dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
+                          className="block rounded-xl px-3 py-2 text-ink/80 hover:bg-white hover:text-ink"
                         >
                           {label}
                         </Link>
@@ -107,7 +107,7 @@ export async function Header() {
                       <form action="/auth/signout" method="post">
                         <button
                           type="submit"
-                          className="block w-full rounded-lg px-3 py-2 text-start text-zinc-700 hover:bg-black/5 hover:text-black dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
+                          className="block w-full rounded-xl px-3 py-2 text-start text-ink/80 hover:bg-white hover:text-ink"
                         >
                           {t("signOut")}
                         </button>
