@@ -119,7 +119,8 @@ scripts/indexnow.mjs         Pings IndexNow (Bing, which ChatGPT search reads). 
                              sends the whole sitemap; `.github/workflows/indexnow.yml` runs it with
                              --changed after each production deploy, sending only the pages whose
                              content files (content/, lib/landing, lib/tools, lib/faq, lib/pricing,
-                             legal pages) changed since the previous production deploy
+                             legal pages) changed since the previous production deploy. When a
+                             guide changed it also tells Google's WebSub hub to reread /feed.xml
 
 lib/
 ├── supabase/
