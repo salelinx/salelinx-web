@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { BLOG_COPY } from '@/lib/blog/copy';
-import { categoryTitle, formatPostDate } from '@/lib/blog/posts';
+import { formatPostDate } from '@/lib/blog/posts';
 import type { BlogLocale, PostMetadata } from '@/lib/blog/types';
 
 const META = 'text-sm text-muted';
@@ -25,7 +25,7 @@ export function PostCard({
     <Link
       href={`/blog/${post.slug}`}
       locale={linkLocale}
-      className="flex h-full flex-col overflow-hidden rounded-3xl bg-cream text-ink transition-colors hover:bg-white"
+      className="flex h-full flex-col overflow-hidden rounded-3xl bg-white text-ink ring-1 ring-inset ring-ink/10 transition-shadow hover:ring-ink/30"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -37,10 +37,7 @@ export function PostCard({
         className="aspect-[16/9] w-full object-cover"
       />
       <div className="flex flex-1 flex-col p-6">
-        <span className={META}>
-          {categoryTitle(post.category, locale)}
-        </span>
-        <Heading className="mt-2 text-xl font-[650] leading-snug tracking-[-0.02em] text-balance">
+        <Heading className="text-xl font-[650] leading-snug tracking-[-0.02em] text-balance">
           {post.title}
         </Heading>
         <p className="mt-2 flex-1 text-[0.9375rem] leading-normal text-muted">

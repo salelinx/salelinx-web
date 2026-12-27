@@ -246,11 +246,11 @@ export async function PricingSection({
       className={`py-14 sm:py-20 ${standalone ? "" : "scroll-mt-20"}`}
     >
       {standalone ? (
-        <div className="pb-12">
-          <h1 className="text-balance mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+        <div className="pb-10 text-ink sm:pb-14">
+          <h1 className="text-balance max-w-3xl text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] sm:text-[3.5rem] rtl:tracking-normal">
             {t("sectionHeader.title")}
           </h1>
-          <p className="mt-5 max-w-2xl text-base text-muted">
+          <p className="mt-4 max-w-xl text-pretty text-[1.0625rem] leading-normal text-muted sm:text-lg">
             {t("sectionHeader.body")}
           </p>
         </div>

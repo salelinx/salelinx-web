@@ -30,7 +30,7 @@ export async function generateMetadata({
 
 function PostGrid({ posts, locale }: { posts: PostMetadata[]; locale: BlogLocale }) {
   return (
-    <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <li key={post.slug}>
           <PostCard post={post} headingLevel="h3" locale={locale} />

@@ -89,7 +89,7 @@ export default async function AuthorPage({
           <h2 id="author-posts" className="text-[1.75rem] font-[650] leading-tight tracking-[-0.025em] rtl:tracking-normal">
             {c.author.postsHeading(name)}
           </h2>
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {own.map((post) => (
               <li key={post.slug}>
                 <PostCard post={post} headingLevel="h3" locale={blogLocale} />
@@ -104,7 +104,7 @@ export default async function AuthorPage({
           <h2 id="author-other-posts" className="text-[1.75rem] font-[650] leading-tight tracking-[-0.025em] rtl:tracking-normal">
             {c.author.otherLanguageHeading}
           </h2>
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map(({ post, locale: postLocale }) => (
               <li key={`${postLocale}-${post.slug}`} lang={postLocale}>
                 <PostCard post={post} headingLevel="h3" locale={postLocale} linkLocale={postLocale === 'en' ? undefined : postLocale} />
