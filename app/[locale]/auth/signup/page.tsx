@@ -9,11 +9,13 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { TERMS_VERSION } from "@/lib/site";
 import { marketingChoiceMetadata } from "@/lib/marketing-choice";
 import { readSignupSource } from "@/lib/signup-source";
+import { useAuthPreview } from "@/components/auth/AuthPreview";
 import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_SPLIT_MAIN } from "@/components/auth/styles";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
   const locale = useLocale();
+  const preview = useAuthPreview();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -92,7 +94,7 @@ export default function SignupPage() {
     setStatus("done");
   }
 
-  if (status === "done") {
+  if (status === "done" || preview === "done") {
     return (
       <main className={AUTH_SPLIT_MAIN}>
         <h1 className={AUTH_H1}>
@@ -100,7 +102,7 @@ export default function SignupPage() {
         </h1>
         <p className="mt-4 text-sm text-muted">
           {t.rich("signup.checkEmailBody", {
-            email: () => <strong>{email}</strong>,
+            email: () => <strong>{email || "you@example.com"}</strong>,
           })}
         </p>
       </main>

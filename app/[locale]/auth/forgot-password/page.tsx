@@ -4,10 +4,12 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { useAuthPreview } from "@/components/auth/AuthPreview";
 import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("Auth");
+  const preview = useAuthPreview();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +38,7 @@ export default function ForgotPasswordPage() {
     setStatus("done");
   }
 
-  if (status === "done") {
+  if (status === "done" || preview === "done") {
     return (
       <main className={AUTH_MAIN}>
         <h1 className={AUTH_H1}>
@@ -44,7 +46,7 @@ export default function ForgotPasswordPage() {
         </h1>
         <p className="mt-4 text-sm text-muted">
           {t.rich("forgotPassword.checkEmailBody", {
-            email: () => <strong>{email}</strong>,
+            email: () => <strong>{email || "you@example.com"}</strong>,
           })}
         </p>
       </main>

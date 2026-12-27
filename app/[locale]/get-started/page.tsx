@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/site';
 import { BUTTON } from '@/components/home/FinalCta';
 import { GetStartedInstall } from '@/components/GetStartedInstall';
+import { AuthPreviewSwitcher } from '@/components/auth/AuthPreview';
 
 // Where website signups land. Extension signups never come here, they already
 // have it installed.
@@ -48,6 +49,7 @@ export default async function GetStartedPage({
       >
         {t('toAccount')}
       </Link>
+      {process.env.NODE_ENV !== 'production' && <AuthPreviewSwitcher />}
     </main>
   );
 }

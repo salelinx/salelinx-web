@@ -14,6 +14,8 @@ Email + password auth via Supabase. No magic links, no social providers (for now
 | `/auth/signout`         | Route handler (POST) | Calls `signOut()` and redirects to `/`. Plain HTML form submit.                                                             |
 | `/auth/mfa`             | Client               | MFA challenge: 6-digit TOTP code upgrades the session AAL1 -> AAL2. Hard-navigates to `?next=...` (path-only, validated).   |
 
+In local development a floating list (`components/auth/AuthPreview.tsx`) links every auth screen, forcing the ones that live in component state with `?show=`. It is not rendered in a production build, where `?show=` does nothing.
+
 ## Signup flow
 
 ```

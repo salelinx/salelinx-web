@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/auth/safe-next";
+import { useAuthPreview } from "@/components/auth/AuthPreview";
 import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 function MfaChallengeForm() {
@@ -25,9 +26,11 @@ function MfaChallengeForm() {
   const next = safeNext(searchParams.get("next"));
 
   const [factorId, setFactorId] = useState<string | null>(null);
-  const [state, setState] = useState<"loading" | "ready" | "notEnrolled">(
+  const [loaded, setState] = useState<"loading" | "ready" | "notEnrolled">(
     "loading",
   );
+  const preview = useAuthPreview();
+  const state = preview === "ready" || preview === "notEnrolled" ? preview : loaded;
   const [code, setCode] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting">("idle");
   const [error, setError] = useState<string | null>(null);

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { useAuthPreview } from "@/components/auth/AuthPreview";
 import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 export default function ResetPasswordPage() {
@@ -16,9 +17,11 @@ export default function ResetPasswordPage() {
   // updateUser needs a recovery session. Reaching this page without one used to
   // render a form that could only fail on submit, so check up front and send
   // the user somewhere useful instead.
-  const [session, setSession] = useState<"checking" | "present" | "missing">(
+  const [checked, setSession] = useState<"checking" | "present" | "missing">(
     "checking",
   );
+  const preview = useAuthPreview();
+  const session = preview === "present" || preview === "missing" ? preview : checked;
 
   useEffect(() => {
     const supabase = createBrowserClient();
