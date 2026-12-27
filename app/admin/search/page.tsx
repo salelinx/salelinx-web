@@ -125,7 +125,10 @@ async function IndexRequests() {
         are waiting for its first visit. Checked once a day.
       </p>
       <AdminIndexList
-        today={plan.today.map(row)}
+        today={plan.today.map(({ property, urls }) => ({
+          property,
+          rows: urls.map(row),
+        }))}
         leftOut={plan.leftOut.map(row)}
       />
     </>
