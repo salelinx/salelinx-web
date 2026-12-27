@@ -12,6 +12,7 @@ export const TOPICS: string[][] = [
   [
     'depop-vs-vinted-uk',
     'vinted-vs-ebay-uk',
+    'what-buyers-pay-vs-what-you-keep',
     'vinted-fees-uk',
     'ebay-fees-uk',
     'depop-fees-uk',

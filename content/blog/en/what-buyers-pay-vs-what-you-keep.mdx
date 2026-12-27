@@ -1,0 +1,203 @@
+export const metadata = {
+  title: 'What buyers pay and sellers keep on Vinted, Depop and eBay',
+  description:
+    'One table for each side of the sale: what a UK buyer pays and what the seller keeps on Vinted, Depop and eBay, for items from £5 to £200, before postage.',
+  slug: 'what-buyers-pay-vs-what-you-keep',
+  category: 'guides',
+  author: 'lewis',
+  published: '2026-12-27',
+  updated: '2026-12-27',
+  readingMinutes: 6,
+  marketplaces: ['vinted', 'depop', 'ebay'],
+  photo: {
+    alt: 'A pile of British pound, two pound and silver coins on a white table',
+    credit: 'Sarah Agnew',
+    href: 'https://unsplash.com/photos/a-pile-of-british-coins-sitting-on-top-of-a-table-tKSdSJjb9zo',
+  },
+};
+
+List something at £20 and the buyer usually pays more than £20. On Depop, or with an eBay business account, you also keep less than £20. These tables show both sides of the same sale, from £5 to £200.
+
+<Callout variant="tip" title="The short answer">
+
+For a £20 item in the UK, before postage:
+
+- **Vinted:** the buyer pays about £21.70 and you keep £20.
+- **Depop:** the buyer pays up to £22 and you keep £19.12.
+- **eBay, private seller:** the buyer pays £21.50 and you keep £20.
+- **eBay, business seller:** the buyer pays £20 and you keep £16.58.
+- **Cheap items carry the biggest fee for their size.** On a £5 item the buyer&rsquo;s fee is up to a quarter of the price.
+
+</Callout>
+
+## What does the buyer pay?
+
+**A private seller&rsquo;s buyer pays a fee on all three. Only an eBay business listing has none.** Each row is one list price.
+
+<CompareTable
+  caption="What the buyer pays on Vinted, Depop and eBay at each list price, before postage"
+  columns={['You list it at', 'Vinted, typical (range)', 'Depop, at most', 'eBay, private seller', 'eBay, business seller']}
+  rows={[
+    ['£5', '£5.95 (£5.45 to £6.20)', '£6.25', '£5.45', '£5'],
+    ['£10', '£11.20 (£10.60 to £11.60)', '£11.50', '£10.80', '£10'],
+    ['£15', '£16.45 (£15.75 to £17)', '£16.75', '£16.15', '£15'],
+    ['£20', '£21.70 (£20.90 to £22.40)', '£22', '£21.50', '£20'],
+    ['£30', '£32.20 (£31.20 to £33.20)', '£32.50', '£31.90', '£30'],
+    ['£50', '£53.20 (£51.80 to £54.80)', '£53.50', '£52.70', '£50'],
+    ['£75', '£79.45 (£77.55 to £81.80)', '£79.75', '£78.70', '£75'],
+    ['£100', '£105.70 (£103.30 to £108.80)', '£106', '£104.70', '£100'],
+    ['£150', '£158.20 (£154.80 to £162.80)', '£158.50', '£156.70', '£150'],
+    ['£200', '£210.70 (£206.30 to £216.80)', '£211', '£208.70', '£200'],
+  ]}
+  note={<>Worked out with our <a href="/tools/reseller-calculator" className="underline underline-offset-4">fee calculator</a> from <a href="https://www.vinted.co.uk/pricelist" className="underline underline-offset-4">Vinted&rsquo;s price list</a> (checked 27 December 2026), Depop&rsquo;s <a href="https://depophelp.zendesk.com/hc/en-gb/articles/21752555753361-What-is-the-Marketplace-fee" className="underline underline-offset-4">Marketplace fee</a> page and eBay&rsquo;s <a href="https://www.ebay.co.uk/help/buying/paying-items/buyer-protection-fee?id=5594" className="underline underline-offset-4">Buyer Protection fee</a> page (both checked 6 November 2026). Vinted gives a range, not a formula, so the first figure uses the 5% + £0.70 our own listings were charged.</>}
+/>
+
+The fees behind it:
+
+- **Vinted:** the Vinted fee, &ldquo;usually 3% to 8% + £0.3 to £0.8&rdquo; of the item or bundle price.
+- **Depop:** the Marketplace fee, up to 5% of the item price plus up to £1. The table uses the most it can be.
+- **eBay, private seller:** the Buyer Protection fee. It is 10p, plus 7% of the price up to £20, plus 4% of the part from £20 to £300.
+
+## What does the seller keep?
+
+**On Vinted, and on eBay as a private seller, you keep the whole list price.** Depop takes payment processing out of yours. An eBay business account pays the selling fees instead of the buyer.
+
+<CompareTable
+  caption="What the seller keeps on Vinted, Depop and eBay at each list price, before postage"
+  columns={['You list it at', 'Vinted', 'Depop', 'eBay, private seller', 'eBay, business seller']}
+  rows={[
+    ['£5', '£5', '£4.55', '£5', '£3.90'],
+    ['£10', '£10', '£9.41', '£10', '£8.16'],
+    ['£15', '£15', '£14.26', '£15', '£12.31'],
+    ['£20', '£20', '£19.12', '£20', '£16.58'],
+    ['£30', '£30', '£28.83', '£30', '£25.10'],
+    ['£50', '£50', '£48.25', '£50', '£42.16'],
+    ['£75', '£75', '£72.52', '£75', '£63.50'],
+    ['£100', '£100', '£96.80', '£100', '£84.82'],
+    ['£150', '£150', '£145.35', '£150', '£127.46'],
+    ['£200', '£200', '£193.90', '£200', '£170.12'],
+  ]}
+  note={<>Depop is 2.9% + £0.30, from its <a href="https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges" className="underline underline-offset-4">seller fees and charges</a>. eBay business is 11.9% (clothing) + 0.35% + 30p or 40p an order, plus 20% VAT on those fees, from its <a href="https://www.ebay.co.uk/help/selling/fees-credits-invoices/business-selling-fees?id=4809" className="underline underline-offset-4">business seller fees</a>. Both checked 6 November 2026. Before postage, packaging, tax, and optional extras such as a Bump, a boost, or eBay listings past the 300 free ones a month.</>}
+/>
+
+If you buy stock to resell, eBay expects a business account. Our [eBay fees guide](/blog/ebay-fees-uk) covers when you need one, and has the fees for things other than clothes.
+
+## Why do cheap items look so expensive to buyers?
+
+**Because part of every fee is a fixed amount.** An extra 70p is nothing on a £50 coat and a lot on a £3 top.
+
+<Figure caption="The buyer's fee as a share of the list price, before postage. The gap between the three is widest on cheap items.">
+<svg viewBox="0 0 720 290" className="block h-auto w-full" role="img" aria-label="Bar chart of the buyer's fee as a share of the price. On a £5 item it is 19% on Vinted, up to 25% on Depop and 9% on eBay. On a £100 item it is 5.7%, up to 6% and 4.7%." xmlns="http://www.w3.org/2000/svg" fontFamily="ui-sans-serif, system-ui, sans-serif">
+  <line x1="60" y1="174" x2="700" y2="174" stroke="#e4e4e7" />
+  <text x="50" y="178" fill="#71717a" fontSize="13" textAnchor="end">10%</text>
+  <line x1="60" y1="98" x2="700" y2="98" stroke="#e4e4e7" />
+  <text x="50" y="102" fill="#71717a" fontSize="13" textAnchor="end">20%</text>
+  <path d="M72 250V109.6q0 -4 4 -4h26q4 0 4 4V250z" fill="#09B1BA"><title>Vinted, £5 item: 95p fee, 19% of the price</title></path>
+  <text x="89" y="98.6" fill="currentColor" fontSize="13" fontWeight="600" textAnchor="middle">19%</text>
+  <path d="M108 250V64q0 -4 4 -4h26q4 0 4 4V250z" fill="#FF2300"><title>Depop, £5 item: £1.25 fee, 25% of the price</title></path>
+  <text x="125" y="53" fill="currentColor" fontSize="13" fontWeight="600" textAnchor="middle">25%</text>
+  <path d="M144 250V185.6q0 -4 4 -4h26q4 0 4 4V250z" fill="#0064D2"><title>eBay, £5 item: 45p fee, 9% of the price</title></path>
+  <text x="161" y="174.6" fill="currentColor" fontSize="13" fontWeight="600" textAnchor="middle">9%</text>
+  <text x="125" y="272" fill="currentColor" fontSize="14" fontWeight="600" textAnchor="middle">£5 item</text>
+  <path d="M200 250V162.8q0 -4 4 -4h26q4 0 4 4V250z" fill="#09B1BA"><title>Vinted, £10 item: £1.20 fee, 12% of the price</title></path>
+  <path d="M236 250V140q0 -4 4 -4h26q4 0 4 4V250z" fill="#FF2300"><title>Depop, £10 item: £1.50 fee, 15% of the price</title></path>
+  <path d="M272 250V193.2q0 -4 4 -4h26q4 0 4 4V250z" fill="#0064D2"><title>eBay, £10 item: 80p fee, 8% of the price</title></path>
+  <text x="253" y="272" fill="currentColor" fontSize="14" fontWeight="600" textAnchor="middle">£10 item</text>
+  <path d="M328 250V189.4q0 -4 4 -4h26q4 0 4 4V250z" fill="#09B1BA"><title>Vinted, £20 item: £1.70 fee, 8.5% of the price</title></path>
+  <path d="M364 250V178q0 -4 4 -4h26q4 0 4 4V250z" fill="#FF2300"><title>Depop, £20 item: £2 fee, 10% of the price</title></path>
+  <path d="M400 250V197q0 -4 4 -4h26q4 0 4 4V250z" fill="#0064D2"><title>eBay, £20 item: £1.50 fee, 7.5% of the price</title></path>
+  <text x="381" y="272" fill="currentColor" fontSize="14" fontWeight="600" textAnchor="middle">£20 item</text>
+  <path d="M456 250V205.4q0 -4 4 -4h26q4 0 4 4V250z" fill="#09B1BA"><title>Vinted, £50 item: £3.20 fee, 6.4% of the price</title></path>
+  <path d="M492 250V200.8q0 -4 4 -4h26q4 0 4 4V250z" fill="#FF2300"><title>Depop, £50 item: £3.50 fee, 7% of the price</title></path>
+  <path d="M528 250V213q0 -4 4 -4h26q4 0 4 4V250z" fill="#0064D2"><title>eBay, £50 item: £2.70 fee, 5.4% of the price</title></path>
+  <text x="509" y="272" fill="currentColor" fontSize="14" fontWeight="600" textAnchor="middle">£50 item</text>
+  <path d="M584 250V210.7q0 -4 4 -4h26q4 0 4 4V250z" fill="#09B1BA"><title>Vinted, £100 item: £5.70 fee, 5.7% of the price</title></path>
+  <text x="601" y="199.7" fill="currentColor" fontSize="13" fontWeight="600" textAnchor="middle">5.7%</text>
+  <path d="M620 250V208.4q0 -4 4 -4h26q4 0 4 4V250z" fill="#FF2300"><title>Depop, £100 item: £6 fee, 6% of the price</title></path>
+  <text x="637" y="197.4" fill="currentColor" fontSize="13" fontWeight="600" textAnchor="middle">6%</text>
+  <path d="M656 250V218.3q0 -4 4 -4h26q4 0 4 4V250z" fill="#0064D2"><title>eBay, £100 item: £4.70 fee, 4.7% of the price</title></path>
+  <text x="673" y="207.3" fill="currentColor" fontSize="13" fontWeight="600" textAnchor="middle">4.7%</text>
+  <text x="637" y="272" fill="currentColor" fontSize="14" fontWeight="600" textAnchor="middle">£100 item</text>
+  <line x1="60" y1="250" x2="700" y2="250" stroke="#a1a1aa" />
+  <rect x="72" y="18" width="12" height="12" rx="3" fill="#09B1BA" />
+  <text x="92" y="29" fill="currentColor" fontSize="14">Vinted (typical)</text>
+  <rect x="212" y="18" width="12" height="12" rx="3" fill="#FF2300" />
+  <text x="232" y="29" fill="currentColor" fontSize="14">Depop (the most it can be)</text>
+  <rect x="424" y="18" width="12" height="12" rx="3" fill="#0064D2" />
+  <text x="444" y="29" fill="currentColor" fontSize="14">eBay private seller</text>
+</svg>
+</Figure>
+
+Bundles fix this on Vinted, because the fee is worked out once on the bundle price. Four £5 tops bought separately cost the buyer about £3.80 in fees. As one £20 bundle, it is about £1.70, and there is one postage charge instead of four. See [how Vinted bundles work](/blog/vinted-bundles).
+
+## What if the buyer has a fixed budget?
+
+**Buyers think in totals, so turn it round.** If someone will spend £20 and no more, before postage, this is what reaches you.
+
+<CompareTable
+  caption="What the seller keeps when the buyer spends a fixed total, before postage"
+  columns={['Buyer spends', 'Vinted', 'Depop', 'eBay, private seller', 'eBay, business seller']}
+  rows={[
+    ['£10', '£8.86', '£8.02', '£9.25', '£8.16'],
+    ['£20', '£18.38', '£17.27', '£18.60', '£16.58'],
+    ['£50', '£46.95', '£45.02', '£47.40', '£42.16'],
+    ['£100', '£94.57', '£91.26', '£95.48', '£84.82'],
+  ]}
+  note="Worked out from the same fees as the tables above: the highest list price that keeps the buyer's total within the budget, less what the seller pays. Vinted uses the typical fee and Depop the most it can be."
+/>
+
+On a £20 budget, a private seller keeps between £17.27 and £18.60. **That gap is only £1.33,** so choose the marketplace by who buys there, not by the fee. Our guides to [Depop or Vinted](/blog/depop-vs-vinted-uk) and [Vinted or eBay](/blog/vinted-vs-ebay-uk) help with that.
+
+## What price should I list at to keep £20?
+
+- **Vinted, or eBay as a private seller:** £20.
+- **Depop:** £20.91.
+- **eBay as a business:** £24.01.
+
+So if you list one item on all three, the Depop copy needs to be about a pound higher to pay you the same. For any other price, postage included, use the [fee calculator](/tools/reseller-calculator).
+
+## Where does postage fit in?
+
+**Postage is on top of every figure here,** because it depends on the parcel, not the price.
+
+- **Vinted:** [the buyer pays for shipping](https://www.vinted.co.uk/help/753), at the price shown at checkout.
+- **Depop:** the 2.9% is also charged on postage the buyer pays. On £3.50 that is another 10p from you.
+- **eBay:** you choose who pays. Offer free postage and the label comes out of what you keep. Our [Simple Delivery guide](/blog/ebay-simple-delivery) has the prices.
+
+## Can I use these tables?
+
+Yes. Copy or quote them anywhere, with a link to this page so readers can check the date. When a marketplace changes a fee, we update the figures here and in the calculator together.
+
+<SaleLinxHelps shot="listings">
+
+SaleLinx is a Chrome extension for Depop, Vinted and eBay sellers. It does not change any marketplace&rsquo;s fees. It helps you see them.
+
+- **[Crosslist](/docs/inventory/crosslist):** copies an item to your other marketplaces as a draft, so you can set the price for each one before buyers see it.
+- **eBay&rsquo;s fee first:** if you choose to post straight away, it is shown before anything goes live.
+- **[Analytics](/docs/inventory/analytics):** adds up what you sold and what you kept across all three, once you add your costs.
+
+Vinted&rsquo;s terms restrict external software tools, so keep anything you do on Vinted to what a person would do by hand. Basic is free, with 5 crosslists and 5 relists a month. Paid plans start at £7.99 a month, with a [14-day free trial](/pricing).
+
+</SaleLinxHelps>
+
+## Questions
+
+### How much does a buyer pay for a £10 item on Vinted?
+
+About £11.20 before postage. Vinted&rsquo;s fee is usually 3% to 8% plus £0.30 to £0.80, so the total falls between £10.60 and £11.60. The buyer sees the exact figure at checkout.
+
+### Which is cheapest for the buyer, Vinted, Depop or eBay?
+
+At the same list price, an eBay business seller&rsquo;s item, because the buyer pays no fee on it. Between private sellers it is usually eBay, but not by much: a £20 item costs the buyer £21.50 there, about £21.70 on Vinted and up to £22 on Depop. Postage is extra and can change the order.
+
+### How much do I keep from a £20 sale?
+
+£20 on Vinted, £20 on eBay as a private seller, £19.12 on Depop and £16.58 on eBay as a business selling clothes. That is before postage you pay, packaging and tax.
+
+### Do sellers pay fees on Vinted?
+
+No. Vinted says there are no selling fees, and the buyer pays the Vinted fee and the postage. You only pay for optional promotion such as a Bump.
+
+### Do I need to add the fee to my price?
+
+Not on Vinted or on eBay as a private seller, because the marketplace adds it for the buyer. Do remember it when you compare prices: a £20 item is competing at nearly £22. On Depop, add about a pound to a £20 item if you want to keep the full £20.
