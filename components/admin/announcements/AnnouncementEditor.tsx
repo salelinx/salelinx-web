@@ -1508,7 +1508,7 @@ export function Editor({
                 priority: form.priority,
                 title: form.title,
                 body: form.body,
-                buttons: form.buttons.map((b) => b.label),
+                buttons: form.buttons,
                 hasImage: form.imagePath !== null,
                 imageSrc,
                 closable: form.frequency !== "always",

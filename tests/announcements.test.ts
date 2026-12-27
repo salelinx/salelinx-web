@@ -29,6 +29,7 @@ import {
   audienceSummary,
   cleanText,
   compareVersions,
+  buttonLogo,
   ctaUrlOk,
   emojiOk,
   fromLocalInput,
@@ -135,6 +136,14 @@ function draft(over: Partial<AnnouncementDraft>): AnnouncementDraft {
     ...over,
   };
 }
+
+describe('buttonLogo', () => {
+  it('knows the review links, and only those', () => {
+    expect(buttonLogo('https://chromewebstore.google.com/detail/salelinx/abc/reviews')).toBe('chrome');
+    expect(buttonLogo('https://salelinx.com/trustpilot')).toBe('trustpilot');
+    expect(buttonLogo('https://salelinx.com/pricing')).toBeNull();
+  });
+});
 
 describe('ctaUrlOk', () => {
   it('accepts the allowlisted hosts', () => {
