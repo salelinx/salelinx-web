@@ -7,7 +7,7 @@ import { roundPence } from './money';
 // this file and FEES_CHECKED together. tests/calculators/fees.test.ts pins the
 // worked examples those guides print.
 
-export const FEES_CHECKED = '6 November 2026';
+export const FEES_CHECKED = '27 December 2026';
 
 export type PlatformId = 'vinted' | 'depop' | 'ebay-private' | 'ebay-business' | 'etsy';
 

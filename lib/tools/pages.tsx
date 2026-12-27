@@ -98,7 +98,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: 'Compare all',
     metaTitle: 'Reseller fee and tax calculator UK: Vinted, Depop, eBay, Etsy',
     metaDescription:
-      'Enter one item and see what you keep on Vinted, Depop, eBay and Etsy, ranked, then what selling it monthly means for your tax. UK fees checked November 2026.',
+      'Enter one item and see what you keep on Vinted, Depop, eBay and Etsy, ranked, then what selling it monthly means for your tax. UK fees checked December 2026.',
     h1: 'Reseller fee and tax calculator',
     answer: (
       <>
@@ -188,7 +188,7 @@ export const TOOL_PAGES: ToolPage[] = [
       },
     ],
     guides: ['what-buyers-pay-vs-what-you-keep', 'vinted-vs-ebay-uk', 'depop-vs-vinted-uk'],
-    checked: FEES_CHECKED,
+    checked: `${FEES_CHECKED} (Etsy ${ETSY_FEES_CHECKED})`,
   },
   {
     slug: 'vinted-fee-calculator',
