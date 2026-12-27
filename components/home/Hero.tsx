@@ -51,7 +51,7 @@ export function AlsoOn({ label, chromeLabel, className }: { label: string; chrom
       <span className="me-1">{label}</span>
       <OtherInstallLogos
         chromeLabel={chromeLabel}
-        className="p-2 text-ink transition-opacity hover:opacity-70 [&_svg]:size-5"
+        className="grid size-8 place-items-center text-ink transition-opacity hover:opacity-70"
       />
     </div>
   );

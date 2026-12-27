@@ -95,14 +95,17 @@ export function OtherInstallLogos({
 }) {
   const device = useDevice();
   const hidden = (text: string) => <span className="sr-only">{text}</span>;
+  // Sized by eye: the Apple mark's leaf and the solid Play triangle read as different sizes at one height.
   return (
     <>
       {device !== 'desktop' && (
-        <InstallExtensionButton label={hidden(chromeLabel)} className={className} />
+        <InstallExtensionButton label={hidden(chromeLabel)} className={`${className} [&_svg]:size-4`} />
       )}
-      {device !== 'ios' && <AppStoreButton label={hidden('App Store')} className={className} />}
+      {device !== 'ios' && (
+        <AppStoreButton label={hidden('App Store')} className={`${className} [&_svg]:size-[18px] [&_svg]:-translate-y-px`} />
+      )}
       {device !== 'android' && (
-        <GooglePlayButton label={hidden('Google Play')} className={className} />
+        <GooglePlayButton label={hidden('Google Play')} className={`${className} [&_svg]:size-[15px]`} />
       )}
     </>
   );
