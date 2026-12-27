@@ -46,22 +46,9 @@ function DeviceLayer({
   );
 }
 
-const OUT_LEFT = 'sm:translate-x-[calc(34.3%-33.33cqw)]';
-const OUT_RIGHT = 'sm:translate-x-[calc(33.33cqw-34.3%)]';
-
-// Separate from the base image so each shadow moves with its phone.
-function PhoneShadow({ side, className }: { side: 'left' | 'right'; className: string }) {
-  const { props } = getImageProps({
-    alt: '',
-    src: `/home/wide-${side}-shadow.webp`,
-    width: 3840,
-    height: 1587,
-    quality: 90,
-    sizes: '(min-width: 1440px) 1174px, 82vw',
-  });
-  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- both come from getImageProps
-  return <img {...props} className={`absolute inset-0 hidden size-full sm:block ${className}`} />;
-}
+const FLOAT = 'hero-phone sm:drop-shadow-[0_1.25rem_1.5rem_rgb(0_0_0/0.3)]';
+const OUT_LEFT = `${FLOAT} sm:translate-x-[calc(34.3%-33.33cqw)]`;
+const OUT_RIGHT = `${FLOAT} sm:translate-x-[calc(33.33cqw-34.3%)]`;
 
 export function AlsoOn({ label, chromeLabel, className }: { label: string; chromeLabel: string; className: string }) {
   return (
@@ -142,14 +129,12 @@ export async function Hero() {
             unit="1cqh"
           />
           <div className="hero-devices relative aspect-[2000/1260] h-[84%] shrink-0 sm:aspect-[3000/1240] sm:h-full">
-            <PhoneShadow side="left" className={OUT_LEFT} />
-            <PhoneShadow side="right" className={OUT_RIGHT} />
             <div className="absolute inset-0 sm:origin-[50%_70%] sm:scale-[1.03]">
               <DeviceLayer name="base" />
               <LaptopScreen />
             </div>
-            <DeviceLayer name="left" className={`hero-phone ${OUT_LEFT}`} />
-            <DeviceLayer name="right" className={`hero-phone ${OUT_RIGHT}`} style={{ animationDelay: '-2.6s' }} />
+            <DeviceLayer name="left" className={OUT_LEFT} />
+            <DeviceLayer name="right" className={OUT_RIGHT} style={{ animationDelay: '-2.6s' }} />
           </div>
         </div>
       </section>
