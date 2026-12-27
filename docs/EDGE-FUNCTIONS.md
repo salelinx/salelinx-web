@@ -14,6 +14,7 @@ Twelve Supabase Edge Functions live in `supabase/functions/`. They run on Supaba
 - **`admin-list-payments`** - the "Latest payments" card on the admin overview. Read-only: lists Stripe's paid invoices (skipping zero-value trial openings, re-sorted by when they were paid, refunds read from the expanded charge) and maps each Stripe customer to our account through `subscriptions.stripe_customer_id`. It reads Stripe because the database keeps only each customer's first payment (`first_paid_at`). Needs `STRIPE_SECRET_KEY` and the service role (admin gate + customer lookup).
 - **`admin-finance-stats`** - the numbers on `/admin/finance`. Read-only: reads Stripe's balance transactions (settled money in GBP, fees and refunds), active, trialing, past-due and cancelled subscriptions (active ones with their last invoice's settled amount expanded), plus `first_paid_at` and comp rows from the database. Needs `STRIPE_SECRET_KEY` and the service role (admin gate). See `docs/ADMIN.md` "Finance".
 - **`admin-cancellation-stats`** - the lists on `/admin/finance/cancellations`. Read-only: reads every Stripe subscription (customer expanded) and paid invoices (charge balance transaction expanded), and returns those that ended or are set to cancel with their `cancellation_details` reason and comment, plus finished trials; owners come from `subscriptions.stripe_customer_id`. Never logs a comment, and drops it for a deleted customer. Needs `STRIPE_SECRET_KEY` and the service role (admin gate). See `docs/ADMIN.md` "Cancellations".
+- **`admin-system-status`** - the server and email figures on `/admin/system`. Read-only: CPU and memory from Supabase's metrics endpoint (needs the service role key) and emails sent from Resend's quota headers (needs a Resend key), neither of which Vercel holds. See `docs/ADMIN.md` "System".
 - **`admin-affiliates`** - the two writes on `/admin/finance/affiliates` that need Stripe: `create` adds an affiliate (the row, then a Stripe promotion code for their code on the shared `affiliate-20-first-month` coupon, which it creates on first use; undoes the row if Stripe refuses) and `setActive` switches the promotion code and the row on or off. Logs ids only, never a partner's name or email. Needs `STRIPE_SECRET_KEY` and the service role (admin gate + audit write). Everything else on that page is `admin_*` RPCs from migration 074. See `docs/AFFILIATES.md`.
 - **`marketing-sync`** - daily snapshot of every video's views, likes, comments and shares (plus reach, saves, watch time and subscribers gained where the platform gives them), its length and caption, each account's followers, and an hourly row for every video under 8 days old, on SaleLinx's YouTube, Instagram, TikTok and Facebook. Deploy it only after `054_social_tags.sql` has run: it writes that migration's `duration_seconds` and `caption` columns. Called by an hourly dashboard Cron job with `x-marketing-cron-secret`, or by an admin's Sync now. Needs `YOUTUBE_API_KEY`, the TikTok and YouTube client credentials (token refresh), `MARKETING_SECRET` and the service role. See `docs/ADMIN.md` "Marketing" and `docs/SOCIAL.md`.
 - **`marketing-oauth`** - connects our YouTube, Instagram, TikTok or Facebook Page, with the scopes to post: an admin POST returns the login page with a signed state; the platform's redirect back here stores the login and what it was granted, then returns the browser to the admin page it started from (signed into the state; only our site or localhost, under `/admin/marketing`). A YouTube login for any channel but ours is refused, and so is a TikTok posting login for any account but ours. Its URL is the redirect address in the Meta app, both TikTok apps and the Google OAuth client. Instagram goes through the same Facebook login as the Page. TikTok's posting login (`tiktok_business`, TikTok API for Business, migration 060) is a second TikTok row; connecting it also proves the public `social-public` bucket to TikTok so it can fetch videos from there (`_shared/tiktok-business.ts`). Needs the YouTube, Meta (`FACEBOOK_*`), TikTok (`TIKTOK_CLIENT_*`) and TikTok for Business (`TIKTOK_BUSINESS_APP_ID`, `TIKTOK_BUSINESS_SECRET`) app credentials, `MARKETING_SECRET`, `SITE_URL` and the service role.
@@ -26,7 +27,7 @@ Twelve Supabase Edge Functions live in `supabase/functions/`. They run on Supaba
 - **`ebay`** - the extension's only route to eBay. It has to be server-side: every token exchange and refresh needs the app's client secret, which cannot ship in a .crx, and each user's refresh token is a long-lived credential for their eBay account. Holds both. See "eBay" below.
 - **`ebay-account-deletion`** - eBay will not let a production keyset make calls until it has a public Marketplace Account Deletion endpoint to notify. See "eBay" below.
 
-## The nineteen functions
+## The functions
 
 | Function                  | `verify_jwt` | Purpose                                                                                                  |
 | ------------------------- | ------------ | -------------------------------------------------------------------------------------------------------- |
@@ -41,6 +42,7 @@ Twelve Supabase Edge Functions live in `supabase/functions/`. They run on Supaba
 | `admin-list-payments`     | false*       | Admin overview reads the latest successful payments from Stripe; auth by `getUser()` + AAL2 + `admin_users` membership |
 | `admin-finance-stats`     | false*       | Admin finance page reads revenue, MRR and customer counts from Stripe; auth by `getUser()` + AAL2 + `admin_users` membership |
 | `admin-cancellation-stats` | false*       | Admin cancellations page reads ended and set-to-cancel subscriptions, with their reasons and comments, from Stripe; auth by `getUser()` + AAL2 + `admin_users` membership |
+| `admin-system-status`     | false*       | Admin System page reads the server's CPU and memory from Supabase and emails sent from Resend; auth by `getUser()` + AAL2 + `admin_users` membership |
 | `admin-affiliates`        | false*       | Admin affiliates page adds an affiliate (with its Stripe promotion code) or switches one on or off; auth by `getUser()` + AAL2 + `admin_users` membership |
 | `marketing-sync`          | false        | Hourly Cron job POSTs with `x-marketing-cron-secret`, or an admin's Sync now (`getUser()` + AAL2 + `admin_users`) |
 | `marketing-publish`       | false        | 5-minute Cron job POSTs with `x-marketing-cron-secret`, or an admin's Post now (`getUser()` + AAL2 + `admin_users`) |
@@ -105,6 +107,7 @@ supabase functions deploy admin-delete-user --no-verify-jwt
 supabase functions deploy admin-list-payments --no-verify-jwt
 supabase functions deploy admin-finance-stats --no-verify-jwt
 supabase functions deploy admin-cancellation-stats --no-verify-jwt
+supabase functions deploy admin-system-status --no-verify-jwt
 supabase functions deploy admin-affiliates --no-verify-jwt
 supabase functions deploy marketing-sync --no-verify-jwt
 supabase functions deploy marketing-oauth --no-verify-jwt
@@ -145,6 +148,9 @@ supabase secrets set SUPPORT_NOTIFY_HOOK_SECRET='<random-string>'
 # unchanged.
 supabase secrets set SALELINX_ENV=dev
 # send-shipping-labels reuses RESEND_API_KEY and RESEND_FROM - no extra secrets.
+# Only if RESEND_API_KEY is a sending-only key, which cannot read usage: a full
+# access key, for admin-system-status alone.
+supabase secrets set RESEND_STATUS_API_KEY=re_...
 # resolve-category reads SUPABASE_URL / SUPABASE_ANON_KEY, which the runtime
 # injects, plus the EBAY_CLIENT_ID / EBAY_CLIENT_SECRET / EBAY_ENV set below for
 # its toEbay Taxonomy lookups (an app token, not the seller's).

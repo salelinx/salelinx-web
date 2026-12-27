@@ -17,6 +17,10 @@ import {
 // function past its time limit or spend the day's quota.
 const MAX_VIDEOS = 500;
 const MAX_INSIGHTS = 100;
+// One at a time, these calls pushed a run past the 150-second limit.
+const INSIGHTS_AT_ONCE = 5;
+
+const GRAPH = "https://graph.facebook.com/v24.0";
 
 // deno-lint-ignore no-explicit-any
 async function getJson(url: string, init?: RequestInit): Promise<any> {
@@ -31,6 +35,36 @@ async function getJson(url: string, init?: RequestInit): Promise<any> {
     throw new Error(`${res.status} ${msg}`);
   }
   return body;
+}
+
+/** The newest posts' insights, each from the first metric list Meta accepts for it. */
+async function readInsights(
+  // deno-lint-ignore no-explicit-any
+  posts: any[],
+  edge: string,
+  token: string,
+  // deno-lint-ignore no-explicit-any
+  metricLists: (post: any) => string[],
+): Promise<Map<string, Record<string, number>>> {
+  const insights = new Map<string, Record<string, number>>();
+  const queue = posts.slice(0, MAX_INSIGHTS);
+  const work = async () => {
+    for (let post = queue.shift(); post; post = queue.shift()) {
+      for (const metric of metricLists(post)) {
+        try {
+          const body = await getJson(
+            `${GRAPH}/${post.id}/${edge}?metric=${metric}&access_token=${token}`,
+          );
+          insights.set(String(post.id), parseInstagramInsights(body));
+          break;
+        } catch {
+          // Some posts lack some metrics, or have none at all; they are still listed.
+        }
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: INSIGHTS_AT_ONCE }, work));
+  return insights;
 }
 
 export async function syncYouTube(
@@ -107,45 +141,28 @@ export async function fetchYouTubeAnalytics(
  * token and the Instagram account id marketing-oauth saved, on the Graph API.
  */
 export async function syncInstagram(token: string, igUserId: string): Promise<SyncedAccount> {
-  const base = "https://graph.facebook.com/v24.0";
   const me = await getJson(
-    `${base}/${igUserId}?fields=id,username,followers_count&access_token=${token}`,
+    `${GRAPH}/${igUserId}?fields=id,username,followers_count&access_token=${token}`,
   );
 
   // deno-lint-ignore no-explicit-any
   const media: any[] = [];
   let next: string | null =
-    `${base}/${igUserId}/media?fields=id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count&limit=50&access_token=${token}`;
+    `${GRAPH}/${igUserId}/media?fields=id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count&limit=50&access_token=${token}`;
   while (next && media.length < MAX_VIDEOS) {
     const page = await getJson(next);
     media.push(...(page.data ?? []));
     next = page.paging?.next ?? null;
   }
 
-  // One call per post, so only the newest get insights; older ones keep their
-  // likes and comments. Reels also have watch time, which asking for on any
-  // other kind of post fails the whole call, hence the fallback.
-  const insights = new Map<string, Record<string, number>>();
+  // Asking for watch time on anything but a Reel fails the whole call.
   const baseMetrics = "views,shares,reach,saved";
   const reelsMetrics = `${baseMetrics},ig_reels_avg_watch_time,ig_reels_video_view_total_time`;
-  for (const m of media.slice(0, MAX_INSIGHTS)) {
-    const asks =
-      m.media_product_type === "REELS"
-        ? [reelsMetrics, baseMetrics]
-        : [baseMetrics, "views,shares"];
-    for (const metric of asks) {
-      try {
-        const body = await getJson(
-          `${base}/${m.id}/insights?metric=${metric}&access_token=${token}`,
-        );
-        insights.set(m.id, parseInstagramInsights(body));
-        break;
-      } catch {
-        // Some media types lack some metrics, or have no insights at all; the
-        // post is still listed.
-      }
-    }
-  }
+  const insights = await readInsights(media, "insights", token, (m) =>
+    m.media_product_type === "REELS"
+      ? [reelsMetrics, baseMetrics]
+      : [baseMetrics, "views,shares"],
+  );
 
   return {
     handle: me.username ? `@${me.username}` : null,
@@ -165,9 +182,8 @@ export async function syncFacebook(
   token: string,
   pageId: string,
 ): Promise<SyncedAccount> {
-  const base = "https://graph.facebook.com/v24.0";
   const page = await getJson(
-    `${base}/${pageId}?fields=id,name,username,followers_count,fan_count&access_token=${token}`,
+    `${GRAPH}/${pageId}?fields=id,name,username,followers_count,fan_count&access_token=${token}`,
   );
 
   const full =
@@ -180,7 +196,7 @@ export async function syncFacebook(
     items.length = 0;
     try {
       let next: string | null =
-        `${base}/${pageId}/video_reels?fields=${fields}&limit=50&access_token=${token}`;
+        `${GRAPH}/${pageId}/video_reels?fields=${fields}&limit=50&access_token=${token}`;
       while (next && items.length < MAX_VIDEOS) {
         const p = await getJson(next);
         items.push(...(p.data ?? []));
@@ -192,23 +208,10 @@ export async function syncFacebook(
     }
   }
 
-  const insights = new Map<string, Record<string, number>>();
-  for (const v of items.slice(0, MAX_INSIGHTS)) {
-    for (const metric of [
-      "fb_reels_total_plays,post_impressions_unique,post_video_avg_time_watched,post_video_view_time",
-      "blue_reels_play_count",
-    ]) {
-      try {
-        const body = await getJson(
-          `${base}/${v.id}/video_insights?metric=${metric}&access_token=${token}`,
-        );
-        insights.set(String(v.id), parseInstagramInsights(body));
-        break;
-      } catch {
-        // Older or still-processing Reels may have none; the Reel is still listed.
-      }
-    }
-  }
+  const insights = await readInsights(items, "video_insights", token, () => [
+    "fb_reels_total_plays,post_impressions_unique,post_video_avg_time_watched,post_video_view_time",
+    "blue_reels_play_count",
+  ]);
 
   return {
     handle: page.username ? `@${page.username}` : (page.name ?? null),

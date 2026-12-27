@@ -66,6 +66,9 @@ verify_jwt = false
 [functions.admin-cancellation-stats]
 verify_jwt = false
 
+[functions.admin-system-status]
+verify_jwt = false
+
 [functions.admin-affiliates]
 verify_jwt = false
 
