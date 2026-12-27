@@ -6,8 +6,7 @@ import { blogJsonLd } from '@/lib/blog/jsonld';
 import { BLOG_CATEGORIES, BLOG_LOCALES, blogLocaleFor, listPosts } from '@/lib/blog/posts';
 import type { BlogLocale, PostMetadata } from '@/lib/blog/types';
 import { pageMetadata } from '@/lib/site';
-
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+import { CONTAINER } from '@/components/home/SectionHeading';
 
 // /blog, /fr/blog and /de/blog are each their own index, in their own
 // language, listing their own posts; the other locales serve the English one
@@ -54,39 +53,39 @@ export default async function BlogIndexPage({
   const englishPosts = blogLocale === 'en' ? [] : listPosts('en').map((p) => p.metadata);
 
   return (
-    <main lang={blogLocale} className="mx-auto w-full max-w-[78rem] px-6">
+    <main lang={blogLocale} className={`home-page ${CONTAINER} pb-16 text-ink`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd(posts, blogLocale)) }}
       />
-      <section className="pt-20 pb-12 sm:pt-24">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{c.guides}</span>
-        <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl">
+      <section className="pt-8 pb-6 sm:pt-14">
+        <span className="font-medium text-muted">{c.guides}</span>
+        <h1 className="mt-3 max-w-3xl text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] text-balance rtl:tracking-normal sm:text-[3.5rem]">
           {c.index.h1}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">{c.index.intro}</p>
+        <p className="mt-4 max-w-2xl text-[1.0625rem] leading-normal text-muted sm:text-xl">{c.index.intro}</p>
       </section>
 
       {BLOG_CATEGORIES.map((cat) => {
         const inCategory = posts.filter((p) => p.category === cat);
         if (inCategory.length === 0) return null;
         return (
-          <section key={cat} aria-labelledby={`blog-${cat}`} className="py-12">
-            <h2 id={`blog-${cat}`} className="text-2xl font-semibold tracking-tight">
+          <section key={cat} aria-labelledby={`blog-${cat}`} className="py-8">
+            <h2 id={`blog-${cat}`} className="text-[1.75rem] font-[650] leading-tight tracking-[-0.025em] rtl:tracking-normal">
               {c.category[cat].title}
             </h2>
-            <p className="mt-2 text-zinc-600 dark:text-zinc-400">{c.category[cat].blurb}</p>
+            <p className="mt-2 text-muted">{c.category[cat].blurb}</p>
             <PostGrid posts={inCategory} locale={blogLocale} />
           </section>
         );
       })}
 
       {englishPosts.length > 0 && c.otherLanguage ? (
-        <section lang="en" aria-labelledby="blog-english" className="border-t border-black/10 py-12 dark:border-white/10">
-          <h2 id="blog-english" lang={blogLocale} className="text-2xl font-semibold tracking-tight">
+        <section lang="en" aria-labelledby="blog-english" className="border-t border-ink/10 py-8">
+          <h2 id="blog-english" lang={blogLocale} className="text-[1.75rem] font-[650] leading-tight tracking-[-0.025em] rtl:tracking-normal">
             {c.otherLanguage.title}
           </h2>
-          <p lang={blogLocale} className="mt-2 text-zinc-600 dark:text-zinc-400">
+          <p lang={blogLocale} className="mt-2 text-muted">
             {c.otherLanguage.blurb}
           </p>
           <PostGrid posts={englishPosts} locale="en" />

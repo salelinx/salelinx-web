@@ -24,8 +24,6 @@ import {
 } from '@/lib/blog/posts';
 import { pageMetadata } from '@/lib/site';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
-
 // Only the pages generateStaticParams lists exist. Rendering an unknown slug
 // on demand reached notFound() in a static route, and next-intl then read the
 // request headers, which Next refuses at runtime: every mistyped or retired
@@ -95,7 +93,7 @@ export default async function BlogPostPage({
   const faq = parseFaq(source, FAQ_HEADINGS[postLocale]);
 
   return (
-    <main lang={postLocale} className="reading-column mx-auto w-full max-w-3xl px-6 pt-12 pb-20">
+    <main lang={postLocale} className="home-page reading-column mx-auto w-full max-w-3xl px-4 pt-8 pb-16 text-ink sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd(meta, faq, postLocale)) }}
@@ -104,13 +102,13 @@ export default async function BlogPostPage({
 
       <article>
         <header className="mt-8">
-          <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
+          <span className="font-medium text-muted">
             {categoryTitle(meta.category, postLocale)} &middot; {c.minRead(meta.readingMinutes)}
           </span>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">
+          <h1 className="mt-3 text-[2.25rem] font-[650] leading-[1.06] tracking-[-0.03em] text-balance rtl:tracking-normal sm:text-5xl">
             {meta.title}
           </h1>
-          <p className="mt-5 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-5 text-sm text-muted">
             {c.by}{' '}
             <Link href={authorPath(meta.author)} rel="author" className="underline underline-offset-4">
               {AUTHORS[meta.author]}
@@ -120,7 +118,7 @@ export default async function BlogPostPage({
             &middot; {c.factsChecked}{' '}
             <time dateTime={meta.updated}>{formatPostDate(meta.updated, postLocale)}</time>
           </p>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{c.disclosure}</p>
+          <p className="mt-1 text-sm text-muted">{c.disclosure}</p>
         </header>
 
         <figure className="mt-8">
@@ -132,9 +130,9 @@ export default async function BlogPostPage({
             height={338}
             quality={60}
             priority
-            className="block aspect-[16/9] w-full rounded-xl object-cover"
+            className="block aspect-[16/9] w-full rounded-3xl object-cover sm:rounded-[30px]"
           />
-          <figcaption className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <figcaption className="mt-2 text-xs text-muted">
             {c.photo}{' '}
             <a href={meta.photo.href} className="underline underline-offset-4" rel="noopener">
               {meta.photo.credit}
@@ -163,7 +161,7 @@ export default async function BlogPostPage({
 
       {related.length > 0 ? (
         <section aria-labelledby="related-posts" className="mt-16">
-          <h2 id="related-posts" className="text-lg font-semibold">
+          <h2 id="related-posts" className="text-[1.75rem] font-[650] leading-tight tracking-[-0.025em] rtl:tracking-normal">
             {c.keepReading}
           </h2>
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
