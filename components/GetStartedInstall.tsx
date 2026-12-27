@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { createBrowserClient } from '@/lib/supabase/client';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
+import { ShopBlocks } from '@/components/home/ShopBlocks';
 
 // Touch-first devices (phones, tablets) cannot install Chrome extensions.
 const TOUCH = '(hover: none) and (pointer: coarse)';
@@ -60,7 +61,12 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
     emailInstallLink(locale).then((ok) => setStatus(ok ? 'sent' : 'error'));
   }, [isTouch, locale]);
 
-  const video = <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="mt-8 rounded-2xl" />;
+  const video = (
+    <div className="relative order-last -mx-6 mt-8 self-stretch px-6 pb-14 sm:pb-16">
+      <ShopBlocks className="absolute inset-x-0 bottom-0 top-1/3" cell="items-end pb-5 sm:pb-7" unit="3px" />
+      <YouTubeVideo id="ovqbY6k1EvU" label="Play video" className="relative mx-auto max-w-lg rounded-2xl" />
+    </div>
+  );
 
   if (!isTouch) {
     return (
