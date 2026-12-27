@@ -9,7 +9,7 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { TERMS_VERSION } from "@/lib/site";
 import { marketingChoiceMetadata } from "@/lib/marketing-choice";
 import { readSignupSource } from "@/lib/signup-source";
-import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_SPLIT_MAIN } from "@/components/auth/styles";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
@@ -94,7 +94,7 @@ export default function SignupPage() {
 
   if (status === "done") {
     return (
-      <main className={AUTH_MAIN}>
+      <main className={AUTH_SPLIT_MAIN}>
         <h1 className={AUTH_H1}>
           {t("checkEmailTitle")}
         </h1>
@@ -108,7 +108,7 @@ export default function SignupPage() {
   }
 
   return (
-    <main className={AUTH_MAIN}>
+    <main className={AUTH_SPLIT_MAIN}>
       <h1 className={AUTH_H1}>
         {t("signup.title")}
       </h1>
@@ -183,6 +183,7 @@ export default function SignupPage() {
                 <input
                   type="radio"
                   name="marketing"
+                  className="accent-ink"
                   checked={marketing === value}
                   onChange={() => {
                     setMarketing(value);

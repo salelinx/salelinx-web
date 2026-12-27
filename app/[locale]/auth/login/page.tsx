@@ -7,7 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/auth/safe-next";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
-import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_SPLIT_MAIN } from "@/components/auth/styles";
 
 function LoginForm() {
   const router = useRouter();
@@ -137,7 +137,7 @@ export default function LoginPage() {
   // useSearchParams needs a Suspense boundary or the route opts out of static
   // rendering at build time. The heading stays outside it, in the server HTML.
   return (
-    <main className={AUTH_MAIN}>
+    <main className={AUTH_SPLIT_MAIN}>
       <h1 className={AUTH_H1}>
         {t("login.title")}
       </h1>
