@@ -30,6 +30,7 @@ const STATIC_TITLES: Record<string, string> = {
   "/docs/changelog": "Changelog",
   "/docs/status": "Marketplace status",
   "/blog": "Blog index",
+  "/affiliates": "Affiliate program",
   "/legal/privacy": "Privacy policy",
   "/legal/terms": "Terms of service",
   "/legal/dpa": "Data processing agreement",
