@@ -98,7 +98,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: 'Compare all',
     metaTitle: 'Reseller fee and tax calculator UK: Vinted, Depop, eBay, Etsy',
     metaDescription:
-      'Enter one item and see what you keep on Vinted, Depop, eBay and Etsy, ranked, then what selling it monthly means for your tax. UK fees checked November 2026.',
+      'Enter one item and see what you keep on Vinted, Depop, eBay and Etsy, ranked, then what selling it monthly means for your tax. UK fees checked December 2026.',
     h1: 'Reseller fee and tax calculator',
     answer: (
       <>
@@ -187,8 +187,8 @@ export const TOOL_PAGES: ToolPage[] = [
         a: 'No. It runs in your browser and sends nothing to us while you use it. The copy link button puts your item figures, never your income, into the link so you can share or bookmark a result. Anyone who opens that link sends those figures with the address, as with any link.',
       },
     ],
-    guides: ['vinted-vs-ebay-uk', 'depop-vs-vinted-uk', 'tax-on-vinted-and-depop-sales'],
-    checked: FEES_CHECKED,
+    guides: ['what-buyers-pay-vs-what-you-keep', 'vinted-vs-ebay-uk', 'depop-vs-vinted-uk'],
+    checked: `${FEES_CHECKED} (Etsy ${ETSY_FEES_CHECKED})`,
   },
   {
     slug: 'vinted-fee-calculator',
@@ -331,8 +331,8 @@ export const TOOL_PAGES: ToolPage[] = [
                 price plus the postage the buyer pays.
               </li>
               <li>
-                <strong>Boosting fee, 12%</strong> of the item price, only if the buyer saw a boosted listing and
-                bought within 28 days.
+                <strong>Boosting fee, 12%</strong> of the item price, plus any postage you arranged yourself, only if the
+                buyer saw a boosted listing and bought within 28 days.
               </li>
             </ul>
             <p>
@@ -382,7 +382,7 @@ export const TOOL_PAGES: ToolPage[] = [
       },
       {
         q: 'How much is the Depop boosting fee?',
-        a: 'Nothing up front. Depop charges 12% of the item price in the UK only if a buyer sees your boosted listing and buys within 28 days. It comes on top of payment processing and is refunded if the sale is refunded.',
+        a: 'Nothing up front. Depop charges 12% of the item price in the UK, plus any postage you arranged yourself, only if a buyer sees your boosted listing and buys within 28 days. It comes on top of payment processing and is refunded if the sale is refunded.',
       },
       {
         q: 'Who pays the Depop Marketplace fee?',
@@ -460,7 +460,7 @@ export const TOOL_PAGES: ToolPage[] = [
                 const r = calculatePlatform('ebay-business', { ...base, price: p });
                 return [formatGbp(p), formatGbp(r.totalFees), formatGbp(r.keep), keepAt('ebay-business', p, { vatRegistered: false })];
               })}
-              note={<>From eBay&rsquo;s fees for business sellers page (last updated 5 November 2026), checked {FEES_CHECKED}. Other categories run from 9.9% (books) to 14.9% (jewellery).</>}
+              note={<>From eBay&rsquo;s fees for business sellers page, checked {FEES_CHECKED}. Most other categories run from 6.9% (phones and laptops) to 14.9% (jewellery).</>}
             />
           </>
         ),
@@ -484,7 +484,7 @@ export const TOOL_PAGES: ToolPage[] = [
       },
       {
         q: 'What is the eBay final value fee for business sellers?',
-        a: 'It depends on the category: 11.9% for clothes, shoes and accessories, 9.9% for books, 10.9% for collectables and 12.9% for most other things, worked out on the total including postage. A 0.35% regulatory operating fee and a 30p or 40p per-order fee come on top, all before VAT.',
+        a: 'It depends on the category: 11.9% for clothes, shoes and accessories, 10.9% for collectables and toys, 9.9% for books, music and films, 12.9% for crafts and pet supplies, and 6.9% for phones and laptops up to £1,000. It is worked out on the total including postage. A 0.35% regulatory operating fee and a 30p or 40p per-order fee come on top, all before VAT.',
       },
       {
         q: 'Does eBay charge fees on postage?',

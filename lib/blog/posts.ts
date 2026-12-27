@@ -74,6 +74,7 @@ import * as vintedDescriptions from '@/content/blog/en/vinted-description-exampl
 import * as vintedScams from '@/content/blog/en/vinted-scams-sellers.mdx';
 import * as vintedParcelSizes from '@/content/blog/en/vinted-parcel-sizes.mdx';
 import * as ebaySimpleDelivery from '@/content/blog/en/ebay-simple-delivery.mdx';
+import * as whatBuyersPay from '@/content/blog/en/what-buyers-pay-vs-what-you-keep.mdx';
 
 // France and Germany: guides of their own, not translations of the UK posts.
 import * as fraisVintedVendeur from '@/content/blog/fr/frais-vinted-vendeur.mdx';
@@ -129,6 +130,7 @@ const POSTS_EN: PostModule[] = [
   vintedScams as unknown as PostModule,
   vintedParcelSizes as unknown as PostModule,
   ebaySimpleDelivery as unknown as PostModule,
+  whatBuyersPay as unknown as PostModule,
 ];
 
 const POSTS_FR: PostModule[] = [

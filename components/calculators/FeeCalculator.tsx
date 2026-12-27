@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import {
   DEFAULT_FEE_INPUTS,
   EBAY_CATEGORIES,
+  ETSY_FEES_CHECKED,
   FEES_CHECKED,
   PLATFORM_META,
   type EbayCategoryId,
@@ -355,8 +356,8 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
         </div>
         <div className="flex flex-col gap-3 border-t border-zinc-200 px-6 py-4 text-[0.8125rem] text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            Fees checked {FEES_CHECKED} against each platform’s own fee page. No sign-up. What you
-            type stays in your browser unless you copy a link to share it.
+            Fees checked {FEES_CHECKED} (Etsy {ETSY_FEES_CHECKED}) against each platform’s own fee page. No
+            sign-up. What you type stays in your browser unless you copy a link to share it.
           </p>
           <button
             type="button"

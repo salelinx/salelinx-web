@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_FEE_INPUTS,
@@ -209,5 +210,41 @@ describe('priceToKeep across the eBay per-order step', () => {
         }
       }
     }
+  });
+});
+
+describe('what-buyers-pay-vs-what-you-keep guide', () => {
+  const guide = readFileSync('content/blog/en/what-buyers-pay-vs-what-you-keep.mdx', 'utf8');
+  const gbp = (n: number) => `£${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  const row = (cells: string[]) => `[${cells.map((c) => `'${c}'`).join(', ')}],`;
+  const ids = ['vinted', 'depop', 'ebay-private', 'ebay-business'] as const;
+
+  it.each([5, 10, 15, 20, 30, 50, 75, 100, 150, 200])('prints the calculator rows for £%d', (price) => {
+    const [vinted, depop, ebay, business] = ids.map((id) => calculatePlatform(id, noPostage({ price })));
+    const { low, high } = vinted.buyerFee!;
+    const range = `(${gbp(price + low)} to ${gbp(price + high)})`;
+
+    expect(guide).toContain(
+      row([
+        gbp(price),
+        `${gbp(vinted.buyerPays)} ${range}`,
+        ...[depop, ebay, business].map((r) => gbp(r.buyerPays)),
+      ]),
+    );
+    expect(guide).toContain(row([price, ...[vinted, depop, ebay, business].map((r) => r.keep)].map(gbp)));
+  });
+
+  it.each([10, 20, 50, 100])('prints what is left of a £%d budget', (budget) => {
+    const keep = ids.map((id) => {
+      let pence = budget * 100;
+      while (calculatePlatform(id, noPostage({ price: pence / 100 })).buyerPays > budget) pence -= 1;
+      return calculatePlatform(id, noPostage({ price: pence / 100 })).keep;
+    });
+    expect(guide).toContain(row([budget, ...keep].map(gbp)));
+  });
+
+  it('prints the price that keeps £20', () => {
+    expect(guide).toContain(`**Depop:** ${gbp(priceToKeep('depop', 20, noPostage()))}.`);
+    expect(guide).toContain(`**eBay as a business:** ${gbp(priceToKeep('ebay-business', 20, noPostage()))}.`);
   });
 });
