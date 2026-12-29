@@ -4,7 +4,9 @@ Partners (affiliates) share a code such as `JANE20`, or a link such as `salelinx
 
 Not the referral program (`docs/REFERRALS.md`). Referrals are customers inviting friends for account credit. Affiliates are partners we pay in money. The two never stack: whichever link a visitor followed last wins.
 
-Public terms: `/legal/affiliate-terms` (`app/[locale]/legal/affiliate-terms/page.tsx`). Keep them in step with this page. No page links to it, so it stays out of the sitemap; send partners the link.
+Public page: `/affiliates` (`app/[locale]/affiliates/page.tsx`, English only), linked from the footer. People apply by email to support@salelinx.com and we add them by hand.
+
+Public terms: `/legal/affiliate-terms` (`app/[locale]/legal/affiliate-terms/page.tsx`). Keep them in step with this page.
 
 ## The rules, and where each one lives
 

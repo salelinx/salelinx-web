@@ -75,6 +75,11 @@ export async function Footer() {
                   {t('linkRoadmap')}
                 </Link>
               </li>
+              <li>
+                <Link href="/affiliates" className={linkClass}>
+                  {t('linkAffiliates')}
+                </Link>
+              </li>
             </ul>
           </div>
 

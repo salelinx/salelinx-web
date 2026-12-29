@@ -52,6 +52,7 @@ const STATIC_PATHS: {
   // /blog, /fr/blog and /de/blog are each an index of that language's posts.
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", locales: BLOG_LOCALES },
   { path: "/tools", priority: 0.7, changeFrequency: "monthly", locales: ["en"] },
+  { path: "/affiliates", priority: 0.6, changeFrequency: "monthly", locales: ["en"] },
   {
     path: "/legal/privacy",
     priority: 0.3,
@@ -72,6 +73,12 @@ const STATIC_PATHS: {
   },
   {
     path: "/legal/referral-terms",
+    priority: 0.3,
+    changeFrequency: "yearly",
+    locales: ["en"],
+  },
+  {
+    path: "/legal/affiliate-terms",
     priority: 0.3,
     changeFrequency: "yearly",
     locales: ["en"],
