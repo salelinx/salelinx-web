@@ -83,6 +83,10 @@ import * as v129En from "@/content/changelog/en/2026-11-28-v1-2-9.mdx";
 import * as v129Fr from "@/content/changelog/fr/2026-11-28-v1-2-9.mdx";
 import * as v129Es from "@/content/changelog/es/2026-11-28-v1-2-9.mdx";
 import * as v129De from "@/content/changelog/de/2026-11-28-v1-2-9.mdx";
+import * as v135En from "@/content/changelog/en/2026-12-17-v1-3-5.mdx";
+import * as v135Fr from "@/content/changelog/fr/2026-12-17-v1-3-5.mdx";
+import * as v135Es from "@/content/changelog/es/2026-12-17-v1-3-5.mdx";
+import * as v135De from "@/content/changelog/de/2026-12-17-v1-3-5.mdx";
 import * as v134En from "@/content/changelog/en/2026-12-15-v1-3-4.mdx";
 import * as v134Fr from "@/content/changelog/fr/2026-12-15-v1-3-4.mdx";
 import * as v134Es from "@/content/changelog/es/2026-12-15-v1-3-4.mdx";
@@ -109,6 +113,7 @@ import * as v115De from "@/content/changelog/de/2026-08-29-v1-1-5.mdx";
 // metadata.date descending, so the order here does not matter.
 const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
   en: [
+    v135En as unknown as ChangelogModule,
     v134En as unknown as ChangelogModule,
     v132En as unknown as ChangelogModule,
     v131En as unknown as ChangelogModule,
@@ -136,6 +141,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEn as unknown as ChangelogModule,
   ],
   fr: [
+    v135Fr as unknown as ChangelogModule,
     v134Fr as unknown as ChangelogModule,
     v132Fr as unknown as ChangelogModule,
     v131Fr as unknown as ChangelogModule,
@@ -163,6 +169,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseFr as unknown as ChangelogModule,
   ],
   es: [
+    v135Es as unknown as ChangelogModule,
     v134Es as unknown as ChangelogModule,
     v132Es as unknown as ChangelogModule,
     v131Es as unknown as ChangelogModule,
@@ -190,6 +197,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEs as unknown as ChangelogModule,
   ],
   de: [
+    v135De as unknown as ChangelogModule,
     v134De as unknown as ChangelogModule,
     v132De as unknown as ChangelogModule,
     v131De as unknown as ChangelogModule,
@@ -220,6 +228,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
   // read the English ones. Add locale dirs under content/changelog to change
   // that, and add the locale to TRANSLATED_CHANGELOG_LOCALES below.
   ar: [
+    v135En as unknown as ChangelogModule,
     v134En as unknown as ChangelogModule,
     v132En as unknown as ChangelogModule,
     v131En as unknown as ChangelogModule,
@@ -247,6 +256,7 @@ const CHANGELOG_MODULES_BY_LOCALE: Record<Locale, ChangelogModule[]> = {
     initialReleaseEn as unknown as ChangelogModule,
   ],
   zh: [
+    v135En as unknown as ChangelogModule,
     v134En as unknown as ChangelogModule,
     v132En as unknown as ChangelogModule,
     v131En as unknown as ChangelogModule,
