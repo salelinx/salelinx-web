@@ -229,6 +229,7 @@
         "labels": "Fasst alle Etiketten des Tages in einem PDF zusammen",
         "analytics": "Was du wirklich verdient hast, nach Einkaufskosten und Ausgaben",
         "createListing": "Schreibe ein Inserat einmal und erstelle es in all deinen Shops gleichzeitig",
+        "autoFill": "Liest dein Foto und füllt Titel, Beschreibung und Kategorie aus",
         "csvImport": "Macht aus einer Bestandsliste Inserate",
         "backup": "Bewahrt eine Kopie deiner Inserate samt Fotos auf, auch wenn eines entfernt wird"
       }
@@ -821,6 +822,9 @@
     "list": {
       "createListing": {
         "name": "Inserat erstellen"
+      },
+      "autoFill": {
+        "name": "Ausfüllen mit KI"
       },
       "listings": {
         "name": "Meine Inserate"

@@ -54,6 +54,7 @@ const TOOLS: Record<string, ScreenTool | undefined> = {
   crosslist: 'crosslist',
   'vinted-to-ebay': 'crosslist',
   'create-listing': 'createListing',
+  'ai-auto-fill': 'autoFill',
   'csv-import': 'csvImport',
   'my-listings': 'listings',
   'bulk-edit': 'bulkEdit',

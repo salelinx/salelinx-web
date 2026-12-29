@@ -229,6 +229,7 @@
         "labels": "Réunit toutes les étiquettes du jour dans un seul PDF",
         "analytics": "Ce que vous avez vraiment gagné, après le coût des articles et vos dépenses",
         "createListing": "Rédigez une annonce une fois et créez-la dans toutes vos boutiques en même temps",
+        "autoFill": "Lit votre photo et remplit le titre, la description et la catégorie",
         "csvImport": "Transforme un fichier de stock en annonces",
         "backup": "Garde une copie de vos annonces et de leurs photos, même après un retrait"
       }
@@ -821,6 +822,9 @@
     "list": {
       "createListing": {
         "name": "Créer une annonce"
+      },
+      "autoFill": {
+        "name": "Remplissage auto par IA"
       },
       "listings": {
         "name": "Mes annonces"

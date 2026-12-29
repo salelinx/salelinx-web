@@ -274,6 +274,51 @@ export const LANDING_PAGES: LandingPage[] = [
     doc: { label: 'My Listings guide', path: '/docs/inventory/listings' },
   },
   {
+    slug: 'ai-auto-fill',
+    navLabel: 'AI auto-fill for Depop, Vinted and eBay listings',
+    footerLabel: 'AI auto-fill',
+    metaTitle: 'Fill in Depop, Vinted and eBay listings from a photo',
+    metaDescription:
+      'Add a photo and Auto-fill writes the title, description, brand, colours and category for your Depop, Vinted and eBay listing. It only fills empty fields.',
+    title: 'Fill in Depop, Vinted and eBay listings from a photo',
+    intro:
+      'Add a photo and click Auto-fill. The title, description, brand, colours and category are filled in for you, ready to check and list on every shop.',
+    steps: [
+      'Open My Listings and click Create listing, then add your photos.',
+      'Click Auto-fill beside the form\'s title. It reads your first photo and fills in the empty fields.',
+      'Check what it filled in, add the price, condition and size, then click Create listings.',
+    ],
+    points: [
+      {
+        title: 'Five fields from one photo',
+        body: 'Auto-fill reads your first photo and fills in the title, description, brand, colours and category.',
+      },
+      {
+        title: 'What you typed stays',
+        body: 'It only fills empty fields, so anything you wrote yourself is left as it is.',
+      },
+      {
+        title: 'eBay item specifics too',
+        body: 'With eBay picked and a category set, it also fills in the item specifics eBay asks for.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Which photo does it read?',
+        a: 'The first photo you added.',
+      },
+      {
+        q: 'Does it overwrite what I typed?',
+        a: 'No. It only fills empty fields.',
+      },
+      {
+        q: 'What does it need to work?',
+        a: 'A Depop tab open in the same browser, or eBay picked with a category set.',
+      },
+    ],
+    doc: { label: 'My Listings guide', path: '/docs/inventory/listings' },
+  },
+  {
     slug: 'csv-import',
     navLabel: 'CSV import for Depop and Vinted',
     footerLabel: 'CSV import',

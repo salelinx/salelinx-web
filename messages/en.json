@@ -229,6 +229,7 @@
         "labels": "Merges a whole day's labels into one PDF",
         "analytics": "What you really made, after item costs and expenses",
         "createListing": "Write a listing once and make it on all your shops at once",
+        "autoFill": "Reads your photo and fills in the title, description and category",
         "csvImport": "Turns a spreadsheet of stock into listings",
         "backup": "Keeps a copy of your listings and photos, even after one is removed"
       }
@@ -821,6 +822,9 @@
     "list": {
       "createListing": {
         "name": "Create listing"
+      },
+      "autoFill": {
+        "name": "AI auto-fill"
       },
       "listings": {
         "name": "My Listings"

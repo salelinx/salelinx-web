@@ -229,6 +229,7 @@
         "labels": "Une todas las etiquetas del día en un solo PDF",
         "analytics": "Lo que ganaste de verdad, tras el coste de los artículos y los gastos",
         "createListing": "Escribe un anuncio una vez y créalo en todas tus tiendas a la vez",
+        "autoFill": "Lee tu foto y rellena el título, la descripción y la categoría",
         "csvImport": "Convierte una hoja de stock en anuncios",
         "backup": "Guarda una copia de tus anuncios y sus fotos, incluso si uno se retira"
       }
@@ -821,6 +822,9 @@
     "list": {
       "createListing": {
         "name": "Crear anuncio"
+      },
+      "autoFill": {
+        "name": "Autorrelleno con IA"
       },
       "listings": {
         "name": "Mis anuncios"

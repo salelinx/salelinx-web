@@ -8,6 +8,7 @@ import { TOOL_DEMOS, type Tool } from './ToolDemos';
 export const TOOLS: Record<Tool, { icon: IconName; name: string; href: string }> = {
   crosslist: { icon: 'crosslist-arrows', name: 'list.crosslist', href: '/features/crosslist' },
   createListing: { icon: 'cube', name: 'list.createListing', href: '/features/create-listing' },
+  autoFill: { icon: 'sparkle', name: 'list.autoFill', href: '/features/ai-auto-fill' },
   csvImport: { icon: 'upload', name: 'chapter.crosslisting.items.csvImport', href: '/features/csv-import' },
   listings: { icon: 'grid', name: 'list.listings', href: '/features/my-listings' },
   bulkEdit: { icon: 'pencil', name: 'chapter.listings.items.bulkEdit', href: '/features/bulk-edit' },
@@ -19,7 +20,6 @@ export const TOOLS: Record<Tool, { icon: IconName; name: string; href: string }>
   priceDrops: { icon: 'clock', name: 'list.priceDrops', href: '/features/automatic-price-drops' },
   deadStock: { icon: 'search', name: 'list.deadStock', href: '/features/dead-stock' },
   offers: { icon: 'tag', name: 'list.offers', href: '/features/offers' },
-  autoAccept: { icon: 'zap', name: 'chapter.sales.items.autoOffers', href: '/features/auto-accept-offers' },
   autoOffers: { icon: 'send', name: 'list.autoOffers', href: '/features/send-offers' },
   messages: { icon: 'message', name: 'list.messages', href: '/features/messages' },
   restocker: { icon: 'rotate', name: 'list.restocker', href: '/features/restocker' },
@@ -29,14 +29,14 @@ export const TOOLS: Record<Tool, { icon: IconName; name: string; href: string }>
 };
 
 export const GROUPS: { id: string; tools: Tool[] }[] = [
-  { id: 'list', tools: ['crosslist', 'listings', 'bulkEdit', 'createListing', 'csvImport'] },
+  { id: 'list', tools: ['crosslist', 'listings', 'createListing', 'autoFill', 'csvImport'] },
   { id: 'seen', tools: ['relist', 'followBot', 'refresh', 'shopDesigner', 'deadStock'] },
-  { id: 'sell', tools: ['messages', 'offers', 'autoOffers', 'autoAccept', 'priceDrops'] },
+  { id: 'sell', tools: ['messages', 'offers', 'bulkEdit', 'autoOffers', 'priceDrops'] },
   { id: 'after', tools: ['linking', 'analytics', 'backup', 'labels', 'restocker'] },
 ];
 
 const COLUMNS: Tool[][] = [
-  ['analytics', 'followBot', 'refresh', 'shopDesigner', 'deadStock', 'autoAccept', 'csvImport'],
+  ['analytics', 'followBot', 'refresh', 'shopDesigner', 'deadStock', 'autoFill', 'csvImport'],
   ['offers', 'crosslist', 'bulkEdit', 'labels', 'linking', 'relist', 'backup'],
   ['restocker', 'messages', 'createListing', 'priceDrops', 'autoOffers', 'listings'],
 ];

@@ -164,24 +164,27 @@ function ListingsScene({ onDone }: SceneProps) {
         ))}
       </div>
       <div className="flex h-9 items-center gap-2 text-[13.5px] font-semibold">
-        {['All', ...SHOPS.map((s) => s.name)].map((label) => (
-          <span
-            key={label}
-            className="relative flex h-9 items-center rounded-lg px-3.5 ring-1 ring-inset ring-black/10"
-            style={label === 'Vinted' ? play('laptop-press', FILTER_AT - 0.1, 0.3) : undefined}
-          >
-            {label}
-            {(label === 'All' || label === 'Vinted') && (
-              <span
-                className="absolute inset-0 grid place-items-center rounded-lg bg-ink text-white"
-                style={label === 'All' ? play('laptop-out', FILTER_AT, 0.2, 'ease') : play('laptop-fade', FILTER_AT, 0.2, 'ease')}
-              >
-                {label}
-              </span>
-            )}
-            {label === 'Vinted' && <Cursor className="left-8 top-5 z-20" style={point(FILTER_AT - 0.1, FILTER_AT + 0.6)} />}
-          </span>
-        ))}
+        {[undefined, ...SHOPS.map((s) => s.brand)].map((brand) => {
+          const label = brand ? <Logo brand={brand} size={20} /> : 'All';
+          return (
+            <span
+              key={brand ?? 'all'}
+              className="relative flex h-9 items-center rounded-lg px-3.5 ring-1 ring-inset ring-black/10"
+              style={brand === 'vinted' ? play('laptop-press', FILTER_AT - 0.1, 0.3) : undefined}
+            >
+              {label}
+              {(!brand || brand === 'vinted') && (
+                <span
+                  className="absolute inset-0 grid place-items-center rounded-lg bg-ink text-white"
+                  style={brand ? play('laptop-fade', FILTER_AT, 0.2, 'ease') : play('laptop-out', FILTER_AT, 0.2, 'ease')}
+                >
+                  {label}
+                </span>
+              )}
+              {brand === 'vinted' && <Cursor className="left-8 top-5 z-20" style={point(FILTER_AT - 0.1, FILTER_AT + 0.6)} />}
+            </span>
+          );
+        })}
         <span className="ml-auto flex h-9 w-[230px] items-center gap-2 rounded-lg px-3 font-normal text-[#8b8a94] ring-1 ring-inset ring-black/10">
           <Icon name="search" className="size-[16px] shrink-0" />
           Search title or brand
@@ -562,9 +565,9 @@ const FILL_AT = 1;
 const CREATE_AT = 3.4;
 const FIELD = `flex items-center rounded-xl px-3.5 text-[14.5px] font-semibold ${OUTLINE}`;
 const FILLED: [label: string, value: string, box: string][] = [
-  ['Title', 'Linen Mini Dress', 'h-10'],
-  ['Description', 'Lightweight linen mini dress, worn twice. True to size.', 'h-[62px] leading-tight'],
-  ['Category', 'Women, Dresses, Mini dresses', 'h-10'],
+  ['Title', ITEMS[2].name, 'h-10'],
+  ['Description', 'Brown western belt with a longhorn buckle. Worn twice.', 'h-[62px] leading-tight'],
+  ['Category', 'Men, Accessories, Belts', 'h-10'],
 ];
 
 function CreateListingScene({ onDone }: SceneProps) {
@@ -575,9 +578,16 @@ function CreateListingScene({ onDone }: SceneProps) {
         <Button presses={[CREATE_AT]}>Create listings</Button>
       </div>
       <div className="flex min-h-0 flex-1 gap-4 text-left">
-        <div className="relative w-[200px] shrink-0">
-          <Photo src={ITEMS[4].src} className="size-full rounded-2xl" />
-          <b className={`absolute left-2.5 top-2.5 bg-white ${CHIP}`}>Cover</b>
+        <div className="grid w-[200px] shrink-0 grid-cols-2 content-start gap-2.5">
+          <div className={`relative col-span-2 aspect-square rounded-2xl ${OUTLINE}`}>
+            <Photo src={ITEMS[2].src} className="size-full rounded-2xl" />
+            <b className={`absolute left-2.5 top-2.5 bg-white ${CHIP} ${OUTLINE}`}>Cover</b>
+          </div>
+          {[0, 1].map((i) => (
+            <span key={i} className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-black/15 text-[26px] text-[#8b8a94]">
+              +
+            </span>
+          ))}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2.5">
           <div className="flex h-9 items-center justify-between text-[16px] font-bold">
@@ -597,7 +607,7 @@ function CreateListingScene({ onDone }: SceneProps) {
           ))}
           <div className="grid grid-cols-3 gap-2.5">
             {[
-              ['Price', ITEMS[4].price],
+              ['Price', ITEMS[2].price],
               ['Condition', 'Very good'],
               ['Size', 'M'],
             ].map(([label, value]) => (
@@ -637,6 +647,52 @@ function CreateListingScene({ onDone }: SceneProps) {
               <Switch />
             </div>
           ))}
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+const READ_AT = 1.2;
+const READ: [label: string, value: string, box: string][] = [
+  ['Title', ITEMS[7].name, 'h-10'],
+  ['Description', 'Black knit beanie with a white star on the front.', 'h-[62px] leading-tight'],
+  ['Category', 'Accessories, Hats, Beanies', 'h-10'],
+  ['Colours', 'Black, White', 'h-10'],
+];
+
+function AutoFillScene({ onDone }: SceneProps) {
+  return (
+    <Frame active="My Listings" seconds={7.6} onDone={onDone}>
+      <div className="flex h-11 items-center gap-3">
+        <Title from="Create listing" to="Filled in from one photo" at={READ_AT + 2.9} className="flex-1 text-[23px]" />
+        <Button presses={[READ_AT]}>
+          <Icon name="sparkle" className="size-5" />
+          Auto-fill
+        </Button>
+      </div>
+      <div className="flex min-h-0 flex-1 gap-5 text-left">
+        <div className={`relative w-[400px] shrink-0 rounded-2xl ${OUTLINE}`}>
+          <Photo src={ITEMS[7].src} className="size-full rounded-2xl" />
+          <Steps
+            className="left-3 top-3"
+            steps={[
+              ['Cover', 0, `bg-white text-ink ${OUTLINE}`],
+              ['Reading your photo', READ_AT + 0.3, AMBER],
+              ['Filled in', READ_AT + 2.7, MINT],
+            ]}
+          />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+          {READ.map(([label, value, box], i) => (
+            <div key={label}>
+              <div className={`mb-1 text-[12.5px] ${MUTED}`}>{label}</div>
+              <div className={`${FIELD} ${box}`}>
+                <span style={play('laptop-rise', READ_AT + 0.9 + i * 0.45)}>{value}</span>
+              </div>
+            </div>
+          ))}
+          <div className={`mt-auto text-[13.5px] ${MUTED}`}>Only fills empty fields, so what you typed stays</div>
         </div>
       </div>
     </Frame>
@@ -989,7 +1045,7 @@ function SendOffersScene({ onDone }: SceneProps) {
 const ORDERS: { item: number; brand: Brand; buyer: string }[] = [
   { item: 0, brand: 'depop', buyer: 'Mia' },
   { item: 1, brand: 'vinted', buyer: 'Jonas' },
-  { item: 2, brand: 'depop', buyer: 'Priya' },
+  { item: 2, brand: 'ebay', buyer: 'Priya' },
 ];
 const PRINT_AT = 2.9;
 const BARCODE = 'repeating-linear-gradient(90deg, #1d1a16 0 2px, transparent 2px 5px, #1d1a16 5px 6px, transparent 6px 10px)';
@@ -1081,13 +1137,13 @@ function RestockScene({ onDone }: SceneProps) {
         {(['vinted', 'depop'] as const).map((brand) => (
           <ShopCard key={brand} brand={brand} className="relative p-3">
             <Photo
-              src={ITEMS[0].src}
+              src={ITEMS[7].src}
               className="h-[300px] w-full rounded-xl"
               style={brand === 'vinted' ? play('laptop-remove', RESTOCK.hide, 0.4, 'ease') : undefined}
             />
             <Steps className="left-5 top-5" steps={STOCK[brand].states} />
-            <div className="mt-2.5 truncate text-[14.5px]">{ITEMS[0].name}</div>
-            <div className="text-[19px] font-bold leading-tight">{ITEMS[0].price}</div>
+            <div className="mt-2.5 truncate text-[14.5px]">{ITEMS[7].name}</div>
+            <div className="text-[19px] font-bold leading-tight">{ITEMS[7].price}</div>
             <div className={`relative mt-2 flex h-9 items-center rounded-lg bg-[#f6f6f8] px-3 text-[13.5px] ${MUTED}`}>
               {STOCK[brand].label}
               <Steps
@@ -1123,6 +1179,7 @@ function RestockScene({ onDone }: SceneProps) {
 const SCENES = {
   crosslist: CrosslistScene,
   createListing: CreateListingScene,
+  autoFill: AutoFillScene,
   csvImport: CsvImportScene,
   listings: ListingsScene,
   bulkEdit: BulkEditScene,

@@ -252,28 +252,6 @@ export const TOOL_DEMOS = {
       ))}
     </div>
   ),
-  autoAccept: (
-    <div className="grid gap-2.5">
-      <div className="flex items-center justify-between text-[15px] font-semibold">
-        Accept at 90% or more
-        {TOGGLE}
-      </div>
-      <div className="relative mb-2 h-2 rounded-full bg-black/10">
-        <i className="absolute inset-y-0 left-[72%] right-0 rounded-full bg-[#0b6b49]" />
-        <i className="absolute -top-[7px] left-[69%] size-[22px] rounded-full bg-white shadow-md ring-1 ring-black/10" />
-      </div>
-      <Row className="bg-[#dff3ea]">
-        <Photo item="jacket" className="size-[42px] rounded-lg" />
-        <span className="flex-1 font-medium">£44 of £48</span>
-        <span className="text-[13px] font-semibold text-[#0b6b49]">Accepted for you</span>
-      </Row>
-      <Row>
-        <Photo item="knit" className="size-[42px] rounded-lg" />
-        <span className="flex-1 font-medium">£19 of £30</span>
-        <span className={NOTE}>Waits for you</span>
-      </Row>
-    </div>
-  ),
   autoOffers: (
     <div className="flex items-center gap-4">
       <div className="relative">
@@ -402,6 +380,29 @@ export const TOOL_DEMOS = {
           <Row key={brand}>
             <Shop brand={brand} />
             <span className={`${CHIP} ${GOOD} ml-auto`}>Draft made</span>
+          </Row>
+        ))}
+      </div>
+    </div>
+  ),
+  autoFill: (
+    <div className="flex items-center gap-4">
+      <div className="relative">
+        <Photo item="star" className="h-[170px] w-[130px] rounded-xl ring-1 ring-black/10" />
+        <span className={`${CHIP} ${GOOD} absolute bottom-2 left-2 flex items-center gap-1 shadow-md`}>
+          <Icon name="sparkle" className="size-3.5" />
+          Auto-fill
+        </span>
+      </div>
+      <div className="grid flex-1 gap-[7px]">
+        {[
+          ['Title', ITEMS.star.name],
+          ['Category', 'Hats, Beanies'],
+          ['Colours', 'Black, White'],
+        ].map(([label, value]) => (
+          <Row key={label} className="block ring-1 ring-black/10">
+            <span className={`block ${NOTE}`}>{label}</span>
+            <span className="font-medium">{value}</span>
           </Row>
         ))}
       </div>

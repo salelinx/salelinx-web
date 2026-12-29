@@ -229,6 +229,7 @@
         "labels": "把一整天的面单合并成一个 PDF",
         "analytics": "扣除商品成本和支出后，你真正赚到的钱",
         "createListing": "商品只写一次，同时发布到你的所有店铺",
+        "autoFill": "读取你的照片，自动填写标题、描述和分类",
         "csvImport": "把库存表格导入为商品",
         "backup": "保存商品和照片的副本，即使商品被下架也还在"
       }
@@ -821,6 +822,9 @@
     "list": {
       "createListing": {
         "name": "创建商品"
+      },
+      "autoFill": {
+        "name": "AI 自动填写"
       },
       "listings": {
         "name": "我的商品"
