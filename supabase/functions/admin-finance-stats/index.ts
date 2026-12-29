@@ -11,6 +11,10 @@
 // count; a plan change's proration is not a monthly price, so for those the
 // list price is converted at the rate that payment settled at.
 //
+// App Store and Google Play payments come from store_payments (088) and are
+// reported apart, under `stores`. They carry the customer's price, so they are
+// converted at the latest rate Stripe settled in that currency.
+//
 // Auth: the same gate as admin-list-payments (getUser, AAL2, admin_users).
 
 import Stripe from "https://esm.sh/stripe@17.0.0?target=deno";
@@ -25,9 +29,11 @@ import {
   mrrMovement,
   percent,
   perMonth,
+  storeStats,
   trialFunnel,
   trialMrr,
   type BalanceTxn,
+  type StorePayment,
   type SubHistory,
   type TrialPlan,
 } from "./stats.ts";
@@ -77,6 +83,22 @@ function customerOf(sub: Stripe.Subscription) {
 
 const tierOf = (sub: Stripe.Subscription) =>
   sub.items.data[0]?.price?.metadata?.tier_id ?? "unknown";
+
+// Every row of a read: PostgREST returns at most 1000 a request.
+async function allRows<T>(
+  page: (from: number, to: number) => PromiseLike<{
+    data: T[] | null;
+    error: { message: string } | null;
+  }>,
+) {
+  const rows: T[] = [];
+  for (;;) {
+    const { data, error } = await page(rows.length, rows.length + 999);
+    if (error || !data) return { data: null, error };
+    rows.push(...data);
+    if (data.length < 1000) return { data: rows, error: null };
+  }
+}
 
 async function take<T>(list: AsyncIterable<T>, max: number): Promise<T[]> {
   const out: T[] = [];
@@ -167,6 +189,7 @@ Deno.serve(async (req) => {
   let movement: ReturnType<typeof mrrMovement>;
   let trials: ReturnType<typeof trialFunnel>;
   let trial: ReturnType<typeof trialMrr>;
+  let rates: ReturnType<typeof latestRates>;
   try {
     const [balanceTxns, balance, payouts, subs, invoices] = await Promise.all([
       take(stripe.balanceTransactions.list({ limit: 100 }), MAX_TXNS),
@@ -334,7 +357,7 @@ Deno.serve(async (req) => {
         },
       ];
     });
-    const rates = latestRates(
+    rates = latestRates(
       invoices.flatMap((inv) => {
         const charge = typeof inv.charge === "object" ? inv.charge : null;
         const bt =
@@ -440,16 +463,27 @@ Deno.serve(async (req) => {
   // First payments, comps and referral credits come from the database: it
   // records the first payment exactly, a comp row (no Stripe subscription) is
   // invisible to Stripe, and each referral credit's receipt is stored there.
-  const [newRes, compRes, referralRes, ownersRes] = await Promise.all([
+  const [
+    newRes,
+    compRes,
+    referralRes,
+    ownersRes,
+    storeSubsRes,
+    storePaymentsRes,
+  ] = await Promise.all([
     admin
       .from("subscriptions")
       .select("user_id", { count: "exact", head: true })
-      .gte("first_paid_at", new Date(monthStart * 1000).toISOString()),
+      .gte("first_paid_at", new Date(monthStart * 1000).toISOString())
+      .is("apple_original_transaction_id", null)
+      .is("google_purchase_token", null),
     admin
       .from("subscriptions")
       .select("user_id", { count: "exact", head: true })
       .eq("status", "active")
-      .is("stripe_subscription_id", null),
+      .is("stripe_subscription_id", null)
+      .is("apple_original_transaction_id", null)
+      .is("google_purchase_token", null),
     admin
       .from("referrals")
       .select("status, reward_amount_cents, reward_currency"),
@@ -462,12 +496,38 @@ Deno.serve(async (req) => {
             [...failing, ...leaving].map((f) => f.customer_id),
           )
       : Promise.resolve({ data: [], error: null }),
+    allRows<{
+      user_id: string;
+      status: string;
+      google_purchase_token: string | null;
+    }>((from, to) =>
+      admin
+        .from("subscriptions")
+        .select("user_id, status, google_purchase_token")
+        .or(
+          "apple_original_transaction_id.not.is.null,google_purchase_token.not.is.null",
+        )
+        .in("status", ["active", "trialing"])
+        .gte("current_period_end", now.toISOString())
+        .order("id")
+        .range(from, to),
+    ),
+    allRows<StorePayment & { store: string }>((from, to) =>
+      admin
+        .from("store_payments")
+        .select("store, user_id, amount, refunded, currency, paid_at")
+        .order("paid_at")
+        .order("transaction_id")
+        .range(from, to),
+    ),
   ]);
   for (const [name, res] of [
     ["first_paid_at", newRes],
     ["comp", compRes],
     ["referrals", referralRes],
     ["owners", ownersRes],
+    ["store subscriptions", storeSubsRes],
+    ["store payments", storePaymentsRes],
   ] as const)
     if (res.error)
       console.error(
@@ -475,6 +535,16 @@ Deno.serve(async (req) => {
         res.error.message,
       );
   const newPaying = newRes.error ? null : (newRes.count ?? 0);
+
+  const store = (name: "apple" | "google") =>
+    storeStats(
+      storeSubsRes.data!.filter(
+        (s) => (s.google_purchase_token ? "google" : "apple") === name,
+      ),
+      storePaymentsRes.data!.filter((p) => p.store === name),
+      months,
+      rates,
+    );
 
   const credited = new Map<string, { amount: number; count: number }>();
   let referralsWaiting = 0;
@@ -562,6 +632,10 @@ Deno.serve(async (req) => {
       ...c,
     })),
     referrals_waiting: referralsWaiting,
+    stores:
+      storeSubsRes.data && storePaymentsRes.data
+        ? { apple: store("apple"), google: store("google") }
+        : null,
     paying,
     paid_nothing: paidNothing + (compRes.count ?? 0),
     trialing,

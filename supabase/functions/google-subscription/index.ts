@@ -9,6 +9,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
+import { notifyStore, recordStorePayment } from "../_shared/store-payments.ts";
 
 const PACKAGE = "com.salelinx.app";
 const TIERS: Record<string, string> = {
@@ -28,6 +29,7 @@ const json = (body: unknown, status = 200) =>
 export interface LineItem {
   productId?: string;
   expiryTime?: string;
+  latestSuccessfulOrderId?: string;
   autoRenewingPlan?: { autoRenewEnabled?: boolean };
   offerDetails?: { offerId?: string };
   offerPhase?: { freeTrial?: unknown; basePrice?: unknown; introductoryPrice?: unknown; prorationPeriod?: unknown };
@@ -39,6 +41,20 @@ export interface PlaySubscription {
   acknowledgementState?: string;
   externalAccountIdentifiers?: { obfuscatedExternalAccountId?: string };
   lineItems?: LineItem[];
+  testPurchase?: unknown;
+  canceledStateContext?: { replacementCancellation?: unknown };
+}
+interface Money {
+  currencyCode?: string;
+  units?: string;
+  nanos?: number;
+}
+interface PlayOrder {
+  purchaseToken?: string;
+  state?: string;
+  createTime: string;
+  total?: Money;
+  orderHistory?: { partialRefundEvents?: { refundDetails?: { total?: Money } }[] };
 }
 
 // A trial is the offer's free first phase. Google names the phase each period is in
@@ -175,6 +191,8 @@ async function write(token: string, sub: PlaySubscription, expectUser?: string):
     },
     { onConflict: "google_purchase_token" },
   );
+  // Google still notifies us about a purchase after its account is deleted.
+  if (error?.code === "23503") throw new NotOurs("no such account");
   if (error) throw new Error(error.message);
 
   if (sub.acknowledgementState === "ACKNOWLEDGEMENT_STATE_PENDING" && status !== "canceled") {
@@ -191,6 +209,54 @@ async function write(token: string, sub: PlaySubscription, expectUser?: string):
   return "ok";
 }
 
+const hundredths = (m?: Money) => Number(m?.units ?? 0) * 100 + Math.round((m?.nanos ?? 0) / 1e7);
+
+async function recordPayment(
+  token: string,
+  sub: PlaySubscription,
+  orderId = sub.lineItems?.[0]?.latestSuccessfulOrderId,
+): Promise<void> {
+  const tierId = TIERS[sub.lineItems?.[0]?.productId ?? ""];
+  if (!tierId || !orderId || sub.testPurchase) return;
+  const res = await fetch(
+    `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/orders/${encodeURIComponent(orderId)}`,
+    { headers: { Authorization: `Bearer ${await accessToken()}` } },
+  );
+  if (!res.ok) throw new Error(`Play order: ${res.status}`);
+  const order: PlayOrder = await res.json();
+  const amount = hundredths(order.total);
+  // The order id can come from the notification, which anyone could send.
+  if (order.purchaseToken !== token || !amount || order.state === "PENDING" || order.state === "CANCELED") return;
+  await recordStorePayment(admin, {
+    store: "google",
+    transaction_id: orderId,
+    user_id: sub.externalAccountIdentifiers?.obfuscatedExternalAccountId ?? null,
+    tier_id: tierId,
+    // Google numbers renewals after the first order: GPA.1234..0, GPA.1234..1.
+    reason: orderId.includes("..") ? "subscription_cycle" : sub.linkedPurchaseToken ? null : "subscription_create",
+    amount,
+    refunded: order.state === "REFUNDED"
+      ? amount
+      : (order.orderHistory?.partialRefundEvents ?? []).reduce((sum, e) => sum + hundredths(e.refundDetails?.total), 0),
+    currency: order.total!.currencyCode!.toLowerCase(),
+    paid_at: order.createTime,
+  });
+}
+
+function eventOf(notificationType: number | undefined, sub: PlaySubscription): string | null {
+  switch (notificationType) {
+    case 4: // purchased
+      return statusOf(sub) === "trialing" ? "New trial" : null;
+    case 5: // on hold
+    case 6: // in grace period
+      return "Payment failed";
+    case 13: // expired
+      return sub.canceledStateContext?.replacementCancellation ? null : "Subscription cancelled";
+    default:
+      return null;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -200,9 +266,24 @@ Deno.serve(async (req) => {
     try {
       const data = typeof body.message.data === "string" ? atob(body.message.data) : "";
       const note = JSON.parse(data || "{}");
-      const token = note.subscriptionNotification?.purchaseToken ?? note.voidedPurchaseNotification?.purchaseToken;
+      const voided = note.voidedPurchaseNotification;
+      const token = note.subscriptionNotification?.purchaseToken ?? voided?.purchaseToken;
       if (note.packageName !== PACKAGE || typeof token !== "string") return json({ ok: true });
-      await write(token, await read(token));
+      const sub = await read(token);
+      try {
+        await write(token, sub);
+      } finally {
+        // Money taken for a deleted account is still recorded.
+        await recordPayment(token, sub, voided?.orderId);
+      }
+      const event = eventOf(note.subscriptionNotification?.notificationType, sub);
+      if (event && !sub.testPurchase) {
+        await notifyStore(admin, event, {
+          store: "google",
+          user_id: sub.externalAccountIdentifiers!.obfuscatedExternalAccountId!,
+          tier_id: TIERS[sub.lineItems![0].productId!],
+        });
+      }
       return json({ ok: true });
     } catch (err) {
       console.error("[google-subscription] notification:", err);

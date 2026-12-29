@@ -7,6 +7,7 @@ import {
   mrrMovement,
   percent,
   perMonth,
+  storeStats,
   trialFunnel,
   trialMrr,
   type BalanceTxn,
@@ -253,5 +254,49 @@ describe("MRR with trials", () => {
         rates,
       ),
     ).toEqual({ amount: 999 + 1000 + 1044, counted: 3, unpriced: 2 });
+  });
+});
+
+describe("storeStats", () => {
+  it("converts takings, prices each subscription and keeps unknown currencies apart", () => {
+    const pay = (
+      user_id: string | null,
+      amount: number,
+      currency: string,
+      paid_at: string,
+      refunded = 0,
+    ) => ({ user_id, amount, refunded, currency, paid_at });
+    expect(
+      storeStats(
+        [
+          { user_id: "a", status: "active" },
+          { user_id: "b", status: "active" },
+          { user_id: "c", status: "active" },
+          { user_id: "d", status: "trialing" },
+        ],
+        [
+          pay("a", 1000, "eur", "2026-10-31T23:59:59+00:00"),
+          pay(null, 500, "gbp", "2026-11-30T23:59:59+00:00"),
+          pay("a", 2000, "eur", "2026-12-01T00:00:00+00:00", 1000),
+          pay("b", 7999, "pln", "2026-12-02T00:00:00+00:00", 999),
+        ],
+        ["2026-11", "2026-12"],
+        new Map([
+          ["gbp", 1],
+          ["eur", 0.87],
+        ]),
+      ),
+    ).toEqual({
+      mrr: 1740,
+      unpriced: 2,
+      paying: 3,
+      trialing: 1,
+      by_month: [
+        { month: "2026-11", gross: 500, refunds: 0 },
+        { month: "2026-12", gross: 1740, refunds: 870 },
+      ],
+      all_time: { gross: 3110, refunds: 870 },
+      unconverted: [{ currency: "pln", amount: 7000 }],
+    });
   });
 });
