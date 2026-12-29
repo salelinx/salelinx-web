@@ -243,6 +243,31 @@ export function trialMrr(trials: TrialPlan[], rates: Map<string, number>) {
   return { amount, counted, unpriced };
 }
 
+/** An App Store payment, in minor units of the currency the customer paid in. */
+export type ApplePayment = {
+  amount: number;
+  currency: string;
+  paid_at: string;
+  refunded_at: string | null;
+};
+
+export function appleRevenue(payments: ApplePayment[], month: string) {
+  const out = new Map<
+    string,
+    { currency: string; this_month: number; all_time: number }
+  >();
+  for (const p of payments) {
+    if (p.refunded_at) continue;
+    const c = out.get(p.currency) ??
+      { currency: p.currency, this_month: 0, all_time: 0 };
+    c.all_time += p.amount;
+    if (monthKey(Date.parse(p.paid_at) / 1000) === month)
+      c.this_month += p.amount;
+    out.set(p.currency, c);
+  }
+  return [...out.values()].sort((a, b) => b.all_time - a.all_time);
+}
+
 /** A share of `whole`, as a whole percentage, or null when there is nothing to divide by. */
 export function percent(part: number, whole: number): number | null {
   return whole > 0 ? Math.round((part / whole) * 100) : null;

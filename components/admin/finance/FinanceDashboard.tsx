@@ -1,8 +1,8 @@
 "use client";
 
-// /admin/finance: revenue, MRR and customer counts from Stripe, through the
-// admin-finance-stats Edge Function. Loaded after the page renders, like the
-// overview's Latest payments, so a slow Stripe read never blocks the console.
+// /admin/finance: revenue, MRR and customer counts from Stripe, plus App Store
+// sales, through the admin-finance-stats Edge Function. Loaded after the page
+// renders, so a slow Stripe read never blocks the console.
 
 import { useEffect, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
@@ -72,6 +72,21 @@ function Table({
         ))}
       </tbody>
     </table>
+  );
+}
+
+type AppStore = NonNullable<AdminFinanceStats["app_store"]>;
+
+/** "€16.99 + £14.99": App Store sales are not converted. */
+function appStoreMoney(
+  revenue: AppStore["revenue"],
+  period: "this_month" | "all_time",
+): string {
+  return (
+    revenue
+      .filter((r) => r[period])
+      .map((r) => money(r[period], r.currency))
+      .join(" + ") || "None"
   );
 }
 
@@ -258,6 +273,37 @@ export function FinanceDashboard() {
                   note="Money paid back to customers this month."
                 />
               </div>
+
+              <RowTitle>App Store</RowTitle>
+              {stats.app_store ? (
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                  <Stat
+                    label="Charged this month"
+                    value={appStoreMoney(stats.app_store.revenue, "this_month")}
+                    hint="Not in the Stripe figures"
+                    note="What iOS customers paid Apple this month, less refunded payments, VAT included and before Apple's commission. Apple pays it out monthly; the exact payout is in App Store Connect."
+                  />
+                  <Stat
+                    label="Charged all time"
+                    value={appStoreMoney(stats.app_store.revenue, "all_time")}
+                    note="Every App Store payment recorded, less refunded payments, VAT included and before Apple's commission."
+                  />
+                  <Stat
+                    label="Paying"
+                    value={String(stats.app_store.paying)}
+                    note="Active iOS subscriptions out of their free trial."
+                  />
+                  <Stat
+                    label="On a trial"
+                    value={String(stats.app_store.trialing)}
+                    note="iOS subscriptions still in their free trial."
+                  />
+                </div>
+              ) : (
+                <p className="text-sm text-red-600">
+                  Could not load App Store payments.
+                </p>
+              )}
 
               <RowTitle>Including trials</RowTitle>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -591,9 +637,10 @@ export function FinanceDashboard() {
               </div>
 
               <p className="text-xs text-zinc-400">
-                All money is in {cur.toUpperCase()}, as Stripe settled it:
-                payments in other currencies are converted at the rate Stripe
-                used. Hover a figure to see how it is worked out.
+                Except App Store sales, money is in {cur.toUpperCase()}, as
+                Stripe settled it: payments in other currencies are converted at
+                the rate Stripe used. Hover a figure to see how it is worked
+                out.
               </p>
             </>
           )}

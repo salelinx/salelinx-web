@@ -11,12 +11,16 @@
 // count; a plan change's proration is not a monthly price, so for those the
 // list price is converted at the rate that payment settled at.
 //
+// App Store payments (apple_payments) are reported apart, per currency: Apple
+// tells us neither its commission nor what a payment settles as in GBP.
+//
 // Auth: the same gate as admin-list-payments (getUser, AAL2, admin_users).
 
 import Stripe from "https://esm.sh/stripe@17.0.0?target=deno";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
 import {
+  appleRevenue,
   latestRates,
   moneyByMonth,
   moneySince,
@@ -27,6 +31,7 @@ import {
   perMonth,
   trialFunnel,
   trialMrr,
+  type ApplePayment,
   type BalanceTxn,
   type SubHistory,
   type TrialPlan,
@@ -440,16 +445,49 @@ Deno.serve(async (req) => {
   // First payments, comps and referral credits come from the database: it
   // records the first payment exactly, a comp row (no Stripe subscription) is
   // invisible to Stripe, and each referral credit's receipt is stored there.
-  const [newRes, compRes, referralRes, ownersRes] = await Promise.all([
+  const appleSubs = (status: string) =>
     admin
       .from("subscriptions")
       .select("user_id", { count: "exact", head: true })
-      .gte("first_paid_at", new Date(monthStart * 1000).toISOString()),
+      .not("apple_original_transaction_id", "is", null)
+      .eq("status", status)
+      .gte("current_period_end", now.toISOString());
+  const applePayments = async () => {
+    const rows: ApplePayment[] = [];
+    // PostgREST returns at most 1000 rows a request.
+    for (;;) {
+      const { data, error } = await admin
+        .from("apple_payments")
+        .select("amount, currency, paid_at, refunded_at")
+        .order("transaction_id")
+        .range(rows.length, rows.length + 999);
+      if (error) return { data: null, error };
+      rows.push(...data);
+      if (data.length < 1000) return { data: rows, error: null };
+    }
+  };
+  const [
+    newRes,
+    compRes,
+    referralRes,
+    ownersRes,
+    applePayingRes,
+    appleTrialRes,
+    applePaymentsRes,
+  ] = await Promise.all([
+    admin
+      .from("subscriptions")
+      .select("user_id", { count: "exact", head: true })
+      .gte("first_paid_at", new Date(monthStart * 1000).toISOString())
+      .is("apple_original_transaction_id", null)
+      .is("google_purchase_token", null),
     admin
       .from("subscriptions")
       .select("user_id", { count: "exact", head: true })
       .eq("status", "active")
-      .is("stripe_subscription_id", null),
+      .is("stripe_subscription_id", null)
+      .is("apple_original_transaction_id", null)
+      .is("google_purchase_token", null),
     admin
       .from("referrals")
       .select("status, reward_amount_cents, reward_currency"),
@@ -462,12 +500,18 @@ Deno.serve(async (req) => {
             [...failing, ...leaving].map((f) => f.customer_id),
           )
       : Promise.resolve({ data: [], error: null }),
+    appleSubs("active"),
+    appleSubs("trialing"),
+    applePayments(),
   ]);
   for (const [name, res] of [
     ["first_paid_at", newRes],
     ["comp", compRes],
     ["referrals", referralRes],
     ["owners", ownersRes],
+    ["apple paying", applePayingRes],
+    ["apple trials", appleTrialRes],
+    ["apple payments", applePaymentsRes],
   ] as const)
     if (res.error)
       console.error(
@@ -562,6 +606,14 @@ Deno.serve(async (req) => {
       ...c,
     })),
     referrals_waiting: referralsWaiting,
+    app_store:
+      applePayingRes.error || appleTrialRes.error || !applePaymentsRes.data
+        ? null
+        : {
+            paying: applePayingRes.count ?? 0,
+            trialing: appleTrialRes.count ?? 0,
+            revenue: appleRevenue(applePaymentsRes.data, monthKey(monthStart)),
+          },
     paying,
     paid_nothing: paidNothing + (compRes.count ?? 0),
     trialing,

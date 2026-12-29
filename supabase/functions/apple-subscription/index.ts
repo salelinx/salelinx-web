@@ -91,6 +91,26 @@ async function write(
   if (error) throw new Error(error.message);
 }
 
+async function recordPayment(tx: JWSTransactionDecodedPayload): Promise<void> {
+  if (tx.environment !== "Production" || !tx.price) return;
+  const { error } = await admin.from("apple_payments").upsert({
+    transaction_id: tx.transactionId,
+    user_id: tx.appAccountToken,
+    tier_id: TIERS[tx.productId!],
+    reason: tx.transactionReason === "RENEWAL"
+      ? "subscription_cycle"
+      : tx.transactionId === tx.originalTransactionId
+      ? "subscription_create"
+      : null,
+    // Apple sends thousandths of the currency; Stripe's amounts are hundredths.
+    amount: Math.round(tx.price / 10),
+    currency: tx.currency!.toLowerCase(),
+    paid_at: new Date(tx.purchaseDate!).toISOString(),
+    refunded_at: tx.revocationDate ? new Date(tx.revocationDate).toISOString() : null,
+  });
+  if (error) throw new Error(error.message);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -107,6 +127,7 @@ Deno.serve(async (req) => {
         ? await verify<JWSRenewalInfoDecodedPayload>(data.signedRenewalInfo)
         : undefined;
       await write(tx, renewal);
+      await recordPayment(tx);
       return json({ ok: true });
     } catch (err) {
       console.error("[apple-subscription] notification:", err);

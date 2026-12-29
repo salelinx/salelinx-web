@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  appleRevenue,
   latestRates,
   moneyByMonth,
   moneySince,
@@ -253,5 +254,30 @@ describe("MRR with trials", () => {
         rates,
       ),
     ).toEqual({ amount: 999 + 1000 + 1044, counted: 3, unpriced: 2 });
+  });
+});
+
+describe("appleRevenue", () => {
+  it("sums each currency apart and leaves out refunded payments", () => {
+    const pay = (amount: number, currency: string, paid_at: string, refunded_at: string | null = null) => ({
+      amount,
+      currency,
+      paid_at,
+      refunded_at,
+    });
+    expect(
+      appleRevenue(
+        [
+          pay(799, "gbp", "2026-12-02T10:00:00+00:00"),
+          pay(1699, "eur", "2026-12-29T13:06:29+00:00"),
+          pay(1699, "eur", "2026-11-30T23:59:59+00:00"),
+          pay(2899, "eur", "2026-12-01T00:00:00+00:00", "2026-12-03T00:00:00+00:00"),
+        ],
+        "2026-12",
+      ),
+    ).toEqual([
+      { currency: "eur", this_month: 1699, all_time: 3398 },
+      { currency: "gbp", this_month: 799, all_time: 799 },
+    ]);
   });
 });

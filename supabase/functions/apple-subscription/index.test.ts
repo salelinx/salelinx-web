@@ -30,6 +30,7 @@ const USER = "11111111-1111-1111-1111-111111111111";
 const tx = { bundleId: "com.salelinx.ios", productId: "com.salelinx.app.pro.monthly", appAccountToken: USER, originalTransactionId: "2000000", expiresDate: Date.now() + 7 * 864e5, originalPurchaseDate: Date.now(), offerDiscountType: "FREE_TRIAL", environment: "Sandbox" };
 
 const upserts: unknown[] = [];
+const payments: Record<string, unknown>[] = [];
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input instanceof Request ? input.url : input);
@@ -40,6 +41,10 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.includes("/rest/v1/subscriptions") && method === "POST") {
     const body = init?.body ?? (input instanceof Request ? await input.text() : "");
     upserts.push(JSON.parse(String(body)));
+    return new Response(null, { status: 201 });
+  }
+  if (url.includes("/rest/v1/apple_payments") && method === "POST") {
+    payments.push(JSON.parse(String(init?.body ?? (input instanceof Request ? await input.text() : ""))));
     return new Response(null, { status: 201 });
   }
   return realFetch(input, init);
@@ -69,4 +74,26 @@ Deno.test("verifies the App Store chain and signature", async () => {
   ];
   for (const [name, res, want] of cases) assertEquals([name, (await res).status], [name, want]);
   assertEquals(upserts.map((u: any) => [u.status, u.tier_version, u.cancel_at_period_end]), [["trialing", 3, undefined], ["trialing", 3, true]]);
+});
+
+Deno.test("records real App Store payments from notifications", async () => {
+  const at = Date.UTC(2026, 11, 29, 13);
+  const paid = { ...tx, environment: "Production", offerDiscountType: undefined, transactionId: "390", originalTransactionId: "390", transactionReason: "PURCHASE", price: 16990, currency: "EUR", purchaseDate: at };
+  const row = { transaction_id: "390", user_id: USER, tier_id: "pro", reason: "subscription_create", amount: 1699, currency: "eur", paid_at: "2026-12-29T13:00:00.000Z", refunded_at: null };
+  payments.length = 0;
+  await post({ jws: await sign(paid) }, "Bearer u");
+  for (const t of [
+    { ...paid, environment: "Sandbox" },
+    { ...paid, price: 0 },
+    paid,
+    { ...paid, transactionId: "391" },
+    { ...paid, transactionId: "392", transactionReason: "RENEWAL" },
+    { ...paid, revocationDate: at },
+  ]) assertEquals((await post(await note(await sign(t)))).status, 200);
+  assertEquals(payments, [
+    row,
+    { ...row, transaction_id: "391", reason: null },
+    { ...row, transaction_id: "392", reason: "subscription_cycle" },
+    { ...row, refunded_at: "2026-12-29T13:00:00.000Z" },
+  ]);
 });
