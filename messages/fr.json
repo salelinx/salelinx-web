@@ -889,7 +889,6 @@
     "basicNote": "<strong>Basique est gratuit.</strong> Sans forfait, vous gardez Mes annonces, Statistiques, {crosslists} crosslists et {relists} republications par mois. Aucune carte requise.",
     "ebayNote": "La plupart des fonctionnalités marchent sur Depop, Vinted et eBay. Les abonnements, les désabonnements et le Restocker marchent seulement sur Depop et Vinted, et le Rafraîchissement automatique et le Shop designer seulement sur Depop.",
     "unlimited": "Illimité",
-    "notIncluded": "non inclus",
     "everythingInBasic": "Tout ce qui est dans Basique",
     "cloudStorage": "Stockage cloud",
     "storageGb": "{value} Go",
@@ -930,6 +929,7 @@
       "support_response_hours": "Réponse du support"
     },
     "feature": {
+      "create_listing": "Créer une annonce",
       "bulk_edit": "Édition groupée",
       "duplicate": "Dupliquer des annonces",
       "depop_discounts": "Remises Depop",
@@ -951,6 +951,7 @@
       "custom_dashboards": "Pages Statistiques personnalisées"
     },
     "basicDetail": {
+      "create_listing": "Remplie depuis une photo, puis créée sur vos boutiques",
       "bulk_edit": "Changez prix, titres et photos en une fois",
       "analytics": "Ce que vous avez vraiment gagné sur vos trois boutiques",
       "sales_ledger": "Toutes vos ventes dans une liste, prête à exporter",

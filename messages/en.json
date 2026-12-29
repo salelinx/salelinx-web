@@ -886,10 +886,9 @@
     "startStarterNow": "Start Starter now",
     "perMonth": "/mo",
     "vatNote": "Prices shown are the final price you pay. No VAT is added. Cancel any time. Cancel before your 14-day free trial ends and you pay nothing. Payments are non-refundable.",
-    "basicNote": "<strong>Basic is free.</strong> Without a plan you still get My Listings, Analytics, {crosslists} crosslists and {relists} relists a month. No card needed.",
+    "basicNote": "<strong>Basic is free.</strong> Without a plan you still get My Listings, Create listing with Auto-fill, Analytics, {crosslists} crosslists and {relists} relists a month. No card needed.",
     "ebayNote": "Most features work on Depop, Vinted and eBay. Follows, unfollows and the Restocker work on Depop and Vinted only, and Auto-refresh and Shop designer on Depop only.",
     "unlimited": "Unlimited",
-    "notIncluded": "not included",
     "everythingInBasic": "Everything in Basic",
     "cloudStorage": "Cloud storage",
     "storageGb": "{value} GB",
@@ -930,6 +929,7 @@
       "support_response_hours": "Support response"
     },
     "feature": {
+      "create_listing": "Create listing",
       "bulk_edit": "Bulk edit",
       "duplicate": "Duplicate listings",
       "depop_discounts": "Depop discounts",
@@ -951,6 +951,7 @@
       "custom_dashboards": "Custom Analytics pages"
     },
     "basicDetail": {
+      "create_listing": "Fill it in from a photo, then make it on your shops",
       "bulk_edit": "Change prices, titles and photos in one go",
       "analytics": "What you really made across all three shops",
       "sales_ledger": "Every sale in one list, ready to export",

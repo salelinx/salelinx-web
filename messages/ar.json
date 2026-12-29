@@ -889,7 +889,6 @@
     "basicNote": "<strong>الخطة الأساسية مجانية.</strong> بدون خطة تحصل على إعلاناتي والتحليلات و{crosslists} عمليات نشر متقاطع و{relists} عمليات إعادة نشر شهرياً. لا حاجة إلى بطاقة.",
     "ebayNote": "تعمل معظم الميزات على Depop وVinted وeBay. أما المتابعة وإلغاء المتابعة وإعادة التخزين فتعمل على Depop وVinted فقط، ويعمل التحديث التلقائي ومصمم المتجر على Depop فقط.",
     "unlimited": "غير محدود",
-    "notIncluded": "غير مشمول",
     "everythingInBasic": "كل ما في الأساسية",
     "cloudStorage": "التخزين السحابي",
     "storageGb": "{value} غيغابايت",
@@ -930,6 +929,7 @@
       "support_response_hours": "زمن رد الدعم"
     },
     "feature": {
+      "create_listing": "إنشاء إعلان",
       "bulk_edit": "التعديل الجماعي",
       "duplicate": "نسخ الإعلانات",
       "depop_discounts": "خصومات Depop",
@@ -951,6 +951,7 @@
       "custom_dashboards": "صفحات إحصاءات مخصصة"
     },
     "basicDetail": {
+      "create_listing": "يُملأ من صورة ثم يُنشأ في متاجرك",
       "bulk_edit": "غيّر الأسعار والعناوين والصور دفعة واحدة",
       "analytics": "ما ربحته فعلاً في متاجرك الثلاثة",
       "sales_ledger": "كل مبيعاتك في قائمة واحدة جاهزة للتصدير",

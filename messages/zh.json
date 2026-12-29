@@ -889,7 +889,6 @@
     "basicNote": "<strong>基础版免费。</strong>没有订阅时，你仍可使用我的商品和数据分析，每月 {crosslists} 次跨平台发布和 {relists} 次重新发布。无需绑卡。",
     "ebayNote": "大多数功能适用于 Depop、Vinted 和 eBay。关注、取消关注和库存同步仅适用于 Depop 和 Vinted，自动刷新和店铺设计器仅适用于 Depop。",
     "unlimited": "无限",
-    "notIncluded": "不包含",
     "everythingInBasic": "包含基础版全部功能",
     "cloudStorage": "云端存储",
     "storageGb": "{value} GB",
@@ -930,6 +929,7 @@
       "support_response_hours": "支持响应"
     },
     "feature": {
+      "create_listing": "创建商品",
       "bulk_edit": "批量编辑",
       "duplicate": "复制商品",
       "depop_discounts": "Depop 折扣",
@@ -951,6 +951,7 @@
       "custom_dashboards": "自定义数据分析页面"
     },
     "basicDetail": {
+      "create_listing": "从照片自动填写，再发布到你的店铺",
       "bulk_edit": "一次性修改价格、标题和照片",
       "analytics": "三个店铺真正赚了多少",
       "sales_ledger": "所有销售集中在一个列表，可随时导出",

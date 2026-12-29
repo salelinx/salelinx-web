@@ -270,6 +270,10 @@ export const LANDING_PAGES: LandingPage[] = [
         q: 'Does it use my crosslist allowance?',
         a: 'The first marketplace a listing is made on is free. Each further one counts as a crosslist from your monthly allowance.',
       },
+      {
+        q: 'Which plans include it?',
+        a: 'Every plan, including the free Basic plan, and Auto-fill comes with it.',
+      },
     ],
     doc: { label: 'My Listings guide', path: '/docs/inventory/listings' },
   },
@@ -314,6 +318,10 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         q: 'What does it need to work?',
         a: 'A Depop tab open in the same browser, or eBay picked with a category set.',
+      },
+      {
+        q: 'Which plans include it?',
+        a: 'Every plan, including the free Basic plan. It is part of Create listing.',
       },
     ],
     doc: { label: 'My Listings guide', path: '/docs/inventory/listings' },

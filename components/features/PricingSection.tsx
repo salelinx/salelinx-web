@@ -25,6 +25,7 @@ const TIER_META: Record<
 };
 
 const FEATURE_ICONS: Record<string, IconName> = {
+  create_listing: "cube",
   bulk_edit: "pencil",
   duplicate: "grid",
   depop_discounts: "tag",
@@ -59,6 +60,7 @@ const LIMIT_ORDER = [
 
 // On every plan, so none of these has a key in tier_limits.features.
 const BASIC_FEATURES = [
+  "create_listing",
   "bulk_edit",
   "analytics",
   "sales_ledger",
@@ -81,6 +83,8 @@ const FEATURE_ORDER = [
   "restocker",
   "auto_markdown",
 ] as const;
+
+const BOLD = new Set<string>(["restocker", "auto_markdown"]);
 
 type LimitKey = (typeof LIMIT_ORDER)[number];
 
@@ -140,25 +144,14 @@ function FeatureList({
           const storage = tier.limits.cloud_storage_bytes;
           const included =
             storage !== undefined && (storage === null || storage > 0);
-          if (basic && !included) return null;
+          if (!included) return null;
           return (
-            <li
-              className={`flex items-center gap-2 ${
-                included ? "" : "opacity-50"
-              }`}
-            >
+            <li className="flex items-center gap-2">
               <Icon name="cloud" className="h-4 w-4 shrink-0" />
-              <span
-                className={`flex-1 ${included ? "" : "line-through"}`}
-              >
-                {t("cloudStorage")}
-                <NotIncluded included={included} t={t} />
+              <span className="flex-1">{t("cloudStorage")}</span>
+              <span className="font-medium">
+                {formatLimit("cloud_storage_bytes", storage)}
               </span>
-              {included && storage !== undefined && (
-                <span className="font-medium">
-                  {formatLimit("cloud_storage_bytes", storage)}
-                </span>
-              )}
             </li>
           );
         })()}
@@ -179,44 +172,19 @@ function FeatureList({
       ) : (
         <ul className="mt-5 grid gap-x-1.5 gap-y-2.5 border-t border-current/10 pt-5 text-[0.8125rem] hyphens-auto @[14rem]:grid-cols-[auto_auto] @[19rem]:gap-x-3 @[19rem]:text-sm">
           <li className="col-span-full font-medium">{t("everythingInBasic")}</li>
-          {FEATURE_ORDER.map((key) => {
-            const included = Boolean(tier.features[key]);
-            return (
-              <li
-                key={key}
-                className={`flex items-center gap-1.5 @[19rem]:gap-2 ${
-                  included ? "" : "opacity-50"
-                }`}
-              >
-                <Icon name={FEATURE_ICONS[key]} className="size-3.5 shrink-0 @[19rem]:size-4" />
-                <span
-                  className={included ? "" : "line-through"}
-                >
-                  {t(`feature.${key}`)}
-                  <NotIncluded included={included} t={t} />
-                </span>
-              </li>
-            );
-          })}
+          {FEATURE_ORDER.filter((key) => tier.features[key]).map((key) => (
+            <li
+              key={key}
+              className={`flex items-center gap-1.5 @[19rem]:gap-2 ${BOLD.has(key) ? "font-bold" : ""}`}
+            >
+              <Icon name={FEATURE_ICONS[key]} className="size-3.5 shrink-0 @[19rem]:size-4" />
+              {t(`feature.${key}`)}
+            </li>
+          ))}
         </ul>
       )}
     </div>
   );
-}
-
-// A missing feature is shown only by grey strikethrough, which is styling:
-// screen readers, and the search and AI crawlers that read the page as text,
-// saw every feature listed under every plan, so an answer engine could say
-// Starter has the Restocker. This puts "(not included)" in the text itself.
-function NotIncluded({
-  included,
-  t,
-}: {
-  included: boolean;
-  t: (key: string) => string;
-}) {
-  if (included) return null;
-  return <span className="sr-only">{` (${t("notIncluded")})`}</span>;
 }
 
 export async function PricingSection({
