@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AuthSwitch } from "@/components/AuthSwitch";
-import { InstallExtensionButton } from "@/components/InstallExtensionButton";
+import { DeviceInstallButton } from "@/components/AppButtons";
 import { ReferralPrice } from "@/components/ReferralPrice";
 import { SubscribeButton } from "@/components/SubscribeButton";
 import { createBrowserClient } from "@/lib/supabase/client";
@@ -69,7 +69,7 @@ export function PricingCards({
         <div>
           <p className="mt-6 text-5xl font-[650] tracking-[-0.03em] rtl:tracking-normal">{t("tier.basic.price")}</p>
           <AuthSwitch
-            signedIn={<InstallExtensionButton label={tHome("ctaAddToChrome")} className={FREE_BUTTON} />}
+            signedIn={<DeviceInstallButton label={tHome("ctaAddToChrome")} className={FREE_BUTTON} />}
             signedOut={
               <Link href="/auth/signup" className={FREE_BUTTON}>
                 {t("tier.basic.cta")}

@@ -1,5 +1,5 @@
 import { Link } from '@/i18n/navigation';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { DeviceInstallButton } from '@/components/AppButtons';
 import { AuthSwitch } from '@/components/AuthSwitch';
 import { BLOG_COPY } from '@/lib/blog/copy';
 import type { BlogLocale } from '@/lib/blog/types';
@@ -21,7 +21,7 @@ export function PostCta({ locale = 'en' }: { locale?: BlogLocale }) {
       <div className="mt-6 flex flex-wrap gap-3">
         <AuthSwitch
           signedIn={
-            <InstallExtensionButton
+            <DeviceInstallButton
               label={c.install}
               className={`${BUTTON} bg-white text-ink hover:bg-white/85`}
             />

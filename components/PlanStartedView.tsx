@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { InstallExtensionButton } from "@/components/InstallExtensionButton";
+import { DeviceInstallButton } from "@/components/AppButtons";
 import { BrandWordmark } from "@/components/BrandWordmark";
 import { Confetti, RefreshUntilReady } from "@/components/PlanStartedClient";
 
@@ -72,7 +72,7 @@ export async function PlanStartedView({
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-ink/10 pt-6 text-sm text-muted">
           {t("noExtension")}
-          <InstallExtensionButton
+          <DeviceInstallButton
             label={t("addToChrome")}
             className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-ink ring-1 ring-inset ring-ink/10 transition-colors hover:ring-ink/30"
           />

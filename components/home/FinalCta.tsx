@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Reveal } from '@/components/Reveal';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { DeviceInstallButton } from '@/components/AppButtons';
 import { AuthSwitch } from '@/components/AuthSwitch';
 import { CONTAINER } from './SectionHeading';
 import { ShopBlocks } from './ShopBlocks';
@@ -35,7 +35,7 @@ export async function FinalCta({ title, body }: { title?: string; body?: string 
             <Link href="/pricing" className={OUTLINE}>
               {t('secondary')}
             </Link>
-            <InstallExtensionButton label={t('tertiary')} className={OUTLINE} />
+            <DeviceInstallButton label={t('tertiary')} className={OUTLINE} />
           </div>
         </div>
         <ShopBlocks className="h-20 sm:h-28" cell="items-center" unit="clamp(3.5px, 0.4vw, 5.5px)" />
