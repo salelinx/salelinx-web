@@ -140,7 +140,7 @@ export default async function Home({
         // preview, so it picked one (the star beanie) as the search thumbnail.
         image: `${SITE_URL}/og.png`,
         applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Chrome',
+        operatingSystem: 'Chrome, iOS, Android',
         publisher: { '@id': orgId },
         offers: {
           '@type': 'AggregateOffer',
