@@ -4,6 +4,7 @@ import { Figure } from '@/components/docs/mdx/Figure';
 import { VideoEmbed } from '@/components/docs/mdx/VideoEmbed';
 import { InstallPinCallout } from '@/components/docs/mdx/InstallPinCallout';
 import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, GooglePlayButton } from '@/components/AppButtons';
 import { CompareTable } from '@/components/blog/CompareTable';
 import { SaleLinxHelps } from '@/components/blog/SaleLinxHelps';
 import { headingId } from '@/lib/blog/faq';
@@ -75,6 +76,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     VideoEmbed,
     InstallPinCallout,
     InstallExtensionButton,
+    AppStoreButton,
+    GooglePlayButton,
     CompareTable,
     SaleLinxHelps,
     ...components,

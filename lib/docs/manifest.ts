@@ -9,6 +9,7 @@ import * as connectMarketplaceEn from '@/content/docs/en/getting-started/connect
 import * as accountSubEn from '@/content/docs/en/getting-started/account-and-subscription.mdx';
 import * as queueEn from '@/content/docs/en/getting-started/queue.mdx';
 import * as settingsEn from '@/content/docs/en/getting-started/settings.mdx';
+import * as phoneAppEn from '@/content/docs/en/getting-started/phone-app.mdx';
 
 // Inventory & posting (sidebar group 1)
 import * as listingsEn from '@/content/docs/en/inventory/listings.mdx';
@@ -42,6 +43,7 @@ import * as connectMarketplaceFr from '@/content/docs/fr/getting-started/connect
 import * as accountSubFr from '@/content/docs/fr/getting-started/account-and-subscription.mdx';
 import * as queueFr from '@/content/docs/fr/getting-started/queue.mdx';
 import * as settingsFr from '@/content/docs/fr/getting-started/settings.mdx';
+import * as phoneAppFr from '@/content/docs/fr/getting-started/phone-app.mdx';
 
 import * as listingsFr from '@/content/docs/fr/inventory/listings.mdx';
 import * as analyticsFr from '@/content/docs/fr/inventory/analytics.mdx';
@@ -72,6 +74,7 @@ import * as connectMarketplaceEs from '@/content/docs/es/getting-started/connect
 import * as accountSubEs from '@/content/docs/es/getting-started/account-and-subscription.mdx';
 import * as queueEs from '@/content/docs/es/getting-started/queue.mdx';
 import * as settingsEs from '@/content/docs/es/getting-started/settings.mdx';
+import * as phoneAppEs from '@/content/docs/es/getting-started/phone-app.mdx';
 
 import * as listingsEs from '@/content/docs/es/inventory/listings.mdx';
 import * as analyticsEs from '@/content/docs/es/inventory/analytics.mdx';
@@ -102,6 +105,7 @@ import * as connectMarketplaceDe from '@/content/docs/de/getting-started/connect
 import * as accountSubDe from '@/content/docs/de/getting-started/account-and-subscription.mdx';
 import * as queueDe from '@/content/docs/de/getting-started/queue.mdx';
 import * as settingsDe from '@/content/docs/de/getting-started/settings.mdx';
+import * as phoneAppDe from '@/content/docs/de/getting-started/phone-app.mdx';
 
 import * as listingsDe from '@/content/docs/de/inventory/listings.mdx';
 import * as analyticsDe from '@/content/docs/de/inventory/analytics.mdx';
@@ -131,6 +135,7 @@ const ARTICLE_MODULES_EN: ArticleModule[] = [
   accountSubEn as unknown as ArticleModule,
   queueEn as unknown as ArticleModule,
   settingsEn as unknown as ArticleModule,
+  phoneAppEn as unknown as ArticleModule,
   listingsEn as unknown as ArticleModule,
   analyticsEn as unknown as ArticleModule,
   bulkEditorEn as unknown as ArticleModule,
@@ -160,6 +165,7 @@ export const ARTICLE_MODULES_BY_LOCALE: Record<Locale, ArticleModule[]> = {
     accountSubFr as unknown as ArticleModule,
     queueFr as unknown as ArticleModule,
     settingsFr as unknown as ArticleModule,
+    phoneAppFr as unknown as ArticleModule,
     listingsFr as unknown as ArticleModule,
     analyticsFr as unknown as ArticleModule,
     bulkEditorFr as unknown as ArticleModule,
@@ -186,6 +192,7 @@ export const ARTICLE_MODULES_BY_LOCALE: Record<Locale, ArticleModule[]> = {
     accountSubEs as unknown as ArticleModule,
     queueEs as unknown as ArticleModule,
     settingsEs as unknown as ArticleModule,
+    phoneAppEs as unknown as ArticleModule,
     listingsEs as unknown as ArticleModule,
     analyticsEs as unknown as ArticleModule,
     bulkEditorEs as unknown as ArticleModule,
@@ -212,6 +219,7 @@ export const ARTICLE_MODULES_BY_LOCALE: Record<Locale, ArticleModule[]> = {
     accountSubDe as unknown as ArticleModule,
     queueDe as unknown as ArticleModule,
     settingsDe as unknown as ArticleModule,
+    phoneAppDe as unknown as ArticleModule,
     listingsDe as unknown as ArticleModule,
     analyticsDe as unknown as ArticleModule,
     bulkEditorDe as unknown as ArticleModule,

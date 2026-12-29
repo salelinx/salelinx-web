@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -34,7 +34,7 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
               </Link>
               。
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="添加到 Chrome"
               className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
@@ -52,6 +52,26 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
           </p>
         ),
         keywords: ['浏览器', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
+      },
+      {
+        id: 'phone-app',
+        q: 'SaleLinx 有 iPhone 和 Android 应用吗？',
+        a: (
+          <>
+            <p>
+              {'有。应用已在 App Store 和 Google Play 上架，使用与 Chrome 扩展相同的 SaleLinx 账号和套餐。应用包含 My Listings、Crosslist、Relist、Linking、Grow、Shop Designer、Send Offers、Offers、Messages 和 Labels。Analytics、Refresh、Price Drops 和 Restocker 仅在 Chrome 扩展中提供。详情见'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                手机应用指南
+              </Link>
+              。
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['应用', '手机', 'app', 'iphone', 'ios', 'android'],
       },
       {
         id: 'free-trial',

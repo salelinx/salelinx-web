@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -34,7 +34,7 @@ export const FAQ_GROUPS_AR: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="أضف إلى Chrome"
               className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
@@ -52,6 +52,26 @@ export const FAQ_GROUPS_AR: FAQGroup[] = [
           </p>
         ),
         keywords: ['متصفح', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
+      },
+      {
+        id: 'phone-app',
+        q: 'هل يوجد تطبيق SaleLinx لهواتف iPhone و Android؟',
+        a: (
+          <>
+            <p>
+              {'نعم. التطبيق متوفر على App Store و Google Play، ويستخدم حساب SaleLinx نفسه والخطة نفسها مثل إضافة Chrome. يضم My Listings و Crosslist و Relist و Linking و Grow و Shop Designer و Send Offers و Offers و Messages و Labels. أما Analytics و Refresh و Price Drops و Restocker فمتوفرة في إضافة Chrome فقط. التفاصيل في'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                دليل تطبيق الهاتف
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['تطبيق', 'هاتف', 'app', 'iphone', 'ios', 'android'],
       },
       {
         id: 'free-trial',

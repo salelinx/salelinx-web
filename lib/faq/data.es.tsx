@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -34,7 +34,7 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="Añadir a Chrome"
               className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
@@ -51,6 +51,26 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
           </p>
         ),
         keywords: ['navegador', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
+      },
+      {
+        id: 'phone-app',
+        q: '¿Hay una app de SaleLinx para iPhone y Android?',
+        a: (
+          <>
+            <p>
+              {'Sí. La app está en el App Store y en Google Play, y usa la misma cuenta de SaleLinx y el mismo plan que la extensión de Chrome. Incluye Mis anuncios, Crosslist, Republicar, Vincular, Crecer, Diseñador de tienda, Enviar ofertas, Ofertas, Mensajes y Etiquetas. Estadísticas, Refrescar, Rebajas y el Restocker solo están en la extensión de Chrome. Más información en'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                SaleLinx en tu móvil
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['app', 'iphone', 'ios', 'android', 'móvil', 'teléfono'],
       },
       {
         id: 'free-trial',

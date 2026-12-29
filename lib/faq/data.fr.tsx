@@ -4,7 +4,7 @@
    this content file with no user-facing benefit. */
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -38,7 +38,7 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="Ajouter à Chrome"
               className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
@@ -56,6 +56,26 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
           </p>
         ),
         keywords: ['navigateur', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
+      },
+      {
+        id: 'phone-app',
+        q: 'Existe-t-il une application SaleLinx pour iPhone et Android ?',
+        a: (
+          <>
+            <p>
+              {"Oui. L'application est sur l'App Store et Google Play, et utilise le même compte SaleLinx et la même formule que l'extension Chrome. Elle comprend Mes annonces, Crosslist, Republier, Liaison, Croissance, Designer, Offres auto, Offres, Messages et Étiquettes. Statistiques, Rafraîchir, Baisses de prix et le Restockeur ne sont que dans l'extension Chrome. Plus de détails dans"}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                SaleLinx sur votre téléphone
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['application', 'app', 'iphone', 'ios', 'android', 'téléphone', 'mobile'],
       },
       {
         id: 'free-trial',

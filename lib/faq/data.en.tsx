@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -35,7 +35,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="Add to Chrome"
               className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
@@ -53,6 +53,26 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
           </p>
         ),
         keywords: ['browser', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
+      },
+      {
+        id: 'phone-app',
+        q: 'Is there a SaleLinx app for iPhone and Android?',
+        a: (
+          <>
+            <p>
+              {'Yes. The app is on the App Store and Google Play, and uses the same SaleLinx account and plan as the Chrome extension. It has My Listings, Crosslist, Relist, Linking, Grow, Shop Designer, Send Offers, Offers, Messages and Labels. Analytics, Refresh, Price Drops and the Restocker are in the Chrome extension only. More in'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                SaleLinx on your phone
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['app', 'iphone', 'ios', 'android', 'phone', 'mobile'],
       },
       {
         id: 'free-trial',
