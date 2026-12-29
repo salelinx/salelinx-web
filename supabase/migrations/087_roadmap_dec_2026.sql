@@ -44,3 +44,14 @@ VALUES (
   '{"en":"Bring your Shopify store into SaleLinx and crosslist to and from Shopify, Depop, Vinted and eBay.","fr":"Ajoutez votre boutique Shopify à SaleLinx et faites du crosslisting entre Shopify, Depop, Vinted et eBay.","es":"Añade tu tienda de Shopify a SaleLinx y haz crosslisting entre Shopify, Depop, Vinted y eBay.","de":"Hole deinen Shopify-Shop in SaleLinx und crossliste zwischen Shopify, Depop, Vinted und eBay.","ar":"أضف متجرك على Shopify إلى SaleLinx وانشر بين Shopify وDepop وVinted وeBay.","zh":"把你的 Shopify 店铺接入 SaleLinx，在 Shopify、Depop、Vinted 和 eBay 之间同步上架。"}'::jsonb
 )
 ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.roadmap_items (
+  id, status, sort_order, tag, marketplaces, target_quarter, shipped_month,
+  title, description
+)
+VALUES (
+  'mobile-apps', 'shipped', 16, NULL, '{}'::TEXT[], NULL, '2026-12',
+  '{"en":"iPhone and Android apps","fr":"Applications iPhone et Android","es":"Apps para iPhone y Android","de":"Apps für iPhone und Android","ar":"تطبيقا iPhone وAndroid","zh":"iPhone 和 Android 应用"}'::jsonb,
+  '{"en":"SaleLinx on your phone, from the App Store and Google Play.","fr":"SaleLinx sur votre téléphone, depuis l''App Store et Google Play.","es":"SaleLinx en tu teléfono, desde el App Store y Google Play.","de":"SaleLinx auf deinem Handy, aus dem App Store und von Google Play.","ar":"SaleLinx على هاتفك، من App Store وGoogle Play.","zh":"在手机上使用 SaleLinx，可从 App Store 和 Google Play 下载。"}'::jsonb
+)
+ON CONFLICT (id) DO NOTHING;

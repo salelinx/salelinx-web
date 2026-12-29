@@ -1,17 +1,28 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Icon } from "@/components/Icon";
 import {
   useReferralDiscount,
   discountValueLabel,
 } from "@/lib/referral-discount";
 
-// Green "your referral discount is active" strip. The referee-side discount
+// "Your referral discount is active" strip. The referee-side discount
 // was otherwise invisible until Stripe checkout (has_pending_referral gates
 // the coupon server-side in create-checkout-session), which reads as "the
 // discount didn't work" to anyone checking after signup. Renders nothing
 // unless the signed-in user actually has a pending referral, so it is safe
 // to mount anywhere.
+export function DiscountBanner({ children }: { children: ReactNode }) {
+  return (
+    <div className="mb-8 flex items-center justify-center gap-2.5 rounded-2xl bg-vinted px-5 py-3.5 text-center text-[0.9375rem] font-medium text-white">
+      <Icon name="tag" className="size-4 shrink-0" />
+      {children}
+    </div>
+  );
+}
+
 export function ReferralDiscountBanner() {
   const t = useTranslations("Invited");
   const { pending, discount } = useReferralDiscount();
@@ -38,10 +49,5 @@ export function ReferralDiscountBanner() {
     }
   }
 
-  return (
-    <div className="mb-8 flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 text-center text-sm font-medium text-emerald-700">
-      <span aria-hidden="true">🎁</span>
-      {offer}
-    </div>
-  );
+  return <DiscountBanner>{offer}</DiscountBanner>;
 }
