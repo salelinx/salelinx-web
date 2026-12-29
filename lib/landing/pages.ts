@@ -779,15 +779,15 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     slug: 'print-shipping-labels',
     navLabel: 'Bulk print shipping labels',
-    metaTitle: 'Bulk print Depop and Vinted shipping labels',
+    metaTitle: 'Bulk print Depop, Vinted and eBay shipping labels',
     metaDescription:
-      'Download every Depop and Vinted shipping label as one merged PDF. Filter by carrier, crop Evri labels, and print the whole day\'s orders at once.',
-    title: 'Bulk print your Depop and Vinted shipping labels',
+      'Download your Depop, Vinted and eBay shipping labels as one merged PDF. Filter by carrier, crop Evri labels, and print the whole day\'s orders at once.',
+    title: 'Bulk print your Depop, Vinted and eBay shipping labels',
     intro:
-      'Your sold orders from Depop and Vinted in one list. Pick the ones to ship and get every label in a single PDF, ready to print or email.',
+      'Your sold orders from Depop, Vinted and eBay in one list. Pick the ones to ship and get every label in a single PDF, ready to print or email.',
     steps: [
-      'Install the SaleLinx Chrome extension and sign in to Depop and Vinted.',
-      'Open the Labels tab. Your Depop and Vinted orders to ship appear together.',
+      'Install the SaleLinx Chrome extension and sign in to Depop and Vinted. For eBay, connect your account once in Settings.',
+      'Open the Labels tab. Your Depop, Vinted and eBay orders to ship appear together.',
       'Select the orders, or tick the header box for all of them, and click Print labels.',
     ],
     points: [
@@ -808,6 +808,10 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         q: 'Can I email the labels to myself?',
         a: 'Yes. Select the orders and click Email to receive the merged PDF, handy for printing from another device.',
+      },
+      {
+        q: 'Can I buy eBay labels here?',
+        a: 'Yes. Click Get label on an eBay order, pick the parcel size, weight and service, then click Buy label. eBay charges you for the label, not SaleLinx.',
       },
     ],
     doc: { label: 'Labels guide', path: '/docs/buyers/labels' },
