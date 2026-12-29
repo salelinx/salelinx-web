@@ -75,22 +75,6 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
         <p className="mt-3 text-lg text-muted">{t(device === 'desktop' ? 'subtitle' : 'appSubtitle')}</p>
         {video}
         <DeviceInstallButton label={t('addToChrome')} className={buttonClassName} />
-        {device !== 'desktop' && (
-          <>
-            <button
-              type="button"
-              onClick={send}
-              disabled={status === 'sending'}
-              className="mt-6 text-sm text-muted underline underline-offset-2 hover:text-ink disabled:opacity-60"
-            >
-              {status === 'sending'
-                ? t('phoneSending')
-                : t(status === 'sent' ? 'phoneResend' : 'emailComputerLink')}
-            </button>
-            {status === 'sent' && <p className="mt-3 text-sm text-emerald-700">{t('phoneSent')}</p>}
-            {status === 'error' && <p className="mt-3 text-sm text-red-600">{t('phoneError')}</p>}
-          </>
-        )}
       </>
     );
   }
