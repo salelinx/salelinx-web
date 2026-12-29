@@ -67,8 +67,7 @@ const SITE_URL = Deno.env.get("SITE_URL") ?? "";
 // after /recover, then 403 on the human's click 8 seconds later.
 //
 // So we point at our own /auth/confirm page, which holds the token_hash and
-// only calls verifyOtp after an explicit button press. Scanners fetch, they do
-// not click, so the token survives until the user acts on it.
+// decides when to call verifyOtp.
 function buildVerifyUrl(
   actionType: EmailActionType,
   emailData: SupabaseEmailHookPayload["email_data"],

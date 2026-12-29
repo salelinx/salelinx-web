@@ -1,4 +1,4 @@
-import { assert, assertEquals } from "jsr:@std/assert@1";
+import { assert, assertEquals, assertRejects } from "jsr:@std/assert@1";
 
 const USER = "11111111-1111-1111-1111-111111111111";
 const OTHER = "22222222-2222-2222-2222-222222222222";
@@ -34,6 +34,9 @@ const purchases = new Map<string, unknown>();
 const upserts: Record<string, unknown>[] = [];
 const patches: { url: string; body: Record<string, unknown> }[] = [];
 const acks: string[] = [];
+const cancels: { token: string; body: unknown }[] = [];
+let cancelStatus = 200;
+let upsertError: { code: string } | undefined;
 let tokenExchanges = 0;
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -55,6 +58,10 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       acks.push(decodeURIComponent(url.split("/tokens/")[1].replace(":acknowledge", "")));
       return new Response("{}");
     }
+    if (url.endsWith(":cancel")) {
+      cancels.push({ token: decodeURIComponent(url.split("/tokens/")[1].replace(":cancel", "")), body: JSON.parse(await text()) });
+      return new Response("{}", { status: cancelStatus });
+    }
     const token = decodeURIComponent(url.split("/tokens/")[1]);
     const found = purchases.get(token);
     return found ? Response.json(found) : new Response("{}", { status: 404 });
@@ -62,6 +69,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.includes("/auth/v1/user")) return Response.json({ id: USER, aud: "authenticated" });
   if (url.includes("/rest/v1/tier_limits")) return Response.json({ version: 3 });
   if (url.includes("/rest/v1/subscriptions") && method === "POST") {
+    if (upsertError) return Response.json(upsertError, { status: 409 });
     upserts.push(JSON.parse(await text()));
     return new Response(null, { status: 201 });
   }
@@ -81,6 +89,7 @@ let handler!: (r: Request) => Promise<Response>;
   handler = h;
 };
 const { statusOf } = await import("./index.ts");
+const { cancelRenewal } = await import("../_shared/google-play.ts");
 
 const post = (body: unknown, auth?: string) =>
   handler(new Request("http://x", { method: "POST", body: JSON.stringify(body), headers: auth ? { Authorization: auth } : {} }));
@@ -186,4 +195,29 @@ Deno.test("a plan change ends the purchase it replaced", async () => {
   assert(patches[0].url.includes(`user_id=eq.${USER}`));
   assertEquals(upserts[0].tier_id, "business");
   assertEquals(upserts[0].google_purchase_token, "tok-new");
+});
+
+Deno.test("a notification for a deleted account is answered, not retried", async () => {
+  reset();
+  purchases.set("tok-deleted", sub());
+  const note = { packageName: "com.salelinx.app", subscriptionNotification: { purchaseToken: "tok-deleted" } };
+  upsertError = { code: "23503" };
+  assertEquals((await push(note)).status, 200);
+  upsertError = { code: "57014" };
+  assertEquals((await push(note)).status, 500);
+  upsertError = undefined;
+});
+
+Deno.test("deleting an account cancels only a purchase that still renews", async () => {
+  purchases.set("tok-renews", sub());
+  purchases.set("tok-off", sub({}, { autoRenewingPlan: {} }));
+  await cancelRenewal("tok-renews");
+  await cancelRenewal("tok-off");
+  await cancelRenewal("tok-missing");
+  assertEquals(cancels, [{
+    token: "tok-renews",
+    body: { cancellationContext: { cancellationType: "DEVELOPER_REQUESTED_STOP_PAYMENTS" } },
+  }]);
+  cancelStatus = 500;
+  await assertRejects(() => cancelRenewal("tok-renews"));
 });

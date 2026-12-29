@@ -324,7 +324,13 @@
       "submitSubmitting": "Verifying…",
       "invalidTitle": "Link incomplete",
       "invalidBody": "This link is missing information we need. It may have been altered by your email client.",
-      "requestNew": "Request a new link"
+      "requestNew": "Request a new link",
+      "doneTitle": "Your email has been confirmed",
+      "doneContinue": "Continue",
+      "retryBody": "That did not go through. Please press Confirm.",
+      "usedTitle": "This link has been used or has expired",
+      "usedBody": "Your email may already be confirmed, so try signing in first.",
+      "usedSignUpAgain": "Sign up again to get a new link"
     },
     "linkError": {
       "title": "That link did not work",
@@ -434,7 +440,7 @@
   },
   "DeleteAccount": {
     "title": "Delete account",
-    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "cta": "Delete account",
     "confirmBody": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Enter your password to continue.",
     "confirmBodyNoPassword": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Your account uses Google sign-in, so no password is needed.",
@@ -449,7 +455,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Delete your account?",
-    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "confirm": "Permanently delete my account",
     "deleting": "Deleting...",
     "keepAccount": "Keep my account",

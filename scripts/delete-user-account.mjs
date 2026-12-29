@@ -125,18 +125,21 @@ async function main() {
     listStorageObjects(supabase, user.id),
   ]);
 
-  const { data: sub } = await supabase
+  const { data: subs, error: subsErr } = await supabase
     .from('subscriptions')
-    .select('stripe_customer_id, status, tier_id')
-    .eq('user_id', user.id)
-    .maybeSingle();
+    .select('stripe_customer_id, google_purchase_token, status, tier_id')
+    .eq('user_id', user.id);
+  if (subsErr) fail(`subscriptions failed: ${subsErr.message}`);
+  if (subs.some((s) => s.google_purchase_token)) {
+    fail('this account has a Google Play subscription: delete it from /admin/users, which cancels it');
+  }
+  const customerIds = [...new Set(subs.map((s) => s.stripe_customer_id).filter(Boolean))];
 
   console.log(`  listings rows:      ${listings}`);
   console.log(`  support tickets:    ${tickets}`);
   console.log(`  storage objects:    ${storagePaths.length}`);
-  console.log(
-    `  stripe customer:    ${sub?.stripe_customer_id ?? 'none'}${sub ? ` (${sub.tier_id}, ${sub.status})` : ''}`,
-  );
+  console.log(`  stripe customers:   ${customerIds.join(', ') || 'none'}`);
+  for (const s of subs) console.log(`  subscription:       ${s.tier_id}, ${s.status}`);
 
   if (!execute) {
     console.log('\nDry run only. Re-run with --execute to delete.');
@@ -153,7 +156,7 @@ async function main() {
 
   // 2. Stripe customer. Deleting the customer cancels active subscriptions;
   // invoices survive customer deletion (we must retain them for tax law).
-  if (sub?.stripe_customer_id) {
+  if (customerIds.length > 0) {
     const stripeKey = process.env.STRIPE_SECRET_KEY;
     if (!stripeKey) {
       console.warn(
@@ -163,8 +166,10 @@ async function main() {
       // No pinned apiVersion here on purpose: customers.del is stable and the
       // repo-wide version pin lives in lib/stripe.ts + the Edge Functions.
       const stripe = new Stripe(stripeKey);
-      await stripe.customers.del(sub.stripe_customer_id);
-      console.log(`Deleted Stripe customer ${sub.stripe_customer_id}.`);
+      for (const id of customerIds) {
+        await stripe.customers.del(id);
+        console.log(`Deleted Stripe customer ${id}.`);
+      }
     }
   }
 

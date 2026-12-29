@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/site';
 import { BUTTON } from '@/components/home/FinalCta';
+import { EmailConfirmedNote } from '@/components/EmailConfirmedNote';
 import { GetStartedInstall } from '@/components/GetStartedInstall';
 import { AuthPreviewSwitcher } from '@/components/auth/AuthPreview';
 
@@ -39,6 +41,9 @@ export default async function GetStartedPage({
   return (
     <main className="home-page flex items-center py-8 text-ink lg:min-h-[calc(100svh-4.75rem)]">
       <div className="mx-auto flex w-[calc(100%-2rem)] max-w-5xl flex-col items-center overflow-hidden rounded-3xl bg-cream px-6 pt-10 text-center sm:rounded-[30px] sm:pt-12">
+        <Suspense>
+          <EmailConfirmedNote />
+        </Suspense>
         <h1 className="text-[2.25rem] font-[650] leading-tight tracking-[-0.03em] sm:text-5xl rtl:tracking-normal">
           {t('title')}
         </h1>

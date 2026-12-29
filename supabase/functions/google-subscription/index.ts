@@ -8,15 +8,22 @@
 // Google, so a forged one can do no more than re-read a real purchase.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  accessToken,
+  API,
+  Gone,
+  type LineItem,
+  PACKAGE,
+  type PlaySubscription,
+  read,
+} from "../_shared/google-play.ts";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
 
-const PACKAGE = "com.salelinx.app";
 const TIERS: Record<string, string> = {
   "com.salelinx.app.starter.monthly": "starter",
   "com.salelinx.app.pro.monthly": "pro",
   "com.salelinx.app.business.monthly": "business",
 };
-const API = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases`;
 
 const corsHeaders = sharedCorsHeaders();
 const json = (body: unknown, status = 200) =>
@@ -24,22 +31,6 @@ const json = (body: unknown, status = 200) =>
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
-
-export interface LineItem {
-  productId?: string;
-  expiryTime?: string;
-  autoRenewingPlan?: { autoRenewEnabled?: boolean };
-  offerDetails?: { offerId?: string };
-  offerPhase?: { freeTrial?: unknown; basePrice?: unknown; introductoryPrice?: unknown; prorationPeriod?: unknown };
-}
-export interface PlaySubscription {
-  subscriptionState?: string;
-  startTime?: string;
-  linkedPurchaseToken?: string;
-  acknowledgementState?: string;
-  externalAccountIdentifiers?: { obfuscatedExternalAccountId?: string };
-  lineItems?: LineItem[];
-}
 
 // A trial is the offer's free first phase. Google names the phase each period is in
 // (`offerPhase`); without it, the trial offer's first 14 days.
@@ -72,60 +63,6 @@ export function statusOf(sub: PlaySubscription, now = Date.now()): "active" | "t
     default:
       return null;
   }
-}
-
-const b64url = (bytes: Uint8Array) =>
-  btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-
-// An access token for the service account in GOOGLE_PLAY_SERVICE_ACCOUNT (its JSON key), which
-// has access to the app in Play Console.
-let cached: { token: string; until: number } | undefined;
-async function accessToken(): Promise<string> {
-  if (cached && cached.until > Date.now() + 60_000) return cached.token;
-  const key = JSON.parse(Deno.env.get("GOOGLE_PLAY_SERVICE_ACCOUNT") || "{}");
-  if (!key.client_email || !key.private_key) throw new Error("GOOGLE_PLAY_SERVICE_ACCOUNT is not set");
-  const now = Math.floor(Date.now() / 1000);
-  const part = (o: unknown) => b64url(new TextEncoder().encode(JSON.stringify(o)));
-  const unsigned = `${part({ alg: "RS256", typ: "JWT" })}.${part({
-    iss: key.client_email,
-    scope: "https://www.googleapis.com/auth/androidpublisher",
-    aud: "https://oauth2.googleapis.com/token",
-    iat: now,
-    exp: now + 3600,
-  })}`;
-  const der = Uint8Array.from(atob(key.private_key.replace(/-----[^-]+-----|\s/g, "")), (c) => c.charCodeAt(0));
-  const signer = await crypto.subtle.importKey(
-    "pkcs8",
-    der,
-    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", signer, new TextEncoder().encode(unsigned)));
-  const res = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: `${unsigned}.${b64url(sig)}`,
-    }),
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || !body.access_token) throw new Error(`Google token: ${res.status}`);
-  cached = { token: body.access_token, until: Date.now() + (body.expires_in ?? 3600) * 1000 };
-  return cached.token;
-}
-
-class Gone extends Error {}
-
-async function read(token: string): Promise<PlaySubscription> {
-  const res = await fetch(`${API}/subscriptionsv2/tokens/${encodeURIComponent(token)}`, {
-    headers: { Authorization: `Bearer ${await accessToken()}` },
-  });
-  // An unknown token, or a purchase too old to read.
-  if (res.status === 400 || res.status === 404 || res.status === 410) throw new Gone(`Play: ${res.status}`);
-  if (!res.ok) throw new Error(`Play: ${res.status}`);
-  return await res.json();
 }
 
 const admin = createClient(
@@ -175,6 +112,8 @@ async function write(token: string, sub: PlaySubscription, expectUser?: string):
     },
     { onConflict: "google_purchase_token" },
   );
+  // Google still notifies us about a purchase after its account is deleted.
+  if (error?.code === "23503") throw new NotOurs("no such account");
   if (error) throw new Error(error.message);
 
   if (sub.acknowledgementState === "ACKNOWLEDGEMENT_STATE_PENDING" && status !== "canceled") {
