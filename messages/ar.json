@@ -1172,6 +1172,7 @@
     "toAccount": "الانتقال إلى حسابي",
     "phoneSubtitle": "SaleLinx إضافة لمتصفح Chrome، لذا تُثبَّت على الكمبيوتر وليس على الهاتف.",
     "phoneEmailLink": "أرسل لي الرابط بالبريد",
+    "emailComputerLink": "أرسل لي رابط الكمبيوتر بالبريد",
     "phoneSending": "جارٍ الإرسال...",
     "phoneResend": "أرسله مرة أخرى",
     "phoneSent": "أرسلنا إليك رابط التثبيت. افتحه على الكمبيوتر لإضافة SaleLinx إلى Chrome.",
