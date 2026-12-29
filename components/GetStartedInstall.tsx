@@ -3,11 +3,11 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { createBrowserClient } from '@/lib/supabase/client';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { DeviceInstallButton, useDevice } from '@/components/AppButtons';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
 import { ShopBlocks } from '@/components/home/ShopBlocks';
 
-// Touch-first devices (phones, tablets) cannot install Chrome extensions.
+// Touch-first devices cannot install Chrome extensions. iOS and Android get the app instead.
 const TOUCH = '(hover: none) and (pointer: coarse)';
 const SENT_KEY = 'slx_install_link_sent';
 
@@ -44,6 +44,7 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
   const t = useTranslations('GetStarted');
   const locale = useLocale();
   const isTouch = useSyncExternalStore(subscribe, () => matchMedia(TOUCH).matches, () => false);
+  const device = useDevice();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   function send() {
@@ -53,13 +54,13 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
 
   // Sent once per browser session without asking, so a reload does not resend.
   useEffect(() => {
-    if (!isTouch) return;
+    if (!isTouch || device !== 'desktop') return;
     try {
       if (sessionStorage.getItem(SENT_KEY)) return;
       sessionStorage.setItem(SENT_KEY, '1');
     } catch {}
     emailInstallLink(locale).then((ok) => setStatus(ok ? 'sent' : 'error'));
-  }, [isTouch, locale]);
+  }, [isTouch, device, locale]);
 
   const video = (
     <div className="relative order-last -mx-6 mt-8 self-stretch px-6 pb-14 sm:pb-16">
@@ -68,12 +69,12 @@ export function GetStartedInstall({ buttonClassName }: { buttonClassName: string
     </div>
   );
 
-  if (!isTouch) {
+  if (!isTouch || device !== 'desktop') {
     return (
       <>
-        <p className="mt-3 text-lg text-muted">{t('subtitle')}</p>
+        <p className="mt-3 text-lg text-muted">{t(device === 'desktop' ? 'subtitle' : 'appSubtitle')}</p>
         {video}
-        <InstallExtensionButton label={t('addToChrome')} className={buttonClassName} />
+        <DeviceInstallButton label={t('addToChrome')} className={buttonClassName} />
       </>
     );
   }

@@ -29,7 +29,7 @@ User clicks link → /auth/callback?code=...&next=/get-started
   ▼
 exchangeCodeForSession → session cookie set
   ▼
-redirect to /get-started (welcome + Add to Chrome, links on to /account)
+redirect to /get-started (welcome + Add to Chrome, or the App Store / Google Play button on a phone; links on to /account)
   ▼
 user.email_confirmed_at now set → banner hidden
 ```
