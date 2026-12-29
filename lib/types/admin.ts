@@ -106,16 +106,26 @@ export type AdminSubscriptionRow = {
   updated_at: string;
 };
 
-// One successful payment from the admin-list-payments Edge Function (read from
-// Stripe's paid invoices; the database keeps no payment history). Amounts are
-// minor units. user_id is null when the Stripe customer no longer maps to an
-// account; email is Stripe's snapshot on the invoice.
 // One month of money as Stripe settled it, in minor units of the settlement currency.
 export type AdminFinanceMonth = {
   gross: number;
   refunds: number;
   fees: number;
   net: number;
+};
+
+// One app store's subscriptions, in the same currency. Converted at Stripe's
+// latest rates, before the store's commission.
+export type AdminStoreFinance = {
+  mrr: number;
+  // Paying, but left out of mrr: no payment on record in a currency with a rate.
+  unpriced: number;
+  paying: number;
+  trialing: number;
+  by_month: { month: string; gross: number; refunds: number }[];
+  all_time: { gross: number; refunds: number };
+  // Kept in currencies with no rate, in no other figure.
+  unconverted: { currency: string; amount: number }[];
 };
 
 // admin-finance-stats response: money in minor units of `currency`, the
@@ -185,6 +195,8 @@ export type AdminFinanceStats = {
   referral_credits: { currency: string; amount: number; count: number }[];
   // Converted referrals still inside the hold before their reward.
   referrals_waiting: number;
+  // In no other figure here. Null when the database read failed.
+  stores: { apple: AdminStoreFinance; google: AdminStoreFinance } | null;
   paying: number;
   // Active but nothing settled: 100% coupons, comps, bills covered by credit.
   paid_nothing: number;
@@ -200,7 +212,12 @@ export type AdminFinanceStats = {
   generated_at: string;
 };
 
+// One successful payment from the admin-list-payments Edge Function (Stripe's
+// paid invoices and store_payments). Amounts are minor units. user_id is null
+// when the payment no longer maps to an account; email is Stripe's snapshot on
+// the invoice, or the account's own for a store payment.
 export type AdminPayment = {
+  source: "stripe" | "apple" | "google";
   invoice_id: string;
   user_id: string | null;
   email: string | null;

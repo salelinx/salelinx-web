@@ -1,9 +1,8 @@
 "use client";
 
 // "Latest payments" on the /admin overview: the most recent successful
-// payments, newest first. Read from Stripe through the admin-list-payments
-// Edge Function, because the database keeps only each customer's first payment
-// (see that function's header).
+// payments, newest first, from Stripe and both app stores, through the
+// admin-list-payments Edge Function (see that function's header).
 //
 // Loaded after the page renders, the same way the users drawer calls its Edge
 // Functions, so a slow or failing Stripe call never holds up the rest of the
@@ -78,7 +77,7 @@ export function LatestPayments() {
         } | null;
         if (cancelled) return;
         if (!res.ok || !body?.payments) {
-          setState({ error: "Could not load payments from Stripe." });
+          setState({ error: "Could not load payments." });
           return;
         }
         setState({ payments: body.payments });
@@ -106,7 +105,7 @@ export function LatestPayments() {
         </Link>
       </div>
       {state === null ? (
-        <p className="px-4 py-6 text-sm text-zinc-500">Loading from Stripe...</p>
+        <p className="px-4 py-6 text-sm text-zinc-500">Loading payments...</p>
       ) : "error" in state ? (
         <p className="px-4 py-6 text-sm text-red-600">{state.error}</p>
       ) : state.payments.length === 0 ? (
@@ -134,6 +133,8 @@ export function LatestPayments() {
               )}
               <span className="text-xs text-zinc-400">
                 {REASON_LABEL[p.reason ?? ""] ?? "Payment"}
+                {p.source === "apple" && ", App Store"}
+                {p.source === "google" && ", Google Play"}
               </span>
               <span className="ml-auto font-mono text-xs text-zinc-900">
                 {formatMoney(p.amount, p.currency)}

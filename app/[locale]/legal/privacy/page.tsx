@@ -28,7 +28,7 @@ export async function generateMetadata({
   });
 }
 
-const LAST_UPDATED = "10 December 2026";
+const LAST_UPDATED = "29 December 2026";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -146,6 +146,7 @@ const SECTIONS: LegalSection[] = [
       "Support tickets and their replies are deleted 24 months after the ticket is closed.",
       "Ratings you give in the extension are deleted 24 months after you give them, or sooner if your account is deleted.",
       "If you subscribed through an affiliate partner, the link between your account and the partner is deleted with your account. Records of the commission and payouts on each payment are kept for 6 years after the end of the financial year they fall in, as accounting records, without that link. A partner's name and contact email are kept while they take part in the program, and can be removed on request after that.",
+      "If you subscribe in the iPhone or Android app, we keep a record of each payment you make through Apple or Google (its transaction ID, the plan, the price, when it was paid, and anything refunded) for the same 6 years, as accounting records. Deleting your account removes the link between those records and you.",
       "To delete your account and all associated data, use the Delete account section on your account page; deletion takes effect immediately. You can also email support@salelinx.com from your account email address and we will complete the deletion within 30 days. Either way, records we are legally required to keep (for example invoices) are retained.",
       "When an account is deleted we keep, for 24 months, a one-way scrambled code made from its email address (never the address itself), with when the account was created and deleted, its plan, country and how you found us. This lets us keep a record of closed accounts and recognise an account that is deleted and created again to get around our trial rules. We cannot turn the code back into an email address.",
       "We also keep a one-way scrambled code made from each Depop, Vinted or eBay account or Shopify store that has been linked to SaleLinx (never its username or name), with no time limit and even after the SaleLinx account is deleted. It lets us recognise the same marketplace account or store if it is linked again, so that each one gets only one free trial.",

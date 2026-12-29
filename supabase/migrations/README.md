@@ -113,6 +113,7 @@ baseline, not part of the squash:
 | `084_marketing_policies_check_admin_once.sql` | The admin read policies on `marketing_videos`, `marketing_video_stats`, `marketing_account_stats` (042), `marketing_video_hourly`, `social_posts` and `social_post_targets` (052) call `is_admin()` once per query instead of once per row. Who can read what is unchanged | Not applied to live yet. |
 | `085_admin_system_usage.sql` | `admin_system_usage()`: totals for `/admin/system` (database and file bytes, connections, active users, jobs whose last run failed, failed `pg_net` calls). Admins only (`is_admin()`), read-only | Not applied to live yet. |
 | `086_index_requests.sql` | `index_requests` (page URL, when it was requested): the pages an admin has asked Google to index, marked on `/admin/search`. Admins only (`is_admin()`), no user data | Not applied to live yet. |
+| `088_store_payments.sql` | `store_payments`: one row per real App Store or Google Play payment (transaction or order id, account, plan, price, refunded amount, currency, paid time), written by `apple-subscription` and `google-subscription` and read by the admin console. RLS on, no policies | Not applied to live yet. |
 
 ## Known grant warts (preserved, not fixed)
 

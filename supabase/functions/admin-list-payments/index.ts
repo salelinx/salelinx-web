@@ -1,12 +1,13 @@
 // deno-lint-ignore-file
 // admin-list-payments: the latest successful payments, for the "Latest
 // payments" card on the admin console overview (/admin). Read-only: it lists
-// paid Stripe invoices and never writes to Stripe or the database.
+// paid Stripe invoices, App Store and Google Play payments and never writes to
+// Stripe or the database.
 //
-// The database only records a customer's FIRST payment
+// The database only records a Stripe customer's FIRST payment
 // (subscriptions.first_paid_at); every later payment exists only in Stripe, so
-// the list is read from there rather than from a table. Only real money is
-// listed: a paid zero-value invoice is a trial opening, not a payment.
+// those are read from there. Only real money is listed: a paid zero-value
+// invoice is a trial opening, not a payment.
 //
 // Auth: the same gate as admin-change-plan. verify_jwt = false at the gateway
 // (ES256), getUser() validates the caller, the JWT must be AAL2 (mirroring
@@ -14,9 +15,9 @@
 // the service role.
 //
 // Response: { payments: Payment[] }, newest payment first, at most LIMIT rows.
-// The email is Stripe's snapshot on the invoice; user_id is our account when
-// the Stripe customer still maps to a subscriptions row (null once the account
-// has been deleted).
+// The email is Stripe's snapshot on the invoice, or the account's own for a
+// store payment; user_id is our account when the Stripe customer still maps to a
+// subscriptions row (null once the account has been deleted).
 
 import Stripe from "https://esm.sh/stripe@17.0.0?target=deno";
 // jsr, not esm.sh: esm.sh stopped resolving supabase-js@2's auth-js module
@@ -40,6 +41,8 @@ const LIMIT = 10;
 const SCAN = 100;
 
 type Payment = {
+  source: "stripe" | "apple" | "google";
+  // Stripe's invoice id, Apple's transaction id or Google's order id.
   invoice_id: string;
   user_id: string | null;
   email: string | null;
@@ -147,6 +150,16 @@ Deno.serve(async (req) => {
     return json({ error: "stripe_failed" }, 502);
   }
 
+  const { data: storePaid, error: storeErr } = await admin
+    .from("store_payments")
+    .select("*")
+    .order("paid_at", { ascending: false })
+    .limit(LIMIT);
+  if (storeErr) {
+    console.error("[admin-list-payments] store_payments read failed:", storeErr.message);
+    return json({ error: "stores_failed" }, 502);
+  }
+
   // Stripe lists by creation time; a payment retried after a failure is paid
   // later than it was created, so re-sort by the moment it was paid.
   const paid = invoices
@@ -182,11 +195,12 @@ Deno.serve(async (req) => {
     }
   }
 
-  const payments: Payment[] = paid.map(({ inv, paidAt }) => {
+  const stripePayments: Payment[] = paid.map(({ inv, paidAt }) => {
     const cust = customerId(inv);
     const account = cust ? ours.get(cust) : undefined;
     const charge = inv.charge && typeof inv.charge === "object" ? inv.charge : null;
     return {
+      source: "stripe",
       invoice_id: inv.id,
       user_id: account?.user_id ?? null,
       email: inv.customer_email ?? null,
@@ -198,6 +212,30 @@ Deno.serve(async (req) => {
       paid_at: new Date(paidAt * 1000).toISOString(),
     };
   });
+
+  const storePayments: Payment[] = storePaid.map((p) => ({
+    source: p.store,
+    invoice_id: p.transaction_id,
+    user_id: p.user_id,
+    email: null,
+    tier: p.tier_id,
+    reason: p.reason,
+    amount: p.amount,
+    currency: p.currency,
+    refunded: p.refunded,
+    paid_at: p.paid_at,
+  }));
+
+  const payments = [...stripePayments, ...storePayments]
+    .sort((a, b) => Date.parse(b.paid_at) - Date.parse(a.paid_at))
+    .slice(0, LIMIT);
+  await Promise.all(
+    payments.map(async (p) => {
+      if (p.source === "stripe" || !p.user_id) return;
+      const { data } = await admin.auth.admin.getUserById(p.user_id);
+      p.email = data.user?.email ?? null;
+    }),
+  );
 
   return json({ payments });
 });

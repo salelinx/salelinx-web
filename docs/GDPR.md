@@ -24,6 +24,7 @@ a data flow, update this file, the policy, and the record below in the same PR.
 | Support | Ticket message, replies, app version, user agent, locale; email resolved from auth at send time | Users | Contract / legitimate interest | Supabase `support_tickets`, `support_ticket_replies`; copies in the support inbox | 24 months after ticket closed (automated purge); inbox purged manually |
 | Referrals | Share code; referrer-referee account linkage, status, reward amounts; leaderboard display name and successful-referral count shown to other participants. The display name is self-chosen user content (`referral_codes.display_name`, 007_referrals.sql), falling back to the linked shop username, then a neutral placeholder. Self-chosen names are unique, publicly visible to participants, and moderated: admins can clear one via `admin_clear_referral_display_name()` | Users | Legitimate interest (growth program users opt into by sharing) | Supabase `referral_codes` (display name), `referrals`, `linked_accounts` (username fallback); leaderboard is a read-only RPC aggregate | Life of account (both FKs cascade) |
 | Affiliate attribution | Which affiliate partner a customer's account and Stripe customer came through (`affiliate_customers`), an unclaimed link (`affiliate_link_claims`, 30-day window), and per paid invoice: Stripe customer, invoice and charge ids, plan, amount paid, tax, what Stripe settled and its fee, the commission and anything reversed (`affiliate_commissions`, 074_affiliates.sql). The partner never sees who the customer is: the console's statement numbers customers | Users who subscribe with a partner's code or link | Legitimate interest (paying partners what they are owed) and legal obligation (accounting records) | Supabase `affiliate_customers`, `affiliate_link_claims`, `affiliate_commissions` | Attribution and claims: life of account (CASCADE). Commission lines: kept as accounting records, `user_id` set to NULL when the account is deleted (see Development rules) |
+| App Store and Google Play payments | Per payment: Apple's transaction id or Google's order id, plan, price paid, amount refunded, currency, when it was paid (`store_payments`, 088_store_payments.sql). Written from the stores' notifications; no client policies. Staff get an email naming the account, plan and amount, as for Stripe payments | Users who subscribe in the iPhone or Android app | Legal obligation (accounting records) | Supabase `store_payments`, shown in `/admin` and as totals in `/admin/finance` | Kept as accounting records, `user_id` set to NULL when the account is deleted (see Development rules) |
 | Affiliate partners | Partner name, contact email, admin notes, their code and rate, commission owed and payouts made with the date and the bank or payout reference (`affiliates`, `affiliate_payouts`, `affiliate_payout_lines`, 074_affiliates.sql); bank details are NOT stored here (they live in the bank or Stripe Global Payouts) | Affiliate partners (not necessarily users) | Contract (the affiliate terms) and legal obligation (accounting records) | Supabase `affiliates`, `affiliate_payouts`, `affiliate_payout_lines` (RLS on, no policies; admin RPCs only); Stripe promotion code (code and `metadata.affiliate_id` only) | While they are a partner, then 6 years for the payment records; name, email and notes can be anonymised on request (deletion runbook) |
 | Signup source | First-touch source of the visit that led to signup: utm source/medium/campaign or ad click id type, referring host, landing path, time, device type (phone, tablet or computer) (`signup_source` in auth user metadata; `lib/signup-source.ts`, held in `localStorage` key `slx_src` across visits with consent, or read at signup without consent outside the UK/EEA/CH) | Users who signed up on the site | Consent in the UK/EEA/CH, legitimate interest elsewhere; see "Signup source" below | Supabase auth user metadata, shown in `/admin/users` and as counts per source in `/admin/analytics/funnel` | Life of account |
 | Account country | Two-letter country code of the most recent signed-in site visit, from Vercel's `x-vercel-ip-country` (`country` in auth app metadata, set by `set_my_country()` from `proxy.ts`; 031_user_country.sql). Accounts created before 10 Oct 2026 were backfilled once from their stored Supabase Auth session IP, looked up offline. The IP itself is never stored by us | Users | Legitimate interest (knowing which markets customers are in) | Supabase auth app metadata, shown in `/admin/users` | Life of account; overwritten on each change |
@@ -206,6 +207,9 @@ separate controller, not buyer data on our behalf).
   A customer's account deletion sets their `user_id` to NULL; the partner's
   name and email can be anonymised once they stop being a partner (deletion
   runbook).
+- App Store and Google Play payments (`store_payments`, migration
+  `088_store_payments.sql`): no automatic prune, kept for the same 6 years.
+  Account deletion sets `user_id` to NULL.
 - Failed task reports (`task_reports`, migration `076_task_reports.sql`): 90
   days from the report, via `prune_task_reports()`. Scheduled by the migration
   when pg_cron is available; otherwise
@@ -319,6 +323,7 @@ Trigger: user emails a deletion request from their account email address
    `affiliate_link_claims` cascade, and `affiliate_commissions` keeps its
    amounts with `user_id` set to NULL (accounting records; the remaining
    Stripe ids point at records Stripe keeps for tax law, as for invoices).
+   `store_payments` rows are kept the same way.
 3. Manual follow-ups neither path can do:
    - Delete the user's threads from the `support@salelinx.com` inbox.
    - If they emailed other addresses, purge those too.
@@ -353,7 +358,7 @@ On request from the account email:
    their `user_id`, with each announcement's copy (what was sent to them),
    and their `review_responses` rows (the stars, comment, version, language
    and time of each rating they gave), each with the question it answered,
-   and their `task_reports` rows.
+   and their `task_reports` and `store_payments` rows.
    If they came through an affiliate partner, their `affiliate_customers`
    and `affiliate_link_claims` rows and the `affiliate_commissions` rows for
    their `user_id`; name the partner by code only (the partner's name and
@@ -414,7 +419,8 @@ Handling:
   A second exception, for accounting records of money: a customer's
   `user_id` on a record that must outlive the account for tax law may be SET
   NULL (precedents: `creator_codes.redeemed_by`, 021_creator_codes.sql;
-  `affiliate_commissions.user_id`, 074_affiliates.sql). The row must not hold
+  `affiliate_commissions.user_id`, 074_affiliates.sql; `store_payments.user_id`,
+  088_store_payments.sql). The row must not hold
   the person's name, email or anything else that identifies them once the id
   is gone.
 - `admin_audit_log.metadata` must never contain ticket content or user IDs.
