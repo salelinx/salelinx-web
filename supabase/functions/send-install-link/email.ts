@@ -1,4 +1,5 @@
 import {
+  APPLE_LOGO_CID,
   button,
   CHROME_LOGO_CID,
   COMPANY_INFO,
@@ -7,23 +8,22 @@ import {
   heading,
   note,
   paragraph,
+  PLAY_LOGO_CID,
   theme,
 } from "../_shared/email-theme.ts";
 
 // Mirrors CHROME_WEB_STORE_URL in lib/site.ts, which Deno cannot import.
 export const STORE_URL =
   "https://chromewebstore.google.com/detail/salelinx/oichfmfogobecihmhlgkfcfbdceomenj";
-const APPS: ReadonlyArray<[string, string]> = [
-  ["App Store", "https://apps.apple.com/app/id6841726316"],
-  ["Google Play", "https://play.google.com/store/apps/details?id=com.salelinx.app"],
+const APPS: ReadonlyArray<[string, string, string]> = [
+  ["App Store", "https://apps.apple.com/app/id6841726316", APPLE_LOGO_CID],
+  ["Google Play", "https://play.google.com/store/apps/details?id=com.salelinx.app", PLAY_LOGO_CID],
 ];
 
 export function appLinks(lead: string): string {
-  const cells = APPS.map(([label, url]) =>
-    `<td style="padding:0 8px 0 0;"><a href="${url}" style="display:inline-block;padding:13px 18px;border:1px solid ${theme.ink};border-radius:12px;font-family:${FONT_STACK};font-size:16px;font-weight:500;line-height:1;color:${theme.ink};text-decoration:none;">${label}</a></td>`
-  ).join("");
+  const buttons = APPS.map(([label, url, cid]) => button(url, label, cid, true)).join("");
   return `<p style="margin:28px 0 12px;font-family:${FONT_STACK};font-size:16px;line-height:1.6;color:${theme.ink};">${lead}</p>
-  <table role="presentation" cellpadding="0" cellspacing="0"><tr>${cells}</tr></table>`;
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td>${buttons}</td></tr></table>`;
 }
 
 export const APP_LINKS_TEXT = APPS.map(([label, url]) => `${label}: ${url}`).join("\n");

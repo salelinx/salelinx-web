@@ -79,6 +79,16 @@ export const CHROME_LOGO_ATTACHMENT = {
     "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",
 } as const;
 
+// Sources: public/email-apple-logo.png and public/email-play-logo.png, the site's logos flattened on ink.
+export const APPLE_LOGO_CID = "apple-logo";
+export const PLAY_LOGO_CID = "play-logo";
+export const INSTALL_ASSETS = [
+  ...EMAIL_ASSETS,
+  CHROME_LOGO_ATTACHMENT,
+  { filename: "apple-logo.png", content_type: "image/png", content_id: APPLE_LOGO_CID, content: "iVBORw0KGgoAAAANSUhEUgAAADYAAAA2CAIAAAADJ/2KAAACUElEQVR4nOxaS04DMQz1QHcIsQMJKKdg0ZmeAom2XKN8TsGn5wBV6inozDloWXALPERUqOM4TibxdMETC1SlndfnxH522uufHsNuYw9UkOfF23yBf/gPeKIHiYGcpncPA39mG6SliOSmt/fQDlm6vYhhbYp3cXYCnkilIhnc2csT+CMJxSjx3SBJoD8+v8jXA6IMKVRECcnXw6IMCknHAPnNnh8hCPED3YxyG36QWsWqXCK5slxCC6SiGIWcQWCgTamVM9gqzV7UPVS0VVvcatXynXwqU6BR5vJHaXBBpKLECphHGq5e1sF5mNwU45YKEjzL/aPDA+bNaAVG4wkkRr1Ts6yybFDO0rb0eV7AQNncrvW4KMT3LzDWtmNu3Ys2K5AC/F6kVbRZgRQIPNGaEjodGqGisoTONUpmzAZJdSEo5lqJRmhyCYpquVCILgONBV2yTGlg0gb/FGOgS4rCBExQrGI0HBHRpYqY3SQ5mKBYKqooiTXhujOA0fgGVHDe7zN+24CguF6vNJ0E3xWArXfJi2H9/bTAs6QprlcrtVgbGJYoTZMobWnxDa/zBXSBpsOlk07dtHeRHUl7Zs2LbcZtwSC9j5WivpC2PpWrLp0I2QRHUVNIplV1jJ3UjjbTqjrGTlhp6nSVuJupJ5T2cInmi+RVWSwgufH1FbPAoaJB0mJTDC75BSK/iOdmwn7RYEhaaZGK4LMpMXC4WOJChPcxHn20+Thy6Fj9Dta3cq9tSOl15RFyqWHcJD7bHEPnw1D7QTHcRMD3Pibb/Z9vfAMAAP//VK3RVwAAAAZJREFUAwCEXRPOrQ5ZxAAAAABJRU5ErkJggg==" },
+  { filename: "play-logo.png", content_type: "image/png", content_id: PLAY_LOGO_CID, content: "iVBORw0KGgoAAAANSUhEUgAAADYAAAA2CAIAAAADJ/2KAAADGElEQVR4nMzaPWgTYRjA8efSS0mTxkgNHUQb0QppRcEI6qBzhk4FFxVclIJT7ViHIgjq6iDSbgrF0UEculfQwdpFjPjZDCnaaBsSTWhi9SEPPe773q+7+CeE5HpHf33eNw0N1Q/uH4b/O93rC/2jGXqw/bEGPc2FiLhUMdd/JGMc+bVUbiytQY/SbAs9WMyliiOup/YK2pdJp4wnPj7oThdP0EDb/hTp0luI/aN7jS3oVfTQmPnJ8PGHwBYOG6EQSZYpZk/e1ltj7fQyy5WRjdNC3Hd6OtbJsishEqidiPe8SggZGnM92tfMpyqzwFlIG9RlipTALCGccXoSQVQJqqF+RJBQQheKv2j1oYQkNBZ4hti+pPCNXn6DBkyRkpklSK87ExF2lX/16k68CkIh9MZkqxCvvirFuS5kJZIyXj//Z6AkpryWfH81WTo71sHbgewOO5SDSIkpH2ReTCTK9Bh9qMQHjMrgl4uzZGVWb+bZz0dfwfEjTU82Pz/+ifeBl4sQgUfp6jNigXIvtBHLivv7jPw3qDgxUMnoo3w2qOBCG3mtOJfPCFf8yc267aAsEdyUYj7qTL5N4zRSQASrUsZH2V49aoiwq5T3QXeQ5qfKiNi9599PrLdAdcqIc29mxjdX64tHO+VBkMv2olZDJB89lle+fGf5GEcB0eyjZJT3nw7gzXxEluj0UWJKpw8kiV4+ikuJ++/S3T1OH8gQ/X0UoxJlF++kbVvQSJDI4qP8lTi8w1eGXIdnpAN/7D4KlenLH/SRBlhxKPOanDk+4vjW6oUvj7h8FCrfFr6eK25y4biJ6JtbmQHRjq0cwr8gX/9u+S+rM1aipA+6uKlFDYDPB4xESR/i5jdqeA9CBRNlfJI4KoAo41uo1uY3tkA6P6KwTxWO8iSK+ZSsrC13ooAvDBzlQhTwqV1ZW3Yiry9UHGUhcvnCW1lbFuLE8nVIJgKviQxHWYj4jRdyAcSptW+R4SjLZzrr7Y6maac8BonbDn14DkSbhQjdRXQq8eCtyo9ntQb0Is3rfyPMyohX1pbnu0tvWeb+AQAA//+d7l0NAAAABklEQVQDAOp50cPOzv65AAAAAElFTkSuQmCC" },
+];
+
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -89,11 +99,12 @@ export function escapeHtml(value: string): string {
 }
 
 /** Primary call to action, as on the site. */
-export function button(href: string, label: string, iconCid?: string): string {
+export function button(href: string, label: string, iconCid?: string, inline = false): string {
   const icon = iconCid
     ? `<img src="cid:${iconCid}" width="18" height="18" alt="" style="display:inline-block;width:18px;height:18px;border:0;vertical-align:-4px;margin-right:10px;" />`
     : "";
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 8px;">
+  const place = inline ? 'align="left" style="margin:0 8px 8px 0;"' : 'style="margin:6px 0 8px;"';
+  return `<table role="presentation" cellpadding="0" cellspacing="0" ${place}>
     <tr>
       <td style="border-radius:12px;background:${theme.ink};">
         <a href="${href}" style="display:inline-block;padding:18px 24px;font-family:${FONT_STACK};font-size:16px;font-weight:500;line-height:1;color:${theme.buttonInk};text-decoration:none;border-radius:12px;">${icon}${label}</a>

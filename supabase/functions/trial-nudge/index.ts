@@ -8,13 +8,13 @@ import { timingSafeEqual } from "../_shared/security.ts";
 import { envSubject } from "../_shared/email-subject.ts";
 import {
   button,
-  CHROME_LOGO_ATTACHMENT,
   CHROME_LOGO_CID,
   codeBlock,
   COMPANY_INFO,
   EMAIL_ASSETS,
   emailLayout,
   heading,
+  INSTALL_ASSETS,
   paragraph,
 } from "../_shared/email-theme.ts";
 import { APP_LINKS_TEXT, appLinks, STORE_URL } from "../send-install-link/email.ts";
@@ -219,7 +219,7 @@ async function send(userId: string, email: string, step: Step, code?: string): P
         "List-Unsubscribe": `<${unsubUrl}>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       },
-      attachments: step.url ? [...EMAIL_ASSETS, CHROME_LOGO_ATTACHMENT] : EMAIL_ASSETS,
+      attachments: step.url ? INSTALL_ASSETS : EMAIL_ASSETS,
     }),
   });
   if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
