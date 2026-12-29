@@ -272,16 +272,9 @@ export function indexOrder(
     .map((e) => e.url);
 }
 
-// Each has its own Search Console property, and Google limits requests per property.
-const SECTIONS = ["tools", "features", "blog", "docs", "fr", "es", "de"];
-const DAILY_REQUESTS = 10;
+// Google counts these across the whole site: a property per section shares them.
+const DAILY_REQUESTS = 12;
 const ASK_AGAIN_MS = 30 * 86400000;
-
-export function searchProperty(url: string): string {
-  const { origin, pathname } = new URL(url);
-  const section = SECTIONS.find((s) => pathname.startsWith(`/${s}/`));
-  return section ? `${origin}/${section}/` : siteUrl();
-}
 
 export function planIndexRequests(
   urls: string[],
@@ -303,21 +296,16 @@ export function planIndexRequests(
   const doneToday = new Set(
     waiting.filter((u) => isoDate(at(u)) === isoDate(now)),
   );
-  const today = [...new Set(waiting.map(searchProperty))]
-    .map((property) => {
-      const pages = waiting.filter((u) => searchProperty(u) === property);
-      const done = pages.filter((u) => doneToday.has(u));
-      const next = pages
-        .filter((u) => +now - +at(u) > ASK_AGAIN_MS)
-        .slice(0, Math.max(0, DAILY_REQUESTS - done.length));
-      return { property, urls: [...done, ...next] };
-    })
-    .filter((group) => group.urls.length > 0);
+  const next = new Set(
+    waiting
+      .filter((u) => +now - +at(u) > ASK_AGAIN_MS)
+      .slice(0, Math.max(0, DAILY_REQUESTS - doneToday.size)),
+  );
   return {
     indexed,
     leftOut,
     waiting: waiting.length,
-    today,
+    today: waiting.filter((u) => doneToday.has(u) || next.has(u)),
     doneToday,
   };
 }
