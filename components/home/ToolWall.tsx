@@ -80,11 +80,11 @@ export async function ToolWall() {
         </div>
       </div>
 
-      <div className={`${CONTAINER} flex snap-x scroll-px-4 gap-8 overflow-x-auto pt-10 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-y-0 lg:grid-cols-4`}>
+      <div className={`${CONTAINER} grid gap-8 pt-10 sm:grid-cols-2 sm:gap-y-0 lg:grid-cols-4`}>
         {GROUPS.map(({ id, tools }) => (
-          <div key={id} className="max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:max-lg:nth-[n+3]:pt-10">
+          <div key={id} className="sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:max-lg:nth-[n+3]:pt-10">
             <h3 className="mb-2 text-[1.375rem] font-[650] tracking-[-0.02em] rtl:tracking-normal">{t(`groups.${id}`)}</h3>
-            <ul className="sm:row-span-5 sm:grid sm:grid-rows-subgrid">
+            <ul className="grid grid-cols-2 gap-x-6 sm:row-span-5 sm:grid-cols-1 sm:grid-rows-subgrid sm:gap-x-0">
               {tools.map((tool) => (
                 <li key={tool}>
                   <Link
@@ -94,7 +94,7 @@ export async function ToolWall() {
                     <Icon name={TOOLS[tool].icon} className="mt-0.5 size-5 shrink-0" />
                     <span>
                       <span className="block font-semibold">{name(tool)}</span>
-                      <span className="mt-0.5 block text-pretty text-[0.8125rem] leading-snug text-[#b8b1a5]">{t(`tools.${tool}`)}</span>
+                      <span className="mt-0.5 block text-pretty max-sm:hidden text-[0.8125rem] leading-snug text-[#b8b1a5]">{t(`tools.${tool}`)}</span>
                     </span>
                   </Link>
                 </li>

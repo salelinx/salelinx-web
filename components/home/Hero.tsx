@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { getImageProps } from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -7,6 +7,7 @@ import { AuthSwitch } from '@/components/AuthSwitch';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
 import { BUTTON as PAGE_BUTTON } from './FinalCta';
 import { LaptopScreen } from './LaptopScreen';
+import { CrosslistPhone, OffersPhone } from './PhoneScreens';
 import { CONTAINER, SectionHeading } from './SectionHeading';
 import { ShopBlocks } from './ShopBlocks';
 
@@ -14,46 +15,67 @@ const BUTTON =
   'inline-flex h-[clamp(2.75rem,7.5svh,3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[0.9375rem] font-medium transition-colors max-sm:grow sm:h-[clamp(2.75rem,6.5svh,3.25rem)] sm:text-base';
 const OUTLINE = `${BUTTON} text-ink ring-1 ring-inset ring-ink/15 hover:bg-ink/5`;
 
-function DeviceLayer({
-  name,
-  className = '',
+function Picture({
+  src,
+  width,
+  height,
+  sizes,
+  media,
+  className,
   style,
 }: {
-  name: string;
-  className?: string;
+  src: string;
+  width: number;
+  height: number;
+  sizes: string;
+  media: string;
+  className: string;
   style?: CSSProperties;
 }) {
-  const shared = { alt: '', loading: 'eager', quality: 90, width: 3840 } as const;
-  const { props: tall } = getImageProps({
-    ...shared,
-    src: `/home/tall-${name}.webp`,
-    height: 2419,
-    sizes: '125vw',
-  });
-  const { props: wide } = getImageProps({
-    ...shared,
-    src: `/home/wide-${name}.webp`,
-    height: 1587,
-    sizes: '(min-width: 1440px) 1174px, 82vw',
-  });
-
+  const { props } = getImageProps({ alt: '', src, width, height, sizes, quality: 90 });
   return (
     <picture>
-      <source media="(min-width: 640px)" srcSet={wide.srcSet} sizes={wide.sizes} width={3840} height={1587} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-      <img {...tall} className={`absolute inset-0 size-full ${className}`} style={style} />
+      <source media={media} srcSet={props.srcSet} sizes={sizes} width={width} height={height} />
+      {/* No src, so a screen the media query leaves out never downloads it. */}
+      <img alt="" className={className} style={style} />
     </picture>
   );
 }
 
-const OUT_LEFT = 'sm:translate-x-[calc(34.3%-33.33cqw)]';
-const OUT_RIGHT = 'sm:translate-x-[calc(33.33cqw-34.3%)]';
+function DeviceLayer({ name, className = '', style }: { name: string; className?: string; style?: CSSProperties }) {
+  return (
+    <Picture
+      src={`/home/wide-${name}.webp`}
+      width={3840}
+      height={1587}
+      sizes="(min-width: 1440px) 1174px, 82vw"
+      media="(min-width: 640px)"
+      className={`absolute inset-0 size-full ${className}`}
+      style={style}
+    />
+  );
+}
+
+function Phone({ src, delay, children }: { src: string; delay?: string; children: ReactNode }) {
+  return (
+    <div
+      className="hero-phone relative aspect-[1843/3444] h-full [container-type:inline-size]"
+      style={{ animationDelay: delay }}
+    >
+      <Picture src={src} width={1843} height={3444} sizes="45vw" media="(max-width: 639.98px)" className="size-full" />
+      {children}
+    </div>
+  );
+}
+
+const OUT_LEFT = 'translate-x-[calc(34.3%-33.33cqw)]';
+const OUT_RIGHT = 'translate-x-[calc(33.33cqw-34.3%)]';
 
 function PhoneShadow({ x, className, delay }: { x: number; className: string; delay?: string }) {
   const at = `${x}% 84%`;
   return (
     <div
-      className={`hero-shadow absolute inset-0 hidden sm:block ${className}`}
+      className={`hero-shadow absolute inset-0 ${className}`}
       style={{
         background: `radial-gradient(ellipse 8% 3.2% at ${at}, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.14) 55%, transparent)`,
         transformOrigin: at,
@@ -141,8 +163,16 @@ export async function Hero() {
             cell="items-end pb-[5cqh]"
             unit="1cqh"
           />
-          <div className="hero-devices relative aspect-[2000/1260] h-[84%] shrink-0 sm:aspect-[3000/1240] sm:h-full">
-            <div className="absolute inset-0 sm:origin-[50%_70%] sm:scale-[1.03]">
+          <div className="hero-devices flex h-[87%] gap-[3cqw] sm:hidden">
+            <Phone src="/home/phone.webp">
+              <CrosslistPhone />
+            </Phone>
+            <Phone src="/home/phone-android.webp" delay="-2.6s">
+              <OffersPhone />
+            </Phone>
+          </div>
+          <div className="hero-devices relative aspect-[3000/1240] h-full shrink-0 max-sm:hidden">
+            <div className="absolute inset-0 origin-[50%_70%] scale-[1.03]">
               <DeviceLayer name="base" />
               <LaptopScreen />
             </div>

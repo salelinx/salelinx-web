@@ -1118,12 +1118,22 @@ span.restock-at-risk {
   overflow: hidden;
   border-radius: 15px;
   transform-origin: 0 0;
-  transform: scale(var(--stage)) matrix3d(0.5870333, 0, 0, 0, -0.03230023, 0.5573419, 0, -0.00006460045, 0, 0, 1, 0, 206.4833, 15.19555, 0, 1);
+  transform: scale(var(--stage)) matrix3d(0.4017235, 0, 0, 0, -0.02907773, 0.3829772, 0, -0.00005815546, 0, 0, 1, 0, 299.1383, 13.14249, 0, 1);
 }
-@media (min-width: 640px) {
-  .laptop-screen {
-    transform: scale(var(--stage)) matrix3d(0.4017235, 0, 0, 0, -0.02907773, 0.3829772, 0, -0.00005815546, 0, 0, 1, 0, 299.1383, 13.14249, 0, 1);
-  }
+/* tan(atan2()) turns the phone's width into a plain number to scale by. */
+.phone-screen {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 393px;
+  height: 852px;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, 1000px))) var(--quad);
+}
+.phone-screen-left {
+  --quad: matrix3d(2.090953, 0.1098367, 0, 0.00005264428, -0.0815723, 2.050081, 0, -0.000003515952, 0, 0, 1, 0, 136.1574, 55.37404, 0, 1);
+}
+.phone-screen-right {
+  --quad: matrix3d(1.996993, -0.1076103, 0, -0.00005157719, 0.07647416, 2.008526, 0, -0.000003444684, 0, 0, 1, 0, 61.51453, 96.54245, 0, 1);
 }
 .laptop-screen.laptop-flat {
   transform: scale(var(--stage));
@@ -1144,6 +1154,11 @@ span.restock-at-risk {
 @keyframes laptop-grow-x { from { transform: scaleX(0); } }
 @keyframes laptop-grow-y { from { transform: scaleY(0); } }
 @keyframes laptop-march { to { stroke-dashoffset: -14; } }
+@keyframes phone-tap {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 0.3; }
+  100% { opacity: 0; transform: scale(1.4); }
+}
 @keyframes laptop-remove { to { opacity: 0.25; filter: grayscale(1); } }
 @keyframes laptop-move { to { transform: translate(var(--x, 0px), var(--y, 0px)); } }
 @keyframes laptop-fly {
@@ -1169,6 +1184,7 @@ span.restock-at-risk {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-devices, .hero-phone, .hero-shadow, .laptop-screen * { animation: none !important; }
+  .phone-screen { display: none; }
   .laptop-flat :is([style*='laptop-out'], .laptop-cursor, .laptop-answer) { opacity: 0; }
   .laptop-flat :is([style*='laptop-fly'], [style*='laptop-move']) { transform: translate(var(--x, 0px), var(--y, 0px)); }
   .laptop-flat [style*='laptop-remove'] { opacity: 0.25; filter: grayscale(1); }
