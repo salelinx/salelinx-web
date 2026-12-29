@@ -8,6 +8,7 @@ import type {
 } from "npm:@apple/app-store-server-library@3.1.0";
 import { X509Certificate } from "npm:@peculiar/x509@3.1.0";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
+import { notifyStore, recordStorePayment } from "../_shared/store-payments.ts";
 
 const BUNDLE_ID = "com.salelinx.ios";
 const TIERS: Record<string, string> = {
@@ -88,27 +89,43 @@ async function write(
     },
     { onConflict: "apple_original_transaction_id" },
   );
-  if (error) throw new Error(error.message);
+  // 23503: the account was deleted, and only the customer can stop Apple billing them.
+  if (error && error.code !== "23503") throw new Error(error.message);
 }
 
 async function recordPayment(tx: JWSTransactionDecodedPayload): Promise<void> {
-  if (tx.environment !== "Production" || !tx.price) return;
-  const { error } = await admin.from("apple_payments").upsert({
-    transaction_id: tx.transactionId,
-    user_id: tx.appAccountToken,
+  if (!tx.price) return;
+  // Apple sends thousandths of the currency.
+  const amount = Math.round(tx.price / 10);
+  await recordStorePayment(admin, {
+    store: "apple",
+    transaction_id: tx.transactionId!,
+    user_id: tx.appAccountToken!,
     tier_id: TIERS[tx.productId!],
     reason: tx.transactionReason === "RENEWAL"
       ? "subscription_cycle"
       : tx.transactionId === tx.originalTransactionId
       ? "subscription_create"
       : null,
-    // Apple sends thousandths of the currency; Stripe's amounts are hundredths.
-    amount: Math.round(tx.price / 10),
+    amount,
+    // Thousandths of a percent, absent on a full refund.
+    refunded: tx.revocationDate ? Math.round(amount * (tx.revocationPercentage ?? 100_000) / 100_000) : 0,
     currency: tx.currency!.toLowerCase(),
     paid_at: new Date(tx.purchaseDate!).toISOString(),
-    refunded_at: tx.revocationDate ? new Date(tx.revocationDate).toISOString() : null,
   });
-  if (error) throw new Error(error.message);
+}
+
+function eventOf(notificationType: string | undefined, tx: JWSTransactionDecodedPayload): string | null {
+  switch (notificationType) {
+    case "SUBSCRIBED":
+      return tx.offerDiscountType === "FREE_TRIAL" ? "New trial" : null;
+    case "DID_FAIL_TO_RENEW":
+      return "Payment failed";
+    case "EXPIRED":
+      return "Subscription cancelled";
+    default:
+      return null;
+  }
 }
 
 Deno.serve(async (req) => {
@@ -118,7 +135,8 @@ Deno.serve(async (req) => {
 
   if (typeof body.signedPayload === "string") {
     try {
-      const { data } = await verify<{
+      const { notificationType, data } = await verify<{
+        notificationType?: string;
         data?: { signedTransactionInfo?: string; signedRenewalInfo?: string };
       }>(body.signedPayload);
       if (!data?.signedTransactionInfo) return json({ ok: true });
@@ -127,7 +145,16 @@ Deno.serve(async (req) => {
         ? await verify<JWSRenewalInfoDecodedPayload>(data.signedRenewalInfo)
         : undefined;
       await write(tx, renewal);
+      if (tx.environment !== "Production") return json({ ok: true });
       await recordPayment(tx);
+      const event = eventOf(notificationType, tx);
+      if (event) {
+        await notifyStore(admin, event, {
+          store: "apple",
+          user_id: tx.appAccountToken!,
+          tier_id: TIERS[tx.productId!],
+        });
+      }
       return json({ ok: true });
     } catch (err) {
       console.error("[apple-subscription] notification:", err);

@@ -243,29 +243,63 @@ export function trialMrr(trials: TrialPlan[], rates: Map<string, number>) {
   return { amount, counted, unpriced };
 }
 
-/** An App Store payment, in minor units of the currency the customer paid in. */
-export type ApplePayment = {
+/** A running App Store or Google Play subscription. Every store plan is monthly. */
+export type StoreSub = { user_id: string; status: string };
+
+/** A store payment, in hundredths of the currency the customer paid in. */
+export type StorePayment = {
+  user_id: string | null;
   amount: number;
+  refunded: number;
   currency: string;
   paid_at: string;
-  refunded_at: string | null;
 };
 
-export function appleRevenue(payments: ApplePayment[], month: string) {
-  const out = new Map<
-    string,
-    { currency: string; this_month: number; all_time: number }
-  >();
+/** One store's figures in the settlement currency. `payments` must be oldest first: the last one sets a subscription's MRR. */
+export function storeStats(
+  subs: StoreSub[],
+  payments: StorePayment[],
+  months: string[],
+  rates: Map<string, number>,
+) {
+  const by_month = months.map((month) => ({ month, gross: 0, refunds: 0 }));
+  const index = new Map(months.map((m, i) => [m, i]));
+  const all_time = { gross: 0, refunds: 0 };
+  const unconverted = new Map<string, number>();
+  const latest = new Map<string, number>();
   for (const p of payments) {
-    if (p.refunded_at) continue;
-    const c = out.get(p.currency) ??
-      { currency: p.currency, this_month: 0, all_time: 0 };
-    c.all_time += p.amount;
-    if (monthKey(Date.parse(p.paid_at) / 1000) === month)
-      c.this_month += p.amount;
-    out.set(p.currency, c);
+    const rate = rates.get(p.currency);
+    if (rate === undefined) {
+      unconverted.set(
+        p.currency,
+        (unconverted.get(p.currency) ?? 0) + p.amount - p.refunded,
+      );
+      if (p.user_id) latest.delete(p.user_id);
+      continue;
+    }
+    const gross = Math.round(p.amount * rate);
+    const refunds = Math.round(p.refunded * rate);
+    if (p.user_id) latest.set(p.user_id, gross);
+    const month = by_month[index.get(monthKey(Date.parse(p.paid_at) / 1000)) ?? -1];
+    for (const to of month ? [all_time, month] : [all_time]) {
+      to.gross += gross;
+      to.refunds += refunds;
+    }
   }
-  return [...out.values()].sort((a, b) => b.all_time - a.all_time);
+  const paying = subs.filter((s) => s.status === "active");
+  const priced = paying.filter((s) => latest.has(s.user_id));
+  return {
+    mrr: priced.reduce((sum, s) => sum + latest.get(s.user_id)!, 0),
+    unpriced: paying.length - priced.length,
+    paying: paying.length,
+    trialing: subs.length - paying.length,
+    by_month,
+    all_time,
+    unconverted: [...unconverted].map(([currency, amount]) => ({
+      currency,
+      amount,
+    })),
+  };
 }
 
 /** A share of `whole`, as a whole percentage, or null when there is nothing to divide by. */

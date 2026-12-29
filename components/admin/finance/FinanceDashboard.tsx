@@ -1,13 +1,14 @@
 "use client";
 
-// /admin/finance: revenue, MRR and customer counts from Stripe, plus App Store
-// sales, through the admin-finance-stats Edge Function. Loaded after the page
-// renders, so a slow Stripe read never blocks the console.
+// /admin/finance: revenue, MRR and customer counts, through the
+// admin-finance-stats Edge Function. Loaded after the page renders, so a slow
+// Stripe read never blocks the console. The Extension tab is Stripe.
 
 import { useEffect, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { ColumnChart } from "@/components/admin/analytics/ColumnChart";
 import { UserEmailLink } from "@/components/admin/UserEmailLink";
+import { Segmented } from "@/components/admin/finance/CancellationsUi";
 import {
   Box,
   day,
@@ -15,80 +16,23 @@ import {
   monthLabel,
   RowTitle,
   Stat,
+  Table,
+  versus,
 } from "@/components/admin/finance/FinanceParts";
+import {
+  CombinedFinance,
+  StoreFinance,
+} from "@/components/admin/finance/StoreFinance";
 import type { AdminFinanceStats } from "@/lib/types/admin";
 
+const TABS = [
+  { key: "combined", label: "Combined" },
+  { key: "extension", label: "Extension" },
+  { key: "apple", label: "App Store" },
+  { key: "google", label: "Google Play" },
+] as const;
+
 type State = { stats: AdminFinanceStats } | { error: string } | null;
-
-/** "+£48 on September", "-£12 on September", or "Same as September". */
-function versus(
-  now: number,
-  before: number,
-  currency: string,
-  lastMonth: string,
-): string {
-  const diff = now - before;
-  const name = monthLabel(lastMonth, "full");
-  if (diff === 0) return `Same as ${name}`;
-  return `${diff > 0 ? "+" : "-"}${money(Math.abs(diff), currency)} on ${name}`;
-}
-
-function Table({
-  head,
-  rows,
-}: {
-  head: string[];
-  rows: (string | number)[][];
-}) {
-  return (
-    <table className="w-full text-sm">
-      <thead className="text-left text-xs text-zinc-500">
-        <tr>
-          {head.map((h, i) => (
-            <th
-              key={h}
-              className={`py-1.5 font-medium ${i ? "text-right" : ""}`}
-            >
-              {h}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr
-            key={String(r[0])}
-            className="border-t border-[var(--admin-border)]"
-          >
-            {r.map((c, i) => (
-              <td
-                key={i}
-                className={`py-1.5 ${i ? "text-right font-mono" : "text-zinc-700"}`}
-              >
-                {c}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-type AppStore = NonNullable<AdminFinanceStats["app_store"]>;
-
-/** "€16.99 + £14.99": App Store sales are not converted. */
-function appStoreMoney(
-  revenue: AppStore["revenue"],
-  period: "this_month" | "all_time",
-): string {
-  return (
-    revenue
-      .filter((r) => r[period])
-      .map((r) => money(r[period], r.currency))
-      .join(" + ") || "None"
-  );
-}
 
 /** A share as a whole percentage, or null with nothing to divide by. */
 function percentOf(part: number, whole: number): number | null {
@@ -127,6 +71,7 @@ async function fetchStats(): Promise<Exclude<State, null>> {
 
 export function FinanceDashboard() {
   const [state, setState] = useState<State>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]["key"]>("combined");
   // Bumped by Refresh to run the load again.
   const [reload, setReload] = useState(0);
 
@@ -160,6 +105,12 @@ export function FinanceDashboard() {
             </span>
           )}
         </h1>
+        <Segmented
+          label="Where customers pay"
+          value={tab}
+          options={[...TABS]}
+          onChange={setTab}
+        />
         <button
           type="button"
           onClick={() => {
@@ -175,12 +126,16 @@ export function FinanceDashboard() {
       <div className="min-h-0 flex-1 overflow-auto">
         <div className="mx-auto max-w-7xl space-y-3 p-4">
           {state === null && (
-            <p className="text-sm text-zinc-500">Loading from Stripe...</p>
+            <p className="text-sm text-zinc-500">Loading...</p>
           )}
           {state && "error" in state && (
             <p className="text-sm text-red-600">{state.error}</p>
           )}
-          {stats && (
+          {stats && tab === "combined" && <CombinedFinance stats={stats} />}
+          {stats && (tab === "apple" || tab === "google") && (
+            <StoreFinance store={tab} stats={stats} />
+          )}
+          {stats && tab === "extension" && (
             <>
               <RowTitle>All time</RowTitle>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -273,37 +228,6 @@ export function FinanceDashboard() {
                   note="Money paid back to customers this month."
                 />
               </div>
-
-              <RowTitle>App Store</RowTitle>
-              {stats.app_store ? (
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                  <Stat
-                    label="Charged this month"
-                    value={appStoreMoney(stats.app_store.revenue, "this_month")}
-                    hint="Not in the Stripe figures"
-                    note="What iOS customers paid Apple this month, less refunded payments, VAT included and before Apple's commission. Apple pays it out monthly; the exact payout is in App Store Connect."
-                  />
-                  <Stat
-                    label="Charged all time"
-                    value={appStoreMoney(stats.app_store.revenue, "all_time")}
-                    note="Every App Store payment recorded, less refunded payments, VAT included and before Apple's commission."
-                  />
-                  <Stat
-                    label="Paying"
-                    value={String(stats.app_store.paying)}
-                    note="Active iOS subscriptions out of their free trial."
-                  />
-                  <Stat
-                    label="On a trial"
-                    value={String(stats.app_store.trialing)}
-                    note="iOS subscriptions still in their free trial."
-                  />
-                </div>
-              ) : (
-                <p className="text-sm text-red-600">
-                  Could not load App Store payments.
-                </p>
-              )}
 
               <RowTitle>Including trials</RowTitle>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -637,10 +561,9 @@ export function FinanceDashboard() {
               </div>
 
               <p className="text-xs text-zinc-400">
-                Except App Store sales, money is in {cur.toUpperCase()}, as
-                Stripe settled it: payments in other currencies are converted at
-                the rate Stripe used. Hover a figure to see how it is worked
-                out.
+                All money is in {cur.toUpperCase()}, as Stripe settled it:
+                payments in other currencies are converted at the rate Stripe
+                used. Hover a figure to see how it is worked out.
               </p>
             </>
           )}

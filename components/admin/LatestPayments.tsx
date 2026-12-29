@@ -1,7 +1,7 @@
 "use client";
 
 // "Latest payments" on the /admin overview: the most recent successful
-// payments, newest first. Stripe's and the App Store's, through the
+// payments, newest first, from Stripe and both app stores, through the
 // admin-list-payments Edge Function (see that function's header).
 //
 // Loaded after the page renders, the same way the users drawer calls its Edge
@@ -134,6 +134,7 @@ export function LatestPayments() {
               <span className="text-xs text-zinc-400">
                 {REASON_LABEL[p.reason ?? ""] ?? "Payment"}
                 {p.source === "apple" && ", App Store"}
+                {p.source === "google" && ", Google Play"}
               </span>
               <span className="ml-auto font-mono text-xs text-zinc-900">
                 {formatMoney(p.amount, p.currency)}
