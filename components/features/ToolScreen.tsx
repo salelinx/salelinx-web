@@ -18,6 +18,7 @@ import {
   PICK_AT,
   Photo,
   PickCount,
+  Picked,
   ShopCard,
   Stage,
   Tick,
@@ -508,8 +509,7 @@ function PickScene({
             <ListingCard key={item.name} item={item} brands={[brands[i % brands.length]]}>
               {i < PICK_AT.length && (
                 <>
-                  <span className="absolute inset-0 rounded-xl ring-[3px] ring-[#0b6b49]" style={play('laptop-fade', PICK_AT[i], 0.15)} />
-                  <Tick delay={PICK_AT[i]} className="absolute left-2 top-2" />
+                  <Picked at={PICK_AT[i]} />
                   <Steps
                     className="left-11 top-[10px]"
                     steps={[

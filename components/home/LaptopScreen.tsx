@@ -15,11 +15,13 @@ export const ITEMS = [
   { name: 'Slim Black Sunglasses', price: '£12.00', src: '/products/black-sunglasses.jpg' },
   { name: 'Star Beanie', price: '£15.00', src: '/products/star-beanie.jpg' },
 ];
-const PICKED = ITEMS.slice(0, 3);
+const PICKED = ITEMS.slice(0, 2);
 export const PICK_AT = [0.9, 1.6, 2.3];
-const COPY_AT = [4.1, 5.1, 6.1];
+const PRESS_AT = 2.45;
+const POP_AT = 2.7;
+const COPY_AT = [3.4, 4.4];
 const COPY_S = 0.9;
-const DONE_AT = 7.2;
+const DONE_AT = 5.5;
 
 const NAV: [string, IconName][] = [
   ['My Listings', 'grid'],
@@ -104,18 +106,16 @@ export function Title({ from, to, at, className }: { from: string; to: string; a
   );
 }
 
-export function Heading({ name, from, to, at, press }: { name: string; from: string; to: string; at: number; press?: number }) {
+export function Heading({ name, from, to, at }: { name: string; from: string; to: string; at: number }) {
   return (
     <div className="flex h-9 shrink-0 items-center justify-between">
       <span className="text-[23px] font-bold tracking-tight">{name}</span>
       <span className="relative flex h-9 text-[14px] font-semibold">
-        <span style={play('laptop-out', at, 0.25, 'ease')}>
-          <span
-            className={`flex h-full items-center rounded-xl px-3.5 ${press ? 'bg-[#0b6b49] text-white' : 'bg-black/[0.05] text-[#6d6c76]'}`}
-            style={press ? play('laptop-press', press, 0.3) : undefined}
-          >
-            {from}
-          </span>
+        <span
+          className="flex h-full items-center rounded-xl bg-black/[0.05] px-3.5 text-[#6d6c76]"
+          style={play('laptop-out', at, 0.25, 'ease')}
+        >
+          {from}
         </span>
         <span
           className="absolute inset-y-0 right-0 flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#dff3ea] px-3.5 text-[#0b6b49]"
@@ -207,28 +207,28 @@ export function ShopCard({ brand, className, children }: { brand: Brand; classNa
   );
 }
 
-const TARGETS = ['depop', 'ebay'] as const;
+export const TARGETS = ['depop', 'ebay'] as const;
 
 function CopyAcross() {
   return (
-    <div className="absolute inset-0 grid place-items-center bg-[#15151a]/45" style={play('laptop-fade', 3.4, 0.35, 'ease')}>
-      <div className="rounded-3xl bg-white px-8 py-6" style={play('laptop-rise', 3.4, 0.5)}>
-        <Title from="Copying from Vinted to Depop and eBay" to="3 items crosslisted" at={DONE_AT} className="mb-4 justify-center text-[26px]" />
+    <div className="absolute inset-0 grid place-items-center bg-[#15151a]/45" style={play('laptop-fade', POP_AT, 0.35, 'ease')}>
+      <div className="rounded-3xl bg-white px-8 py-6" style={play('laptop-rise', POP_AT, 0.5)}>
+        <Title from="Copying from Vinted to Depop and eBay" to="2 items crosslisted" at={DONE_AT} className="mb-4 justify-center text-[26px]" />
         <div className="flex">
-          <ShopCard brand="vinted" className="flex w-[250px] flex-col gap-3 p-4">
+          <ShopCard brand="vinted" className="flex h-[332px] w-[250px] flex-col justify-center gap-3 p-4">
             {PICKED.map((item, i) => (
               <div key={item.name} className="relative flex items-center gap-3">
-                <Photo src={item.src} className="size-[84px] shrink-0 rounded-xl" />
+                <Photo src={item.src} className="size-24 shrink-0 rounded-xl" />
                 {TARGETS.map((brand, t) => (
                   <Photo
                     key={brand}
                     src={item.src}
-                    className="absolute left-0 top-0 z-10 size-[84px] rounded-xl"
+                    className="absolute left-0 top-0 z-10 size-24 rounded-xl"
                     style={
                       {
                         // From this row's photo to the item's slot in the Depop or eBay card.
-                        '--x': `${330 + i * 96}px`,
-                        '--y': `${t * 192 - i * 96}px`,
+                        '--x': `${330 + i * 108}px`,
+                        '--y': `${t * 204 - 48 - i * 108}px`,
                         ...play('laptop-fly', COPY_AT[i], COPY_S, 'cubic-bezier(0.45,0,0.25,1)'),
                       } as CSSProperties
                     }
@@ -241,15 +241,15 @@ function CopyAcross() {
               </div>
             ))}
           </ShopCard>
-          <svg viewBox="0 0 80 368" className="w-20" fill="none" stroke="#0b6b49" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 184C44 184 30 88 64 88M10 184C44 184 30 280 64 280" strokeDasharray="2 12" className="laptop-march" />
-            <path d="m56 77 12 11-12 11M56 269l12 11-12 11" />
+          <svg viewBox="0 0 80 392" className="w-20" fill="none" stroke="#0b6b49" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M10 196C44 196 30 94 64 94M10 196C44 196 30 298 64 298" strokeDasharray="2 12" className="laptop-march" />
+            <path d="m56 83 12 11-12 11M56 287l12 11-12 11" />
           </svg>
           <div className="flex flex-col gap-4">
             {TARGETS.map((brand) => (
               <ShopCard key={brand} brand={brand} className="flex gap-3 p-4">
                 {PICKED.map((item, i) => (
-                  <div key={item.name} className="relative size-[84px] rounded-xl border-2 border-dashed border-black/15">
+                  <div key={item.name} className="relative size-24 rounded-xl border-2 border-dashed border-black/15">
                     <Tick delay={COPY_AT[i] + COPY_S} className="absolute -right-2.5 -top-2.5 z-20" />
                   </div>
                 ))}
@@ -298,11 +298,20 @@ export function ListingCard({
   );
 }
 
-export function PickCount() {
+export function Picked({ at }: { at: number }) {
+  return (
+    <>
+      <span className="absolute inset-0 rounded-xl ring-[3px] ring-[#0b6b49]" style={play('laptop-fade', at, 0.15)} />
+      <Tick delay={at} className="absolute left-2 top-2" />
+    </>
+  );
+}
+
+export function PickCount({ picks = PICK_AT.length }: { picks?: number }) {
   return (
     <span className="relative grid size-7 place-items-center rounded-full bg-white/20">
       0
-      {PICK_AT.map((at, i) => (
+      {PICK_AT.slice(0, picks).map((at, i) => (
         <b
           key={at}
           className="absolute inset-0 grid place-items-center rounded-full bg-white text-[#0b6b49]"
@@ -319,16 +328,17 @@ export function CrosslistScene({ onDone }: SceneProps) {
   return (
     <Frame
       active="Crosslist"
-      seconds={9.4}
+      seconds={7.6}
       onDone={onDone}
       over={
         <>
           <CopyAcross />
-          <Cursor className="laptop-cursor left-0 top-0" />
+          <Cursor className="laptop-cursor laptop-cursor-two left-0 top-0" />
         </>
       }
     >
       <div className="flex h-11 items-center gap-3 text-[15px] font-semibold">
+        <span className="mr-2 text-[23px] font-bold tracking-tight">Crosslist</span>
         <span className="flex h-11 items-center gap-2.5 rounded-xl px-3.5 ring-1 ring-black/15">
           <Logo brand="vinted" /> Vinted
         </span>
@@ -341,95 +351,19 @@ export function CrosslistScene({ onDone }: SceneProps) {
         </span>
         <span
           className="ml-auto flex h-11 items-center gap-2.5 rounded-xl bg-[#0b6b49] pl-5 pr-3 text-white"
-          style={play('laptop-press', 3.15, 0.3)}
+          style={play('laptop-press', PRESS_AT, 0.3)}
         >
           Crosslist
-          <PickCount />
+          <PickCount picks={PICKED.length} />
         </span>
       </div>
       <ListingGrid>
         {ITEMS.map((item, i) => (
           <ListingCard key={item.name} item={item} brands={['vinted']}>
-            {i < PICKED.length && (
-              <>
-                <span
-                  className="absolute inset-0 rounded-xl ring-[3px] ring-[#0b6b49]"
-                  style={play('laptop-fade', PICK_AT[i], 0.15)}
-                />
-                <Tick delay={PICK_AT[i]} className="absolute left-2 top-2" />
-              </>
-            )}
+            {i < PICKED.length && <Picked at={PICK_AT[i]} />}
           </ListingCard>
         ))}
       </ListingGrid>
-    </Frame>
-  );
-}
-
-export const ROWS: Brand[] = ['vinted', 'depop', 'ebay'];
-const HOP_AT = [0, 0.9, 2.3];
-const HOP_S = 0.8;
-
-export function CopyCard({ i, stacked }: { i: number; stacked?: boolean }) {
-  const item = ITEMS[0];
-  const landed = HOP_AT[i] + HOP_S;
-  return (
-    <ShopCard brand={ROWS[i]} className={stacked ? 'flex items-center gap-3 p-2.5' : 'p-4'}>
-      <div className={`relative shrink-0 ${stacked ? 'size-24' : 'h-[266px]'}`}>
-        {i ? (
-          <div
-            className="absolute inset-0 rounded-xl border-2 border-dashed border-black/15"
-            style={play('laptop-out', landed - 0.2, 0.2, 'ease')}
-          />
-        ) : (
-          <Photo src={item.src} className="size-full rounded-xl" />
-        )}
-        {i < 2 && (
-          <Photo
-            src={item.src}
-            className="absolute inset-0 z-10 size-full rounded-xl"
-            style={
-              {
-                '--x': stacked ? '0px' : 'calc(100% + 48px)',
-                '--y': stacked ? '188px' : '0px',
-                ...play('laptop-fly', HOP_AT[i + 1], HOP_S, 'cubic-bezier(0.45,0,0.25,1)'),
-              } as CSSProperties
-            }
-          />
-        )}
-      </div>
-      <div className={`min-w-0 flex-1 ${stacked ? '' : 'my-3'}`} style={i ? play('laptop-fade', landed, 0.3, 'ease') : undefined}>
-        <div className="truncate text-[15px]">{item.name}</div>
-        <div className="text-[25px] font-bold leading-tight">{item.price}</div>
-      </div>
-      <div
-        className={`relative grid shrink-0 place-items-center rounded-xl font-semibold text-[#6d6c76] ring-1 ring-inset ring-black/15 ${
-          stacked ? 'h-10 w-[92px] text-[14px]' : 'h-12 text-[16px]'
-        }`}
-      >
-        {i ? 'Not listed' : 'Live'}
-        {i > 0 && (
-          <span
-            className="absolute inset-0 grid place-items-center rounded-xl bg-[#0b6b49] text-white"
-            style={play('laptop-fade', landed, 0.25, 'ease')}
-          >
-            Listed
-          </span>
-        )}
-      </div>
-    </ShopCard>
-  );
-}
-
-function CopyScene({ onDone }: SceneProps) {
-  return (
-    <Frame active="Crosslist" seconds={5.8} onDone={onDone}>
-      <Heading name="Crosslist" from="Vinted to Depop and eBay" to="Live on all 3 shops" at={3.5} />
-      <div className="grid grid-cols-3 gap-4">
-        {ROWS.map((brand, i) => (
-          <CopyCard key={brand} i={i} />
-        ))}
-      </div>
     </Frame>
   );
 }
@@ -513,12 +447,32 @@ function Repriced({ i, at }: { i: number; at: number }) {
 function PriceScene({ onDone }: SceneProps) {
   return (
     <Frame active="Bulk edit" extra="pencil" seconds={5.8} onDone={onDone}>
-      <Heading name="Bulk edit" from="Drop prices by 10%" to="8 prices changed" at={3.3} press={1.2} />
-      <ListingGrid>
-        {EDITS.map((edit, i) => (
-          <Repriced key={edit.price} i={i} at={1.5 + i * 0.15} />
-        ))}
-      </ListingGrid>
+      <Heading name="Bulk edit" from="6 selected" to="6 prices changed" at={3.3} />
+      <div className="flex min-h-0 flex-1 gap-4">
+        <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-3.5">
+          {EDITS.slice(0, 6).map((edit, i) => (
+            <Repriced key={edit.price} i={i} at={1.5 + i * 0.15} />
+          ))}
+        </div>
+        <div
+          className="flex w-[262px] shrink-0 flex-col items-center justify-center rounded-2xl bg-[#f4f1ea] px-5 text-center"
+          style={play('laptop-rise', 0.2)}
+        >
+          <div className="text-[19px] font-semibold">Drop every price by</div>
+          <div className="mt-1 text-[104px] font-bold leading-none tracking-tighter text-[#0b6b49]">10%</div>
+          <div className="mt-5 flex items-center gap-2.5">
+            {SHOPS.map((shop) => (
+              <Logo key={shop.brand} brand={shop.brand} size={30} />
+            ))}
+          </div>
+          <div
+            className="mt-7 grid h-14 w-full place-items-center rounded-xl bg-[#0b6b49] text-[18px] font-semibold text-white"
+            style={play('laptop-press', 1.2, 0.3)}
+          >
+            Apply to 6 listings
+          </div>
+        </div>
+      </div>
     </Frame>
   );
 }
@@ -859,7 +813,7 @@ export function AnalyticsScene({ onDone }: SceneProps) {
   );
 }
 
-const SCENES = [AnalyticsScene, CopyScene, PriceScene, MessagesScene, OffersScene, SoldScene];
+const SCENES = [AnalyticsScene, CrosslistScene, PriceScene, MessagesScene, OffersScene, SoldScene];
 
 export function Stage({
   scenes,

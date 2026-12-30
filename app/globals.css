@@ -1140,6 +1140,7 @@ span.restock-at-risk {
   box-shadow: 0 0 0 1px rgb(29 26 22 / 0.08), 0 40px 80px -30px rgb(29 26 22 / 0.45);
 }
 .laptop-cursor { animation: laptop-cursor 9s ease-in-out both; }
+.laptop-cursor-two { animation-name: laptop-cursor-two; }
 .laptop-answer { animation: laptop-answer 5s ease-in-out 0.9s both; }
 .laptop-march { animation: laptop-march 0.7s linear infinite; }
 .laptop-box { transform-box: fill-box; transform-origin: center; }
@@ -1154,6 +1155,11 @@ span.restock-at-risk {
 @keyframes laptop-grow-x { from { transform: scaleX(0); } }
 @keyframes laptop-grow-y { from { transform: scaleY(0); } }
 @keyframes laptop-march { to { stroke-dashoffset: -14; } }
+@keyframes phone-tap {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 0.3; }
+  100% { opacity: 0; transform: scale(1.4); }
+}
 @keyframes laptop-remove { to { opacity: 0.25; filter: grayscale(1); } }
 @keyframes laptop-move { to { transform: translate(var(--x, 0px), var(--y, 0px)); } }
 @keyframes laptop-fly {
@@ -1168,6 +1174,13 @@ span.restock-at-risk {
   25.6%, 28% { transform: translate(702px, 250px); }
   34%, 38% { opacity: 1; transform: translate(895px, 88px); }
   40%, 100% { opacity: 0; transform: translate(895px, 88px); }
+}
+@keyframes laptop-cursor-two {
+  0% { transform: translate(620px, 520px); }
+  10%, 12.5% { transform: translate(290px, 250px); }
+  17.8%, 20.3% { transform: translate(496px, 250px); }
+  26%, 30% { opacity: 1; transform: translate(895px, 88px); }
+  32%, 100% { opacity: 0; transform: translate(895px, 88px); }
 }
 @keyframes laptop-answer {
   0% { opacity: 0; transform: translate(330px, 30px); }
