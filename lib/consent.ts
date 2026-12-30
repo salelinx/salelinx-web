@@ -88,3 +88,8 @@ export function statsUrl(url: string): string | null {
   ).toString();
   return u.toString();
 }
+
+// Emailed links carry a one-time secret in one of these.
+export function hasLinkToken(url: string): boolean {
+  return /[?&]token(_hash)?=/.test(url);
+}

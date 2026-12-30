@@ -68,7 +68,8 @@ metering row - and Google Analytics and the Google Ads conversion tag run
 client-side on the website only after explicit per-category cookie consent,
 while Vercel Web Analytics counts page views without cookies (see below);
 none of that contradicts this line, but do not shorten it back to a bare
-"no analytics". The Ads tag exists because we advertise SaleLinx on Google,
+"no analytics". The Google tag stays off pages opened from an emailed link,
+because it would send Google the one-time token in the address. The Ads tag exists because we advertise SaleLinx on Google,
 never to show ads on the site, and it is configured for conversion
 measurement only: ad_personalization stays denied even with ads consent, so
 no remarketing audiences are built. Turning remarketing on would need a new
