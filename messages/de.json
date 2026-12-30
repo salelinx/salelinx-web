@@ -889,7 +889,7 @@
     "basicNote": "<strong>Basis ist kostenlos.</strong> Ohne Tarif hast du weiterhin Meine Anzeigen, Statistiken, {crosslists} Crosslists und {relists} Relists pro Monat. Keine Karte nötig.",
     "ebayNote": "Die meisten Funktionen laufen auf Depop, Vinted und eBay. Folgen, Entfolgen und der Restocker laufen nur auf Depop und Vinted, Automatische Aktualisierung und Shop Designer nur auf Depop.",
     "unlimited": "Unbegrenzt",
-    "everythingInBasic": "Alles aus Basis",
+    "everythingIn": "Alles aus {plan}",
     "cloudStorage": "Cloud-Speicher",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -930,6 +930,7 @@
     },
     "feature": {
       "create_listing": "Inserat erstellen",
+      "ai_autofill": "Ausfüllen mit KI",
       "bulk_edit": "Massenbearbeitung",
       "duplicate": "Inserate duplizieren",
       "csv_import": "CSV-Import",

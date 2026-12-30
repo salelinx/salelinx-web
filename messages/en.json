@@ -889,7 +889,7 @@
     "basicNote": "<strong>Basic is free.</strong> Without a plan you still get My Listings, Create listing with Auto-fill, Analytics, {crosslists} crosslists and {relists} relists a month. No card needed.",
     "ebayNote": "Most features work on Depop, Vinted and eBay. Follows, unfollows and the Restocker work on Depop and Vinted only, and Auto-refresh and Shop designer on Depop only.",
     "unlimited": "Unlimited",
-    "everythingInBasic": "Everything in Basic",
+    "everythingIn": "Everything in {plan}",
     "cloudStorage": "Cloud storage",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -930,6 +930,7 @@
     },
     "feature": {
       "create_listing": "Create listing",
+      "ai_autofill": "AI auto-fill",
       "bulk_edit": "Bulk edit",
       "duplicate": "Duplicate listings",
       "csv_import": "CSV import",

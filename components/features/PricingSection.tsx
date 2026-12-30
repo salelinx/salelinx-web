@@ -26,6 +26,7 @@ const TIER_META: Record<
 
 const FEATURE_ICONS: Record<string, IconName> = {
   create_listing: "cube",
+  ai_autofill: "sparkle",
   bulk_edit: "pencil",
   duplicate: "grid",
   csv_import: "upload",
@@ -59,6 +60,7 @@ const LIMIT_ORDER = [
 // On every plan, so none of these has a key in tier_limits.features.
 const BASIC_FEATURES = [
   "create_listing",
+  "ai_autofill",
   "bulk_edit",
   "analytics",
   "duplicate",
@@ -74,8 +76,8 @@ const FEATURE_ORDER = [
   "auto_offer",
   "auto_refresh",
   "account_linking",
-  "custom_dashboards",
   "shipping_labels",
+  "custom_dashboards",
   "restocker",
   "auto_markdown",
 ] as const;
@@ -116,13 +118,13 @@ function limitRows(limits: TierConfig["limits"]) {
 function FeatureList({
   tier,
   rows,
-  basic = false,
+  below,
   formatLimit,
   t,
 }: {
   tier: Pick<TierConfig, "limits" | "features">;
   rows: number;
-  basic?: boolean;
+  below?: { name: string; features: TierConfig["features"] };
   formatLimit: (key: LimitKey, value: number | null) => string;
   t: (key: string, values?: Record<string, string | number>) => string;
 }) {
@@ -164,11 +166,14 @@ function FeatureList({
       </ul>
 
       <ul className="mt-5 grid gap-x-1.5 gap-y-2.5 border-t border-current/10 pt-5 text-[0.8125rem] hyphens-auto @[14rem]:grid-cols-[auto_auto] @[19rem]:gap-x-3 @[19rem]:text-sm">
-        {!basic && <li className="col-span-full font-medium">{t("everythingInBasic")}</li>}
-        {(basic ? BASIC_FEATURES : FEATURE_ORDER.filter((key) => tier.features[key])).map((key) => (
+        {below && <li className="col-span-full font-medium">{t("everythingIn", { plan: below.name })}</li>}
+        {(below
+          ? FEATURE_ORDER.filter((key) => tier.features[key] && !below.features[key])
+          : BASIC_FEATURES
+        ).map((key) => (
           <li
             key={key}
-            className={`flex items-center gap-1.5 @[19rem]:gap-2 ${BOLD.has(key) ? "font-bold" : ""}`}
+            className={`flex items-center gap-1.5 @[19rem]:gap-2 ${BOLD.has(key) ? "font-bold" : ""} ${key === "custom_dashboards" ? "col-span-full" : ""}`}
           >
             <Icon name={FEATURE_ICONS[key]} className="size-3.5 shrink-0 @[19rem]:size-4" />
             {t(`feature.${key}`)}
@@ -191,14 +196,19 @@ export async function PricingSection({
 
   const rows = Math.max(...tiers.map((tier) => limitRows(tier.limits)));
 
-  const cards = PAID_TIER_ORDER.flatMap((tierId) => {
+  const paid = PAID_TIER_ORDER.flatMap((tierId) => {
     const tier = tiers.find((row) => row.tier_id === tierId);
-    if (!tier) return [];
+    return tier ? [{ tierId, tier }] : [];
+  });
+  const cards = paid.map(({ tierId, tier }, i) => {
+    const below = i
+      ? { name: TIER_META[paid[i - 1].tierId].name, features: paid[i - 1].tier.features }
+      : { name: t("tier.basic.name"), features: {} };
     return {
       tierId,
       ...TIER_META[tierId],
       priceId: PRICE_IDS[tierId],
-      features: <FeatureList tier={tier} rows={rows} formatLimit={formatLimit} t={t} />,
+      features: <FeatureList tier={tier} rows={rows} below={below} formatLimit={formatLimit} t={t} />,
     };
   });
 
@@ -228,7 +238,6 @@ export async function PricingSection({
           <FeatureList
             tier={{ limits: BASIC_LIMITS, features: {} }}
             rows={rows}
-            basic
             formatLimit={formatLimit}
             t={t}
           />

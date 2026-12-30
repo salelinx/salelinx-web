@@ -889,7 +889,7 @@
     "basicNote": "<strong>Basique est gratuit.</strong> Sans forfait, vous gardez Mes annonces, Statistiques, {crosslists} crosslists et {relists} republications par mois. Aucune carte requise.",
     "ebayNote": "La plupart des fonctionnalités marchent sur Depop, Vinted et eBay. Les abonnements, les désabonnements et le Restocker marchent seulement sur Depop et Vinted, et le Rafraîchissement automatique et le Shop designer seulement sur Depop.",
     "unlimited": "Illimité",
-    "everythingInBasic": "Tout ce qui est dans Basique",
+    "everythingIn": "Tout ce qui est dans {plan}",
     "cloudStorage": "Stockage cloud",
     "storageGb": "{value} Go",
     "storageMb": "{value} Mo",
@@ -930,6 +930,7 @@
     },
     "feature": {
       "create_listing": "Créer une annonce",
+      "ai_autofill": "Remplissage auto par IA",
       "bulk_edit": "Édition groupée",
       "duplicate": "Dupliquer des annonces",
       "csv_import": "Import CSV",
