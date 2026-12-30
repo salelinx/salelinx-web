@@ -7,7 +7,7 @@ import { CONTAINER } from './SectionHeading';
 import { ShopBlocks } from './ShopBlocks';
 
 export const BUTTON =
-  'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-base font-medium transition-colors max-sm:grow sm:h-[3.25rem]';
+  'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-base font-medium transition-colors sm:h-[3.25rem]';
 const OUTLINE = `${BUTTON} ring-1 ring-inset ring-white/25 hover:bg-white/10`;
 
 export async function FinalCta({ title, body }: { title?: string; body?: string } = {}) {

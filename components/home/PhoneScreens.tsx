@@ -1,22 +1,11 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Logo, Rolling, SHOPS, Stat, Trend, play } from './LaptopScreen';
+import { CopyCells, Heading, Logo, ROWS, Rolling, SHOPS, ShopCard, Stat, Trend, play } from './LaptopScreen';
 import { useTick } from './scene-hooks';
 
 const SECONDS = 9;
-const CARDS = [
-  [12, 281.6],
-  [201.5, 281.6],
-  [201.5, 540.3],
-];
 const TOP_SHOP = 19081;
-
-const CHECK = (
-  <svg viewBox="0 0 24 24" className="size-[1.15em]" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
-    <path d="m6 12.5 4 4 8-9" />
-  </svg>
-);
 
 function Screen({ side, children }: { side: 'left' | 'right'; children: ReactNode }) {
   const turn = useTick(SECONDS * 1000);
@@ -33,44 +22,20 @@ function Screen({ side, children }: { side: 'left' | 'right'; children: ReactNod
   );
 }
 
-function Tap({ x, y, at }: { x: number; y: number; at: number }) {
-  return (
-    <i
-      className="absolute size-14 rounded-full bg-ink"
-      style={{ left: x - 28, top: y - 28, ...play('phone-tap', at, 0.6, 'ease-out') }}
-    />
-  );
-}
-
 export function CrosslistPhone() {
   return (
     <Screen side="left">
-      {CARDS.map(([x, y], i) => (
-        <div key={i} className="absolute flex gap-1" style={{ left: x + 98.5, top: y + 7 }}>
-          <span className="grid size-[22px] place-items-center rounded-md bg-white" style={play('laptop-pop', 2.5 + i * 0.6, 0.35)}>
-            <Logo brand="ebay" size={11.5} />
-          </span>
-          <span style={play('laptop-pop', 2.3 + i * 0.6, 0.35)}>
-            <Logo brand="depop" size={22} />
-          </span>
-        </div>
-      ))}
       <div
-        className="absolute left-3 top-[694px] grid h-[50px] w-[369px] place-items-center overflow-hidden rounded-[14px] bg-[#0b6b49] text-base text-white"
-        style={play('laptop-fade', 1.5, 0.2, 'ease')}
+        className="absolute inset-x-0 top-[112px] flex h-[628px] flex-col gap-3 bg-white px-3 pt-3.5 font-normal"
+        style={play('laptop-fade', 0, 0.3, 'ease')}
       >
-        <i className="absolute inset-0" style={play('laptop-out', 4.3, 0.25, 'ease')}>
-          <i className="absolute inset-0 origin-left bg-white/20" style={play('laptop-grow-x', 1.6, 2.6, 'linear')} />
-        </i>
-        <span className="col-start-1 row-start-1" style={play('laptop-out', 4.3, 0.25, 'ease')}>
-          Crosslisting 3 items
-        </span>
-        <span className="col-start-1 row-start-1 flex items-center gap-1.5" style={play('laptop-rise', 4.45)}>
-          {CHECK}
-          Crosslisted to 2 shops
-        </span>
+        <Heading name="Crosslist" from="Vinted to Depop and eBay" to="4 listings crosslisted" at={3.6} />
+        {ROWS.map((brand, row) => (
+          <ShopCard key={brand} brand={brand} className="grid grid-cols-4 gap-2 p-2.5">
+            <CopyCells row={row} pitch={176 + 12} className="h-24" />
+          </ShopCard>
+        ))}
       </div>
-      <Tap x={196} y={719} at={1.1} />
     </Screen>
   );
 }

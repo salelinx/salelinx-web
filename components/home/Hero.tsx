@@ -12,7 +12,7 @@ import { CONTAINER, SectionHeading } from './SectionHeading';
 import { ShopBlocks } from './ShopBlocks';
 
 const BUTTON =
-  'inline-flex h-[clamp(2.75rem,7.5svh,3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[0.9375rem] font-medium transition-colors max-sm:grow sm:h-[clamp(2.75rem,6.5svh,3.25rem)] sm:text-base';
+  'inline-flex h-[clamp(2.75rem,7.5svh,3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[0.9375rem] font-medium transition-colors sm:h-[clamp(2.75rem,6.5svh,3.25rem)] sm:text-base';
 const OUTLINE = `${BUTTON} text-ink ring-1 ring-inset ring-ink/15 hover:bg-ink/5`;
 
 function Picture({

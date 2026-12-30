@@ -366,10 +366,43 @@ export function CrosslistScene({ onDone }: SceneProps) {
   );
 }
 
-const ROWS: Brand[] = ['vinted', 'depop', 'ebay'];
+export const ROWS: Brand[] = ['vinted', 'depop', 'ebay'];
 const COPIED = ITEMS.slice(0, 4);
-const ROW = 150 + 14;
 const dropAt = (row: number, col: number) => 0.5 + col * 0.35 + row * 0.45;
+
+export function CopyCells({ row, pitch, className = '' }: { row: number; pitch: number; className?: string }) {
+  return COPIED.map((item, col) => (
+    <div key={item.name} className={`relative ${className}`}>
+      {row ? (
+        <>
+          <div
+            className="absolute inset-0 rounded-xl border-2 border-dashed border-black/15"
+            style={play('laptop-out', dropAt(row, col) + 0.5, 0.2, 'ease')}
+          />
+          <Tick delay={dropAt(row, col) + 0.55} className="absolute -right-1.5 -top-1.5 z-20" />
+        </>
+      ) : (
+        [0, 1, 2].map((to) => (
+          <Photo
+            key={to}
+            src={item.src}
+            className="absolute inset-0 size-full rounded-xl ring-1 ring-black/10"
+            style={
+              to
+                ? ({
+                    '--x': '0px',
+                    '--y': `${to * pitch}px`,
+                    zIndex: 10,
+                    ...play('laptop-fly', dropAt(to, col), 0.55, 'cubic-bezier(0.45,0,0.25,1)'),
+                  } as CSSProperties)
+                : undefined
+            }
+          />
+        ))
+      )}
+    </div>
+  ));
+}
 
 function CopyScene({ onDone }: SceneProps) {
   return (
@@ -384,37 +417,7 @@ function CopyScene({ onDone }: SceneProps) {
               </svg>
             </div>
             <div className="grid flex-1 grid-cols-4 gap-3 p-3">
-              {COPIED.map((item, col) => (
-                <div key={item.name} className="relative">
-                  {row ? (
-                    <>
-                      <div
-                        className="absolute inset-0 rounded-xl border-2 border-dashed border-black/15"
-                        style={play('laptop-out', dropAt(row, col) + 0.5, 0.2, 'ease')}
-                      />
-                      <Tick delay={dropAt(row, col) + 0.55} className="absolute -right-1.5 -top-1.5 z-20" />
-                    </>
-                  ) : (
-                    [0, 1, 2].map((to) => (
-                      <Photo
-                        key={to}
-                        src={item.src}
-                        className="absolute inset-0 size-full rounded-xl ring-1 ring-black/10"
-                        style={
-                          to
-                            ? ({
-                                '--x': '0px',
-                                '--y': `${to * ROW}px`,
-                                zIndex: 10,
-                                ...play('laptop-fly', dropAt(to, col), 0.55, 'cubic-bezier(0.45,0,0.25,1)'),
-                              } as CSSProperties)
-                            : undefined
-                        }
-                      />
-                    ))
-                  )}
-                </div>
-              ))}
+              <CopyCells row={row} pitch={150 + 14} />
             </div>
           </div>
         ))}
