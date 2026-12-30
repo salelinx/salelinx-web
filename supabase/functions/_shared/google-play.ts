@@ -4,6 +4,7 @@ export const API = `https://androidpublisher.googleapis.com/androidpublisher/v3/
 export interface LineItem {
   productId?: string;
   expiryTime?: string;
+  latestSuccessfulOrderId?: string;
   autoRenewingPlan?: { autoRenewEnabled?: boolean };
   offerDetails?: { offerId?: string };
   offerPhase?: { freeTrial?: unknown; basePrice?: unknown; introductoryPrice?: unknown; prorationPeriod?: unknown };
@@ -15,6 +16,8 @@ export interface PlaySubscription {
   acknowledgementState?: string;
   externalAccountIdentifiers?: { obfuscatedExternalAccountId?: string };
   lineItems?: LineItem[];
+  testPurchase?: unknown;
+  canceledStateContext?: { replacementCancellation?: unknown };
 }
 
 const b64url = (bytes: Uint8Array) =>

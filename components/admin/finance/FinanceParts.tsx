@@ -118,3 +118,58 @@ export function RowTitle({ children }: { children: React.ReactNode }) {
     </h2>
   );
 }
+
+/** "+£48 on September", "-£12 on September", or "Same as September". */
+export function versus(
+  now: number,
+  before: number,
+  currency: string,
+  lastMonth: string,
+): string {
+  const diff = now - before;
+  const name = monthLabel(lastMonth, "full");
+  if (diff === 0) return `Same as ${name}`;
+  return `${diff > 0 ? "+" : "-"}${money(Math.abs(diff), currency)} on ${name}`;
+}
+
+export function Table({
+  head,
+  rows,
+}: {
+  head: string[];
+  rows: (string | number)[][];
+}) {
+  return (
+    <table className="w-full text-sm">
+      <thead className="text-left text-xs text-zinc-500">
+        <tr>
+          {head.map((h, i) => (
+            <th
+              key={h}
+              className={`py-1.5 font-medium ${i ? "text-right" : ""}`}
+            >
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr
+            key={String(r[0])}
+            className="border-t border-[var(--admin-border)]"
+          >
+            {r.map((c, i) => (
+              <td
+                key={i}
+                className={`py-1.5 ${i ? "text-right font-mono" : "text-zinc-700"}`}
+              >
+                {c}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

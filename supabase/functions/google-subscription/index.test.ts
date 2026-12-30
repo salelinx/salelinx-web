@@ -1,4 +1,5 @@
 import { assert, assertEquals, assertRejects } from "jsr:@std/assert@1";
+import { DELETED, emails, payments, storeStub } from "../_shared/store-payments.stub.ts";
 
 const USER = "11111111-1111-1111-1111-111111111111";
 const OTHER = "22222222-2222-2222-2222-222222222222";
@@ -31,6 +32,7 @@ const sub = (over: Record<string, unknown> = {}, item: Record<string, unknown> =
 });
 
 const purchases = new Map<string, unknown>();
+const orders = new Map<string, unknown>();
 const upserts: Record<string, unknown>[] = [];
 const patches: { url: string; body: Record<string, unknown> }[] = [];
 const acks: string[] = [];
@@ -42,6 +44,8 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input instanceof Request ? input.url : input);
   const method = init?.method ?? (input instanceof Request ? input.method : "GET");
+  const stubbed = await storeStub(new Request(input instanceof Request ? input.clone() : input, init));
+  if (stubbed) return stubbed;
   const text = async () => String(init?.body ?? (input instanceof Request ? await input.text() : ""));
   if (url === "https://oauth2.googleapis.com/token") {
     const assertion = new URLSearchParams(await text()).get("assertion")!;
@@ -62,8 +66,9 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       cancels.push({ token: decodeURIComponent(url.split("/tokens/")[1].replace(":cancel", "")), body: JSON.parse(await text()) });
       return new Response("{}", { status: cancelStatus });
     }
-    const token = decodeURIComponent(url.split("/tokens/")[1]);
-    const found = purchases.get(token);
+    const found = url.includes("/com.salelinx.app/orders/")
+      ? orders.get(url.split("/orders/")[1])
+      : purchases.get(decodeURIComponent(url.split("/tokens/")[1]));
     return found ? Response.json(found) : new Response("{}", { status: 404 });
   }
   if (url.includes("/auth/v1/user")) return Response.json({ id: USER, aud: "authenticated" });
@@ -71,6 +76,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.includes("/rest/v1/subscriptions") && method === "POST") {
     if (upsertError) return Response.json(upsertError, { status: 409 });
     upserts.push(JSON.parse(await text()));
+    if (upserts.at(-1)!.user_id === DELETED) return Response.json({ code: "23503" }, { status: 409 });
     return new Response(null, { status: 201 });
   }
   if (url.includes("/rest/v1/subscriptions") && method === "PATCH") {
@@ -220,4 +226,49 @@ Deno.test("deleting an account cancels only a purchase that still renews", async
   }]);
   cancelStatus = 500;
   await assertRejects(() => cancelRenewal("tok-renews"));
+});
+
+Deno.test("records real Google Play payments and emails staff once for each change", async () => {
+  const order = (over = {}) => ({ purchaseToken: "tok-pay", state: "PROCESSED", createTime: "2026-12-29T13:00:00Z", total: { currencyCode: "GBP", units: "14", nanos: 990000000 }, ...over });
+  const paid = (latestSuccessfulOrderId: string, over = {}) => sub({ acknowledgementState: "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED", ...over }, { offerPhase: { basePrice: {} }, latestSuccessfulOrderId });
+  const send = async (purchase: unknown, note: Record<string, unknown>, status = 200) => {
+    emails.length = 0;
+    purchases.set("tok-pay", purchase);
+    assertEquals((await push({ packageName: "com.salelinx.app", ...note })).status, status);
+    return [...emails];
+  };
+  const type = (notificationType: number) => ({ subscriptionNotification: { notificationType, purchaseToken: "tok-pay" } });
+  const voided = (orderId: string) => ({ voidedPurchaseNotification: { purchaseToken: "tok-pay", orderId } });
+  const who = " - seller@example.com";
+  orders.set("GPA.1", order());
+  orders.set("GPA.1..0", order({ createTime: "2027-01-29T13:00:00Z" }));
+
+  assertEquals(await send(paid("GPA.1", { testPurchase: {} }), type(4)), []);
+  assertEquals(payments.size, 0);
+  assertEquals(await send(sub(), type(4)), [`New trial (Google Play)${who}`]);
+
+  assertEquals(await send(paid("GPA.1"), type(4)), [`New subscription (Google Play)${who}, £14.99`]);
+  assertEquals(await send(paid("GPA.1"), type(4)), []);
+  const row = { store: "google", transaction_id: "GPA.1", user_id: USER, tier_id: "pro", reason: "subscription_create", amount: 1499, refunded: 0, currency: "gbp", paid_at: "2026-12-29T13:00:00Z" };
+  assertEquals(payments.get("GPA.1"), row);
+
+  const deleted = paid("GPA.1..0", { externalAccountIdentifiers: { obfuscatedExternalAccountId: DELETED } });
+  assertEquals(await send(deleted, type(2)), ["Payment received (Google Play), £14.99"]);
+  assertEquals(payments.get("GPA.1..0"), { ...row, transaction_id: "GPA.1..0", user_id: null, reason: "subscription_cycle", paid_at: "2027-01-29T13:00:00Z" });
+
+  orders.set("GPA.1", order({ state: "PARTIALLY_REFUNDED", orderHistory: { partialRefundEvents: [{ refundDetails: { total: { currencyCode: "GBP", units: "5" } } }] } }));
+  assertEquals(await send(paid("GPA.1..0"), voided("GPA.1")), [`Refund issued (Google Play)${who}, £5.00`]);
+  orders.set("GPA.1", order({ state: "REFUNDED" }));
+  assertEquals(await send(paid("GPA.1..0"), voided("GPA.1")), [`Refund issued (Google Play)${who}, £14.99`]);
+  assertEquals(payments.get("GPA.1")?.refunded, 1499);
+
+  assertEquals(await send(paid("GPA.1..0"), type(6)), [`Payment failed (Google Play)${who}`]);
+  assertEquals(await send(paid("GPA.1..0"), type(13)), [`Subscription cancelled (Google Play)${who}`]);
+  assertEquals(await send(paid("GPA.1..0", { canceledStateContext: { replacementCancellation: {} } }), type(13)), []);
+
+  // Another purchase's order, then one Google cannot return yet.
+  orders.set("GPA.2", order({ purchaseToken: "tok-other" }));
+  assertEquals(await send(paid("GPA.1..0"), voided("GPA.2")), []);
+  assertEquals(await send(paid("GPA.3"), type(2), 500), []);
+  assertEquals([...payments.keys()], ["GPA.1", "GPA.1..0"]);
 });

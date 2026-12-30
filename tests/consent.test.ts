@@ -3,6 +3,7 @@
 // category: consent given for one purpose does not stretch to another.
 import { describe, expect, it } from 'vitest';
 import {
+  hasLinkToken,
   isConsentWallExempt,
   needsChoice,
   parseConsentValue,
@@ -81,6 +82,14 @@ describe('statsUrl', () => {
 
   it('does not mistake a page that starts with auth for the auth section', () => {
     expect(statsUrl('https://salelinx.com/authors')).toBe('https://salelinx.com/authors');
+  });
+});
+
+describe('hasLinkToken', () => {
+  it('spots the emailed one-time links and nothing else', () => {
+    expect(hasLinkToken('https://salelinx.com/auth/confirm?type=signup&token_hash=abc')).toBe(true);
+    expect(hasLinkToken('https://salelinx.com/fr/account/delete-confirm?token=abc')).toBe(true);
+    expect(hasLinkToken('https://salelinx.com/auth/signup?utm_source=meta_ads&fbclid=x')).toBe(false);
   });
 });
 

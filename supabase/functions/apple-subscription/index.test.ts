@@ -1,6 +1,7 @@
 import "npm:reflect-metadata@0.2.2";
 import { assertEquals } from "jsr:@std/assert@1";
 import * as x509 from "npm:@peculiar/x509@3.1.0";
+import { DELETED, emails, payments, storeStub } from "../_shared/store-payments.stub.ts";
 
 const ec = (namedCurve: string) =>
   crypto.subtle.generateKey({ name: "ECDSA", namedCurve }, true, ["sign", "verify"]) as Promise<CryptoKeyPair>;
@@ -34,12 +35,15 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input instanceof Request ? input.url : input);
   const method = init?.method ?? (input instanceof Request ? input.method : "GET");
+  const stubbed = await storeStub(new Request(input instanceof Request ? input.clone() : input, init));
+  if (stubbed) return stubbed;
   if (url.includes("AppleRootCA-G3")) return new Response(root.rawData);
   if (url.includes("/auth/v1/user")) return Response.json({ id: USER, aud: "authenticated" });
   if (url.includes("/rest/v1/tier_limits")) return Response.json({ version: 3 });
   if (url.includes("/rest/v1/subscriptions") && method === "POST") {
     const body = init?.body ?? (input instanceof Request ? await input.text() : "");
     upserts.push(JSON.parse(String(body)));
+    if (String(body).includes(DELETED)) return Response.json({ code: "23503" }, { status: 409 });
     return new Response(null, { status: 201 });
   }
   return realFetch(input, init);
@@ -54,7 +58,7 @@ await import("./index.ts");
 
 const post = (body: unknown, auth?: string) =>
   handler(new Request("http://x", { method: "POST", body: JSON.stringify(body), headers: auth ? { Authorization: auth } : {} }));
-const note = async (txJws: string) => ({ signedPayload: await sign({ notificationType: "SUBSCRIBED", data: { bundleId: "com.salelinx.ios", environment: "Sandbox", signedTransactionInfo: txJws, signedRenewalInfo: await sign({ autoRenewStatus: 0 }) } }) });
+const note = async (txJws: string, notificationType = "SUBSCRIBED") => ({ signedPayload: await sign({ notificationType, data: { bundleId: "com.salelinx.ios", environment: "Sandbox", signedTransactionInfo: txJws, signedRenewalInfo: await sign({ autoRenewStatus: 0 }) } }) });
 
 Deno.test("verifies the App Store chain and signature", async () => {
   const cases: [string, Promise<Response>, number][] = [
@@ -69,4 +73,37 @@ Deno.test("verifies the App Store chain and signature", async () => {
   ];
   for (const [name, res, want] of cases) assertEquals([name, (await res).status], [name, want]);
   assertEquals(upserts.map((u: any) => [u.status, u.tier_version, u.cancel_at_period_end]), [["trialing", 3, undefined], ["trialing", 3, true]]);
+});
+
+Deno.test("records real App Store payments and emails staff once for each change", async () => {
+  const at = Date.UTC(2026, 11, 29, 13);
+  const paid = { ...tx, environment: "Production", offerDiscountType: undefined, transactionId: "390", originalTransactionId: "390", transactionReason: "PURCHASE", price: 16990, currency: "EUR", purchaseDate: at };
+  const send = async (t: unknown, type?: string) => {
+    emails.length = 0;
+    assertEquals((await post(await note(await sign(t), type))).status, 200);
+    return [...emails];
+  };
+  const who = " - seller@example.com";
+
+  assertEquals(await send({ ...paid, environment: "Sandbox" }), []);
+  assertEquals(await send({ ...tx, environment: "Production", price: 0 }), [`New trial (App Store)${who}`]);
+  assertEquals(payments.size, 0);
+
+  assertEquals(await send(paid), [`New subscription (App Store)${who}, €16.99`]);
+  assertEquals(await send(paid), []);
+  const row = { store: "apple", transaction_id: "390", user_id: USER, tier_id: "pro", reason: "subscription_create", amount: 1699, refunded: 0, currency: "eur", paid_at: "2026-12-29T13:00:00.000Z" };
+  assertEquals(payments.get("390"), row);
+
+  assertEquals(await send({ ...paid, transactionId: "391" }), [`Payment received (App Store)${who}, €16.99`]);
+  assertEquals(payments.get("391")?.reason, null);
+  assertEquals(await send({ ...paid, transactionId: "392", transactionReason: "RENEWAL", appAccountToken: DELETED }, "DID_RENEW"), ["Payment received (App Store), €16.99"]);
+  assertEquals(payments.get("392"), { ...row, transaction_id: "392", user_id: null, reason: "subscription_cycle" });
+
+  assertEquals(await send({ ...paid, revocationDate: at, revocationPercentage: 50_000 }, "REFUND"), [`Refund issued (App Store)${who}, €8.50`]);
+  assertEquals(await send({ ...paid, revocationDate: at }, "REFUND"), [`Refund issued (App Store)${who}, €16.99`]);
+  assertEquals(await send(paid, "REFUND_REVERSED"), []);
+  assertEquals(payments.get("390"), row);
+
+  assertEquals(await send(paid, "DID_FAIL_TO_RENEW"), [`Payment failed (App Store)${who}`]);
+  assertEquals(await send(paid, "EXPIRED"), [`Subscription cancelled (App Store)${who}`]);
 });

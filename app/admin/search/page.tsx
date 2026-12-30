@@ -122,14 +122,14 @@ async function IndexRequests() {
         </p>
       )}
       <p className="border-b border-[var(--admin-border)] px-4 py-2 text-xs text-zinc-500">
+        <strong className="text-zinc-800">
+          English pages left to request: {plan.englishLeft}.
+        </strong>{" "}
         {plan.indexed} of {statuses.size} pages are on Google. {plan.waiting}{" "}
         are waiting for its first visit. Checked once a day.
       </p>
       <AdminIndexList
-        today={plan.today.map(({ property, urls }) => ({
-          property,
-          rows: urls.map(row),
-        }))}
+        today={plan.today.map(row)}
         leftOut={plan.leftOut.map(row)}
       />
     </>

@@ -9,6 +9,7 @@ import { useHydrated } from '@/lib/use-hydrated';
 import {
   type Consent,
   type ConsentState,
+  hasLinkToken,
   isConsentWallExempt,
   needsChoice,
   parseConsentValue,
@@ -108,6 +109,14 @@ function ensureGtag() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
+  // Consent Mode v2: declare defaults before the library boots.
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+  });
+  window.gtag('js', new Date());
 }
 
 // Products already passed to gtag('config', ...): config is only issued for
@@ -136,19 +145,7 @@ function applyConsent(state: ConsentState) {
   const analytics: boolean = Boolean(GA_ID) && state.analytics === 'granted';
   const ads: boolean = Boolean(ADS_ID) && state.ads === 'granted';
 
-  if (analytics || ads) {
-    ensureGtag();
-    if (!document.getElementById(GTAG_SCRIPT_ID)) {
-      // Consent Mode v2: declare defaults before the library boots.
-      window.gtag!('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-      });
-      window.gtag!('js', new Date());
-    }
-  }
+  if (analytics || ads) ensureGtag();
 
   if (window.gtag) {
     const consentOf = (granted: boolean): Consent => (granted ? 'granted' : 'denied');
@@ -170,7 +167,9 @@ function applyConsent(state: ConsentState) {
     configured.add(ADS_ID);
   }
 
-  if ((analytics || ads) && !document.getElementById(GTAG_SCRIPT_ID)) {
+  // The tag reports the page's address and referrer to Google.
+  const carriesToken = hasLinkToken(location.href) || hasLinkToken(document.referrer);
+  if ((analytics || ads) && !carriesToken && !document.getElementById(GTAG_SCRIPT_ID)) {
     const script = document.createElement('script');
     script.id = GTAG_SCRIPT_ID;
     script.async = true;
@@ -216,9 +215,11 @@ export function CookieConsent() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!ANY_ACTIVE) return;
-    applyConsent(readConsentCookie());
+    if (ANY_ACTIVE && !document.getElementById(GTAG_SCRIPT_ID)) applyConsent(readConsentCookie());
+  }, [pathname]);
 
+  useEffect(() => {
+    if (!ANY_ACTIVE) return;
     if (geoAutomatic === null && needsChoice(readConsentCookie(), ACTIVE)) {
       fetch('/api/geo', { cache: 'no-store' })
         .then((r) => r.json())
@@ -244,7 +245,19 @@ export function CookieConsent() {
       setOpen(true);
     };
     window.addEventListener(REOPEN_EVENT, reopen);
-    return () => window.removeEventListener(REOPEN_EVENT, reopen);
+
+    const reloadWithoutTag = (e: PopStateEvent) => {
+      if (!document.getElementById(GTAG_SCRIPT_ID) || !hasLinkToken(location.href)) return;
+      e.stopImmediatePropagation();
+      // Google's own off switch, or the tag reports this address as it unloads.
+      Object.assign(window, { [`ga-disable-${GA_ID}`]: true });
+      location.reload();
+    };
+    window.addEventListener('popstate', reloadWithoutTag, true);
+    return () => {
+      window.removeEventListener(REOPEN_EVENT, reopen);
+      window.removeEventListener('popstate', reloadWithoutTag, true);
+    };
   }, []);
 
   const blocking = required && automatic === false && !isConsentWallExempt(pathname);
