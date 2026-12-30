@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { GLYPH, type Brand } from '@/components/BrandWordmark';
 import { Icon, type IconName } from '@/components/Icon';
 import { usePrefersReducedMotion } from './scene-hooks';
@@ -339,6 +339,57 @@ export function CrosslistScene({ onDone }: SceneProps) {
   );
 }
 
+const SIDE_BY_SIDE: Brand[] = ['vinted', 'depop', 'ebay'];
+const COLUMN = (810 - 2 * 16) / 3 + 16;
+const LAND_AT = [1.7, 2.5, 3.3];
+
+function CopyScene({ onDone }: SceneProps) {
+  return (
+    <Frame active="Crosslist" seconds={5.8} onDone={onDone}>
+      <Title from="Copying to Depop and eBay" to="3 items crosslisted" at={3.6} className="text-[23px]" />
+      <div className="grid grid-cols-3 gap-4">
+        {SIDE_BY_SIDE.map((brand, col) => (
+          <ShopCard key={brand} brand={brand} className="flex flex-col gap-3.5 p-4">
+            {PICKED.map((item, i) => (
+              <div key={item.name} className="relative flex items-center gap-3">
+                {col ? (
+                  <div
+                    className="size-[118px] shrink-0 rounded-xl border-2 border-dashed border-black/15"
+                    style={play('laptop-out', LAND_AT[i], 0.2, 'ease')}
+                  />
+                ) : (
+                  <>
+                    <Photo src={item.src} className="size-[118px] shrink-0 rounded-xl" />
+                    {[1, 2].map((to) => (
+                      <Photo
+                        key={to}
+                        src={item.src}
+                        className="absolute left-0 top-0 z-10 size-[118px] rounded-xl"
+                        style={
+                          {
+                            '--x': `${to * COLUMN}px`,
+                            '--y': '0px',
+                            ...play('laptop-fly', LAND_AT[i] - 0.8, 0.8, 'cubic-bezier(0.45,0,0.25,1)'),
+                          } as CSSProperties
+                        }
+                      />
+                    ))}
+                  </>
+                )}
+                <div className="min-w-0 leading-snug" style={col ? play('laptop-fade', LAND_AT[i], 0.3, 'ease') : undefined}>
+                  <div className="text-[15px] font-medium">{item.name}</div>
+                  <div className="mt-0.5 text-[19px] font-bold">{item.price}</div>
+                </div>
+                {col > 0 && <Tick delay={LAND_AT[i]} className="absolute -left-2 -top-2 z-20" />}
+              </div>
+            ))}
+          </ShopCard>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
 function MyListings() {
   return (
     <>
@@ -352,66 +403,35 @@ function MyListings() {
   );
 }
 
-const GONE_AT = { depop: 0, vinted: 2, ebay: 3.1 };
-const CLEARED_AT = 4.1;
+const GONE_AT = [0.8, 2, 2.9];
 
 function SoldScene({ onDone }: SceneProps) {
   const item = ITEMS[0];
   return (
-    <Frame
-      active="My Listings"
-      seconds={6.6}
-      onDone={onDone}
-      over={
-        <div className="absolute inset-0 grid place-items-center bg-[#15151a]/45">
-          <div className="rounded-3xl bg-white px-8 py-6" style={play('laptop-rise', 0.1, 0.5)}>
-            <Title from="Sold on Depop, removing the rest" to="Removed from Vinted and eBay" at={CLEARED_AT} className="mb-4 justify-center text-[26px]" />
-            <div className="flex items-center">
-              {SHOPS.map(({ brand }) => {
-                const gone = GONE_AT[brand];
-                return (
-                  <Fragment key={brand}>
-                    {gone > 0 && (
-                      <svg
-                        viewBox="0 0 44 24"
-                        className="w-11 px-1"
-                        fill="none"
-                        stroke="#0b6b49"
-                        strokeWidth={4}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        style={play('laptop-fade', gone - 0.5, 0.3)}
-                      >
-                        <path d="M4 12h30" strokeDasharray="1 9" />
-                        <path d="m28 4 9 8-9 8" />
-                      </svg>
-                    )}
-                    <ShopCard brand={brand} className="w-[186px] p-4">
-                      <div className="relative">
-                        <Photo
-                          src={item.src}
-                          className="h-[168px] w-full rounded-xl"
-                          style={gone ? play('laptop-remove', gone, 0.6, 'ease') : undefined}
-                        />
-                        <b
-                          className={`absolute inset-x-0 top-[62px] mx-auto w-fit rounded-xl px-4 py-1.5 text-[20px] text-white ${gone ? 'bg-ink' : 'bg-[#0b6b49]'}`}
-                          style={play('laptop-pop', gone ? gone + 0.2 : 0.7, 0.35)}
-                        >
-                          {gone ? 'Removed' : 'Sold'}
-                        </b>
-                      </div>
-                      <div className="mt-3 truncate text-[14px]">{item.name}</div>
-                      <div className="text-[17px] font-bold">{item.price}</div>
-                    </ShopCard>
-                  </Fragment>
-                );
-              })}
+    <Frame active="My Listings" seconds={5.8} onDone={onDone}>
+      <Title from="Sold on Depop, removing the rest" to="Removed from Vinted and eBay" at={3.7} className="text-[23px]" />
+      <div className="grid grid-cols-3 gap-4">
+        {SHOPS.map(({ brand }, i) => (
+          <ShopCard key={brand} brand={brand} className="p-4">
+            <Photo
+              src={item.src}
+              className="h-[266px] w-full rounded-xl"
+              style={i ? play('laptop-remove', GONE_AT[i], 0.6, 'ease') : undefined}
+            />
+            <div className="mt-3 truncate text-[15px]">{item.name}</div>
+            <div className="mb-3 text-[25px] font-bold leading-tight">{item.price}</div>
+            <div className="relative grid h-12 place-items-center rounded-xl text-[16px] font-semibold text-[#6d6c76] ring-1 ring-inset ring-black/15">
+              Live
+              <span
+                className={`absolute inset-0 grid place-items-center rounded-xl text-white ${i ? 'bg-ink' : 'bg-[#0b6b49]'}`}
+                style={play('laptop-fade', GONE_AT[i], 0.25, 'ease')}
+              >
+                {i ? 'Removed' : 'Sold'}
+              </span>
             </div>
-          </div>
-        </div>
-      }
-    >
-      <MyListings />
+          </ShopCard>
+        ))}
+      </div>
     </Frame>
   );
 }
@@ -423,7 +443,49 @@ const EDITS: { brand: Brand; price: string }[] = [
   { brand: 'vinted', price: '£27.00' },
   { brand: 'depop', price: '£16.20' },
   { brand: 'ebay', price: '£12.60' },
+  { brand: 'vinted', price: '£10.80' },
+  { brand: 'depop', price: '£13.50' },
 ];
+
+function Repriced({ i, at }: { i: number; at: number }) {
+  return (
+    <ListingCard
+      item={ITEMS[i]}
+      brands={[EDITS[i].brand]}
+      price={
+        <span className="relative block h-7 text-[20px] leading-7">
+          <span style={play('laptop-out', at, 0.2, 'ease')}>{ITEMS[i].price}</span>
+          <span className="absolute left-0 top-0 text-[#0b6b49]" style={play('laptop-rise', at + 0.1)}>
+            {EDITS[i].price} <s className="text-[14px] font-medium text-[#85848e]">{ITEMS[i].price}</s>
+          </span>
+        </span>
+      }
+    >
+      <span className="absolute inset-0 rounded-xl ring-[3px] ring-[#0b6b49]" style={play('laptop-fade', at, 0.2)} />
+    </ListingCard>
+  );
+}
+
+function PriceScene({ onDone }: SceneProps) {
+  return (
+    <Frame active="My Listings" seconds={5.8} onDone={onDone}>
+      <div className="flex items-center justify-between">
+        <Title from="Edit every listing at once" to="8 prices changed" at={3.3} className="text-[23px]" />
+        <span
+          className="flex h-9 items-center rounded-xl bg-[#0b6b49] px-4 text-[15px] font-semibold text-white"
+          style={play('laptop-press', 1.2, 0.3)}
+        >
+          Drop prices by 10%
+        </span>
+      </div>
+      <ListingGrid>
+        {EDITS.map((edit, i) => (
+          <Repriced key={edit.price} i={i} at={1.5 + i * 0.15} />
+        ))}
+      </ListingGrid>
+    </Frame>
+  );
+}
 const APPLY_AT = 2.7;
 const EDITED_AT = 4.9;
 
@@ -439,29 +501,9 @@ export function BulkEditScene({ onDone }: SceneProps) {
             <Title from="Edit every listing at once" to="6 prices changed" at={EDITED_AT} className="mb-4 justify-center text-[26px]" />
             <div className="flex gap-6">
               <div className="grid h-[430px] w-[540px] grid-cols-3 grid-rows-2 gap-3.5">
-                {EDITS.map(({ brand, price }, i) => {
-                  const at = APPLY_AT + 0.4 + i * 0.25;
-                  return (
-                    <ListingCard
-                      key={price}
-                      item={ITEMS[i]}
-                      brands={[brand]}
-                      price={
-                        <span className="relative block h-7 text-[20px] leading-7">
-                          <span style={play('laptop-out', at, 0.2, 'ease')}>{ITEMS[i].price}</span>
-                          <span className="absolute left-0 top-0 text-[#0b6b49]" style={play('laptop-rise', at + 0.1)}>
-                            {price} <s className="text-[14px] font-medium text-[#85848e]">{ITEMS[i].price}</s>
-                          </span>
-                        </span>
-                      }
-                    >
-                      <span
-                        className="absolute inset-0 rounded-xl ring-[3px] ring-[#0b6b49]"
-                        style={play('laptop-fade', at, 0.2)}
-                      />
-                    </ListingCard>
-                  );
-                })}
+                {EDITS.slice(0, 6).map((edit, i) => (
+                  <Repriced key={edit.price} i={i} at={APPLY_AT + 0.4 + i * 0.25} />
+                ))}
               </div>
               <div className="flex w-[230px] flex-col rounded-2xl p-5 ring-1 ring-black/10">
                 <div className="mb-4 text-[20px] font-bold">Bulk edit</div>
@@ -781,7 +823,7 @@ export function AnalyticsScene({ onDone }: SceneProps) {
   );
 }
 
-const SCENES = [CrosslistScene, AnalyticsScene, BulkEditScene, MessagesScene, OffersScene, SoldScene];
+const SCENES = [AnalyticsScene, CopyScene, PriceScene, MessagesScene, OffersScene, SoldScene];
 
 export function Stage({
   scenes,
@@ -824,5 +866,5 @@ export function Stage({
 }
 
 export function LaptopScreen() {
-  return <Stage scenes={SCENES} still={SCENES.indexOf(AnalyticsScene)} />;
+  return <Stage scenes={SCENES} />;
 }
