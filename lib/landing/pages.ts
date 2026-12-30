@@ -24,7 +24,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: 'crosslist',
     image: {
       src: '/og/crosslist.png',
-      alt: 'The SaleLinx Crosslist tab copying Vinted listings to Depop, with eBay connected too',
+      alt: 'The SaleLinx Crosslist tab with two Vinted listings picked to copy to Depop and eBay',
     },
     navLabel: 'Depop, Vinted and eBay crosslister',
     footerLabel: 'Crosslister',
@@ -625,7 +625,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: 'relist-depop-vinted',
     image: {
       src: '/og/relist.png',
-      alt: 'The SaleLinx Relist tab listing three month old Depop items to relist at a lower price',
+      alt: 'The SaleLinx Relist tab with three Depop and Vinted listings picked to relist',
     },
     navLabel: 'Bulk relist tool',
     metaTitle: 'Bulk relist on Depop and Vinted',

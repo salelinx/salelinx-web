@@ -76,7 +76,7 @@ export type PreviewImage = { src: string; alt: string };
 
 const HOME_IMAGE: PreviewImage = {
   src: '/og.png',
-  alt: 'SaleLinx showing Depop, Vinted and eBay listings in one panel',
+  alt: 'SaleLinx on a laptop and two phones, above Depop, Vinted and eBay',
 };
 
 // Shared metadata builder for indexable pages. Next.js merges metadata
