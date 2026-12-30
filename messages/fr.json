@@ -932,9 +932,7 @@
       "create_listing": "Créer une annonce",
       "bulk_edit": "Édition groupée",
       "duplicate": "Dupliquer des annonces",
-      "depop_discounts": "Remises Depop",
       "csv_import": "Import CSV",
-      "sales_ledger": "Registre des ventes",
       "auto_refresh": "Rafraîchissement automatique",
       "cloud_sync": "Synchronisation cloud",
       "shop_designer": "Shop designer",
@@ -954,9 +952,7 @@
       "create_listing": "Remplie depuis une photo, puis créée sur vos boutiques",
       "bulk_edit": "Changez prix, titres et photos en une fois",
       "analytics": "Ce que vous avez vraiment gagné sur vos trois boutiques",
-      "sales_ledger": "Toutes vos ventes dans une liste, prête à exporter",
       "duplicate": "Copiez des annonces en nouveaux brouillons",
-      "depop_discounts": "Soldez tout un lot en une fois",
       "csv_import": "Importez votre stock depuis un tableur"
     }
   },

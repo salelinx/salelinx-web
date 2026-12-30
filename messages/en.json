@@ -932,9 +932,7 @@
       "create_listing": "Create listing",
       "bulk_edit": "Bulk edit",
       "duplicate": "Duplicate listings",
-      "depop_discounts": "Depop discounts",
       "csv_import": "CSV import",
-      "sales_ledger": "Sales ledger",
       "auto_refresh": "Auto-refresh",
       "cloud_sync": "Cloud sync",
       "shop_designer": "Shop designer",
@@ -954,9 +952,7 @@
       "create_listing": "Fill it in from a photo, then make it on your shops",
       "bulk_edit": "Change prices, titles and photos in one go",
       "analytics": "What you really made across all three shops",
-      "sales_ledger": "Every sale in one list, ready to export",
       "duplicate": "Copy listings into new drafts",
-      "depop_discounts": "Put a whole batch on sale at once",
       "csv_import": "Bring your stock in from a spreadsheet"
     }
   },

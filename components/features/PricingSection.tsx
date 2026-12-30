@@ -28,9 +28,7 @@ const FEATURE_ICONS: Record<string, IconName> = {
   create_listing: "cube",
   bulk_edit: "pencil",
   duplicate: "grid",
-  depop_discounts: "tag",
   csv_import: "upload",
-  sales_ledger: "book",
   analytics: "chart",
   auto_refresh: "clock",
   cloud_sync: "lock",
@@ -63,9 +61,7 @@ const BASIC_FEATURES = [
   "create_listing",
   "bulk_edit",
   "analytics",
-  "sales_ledger",
   "duplicate",
-  "depop_discounts",
   "csv_import",
 ] as const;
 

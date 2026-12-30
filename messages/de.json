@@ -932,9 +932,7 @@
       "create_listing": "Inserat erstellen",
       "bulk_edit": "Massenbearbeitung",
       "duplicate": "Inserate duplizieren",
-      "depop_discounts": "Depop-Rabatte",
       "csv_import": "CSV-Import",
-      "sales_ledger": "Verkaufsübersicht",
       "auto_refresh": "Automatische Aktualisierung",
       "cloud_sync": "Cloud-Synchronisation",
       "shop_designer": "Shop Designer",
@@ -954,9 +952,7 @@
       "create_listing": "Aus einem Foto ausgefüllt, dann in deinen Shops erstellt",
       "bulk_edit": "Preise, Titel und Fotos auf einmal ändern",
       "analytics": "Was du in allen drei Shops wirklich verdient hast",
-      "sales_ledger": "Alle Verkäufe in einer Liste, bereit zum Export",
       "duplicate": "Inserate als neue Entwürfe kopieren",
-      "depop_discounts": "Viele Artikel auf einmal reduzieren",
       "csv_import": "Deinen Bestand aus einer Tabelle übernehmen"
     }
   },

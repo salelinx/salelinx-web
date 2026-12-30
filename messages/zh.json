@@ -932,9 +932,7 @@
       "create_listing": "创建商品",
       "bulk_edit": "批量编辑",
       "duplicate": "复制商品",
-      "depop_discounts": "Depop 折扣",
       "csv_import": "CSV 导入",
-      "sales_ledger": "销售账本",
       "auto_refresh": "自动刷新",
       "cloud_sync": "云端同步",
       "shop_designer": "店铺设计器",
@@ -954,9 +952,7 @@
       "create_listing": "从照片自动填写，再发布到你的店铺",
       "bulk_edit": "一次性修改价格、标题和照片",
       "analytics": "三个店铺真正赚了多少",
-      "sales_ledger": "所有销售集中在一个列表，可随时导出",
       "duplicate": "把商品复制成新草稿",
-      "depop_discounts": "一次给整批商品打折",
       "csv_import": "从电子表格导入库存"
     }
   },
