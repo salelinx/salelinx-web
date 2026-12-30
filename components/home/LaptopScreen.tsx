@@ -384,7 +384,7 @@ function MyListings() {
 const GONE_AT = [0.8, 2, 2.9];
 
 function SoldScene({ onDone }: SceneProps) {
-  const item = ITEMS[0];
+  const item = { name: 'Blue Heart Cross', price: '£18.00', src: '/products/blue-heart-cross.jpg' };
   return (
     <Frame active="Linking" extra="link" seconds={5.8} onDone={onDone}>
       <Heading name="Linking" from="Sold on Depop" to="Removed from Vinted and eBay" at={3.7} />
@@ -414,27 +414,26 @@ function SoldScene({ onDone }: SceneProps) {
   );
 }
 
-const EDITS: { brand: Brand; price: string }[] = [
-  { brand: 'depop', price: '£43.20' },
-  { brand: 'vinted', price: '£19.80' },
-  { brand: 'ebay', price: '£23.40' },
-  { brand: 'vinted', price: '£27.00' },
-  { brand: 'depop', price: '£16.20' },
-  { brand: 'ebay', price: '£12.60' },
-  { brand: 'vinted', price: '£10.80' },
-  { brand: 'depop', price: '£13.50' },
+const EDITS: { brand: Brand; price: string; item: (typeof ITEMS)[number] }[] = [
+  { brand: 'depop', price: '£14.40', item: { name: 'Union Jack Beanie', price: '£16.00', src: '/products/union-jack-beanie.jpg' } },
+  { brand: 'vinted', price: '£10.80', item: { name: 'Amber Resin Ring', price: '£12.00', src: '/products/amber-ring.jpg' } },
+  { brand: 'ebay', price: '£18.00', item: { name: 'Sport Sunglasses', price: '£20.00', src: '/products/sport-sunglasses.jpg' } },
+  { brand: 'vinted', price: '£13.50', item: { name: 'Blue Cross Necklace', price: '£15.00', src: '/products/cross-necklace.jpg' } },
+  { brand: 'depop', price: '£9.00', item: { name: 'Paw Print Ring', price: '£10.00', src: '/products/paw-ring.jpg' } },
+  { brand: 'ebay', price: '£12.60', item: { name: 'Strawberry Rings', price: '£14.00', src: '/products/strawberry-rings.jpg' } },
 ];
 
 function Repriced({ i, at }: { i: number; at: number }) {
+  const { brand, price, item } = EDITS[i];
   return (
     <ListingCard
-      item={ITEMS[i]}
-      brands={[EDITS[i].brand]}
+      item={item}
+      brands={[brand]}
       price={
         <span className="relative block h-7 text-[20px] leading-7">
-          <span style={play('laptop-out', at, 0.2, 'ease')}>{ITEMS[i].price}</span>
+          <span style={play('laptop-out', at, 0.2, 'ease')}>{item.price}</span>
           <span className="absolute left-0 top-0 text-[#0b6b49]" style={play('laptop-rise', at + 0.1)}>
-            {EDITS[i].price} <s className="text-[14px] font-medium text-[#85848e]">{ITEMS[i].price}</s>
+            {price} <s className="text-[14px] font-medium text-[#85848e]">{item.price}</s>
           </span>
         </span>
       }
@@ -450,7 +449,7 @@ function PriceScene({ onDone }: SceneProps) {
       <Heading name="Bulk edit" from="6 selected" to="6 prices changed" at={3.3} />
       <div className="flex min-h-0 flex-1 gap-4">
         <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-3.5">
-          {EDITS.slice(0, 6).map((edit, i) => (
+          {EDITS.map((edit, i) => (
             <Repriced key={edit.price} i={i} at={1.5 + i * 0.15} />
           ))}
         </div>
@@ -491,7 +490,7 @@ export function BulkEditScene({ onDone }: SceneProps) {
             <Title from="Edit every listing at once" to="6 prices changed" at={EDITED_AT} className="mb-4 justify-center text-[26px]" />
             <div className="flex gap-6">
               <div className="grid h-[430px] w-[540px] grid-cols-3 grid-rows-2 gap-3.5">
-                {EDITS.slice(0, 6).map((edit, i) => (
+                {EDITS.map((edit, i) => (
                   <Repriced key={edit.price} i={i} at={APPLY_AT + 0.4 + i * 0.25} />
                 ))}
               </div>
@@ -535,10 +534,10 @@ function EditField({ label, children }: { label: string; children: ReactNode }) 
   );
 }
 
-const CHATS: { brand: Brand; buyer: string; ask: string; reply: string; open: number }[] = [
-  { brand: 'depop', buyer: 'Mia', ask: 'Is this still available?', reply: 'Yes, ready to post!', open: 0.7 },
-  { brand: 'vinted', buyer: 'Jonas', ask: 'What size is it?', reply: 'It fits a size M', open: 3.2 },
-  { brand: 'ebay', buyer: 'Priya', ask: 'Can you post it today?', reply: 'Yes, posting at 4pm', open: 5.2 },
+const CHATS: { brand: Brand; buyer: string; ask: string; reply: string; open: number; item: (typeof ITEMS)[number] }[] = [
+  { brand: 'depop', buyer: 'Mia', ask: 'Is this still available?', reply: 'Yes, ready to post!', open: 0.7, item: { name: 'White Star Beanie', price: '£16.00', src: '/products/white-star-beanie.jpg' } },
+  { brand: 'vinted', buyer: 'Jonas', ask: 'What size is it?', reply: 'It fits a size M', open: 3.2, item: { name: 'Grey Graphic Hoodie', price: '£34.00', src: '/products/grey-hoodie.jpg' } },
+  { brand: 'ebay', buyer: 'Priya', ask: 'Can you post it today?', reply: 'Yes, posting at 4pm', open: 5.2, item: { name: 'Pearl Cross Necklace', price: '£14.00', src: '/products/pearl-cross.jpg' } },
 ];
 const TYPE_S = 0.6;
 const CHATS_DONE_AT = 6.8;
@@ -551,7 +550,7 @@ export function MessagesScene({ onDone }: SceneProps) {
       <Heading name="Messages" from="3 need a reply" to="All 3 buyers answered" at={CHATS_DONE_AT} />
       <div className="flex min-h-0 flex-1 gap-4">
         <div className="flex w-[330px] shrink-0 flex-col gap-3">
-          {CHATS.map(({ brand, buyer, ask, open }, i) => (
+          {CHATS.map(({ brand, buyer, ask, open, item }, i) => (
             <div
               key={brand}
               className="relative flex flex-1 items-center gap-4 rounded-2xl p-3.5 ring-1 ring-black/10"
@@ -563,7 +562,7 @@ export function MessagesScene({ onDone }: SceneProps) {
                   animation: `${play('laptop-fade', open, 0.2).animation}, ${play('laptop-out', CHATS[i + 1]?.open ?? CHATS_DONE_AT, 0.2).animation}`,
                 }}
               />
-              <Photo src={ITEMS[i].src} className="size-[116px] shrink-0 rounded-xl" />
+              <Photo src={item.src} className="size-[116px] shrink-0 rounded-xl" />
               <div className="min-w-0 flex-1 leading-snug">
                 <div className="flex h-7 items-center justify-between text-[20px] font-bold">
                   {buyer}
@@ -584,7 +583,7 @@ export function MessagesScene({ onDone }: SceneProps) {
           ))}
         </div>
         <div className="relative flex-1 overflow-hidden rounded-2xl ring-1 ring-black/10">
-          {CHATS.map(({ brand, buyer, ask, reply, open }, i) => (
+          {CHATS.map(({ brand, buyer, ask, reply, open, item }, i) => (
             <div
               key={brand}
               className="absolute inset-0 flex flex-col bg-white"
@@ -598,9 +597,9 @@ export function MessagesScene({ onDone }: SceneProps) {
               </div>
               <div className="flex flex-1 flex-col gap-3.5 p-5 text-[19px]">
                 <div className="flex items-center gap-3 border-b border-black/10 pb-3.5 text-[16px]">
-                  <Photo src={ITEMS[i].src} className="size-14 rounded-lg" />
-                  <span className="font-medium">{ITEMS[i].name}</span>
-                  <b className="ml-auto">{ITEMS[i].price}</b>
+                  <Photo src={item.src} className="size-14 rounded-lg" />
+                  <span className="font-medium">{item.name}</span>
+                  <b className="ml-auto">{item.price}</b>
                 </div>
                 <span
                   className="self-start rounded-2xl rounded-bl-md bg-black/[0.06] px-4 py-2.5"
@@ -638,10 +637,10 @@ export function MessagesScene({ onDone }: SceneProps) {
   );
 }
 
-const OFFERS: { brand: Brand; offer: string; answer: string; at: number }[] = [
-  { brand: 'depop', offer: '£44.00', answer: 'Accepted', at: 2 },
-  { brand: 'vinted', offer: '£18.00', answer: 'Countered at £20.00', at: 3.4 },
-  { brand: 'ebay', offer: '£23.00', answer: 'Accepted', at: 4.8 },
+const OFFERS: { brand: Brand; offer: string; answer: string; at: number; item: (typeof ITEMS)[number] }[] = [
+  { brand: 'depop', offer: '£14.00', answer: 'Accepted', at: 2, item: { name: 'Grey Star Beanie', price: '£16.00', src: '/products/grey-star-beanie.jpg' } },
+  { brand: 'vinted', offer: '£14.00', answer: 'Countered at £16.00', at: 3.4, item: { name: 'Star Pendant Necklace', price: '£18.00', src: '/products/star-pendant.jpg' } },
+  { brand: 'ebay', offer: '£10.00', answer: 'Accepted', at: 4.8, item: { name: 'Sad Face Ring', price: '£12.00', src: '/products/face-ring.jpg' } },
 ];
 
 export function OffersScene({ onDone }: SceneProps) {
@@ -649,12 +648,12 @@ export function OffersScene({ onDone }: SceneProps) {
     <Frame active="Offers" seconds={7.2} onDone={onDone}>
       <Heading name="Offers" from="3 new offers" to="3 offers answered" at={5.5} />
       <div className="relative grid grid-cols-3 gap-4">
-        {OFFERS.map(({ brand, offer, answer, at }, i) => (
+        {OFFERS.map(({ brand, offer, answer, at, item }, i) => (
           <ShopCard key={brand} brand={brand} className="p-4">
-            <Photo src={ITEMS[i].src} className="h-[266px] w-full rounded-xl" />
-            <div className="mt-3 truncate text-[15px]">{ITEMS[i].name}</div>
+            <Photo src={item.src} className="h-[266px] w-full rounded-xl" />
+            <div className="mt-3 truncate text-[15px]">{item.name}</div>
             <div className="mb-3 text-[25px] font-bold leading-tight">
-              {offer} <s className="text-[16px] font-medium text-[#85848e]">{ITEMS[i].price}</s>
+              {offer} <s className="text-[16px] font-medium text-[#85848e]">{item.price}</s>
             </div>
             <div className="relative grid h-12 grid-cols-2 gap-2 text-[16px] font-semibold">
               <span className="grid place-items-center rounded-xl bg-[#0b6b49] text-white">Accept</span>

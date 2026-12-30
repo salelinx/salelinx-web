@@ -257,7 +257,7 @@ function ShopGrid({ cols, size, gap, cursor }: { cols: number; size: number; gap
 function Profile({ small }: { small?: boolean }) {
   return (
     <div className="mb-3 flex items-center gap-2.5">
-      <Photo src="/home/items/knit.webp" className={`shrink-0 rounded-full ${small ? 'size-9' : 'size-11'}`} />
+      <Photo src="/products/grey-hoodie.jpg" className={`shrink-0 rounded-full ${small ? 'size-9' : 'size-11'}`} />
       <div className="leading-tight">
         <div className={`font-bold ${small ? 'text-[13px]' : 'text-[15px]'}`}>@yourshop</div>
         <div className={`text-[#6d6c76] ${small ? 'text-[10.5px]' : 'text-[12.5px]'}`}>1.2k followers, 340 sold</div>
@@ -745,7 +745,7 @@ function GrowScene({ onDone }: SceneProps) {
         <div className="flex w-[340px] shrink-0 flex-col gap-3 rounded-2xl p-4 text-left ring-1 ring-black/10">
           <div className={`text-[13px] font-semibold ${MUTED}`}>From the page you&rsquo;re on</div>
           <div className="mb-1 flex items-center gap-3">
-            <Photo src="/home/items/linen.webp" className="size-14 shrink-0 rounded-full" />
+            <Photo src="/products/pink-heart.jpg" className="size-14 shrink-0 rounded-full" />
             <div className="leading-tight">
               <div className="text-[17px] font-bold">@similarshop</div>
               <div className={`flex items-center gap-1.5 text-[13px] ${MUTED}`}>
