@@ -111,7 +111,7 @@ export function PricingCards({
               </p>
             </div>
 
-            <div>
+            <div className="flex flex-col">
               <div className={priceHidden}>
                 <ReferralPrice price={price} suffix={t("perMonth")} tier={tierId} />
               </div>
@@ -172,9 +172,8 @@ export function PricingCards({
 
               <div className="hidden md:block">{features}</div>
 
-              {/* Last, so the buttons and feature rows stay in line across cards. */}
               {trial && (
-                <p className={`mt-6 text-sm text-muted ${priceHidden} ${statusHidden}`}>
+                <p className={`mt-auto pt-6 text-sm text-muted ${priceHidden} ${statusHidden}`}>
                   {t("trial.thenPrice", { price })}
                 </p>
               )}
