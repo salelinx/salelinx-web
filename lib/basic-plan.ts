@@ -15,8 +15,5 @@
 export const BASIC_LIMITS = {
   crosslists_per_month: 5,
   relists_per_month: 5,
-  refreshes_per_day: 50,
-  follows_per_day: 50,
-  unfollows_per_day: 50,
   support_response_days: 7,
 } as const;
