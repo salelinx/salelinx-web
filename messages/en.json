@@ -96,7 +96,6 @@
     "checkStatus": "Check service status"
   },
   "Home": {
-    "introducing": "Introducing SaleLinx",
     "heroEyebrow": "Live for <depop></depop> + <vinted></vinted>",
     "heroTitle": "Run every shop from one place",
     "heroSubtitle": "Crosslist, answer offers and see your profit across Depop, Vinted and eBay",
@@ -105,69 +104,6 @@
     "ctaGetStarted": "Get started",
     "ctaAddToChrome": "Add to Chrome",
     "ctaSignIn": "Sign in",
-    "previewEyebrow": "Try the live demo",
-    "preview": {
-      "tabs": {
-        "listings": "Listings",
-        "analytics": "Analytics",
-        "crosslist": "Crosslist",
-        "shopDesigner": "Shop designer",
-        "restocker": "Restocker",
-        "relister": "Relister",
-        "priceDrops": "Price drops",
-        "followBot": "Follow bot",
-        "offers": "Offers",
-        "autoOffers": "Auto-offers",
-        "conversations": "Conversations",
-        "labels": "Labels"
-      },
-      "headers": {
-        "listings": {
-          "title": "My listings",
-          "meta": "128 in store"
-        },
-        "crosslist": {
-          "title": "Crosslist",
-          "meta": "Vinted to Depop"
-        },
-        "shopDesigner": {
-          "title": "Shop designer",
-          "meta": "Depop layout"
-        },
-        "restocker": {
-          "title": "Restocker",
-          "meta": "Every 6h"
-        },
-        "relister": {
-          "title": "Relister",
-          "meta": "Refreshing rank"
-        },
-        "priceDrops": {
-          "title": "Price drops",
-          "meta": "4 scheduled"
-        },
-        "followBot": {
-          "title": "Follow bot",
-          "meta": "218 / 500 today"
-        },
-        "offers": {
-          "title": "Offers",
-          "meta": "6 pending"
-        },
-        "autoOffers": {
-          "title": "Auto-offers",
-          "meta": "Live"
-        },
-        "conversations": {
-          "title": "Inbox",
-          "meta": "3 unread"
-        },
-        "labels": {
-          "title": "Labels",
-          "meta": "5 to print"
-        }
-      }
-    },
     "guides": {
       "title": "Guides and calculators",
       "taxCta": "Work out my tax",
@@ -180,26 +116,6 @@
       "primary": "Get started free",
       "secondary": "See pricing",
       "tertiary": "Add to Chrome"
-    },
-    "featuresSection": {
-      "title": "Every tool, right where you sell",
-      "scenes": {
-        "crosslist": "Pick any listing and SaleLinx fills it in on Depop, Vinted or eBay for you.",
-        "listings": "Depop, Vinted and eBay listings in one list. Edits and relists save straight to eBay.",
-        "bulkEdit": "Select any number of listings, then change prices and photos, start a Depop sale or copy them as drafts.",
-        "restocker": "Sell it on one app and it comes down from the others, automatically.",
-        "analytics": "Depop, Vinted and eBay sales in one tab, with the profit you kept after item costs and expenses.",
-        "deadStock": "Every listing scored on age, views and likes, with a fix for each one that isn't selling.",
-        "priceDrops": "Prices step down on a schedule you set, and never below your floor.",
-        "refresher": "Your shop re-saved from the bottom up, so it jumps back to the top in the same order.",
-        "followBot": "Automatically follow the buyers most likely to shop with you.",
-        "inbox": "Every offer and message from all your shops, in one list.",
-        "sendOffers": "Everyone who liked or watched an item gets an offer at the discount you pick, never below your floor.",
-        "autoOffers": "Offers above your limit are accepted for you. Everything else waits for you to decide.",
-        "labels": "Every label for the day, merged into one PDF to print."
-      },
-      "prev": "Previous feature",
-      "next": "Next feature"
     },
     "toolWall": {
       "title": "20 tools\n1 panel",
@@ -624,44 +540,6 @@
     "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels and analytics.",
     "hero": {
       "title": "Everything SaleLinx does for you"
-    },
-    "headlines": {
-      "eyebrow": "Start here",
-      "title": "What sellers install SaleLinx for.",
-      "description": "Most people come for one of these. The rest of the features are below.",
-      "learnMore": "Learn more",
-      "items": {
-        "crosslist": {
-          "short": "Crosslist",
-          "title": "Crosslist Depop, Vinted and eBay in one click",
-          "body": "Pick a listing, hit crosslist, and the other marketplace's form fills itself in. Categories, sizes and conditions are translated for you, so the copy is waiting on Depop, Vinted or eBay as a draft in seconds.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "relist": {
-          "short": "Relist",
-          "title": "Relist to stay on top",
-          "body": "Recreate tired listings with tweaked photos and titles, then delete the originals so they climb back up the search results. Run it yourself, or let it run on its own every few hours.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "restocker": {
-          "short": "Restocker",
-          "title": "Never oversell across shops",
-          "body": "Sells on Depop? SaleLinx removes the same item from Vinted in the same minute. Works the other way too, so you can list the same stock on both shops without worrying about double sales.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "oneInbox": {
-          "short": "Unified inbox",
-          "title": "Offers and messages in one place",
-          "body": "Every offer and every buyer message from both shops, merged into a single list. Set a rule to auto-accept good offers, so you only step in for the conversations that matter.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "labels": {
-          "short": "Shipping labels",
-          "title": "Shipping labels, ready to print in batches",
-          "body": "Download and merge label PDFs for a whole day of orders, so you can run them through the printer in one go instead of clicking through every sale.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        }
-      }
     },
     "chapter": {
       "listings": {

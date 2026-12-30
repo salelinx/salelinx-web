@@ -6,10 +6,7 @@ import { itemsByStatus, type RoadmapStatus } from '@/lib/roadmap/types';
 
 const ORDER: RoadmapStatus[] = ['shipped', 'building', 'exploring'];
 
-// The public roadmap. `standalone` is the /roadmap page (h1); the default is
-// the homepage section, under the FAQ. Same split as PricingSection.
-// Cards come from roadmap_items and are edited in /admin/roadmap; the header,
-// column and tag labels stay in messages/*.json under Roadmap.
+// Cards come from roadmap_items, edited in /admin/roadmap.
 export async function RoadmapSection({ standalone = false }: { standalone?: boolean } = {}) {
   const [t, items] = await Promise.all([
     getTranslations('Roadmap'),

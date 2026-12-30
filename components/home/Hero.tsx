@@ -85,7 +85,7 @@ function PhoneShadow({ x, className, delay }: { x: number; className: string; de
   );
 }
 
-export function AlsoOn({ label, chromeLabel, className }: { label: string; chromeLabel: string; className: string }) {
+function AlsoOn({ label, chromeLabel, className }: { label: string; chromeLabel: string; className: string }) {
   return (
     <div className={`flex items-center justify-center text-sm text-muted ${className}`}>
       <span className="me-1">{label}</span>

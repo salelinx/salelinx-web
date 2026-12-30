@@ -28,7 +28,6 @@ export const theme = {
 
 export const FONT_STACK =
   "'Hanken Grotesk',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-export const MONO_STACK = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 
 // The masthead logo, embedded rather than linked.
 //

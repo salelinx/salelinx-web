@@ -1,8 +1,5 @@
 // deno-lint-ignore-file
-// send-install-link: emails the caller's own address the Chrome Web Store
-// link, for people who sign up on a phone and cannot install the extension
-// there (/get-started calls it). A service email the user asked for, so it is
-// not gated on the marketing choice.
+// A service email the user asked for, so it is not gated on the marketing choice.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { INSTALL_ASSETS } from "../_shared/email-theme.ts";

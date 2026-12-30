@@ -96,7 +96,6 @@
     "checkStatus": "Ver estado del servicio"
   },
   "Home": {
-    "introducing": "Presentamos SaleLinx",
     "heroEyebrow": "Disponible para <depop></depop> + <vinted></vinted>",
     "heroTitle": "Todas tus tiendas en un solo sitio",
     "heroSubtitle": "Publica en todas, responde a las ofertas y consulta tus beneficios en Depop, Vinted y eBay",
@@ -105,69 +104,6 @@
     "ctaGetStarted": "Empezar",
     "ctaAddToChrome": "Añadir a Chrome",
     "ctaSignIn": "Iniciar sesión",
-    "previewEyebrow": "Prueba la demo interactiva",
-    "preview": {
-      "tabs": {
-        "listings": "Anuncios",
-        "analytics": "Estadísticas",
-        "crosslist": "Crosslist",
-        "shopDesigner": "Diseñador de tienda",
-        "restocker": "Restocker",
-        "relister": "Relister",
-        "priceDrops": "Bajadas de precio",
-        "followBot": "Bot de seguidores",
-        "offers": "Ofertas",
-        "autoOffers": "Auto-ofertas",
-        "conversations": "Conversaciones",
-        "labels": "Etiquetas"
-      },
-      "headers": {
-        "listings": {
-          "title": "Mis anuncios",
-          "meta": "128 en la tienda"
-        },
-        "crosslist": {
-          "title": "Crosslist",
-          "meta": "Vinted a Depop"
-        },
-        "shopDesigner": {
-          "title": "Diseñador de tienda",
-          "meta": "Diseño Depop"
-        },
-        "restocker": {
-          "title": "Restocker",
-          "meta": "Cada 6h"
-        },
-        "relister": {
-          "title": "Relister",
-          "meta": "Refrescando posición"
-        },
-        "priceDrops": {
-          "title": "Bajadas de precio",
-          "meta": "4 programadas"
-        },
-        "followBot": {
-          "title": "Bot de seguidores",
-          "meta": "218 / 500 hoy"
-        },
-        "offers": {
-          "title": "Ofertas",
-          "meta": "6 pendientes"
-        },
-        "autoOffers": {
-          "title": "Auto-ofertas",
-          "meta": "En vivo"
-        },
-        "conversations": {
-          "title": "Bandeja",
-          "meta": "3 sin leer"
-        },
-        "labels": {
-          "title": "Etiquetas",
-          "meta": "5 para imprimir"
-        }
-      }
-    },
     "guides": {
       "title": "Guías para vendedores",
       "taxCta": "Calcular mis impuestos",
@@ -180,26 +116,6 @@
       "primary": "Empezar gratis",
       "secondary": "Ver precios",
       "tertiary": "Añadir a Chrome"
-    },
-    "featuresSection": {
-      "title": "Todas las herramientas, donde vendes",
-      "scenes": {
-        "crosslist": "Elige un anuncio y SaleLinx lo rellena en Depop, Vinted o eBay por ti.",
-        "listings": "Tus anuncios de Depop, Vinted y eBay en una sola lista. Las ediciones y republicaciones se guardan directamente en eBay.",
-        "bulkEdit": "Selecciona los anuncios que quieras y cambia precios y fotos, lanza rebajas en Depop o cópialos como borradores.",
-        "restocker": "Véndelo en una app y se retira de las demás, automáticamente.",
-        "analytics": "Tus ventas de Depop, Vinted y eBay en una sola pestaña, con lo que te queda tras el coste de los artículos y tus gastos.",
-        "deadStock": "Cada anuncio puntuado por antigüedad, visitas y me gusta, con una solución para los que no se venden.",
-        "priceDrops": "Los precios bajan según el calendario que elijas, nunca por debajo de tu mínimo.",
-        "refresher": "Tu tienda se vuelve a guardar de abajo arriba, para que suba al principio en el mismo orden.",
-        "followBot": "Sigue automáticamente a los compradores con más probabilidades de comprarte.",
-        "inbox": "Todas las ofertas y mensajes de todas tus tiendas, en una sola lista.",
-        "sendOffers": "Todos los que dieron me gusta o siguen un artículo reciben una oferta con el descuento que elijas, nunca por debajo de tu mínimo.",
-        "autoOffers": "Las ofertas por encima de tu límite se aceptan solas. El resto espera a que tú decidas.",
-        "labels": "Todas las etiquetas del día, unidas en un solo PDF para imprimir."
-      },
-      "prev": "Función anterior",
-      "next": "Función siguiente"
     },
     "toolWall": {
       "title": "20 herramientas\n1 panel",
@@ -624,44 +540,6 @@
     "metaDescription": "Todas las funciones de SaleLinx para vender en Depop, Vinted y eBay: crosslisting, republicación, actualización, reposición, ofertas, etiquetas y estadísticas.",
     "hero": {
       "title": "Todo lo que SaleLinx hace por ti"
-    },
-    "headlines": {
-      "eyebrow": "Empieza aquí",
-      "title": "Para qué instalan SaleLinx los vendedores.",
-      "description": "La mayoría viene por una de estas. El resto de funciones está más abajo.",
-      "learnMore": "Saber más",
-      "items": {
-        "crosslist": {
-          "short": "Crosslist",
-          "title": "Crosslista Depop, Vinted y eBay en un clic",
-          "body": "Elige un anuncio, pulsa crosslist y el formulario de la otra marketplace se rellena solo. Categorías, tallas y condiciones se traducen por ti, y la copia te espera como borrador en Depop, Vinted o eBay en segundos.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "relist": {
-          "short": "Republicar",
-          "title": "Republica para estar arriba",
-          "body": "Recrea los anuncios estancados con fotos y títulos retocados, y borra los originales para que vuelvan a subir en la búsqueda. Hazlo tú o deja que se ejecute solo cada pocas horas.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "restocker": {
-          "short": "Restocker",
-          "title": "Nunca vendas dos veces",
-          "body": "¿Se vendió en Depop? SaleLinx retira el mismo artículo de Vinted en el mismo minuto. Funciona también al revés, así puedes publicar el mismo stock en ambas tiendas sin miedo a ventas duplicadas.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "oneInbox": {
-          "short": "Bandeja unificada",
-          "title": "Ofertas y mensajes en un solo lugar",
-          "body": "Cada oferta y cada mensaje de comprador de ambas tiendas, fusionados en una lista. Define una regla para aceptar automáticamente las buenas ofertas y solo entra a las conversaciones que importan.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "labels": {
-          "short": "Etiquetas de envío",
-          "title": "Etiquetas de envío, listas para imprimir en lote",
-          "body": "Descarga y une los PDFs de etiquetas de un día entero de pedidos, así pasan por la impresora de una sola vez en lugar de clicar venta por venta.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        }
-      }
     },
     "chapter": {
       "listings": {

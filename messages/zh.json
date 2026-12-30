@@ -96,7 +96,6 @@
     "checkStatus": "查看服务状态"
   },
   "Home": {
-    "introducing": "隆重推出 SaleLinx",
     "heroEyebrow": "已支持 <depop></depop> + <vinted></vinted>",
     "heroTitle": "一处管理所有店铺",
     "heroSubtitle": "在 Depop、Vinted 和 eBay 之间同步商品、回复报价并查看利润",
@@ -105,69 +104,6 @@
     "ctaGetStarted": "开始使用",
     "ctaAddToChrome": "添加到 Chrome",
     "ctaSignIn": "登录",
-    "previewEyebrow": "试用在线演示",
-    "preview": {
-      "tabs": {
-        "listings": "商品",
-        "analytics": "数据分析",
-        "crosslist": "跨平台上架",
-        "shopDesigner": "店铺设计器",
-        "restocker": "库存同步",
-        "relister": "重新上架",
-        "priceDrops": "降价",
-        "followBot": "关注机器人",
-        "offers": "报价",
-        "autoOffers": "自动报价",
-        "conversations": "对话",
-        "labels": "面单"
-      },
-      "headers": {
-        "listings": {
-          "title": "我的商品",
-          "meta": "店内 128 件"
-        },
-        "crosslist": {
-          "title": "跨平台上架",
-          "meta": "Vinted 到 Depop"
-        },
-        "shopDesigner": {
-          "title": "店铺设计器",
-          "meta": "Depop 布局"
-        },
-        "restocker": {
-          "title": "库存同步",
-          "meta": "每 6 小时"
-        },
-        "relister": {
-          "title": "重新上架",
-          "meta": "刷新排名"
-        },
-        "priceDrops": {
-          "title": "降价",
-          "meta": "已安排 4 项"
-        },
-        "followBot": {
-          "title": "关注机器人",
-          "meta": "今日 218 / 500"
-        },
-        "offers": {
-          "title": "报价",
-          "meta": "6 条待处理"
-        },
-        "autoOffers": {
-          "title": "自动报价",
-          "meta": "运行中"
-        },
-        "conversations": {
-          "title": "收件箱",
-          "meta": "3 条未读"
-        },
-        "labels": {
-          "title": "面单",
-          "meta": "5 张待打印"
-        }
-      }
-    },
     "guides": {
       "title": "卖家指南",
       "taxCta": "计算我的税额",
@@ -180,26 +116,6 @@
       "primary": "免费开始使用",
       "secondary": "查看价格",
       "tertiary": "添加到 Chrome"
-    },
-    "featuresSection": {
-      "title": "所有工具，就在你销售的地方",
-      "scenes": {
-        "crosslist": "选择任意商品，SaleLinx 帮你在 Depop、Vinted 或 eBay 上填好。",
-        "listings": "Depop、Vinted 和 eBay 的商品集中在一个列表。修改和重新上架会直接保存到 eBay。",
-        "bulkEdit": "选中任意数量的商品，批量修改价格和照片、开启 Depop 折扣，或复制为草稿。",
-        "restocker": "在一个平台售出，其他平台自动下架。",
-        "analytics": "Depop、Vinted 和 eBay 的销售集中在一个标签页，显示扣除商品成本和支出后你真正留下的利润。",
-        "deadStock": "按上架时长、浏览量和点赞数为每件商品打分，并为滞销商品给出处理建议。",
-        "priceDrops": "价格按你设定的周期自动下调，绝不低于你的底价。",
-        "refresher": "从下往上重新保存你的店铺，按原有顺序重回顶部。",
-        "followBot": "自动关注最有可能向你购买的买家。",
-        "inbox": "所有店铺的议价和消息，集中在一个列表。",
-        "sendOffers": "每个点赞或关注商品的人都会收到你设定折扣的报价，绝不低于你的底价。",
-        "autoOffers": "高于你设定比例的议价自动接受，其余的等你决定。",
-        "labels": "当天所有运单合并成一个 PDF，直接打印。"
-      },
-      "prev": "上一个功能",
-      "next": "下一个功能"
     },
     "toolWall": {
       "title": "20 个工具\n1 个面板",
@@ -624,44 +540,6 @@
     "metaDescription": "SaleLinx 为 Depop、Vinted 和 eBay 卖家提供的全部功能：跨平台上架、重新上架、刷新、库存同步、报价、消息、快递面单、销售数据分析等，都在一个浏览器面板里完成。",
     "hero": {
       "title": "SaleLinx 能为你做的一切"
-    },
-    "headlines": {
-      "eyebrow": "从这里开始",
-      "title": "卖家安装 SaleLinx 的理由。",
-      "description": "大多数人是为了其中之一而来。其余功能都在下面。",
-      "learnMore": "了解更多",
-      "items": {
-        "crosslist": {
-          "short": "跨平台上架",
-          "title": "一键在 Depop、Vinted 和 eBay 之间跨平台上架",
-          "body": "选中一个商品，点击跨平台上架，另一个平台的表单就会自动填好。分类、尺码和成色都会替你转换，几秒钟后副本就会以草稿形式出现在 Depop、Vinted 或 eBay。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "relist": {
-          "short": "重新上架",
-          "title": "重新上架，保持靠前",
-          "body": "用调整过的图片和标题重建陈旧的商品，然后删掉原来的，让它重新爬回搜索结果前面。可以自己动手运行，也可以让它每隔几小时自动运行。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "restocker": {
-          "short": "库存同步",
-          "title": "两个店铺都不会超卖",
-          "body": "在 Depop 卖出了？SaleLinx 会在同一分钟内把 Vinted 上的同款下架。反过来也一样，所以同一批库存可以放心同时挂在两个店铺。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "oneInbox": {
-          "short": "统一收件箱",
-          "title": "报价和消息集中一处",
-          "body": "两个店铺的每一条报价和每一条买家消息，都汇总到同一个列表。设置规则自动接受合适的报价，你只需要处理真正重要的对话。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "labels": {
-          "short": "快递面单",
-          "title": "快递面单，可以批量打印",
-          "body": "把一整天订单的面单 PDF 下载并合并，一次性送进打印机，不用挨个订单去点。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        }
-      }
     },
     "chapter": {
       "listings": {

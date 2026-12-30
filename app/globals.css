@@ -254,17 +254,12 @@ body::before {
   }
 }
 
-.reveal,
-.reveal-pop {
+.reveal {
   opacity: 0;
 }
 
 .reveal.in-view {
   animation: tabSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.reveal-pop.in-view {
-  animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* While a BlockingWall is up, nothing but the root may be captured in a view
@@ -318,8 +313,7 @@ html:has([data-blocking-wall]) * {
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .reveal.in-view,
-  .reveal-pop.in-view {
+  .reveal.in-view {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

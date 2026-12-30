@@ -106,7 +106,7 @@ export function Title({ from, to, at, className }: { from: string; to: string; a
   );
 }
 
-export function Heading({ name, from, to, at }: { name: string; from: string; to: string; at: number }) {
+function Heading({ name, from, to, at }: { name: string; from: string; to: string; at: number }) {
   return (
     <div className="flex h-9 shrink-0 items-center justify-between">
       <span className="text-[23px] font-bold tracking-tight">{name}</span>
@@ -188,7 +188,7 @@ export function Frame({
   );
 }
 
-export const HEADER: Record<Brand, string> = {
+const HEADER: Record<Brand, string> = {
   vinted: 'bg-vinted [&_path]:fill-white',
   depop: 'bg-depop [&_path]:fill-white',
   ebay: 'bg-ebay [&_path]:fill-ink',
@@ -816,11 +816,9 @@ const SCENES = [AnalyticsScene, CrosslistScene, PriceScene, MessagesScene, Offer
 
 export function Stage({
   scenes,
-  still = 0,
   flat,
 }: {
   scenes: ((props: SceneProps) => ReactNode)[];
-  still?: number;
   flat?: boolean;
 }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -835,7 +833,7 @@ export function Stage({
   }, []);
 
   // The outgoing scene stays underneath while the next one fades in over it.
-  const shown = reduced ? [still] : [turn - 1, turn].filter((n) => n >= 0);
+  const shown = reduced ? [0] : [turn - 1, turn].filter((n) => n >= 0);
 
   return (
     <div ref={stage} aria-hidden dir="ltr" className="pointer-events-none absolute inset-0 select-none">

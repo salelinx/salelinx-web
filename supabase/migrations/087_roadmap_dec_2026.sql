@@ -1,4 +1,4 @@
--- Each UPDATE matches the card as it stood on 27 Dec 2026, so one edited in /admin/roadmap since is left alone.
+-- Each UPDATE matches the card as it stood on 27 Dec 2026, so one whose status or quarter changed in /admin/roadmap since is left alone.
 
 UPDATE public.roadmap_items
 SET status = 'shipped',

@@ -29,7 +29,7 @@ export function labelsEmail(
   const attached = count === 1 ? 'It is attached to this email.' : 'They are attached to this email as one PDF.';
   const help = canReply
     ? 'Reply to this email if anything looks off.'
-    : 'If anything looks off, contact us at salelinx.com/account/support.';
+    : 'If anything looks off, contact us at salelinx.com/help/support.';
 
   const file = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px;background:${theme.page};border-radius:16px;">
     <tr>
@@ -61,7 +61,7 @@ export function labelsEmail(
       file,
       `<p style="margin:0 0 10px;font-family:${FONT_STACK};font-size:16px;font-weight:600;color:${theme.ink};">How to print</p>`,
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${tips}</table>`,
-      note(help.replace('salelinx.com/account/support', '<a href="https://$&" style="color:inherit;">$&</a>')),
+      note(help.replace('salelinx.com/help/support', '<a href="https://$&" style="color:inherit;">$&</a>')),
     ].join('\n'),
     footerNote: 'Generated automatically by your shipping workflow.',
   });

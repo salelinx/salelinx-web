@@ -81,9 +81,11 @@ export function useDevice(): Device {
 
 export function DeviceInstallButton({ label, className }: { label: string; className: string }) {
   const device = useDevice();
+  const known = useSyncExternalStore(noop, () => true, () => false);
   if (device === 'android') return <GooglePlayButton className={className} />;
   if (device === 'ios') return <AppStoreButton className={className} />;
-  return <InstallExtensionButton label={label} className={className} />;
+  // The server cannot tell a phone, so a touch screen sees no Chrome button until the browser has.
+  return <InstallExtensionButton label={label} className={known ? className : `${className} pointer-coarse:invisible`} />;
 }
 
 export function OtherInstallLogos({
