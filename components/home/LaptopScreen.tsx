@@ -104,6 +104,33 @@ export function Title({ from, to, at, className }: { from: string; to: string; a
   );
 }
 
+export function Heading({ name, from, to, at, press }: { name: string; from: string; to: string; at: number; press?: number }) {
+  return (
+    <div className="flex h-9 shrink-0 items-center justify-between">
+      <span className="text-[23px] font-bold tracking-tight">{name}</span>
+      <span className="relative flex h-9 text-[14px] font-semibold">
+        <span style={play('laptop-out', at, 0.25, 'ease')}>
+          <span
+            className={`flex h-full items-center rounded-xl px-3.5 ${press ? 'bg-[#0b6b49] text-white' : 'bg-black/[0.05] text-[#6d6c76]'}`}
+            style={press ? play('laptop-press', press, 0.3) : undefined}
+          >
+            {from}
+          </span>
+        </span>
+        <span
+          className="absolute inset-y-0 right-0 flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#dff3ea] px-3.5 text-[#0b6b49]"
+          style={play('laptop-rise', at + 0.15)}
+        >
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
+            <path d="m6 12.5 4 4 8-9" />
+          </svg>
+          {to}
+        </span>
+      </span>
+    </div>
+  );
+}
+
 export function Cursor({ className, style }: { className: string; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" className={`absolute w-9 drop-shadow-md ${className}`} style={style}>
@@ -347,7 +374,7 @@ const dropAt = (row: number, col: number) => 0.5 + col * 0.35 + row * 0.45;
 function CopyScene({ onDone }: SceneProps) {
   return (
     <Frame active="Crosslist" seconds={5.8} onDone={onDone}>
-      <Title from="Copying 4 listings to Depop and eBay" to="4 listings crosslisted" at={3.6} className="text-[23px]" />
+      <Heading name="Crosslist" from="Vinted to Depop and eBay" to="4 listings crosslisted" at={3.6} />
       <div className="flex flex-col gap-3.5">
         {ROWS.map((brand, row) => (
           <div key={brand} className="flex h-[150px] rounded-2xl ring-1 ring-black/10">
@@ -414,8 +441,8 @@ const GONE_AT = [0.8, 2, 2.9];
 function SoldScene({ onDone }: SceneProps) {
   const item = ITEMS[0];
   return (
-    <Frame active="My Listings" seconds={5.8} onDone={onDone}>
-      <Title from="Sold on Depop, removing the rest" to="Removed from Vinted and eBay" at={3.7} className="text-[23px]" />
+    <Frame active="Linking" extra="link" seconds={5.8} onDone={onDone}>
+      <Heading name="Linking" from="Sold on Depop" to="Removed from Vinted and eBay" at={3.7} />
       <div className="grid grid-cols-3 gap-4">
         {SHOPS.map(({ brand }, i) => (
           <ShopCard key={brand} brand={brand} className="p-4">
@@ -474,16 +501,8 @@ function Repriced({ i, at }: { i: number; at: number }) {
 
 function PriceScene({ onDone }: SceneProps) {
   return (
-    <Frame active="My Listings" seconds={5.8} onDone={onDone}>
-      <div className="flex items-center justify-between">
-        <Title from="Edit every listing at once" to="8 prices changed" at={3.3} className="text-[23px]" />
-        <span
-          className="flex h-9 items-center rounded-xl bg-[#0b6b49] px-4 text-[15px] font-semibold text-white"
-          style={play('laptop-press', 1.2, 0.3)}
-        >
-          Drop prices by 10%
-        </span>
-      </div>
+    <Frame active="Bulk edit" extra="pencil" seconds={5.8} onDone={onDone}>
+      <Heading name="Bulk edit" from="Drop prices by 10%" to="8 prices changed" at={3.3} press={1.2} />
       <ListingGrid>
         {EDITS.map((edit, i) => (
           <Repriced key={edit.price} i={i} at={1.5 + i * 0.15} />
@@ -564,7 +583,7 @@ const sentAt = (open: number) => typedAt(open) + TYPE_S + 0.2;
 export function MessagesScene({ onDone }: SceneProps) {
   return (
     <Frame active="Messages" seconds={8.4} onDone={onDone}>
-      <Title from="Every chat in one inbox" to="All 3 buyers answered" at={CHATS_DONE_AT} className="text-[23px]" />
+      <Heading name="Messages" from="3 need a reply" to="All 3 buyers answered" at={CHATS_DONE_AT} />
       <div className="flex min-h-0 flex-1 gap-4">
         <div className="flex w-[330px] shrink-0 flex-col gap-3">
           {CHATS.map(({ brand, buyer, ask, open }, i) => (
@@ -663,7 +682,7 @@ const OFFERS: { brand: Brand; offer: string; answer: string; at: number }[] = [
 export function OffersScene({ onDone }: SceneProps) {
   return (
     <Frame active="Offers" seconds={7.2} onDone={onDone}>
-      <Title from="Offers from every shop" to="3 offers answered" at={5.5} className="text-[23px]" />
+      <Heading name="Offers" from="3 new offers" to="3 offers answered" at={5.5} />
       <div className="relative grid grid-cols-3 gap-4">
         {OFFERS.map(({ brand, offer, answer, at }, i) => (
           <ShopCard key={brand} brand={brand} className="p-4">
