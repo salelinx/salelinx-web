@@ -63,7 +63,7 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
         a: (
           <>
             <p>
-              {"Oui. L'application est sur l'App Store et Google Play, et utilise le même compte SaleLinx et la même formule que l'extension Chrome. Elle comprend Mes annonces, Crosslist, Republier, Liaison, Croissance, Designer, Offres auto, Offres, Messages et Étiquettes. Statistiques, Rafraîchir, Baisses de prix et le Restockeur ne sont que dans l'extension Chrome. Plus de détails dans"}{' '}
+              {"Oui. L'application est sur l'App Store et Google Play, et utilise le même compte SaleLinx et la même formule que l'extension Chrome. Elle comprend Mes annonces, Crosslist, Republier, Liaison, Croissance, Designer, Envoyer des offres, Offres, Messages et Étiquettes. Statistiques, Rafraîchir, Baisses de prix et le Restockeur ne sont que dans l'extension Chrome. Plus de détails dans"}{' '}
               <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
                 SaleLinx sur votre téléphone
               </Link>

@@ -1,7 +1,7 @@
 {
   "Layout": {
     "metaTitle": "SaleLinx - Vinted, Depop & eBay Crosslister",
-    "metaDescription": "Crosslist between Vinted, Depop and eBay in one click. Bulk relist, auto offers, price drops and shipping labels in one Chrome extension. 14-day free trial."
+    "metaDescription": "Crosslist between Vinted, Depop and eBay in one click. Bulk relist, send offers, price drops and shipping labels in one Chrome extension. 14-day free trial."
   },
   "Header": {
     "navFeatures": "Features",
@@ -729,7 +729,7 @@
         "name": "Dead Stock"
       },
       "autoOffers": {
-        "name": "Auto-Offers"
+        "name": "Send Offers"
       },
       "linking": {
         "name": "Linking"
@@ -755,7 +755,7 @@
   "Pricing": {
     "sectionHeader": {
       "title": "Pick a plan, switch or cancel any time",
-      "body": "Every plan ships the same extension. Higher tiers raise monthly caps and unlock the heavier automations like auto-offers and restocker."
+      "body": "Every plan ships the same extension. Higher tiers raise monthly caps and unlock the heavier automations like Send Offers and Restocker."
     },
     "popular": "Popular",
     "whatsIncluded": "What's included",
@@ -818,7 +818,7 @@
       "analytics": "Analytics",
       "dead_stock": "Dead stock",
       "restocker": "Restocker",
-      "auto_offer": "Auto-offers",
+      "auto_offer": "Send offers",
       "shipping_labels": "Shipping labels",
       "messages": "Messages",
       "offers": "Offers",
@@ -852,7 +852,7 @@
       },
       "automate": {
         "title": "Automate",
-        "blurb": "Dead stock, auto-offers, linking, restocker, price drops.",
+        "blurb": "Dead stock, send offers, linking, restocker, price drops.",
         "metaDescription": "Automate selling with SaleLinx: dead stock, auto-accept offers, sending offers, linking listings, the restocker and scheduled price drops."
       },
       "buyers": {
