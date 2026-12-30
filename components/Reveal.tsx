@@ -17,13 +17,6 @@ interface RevealProps {
   delay?: number;
   /** Use the popIn variant instead of tabSlideIn (better for cards). */
   pop?: boolean;
-  /**
-   * Apply `panel-swap` on entry instead of the reveal classes. Use this to
-   * reveal a block whose `cascade-item` descendants are nested more than one
-   * level deep: `.in-view > .cascade-item` only reaches direct children, while
-   * `.panel-swap .cascade-item` matches at any depth.
-   */
-  panel?: boolean;
   /** Passed through: panels mocking the extension UI must stay LTR in RTL locales. */
   dir?: "ltr" | "rtl" | "auto";
   as?: "div" | "section" | "article" | "ul" | "li";
@@ -31,8 +24,7 @@ interface RevealProps {
 
 /**
  * Wraps children in a tabSlideIn (or popIn) animation that triggers when
- * the element first scrolls into view. Children with `cascade-item` will
- * stagger in once the parent gets `in-view`.
+ * the element first scrolls into view.
  */
 export function Reveal({
   children,
@@ -40,7 +32,6 @@ export function Reveal({
   rootMargin = "0px 0px -120px 0px",
   delay = 0,
   pop = false,
-  panel = false,
   dir,
   as = "div",
 }: RevealProps) {
@@ -75,13 +66,7 @@ export function Reveal({
     return () => obs.disconnect();
   }, [delay, rootMargin]);
 
-  // The panel variant carries no resting class: its children sit at
-  // `.cascade-item`'s base opacity 0 until `panel-swap` arrives on entry.
-  const classes = (
-    panel
-      ? `${shown ? "panel-swap" : ""} ${className}`
-      : `${pop ? "reveal-pop" : "reveal"}${shown ? " in-view" : ""} ${className}`
-  ).trim();
+  const classes = `${pop ? "reveal-pop" : "reveal"}${shown ? " in-view" : ""} ${className}`.trim();
 
   // Dynamic tag via a capitalized alias so this is plain JSX (the React lint /
   // compiler understands ref forwarding here, unlike a createElement call). The
