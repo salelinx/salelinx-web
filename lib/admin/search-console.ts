@@ -253,21 +253,21 @@ export async function fetchIndexStatuses(
   return { statuses, error };
 }
 
+const localeRank = (url: string) =>
+  Math.max(
+    0,
+    (routing.locales as readonly string[]).indexOf(url.split("/")[3]),
+  );
+
 // English first, then the other languages, each by its sitemap priority.
 export function indexOrder(
   entries: { url: string; priority?: number }[],
 ): string[] {
-  const rank = (url: string) =>
-    Math.max(
-      0,
-      (routing.locales as readonly string[]).indexOf(
-        new URL(url).pathname.split("/")[1],
-      ),
-    );
   return [...entries]
     .sort(
       (a, b) =>
-        rank(a.url) - rank(b.url) || (b.priority ?? 0) - (a.priority ?? 0),
+        localeRank(a.url) - localeRank(b.url) ||
+        (b.priority ?? 0) - (a.priority ?? 0),
     )
     .map((e) => e.url);
 }
@@ -296,15 +296,15 @@ export function planIndexRequests(
   const doneToday = new Set(
     waiting.filter((u) => isoDate(at(u)) === isoDate(now)),
   );
+  const due = waiting.filter((u) => +now - +at(u) > ASK_AGAIN_MS);
   const next = new Set(
-    waiting
-      .filter((u) => +now - +at(u) > ASK_AGAIN_MS)
-      .slice(0, Math.max(0, DAILY_REQUESTS - doneToday.size)),
+    due.slice(0, Math.max(0, DAILY_REQUESTS - doneToday.size)),
   );
   return {
     indexed,
     leftOut,
     waiting: waiting.length,
+    englishLeft: due.filter((u) => localeRank(u) === 0).length,
     today: waiting.filter((u) => doneToday.has(u) || next.has(u)),
     doneToday,
   };
