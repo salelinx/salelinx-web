@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAuthPreview } from "@/components/auth/AuthPreview";
 import { createBrowserClient } from "@/lib/supabase/client";
 
 export type ReferralDiscount = {
@@ -96,9 +97,16 @@ export function useReferralDiscount(tier?: string): {
 } {
   const [pending, setPending] = useState(false);
   const [terms, setTerms] = useState<ReferralDiscountTerms>(NO_TERMS);
+  const preview = useAuthPreview() === "referral";
 
   useEffect(() => {
     let cancelled = false;
+    if (preview) {
+      fetchDiscount().then((d) => {
+        if (!cancelled) setTerms(d);
+      });
+      return;
+    }
     const supabase = createBrowserClient();
 
     supabase.auth.getUser().then(({ data }) => {
@@ -117,14 +125,14 @@ export function useReferralDiscount(tier?: string): {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [preview]);
 
   // Same resolution order as the server's referralCouponFor: the tier's own
   // coupon, then the shared one. Anything else would advertise a price
   // checkout disagrees with.
   const discount = (tier ? terms.byTier[tier] : null) ?? terms.shared;
 
-  return { pending, discount };
+  return { pending: pending || preview, discount };
 }
 
 /**

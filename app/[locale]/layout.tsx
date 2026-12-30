@@ -12,6 +12,7 @@ import { SiteStats } from '@/components/SiteStats';
 import { MarketingChoicePrompt } from '@/components/MarketingChoicePrompt';
 import { ExtensionSignupSource } from '@/components/ExtensionSignupSource';
 import { ConversionTracker } from '@/components/ConversionTracker';
+import { BannerPreviewSwitcher } from '@/components/auth/AuthPreview';
 import { SmoothAnchorScroll } from '@/components/SmoothAnchorScroll';
 import { routing } from '@/i18n/routing';
 import { dirForLocale } from '@/lib/i18n/locales';
@@ -115,6 +116,7 @@ export default async function LocaleLayout({
           </div>
           <Footer />
           <CookieConsent />
+          {process.env.NODE_ENV !== 'production' && <BannerPreviewSwitcher />}
           <SiteStats />
           <MarketingChoicePrompt />
           <ExtensionSignupSource />

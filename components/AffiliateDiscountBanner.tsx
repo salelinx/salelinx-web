@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { AFFILIATE_DISCOUNT_PERCENT } from "@/lib/affiliates";
+import { useAuthPreview } from "./auth/AuthPreview";
 import { DiscountBanner } from "./ReferralDiscountBanner";
 
 // "Your partner discount is waiting" strip for visitors who came through an
@@ -19,6 +20,7 @@ import { DiscountBanner } from "./ReferralDiscountBanner";
 export function AffiliateDiscountBanner() {
   const t = useTranslations("Partner");
   const [show, setShow] = useState(false);
+  const preview = useAuthPreview() === "partner";
 
   useEffect(() => {
     let cancelled = false;
@@ -43,7 +45,7 @@ export function AffiliateDiscountBanner() {
     };
   }, []);
 
-  if (!show) return null;
+  if (!show && !preview) return null;
 
   return <DiscountBanner>{t("banner", { percent: AFFILIATE_DISCOUNT_PERCENT })}</DiscountBanner>;
 }

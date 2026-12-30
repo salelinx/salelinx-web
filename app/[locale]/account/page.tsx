@@ -26,7 +26,7 @@ import { BASIC_LIMITS } from "@/lib/basic-plan";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ checkout?: string; session_id?: string }>;
+  searchParams: Promise<{ checkout?: string; session_id?: string; show?: string }>;
 };
 
 // Private, auth-gated page: keep it out of search results.
@@ -68,7 +68,9 @@ export default async function AccountPage({ params, searchParams }: Props) {
     return null;
   }
 
-  const unverified = !user.email_confirmed_at;
+  const unverified =
+    !user.email_confirmed_at ||
+    (process.env.NODE_ENV !== "production" && qs.show === "verify");
   // Google-only accounts have no "email" (password) identity. The security
   // and delete cards adapt: no password prompt to a user who has none.
   const hasPassword =

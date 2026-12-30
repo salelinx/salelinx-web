@@ -20,6 +20,16 @@ const SCREENS = [
   ['Link error', '/auth/link-error?error_code=access_denied'],
 ];
 
+const BANNERS = [
+  ['Home: referral discount', '/?show=referral#pricing'],
+  ['Home: partner discount', '/?show=partner#pricing'],
+  ['Pricing: referral discount', '/pricing?show=referral'],
+  ['Pricing: partner discount', '/pricing?show=partner'],
+  ['Account: referral discount', '/account?show=referral'],
+  ['Account: partner discount', '/account?show=partner'],
+  ['Account: verify email', '/account?show=verify'],
+];
+
 const subscribeToNothing = () => () => {};
 
 function useUrl() {
@@ -36,17 +46,17 @@ export function useAuthPreview() {
   return new URLSearchParams(url.split('?')[1]).get('show');
 }
 
-export function AuthPreviewSwitcher() {
+function Switcher({ title, screens }: { title: string; screens: string[][] }) {
   const url = useUrl();
   return (
     <details open className="fixed bottom-16 left-4 z-50 w-60 rounded-2xl bg-ink p-3 text-start text-sm text-white">
-      <summary className="cursor-pointer font-medium">Auth screens (dev only)</summary>
+      <summary className="cursor-pointer font-medium">{title} (dev only)</summary>
       <ul className="mt-2">
-        {SCREENS.map(([label, href]) => (
+        {screens.map(([label, href]) => (
           <li key={href}>
             <a
               href={href}
-              className={`block rounded-lg px-2 py-1 hover:bg-white/15 ${url.endsWith(href) ? 'bg-white/15' : 'text-white/70'}`}
+              className={`block rounded-lg px-2 py-1 hover:bg-white/15 ${url.endsWith(href.split('#')[0]) ? 'bg-white/15' : 'text-white/70'}`}
             >
               {label}
             </a>
@@ -55,4 +65,14 @@ export function AuthPreviewSwitcher() {
       </ul>
     </details>
   );
+}
+
+export function AuthPreviewSwitcher() {
+  return <Switcher title="Auth screens" screens={SCREENS} />;
+}
+
+export function BannerPreviewSwitcher() {
+  const show = useAuthPreview();
+  if (!show || !['referral', 'partner', 'verify'].includes(show)) return null;
+  return <Switcher title="Banners" screens={BANNERS} />;
 }
