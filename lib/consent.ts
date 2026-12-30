@@ -2,22 +2,23 @@
 // Pure functions only: everything that touches document/window stays in the
 // component.
 //
-// Two optional categories exist. "analytics" is Google Analytics; "ads" is
+// Three optional categories exist. "analytics" is Google Analytics; "ads" is
 // the Google Ads conversion tag that measures whether our own ads on Google
 // brought a visitor here (we advertise SaleLinx on Google; we never show ads
-// on salelinx.com). Each category is only "active" when its env var is set,
-// and a visitor must answer for every active category.
+// on salelinx.com); "meta" is the Meta Pixel, separate because Meta may also
+// use it to choose the ads a visitor sees. Each category is only "active" when
+// its env var is set, and a visitor must answer for every active category.
 
 import { routing } from '@/i18n/routing';
 
 export type Consent = 'granted' | 'denied';
 
-export type ConsentState = {
-  analytics: Consent | null;
-  ads: Consent | null;
-};
+const CATEGORIES = ['analytics', 'ads', 'meta'] as const;
+export type ConsentCategory = (typeof CATEGORIES)[number];
 
-export const EMPTY_CONSENT: ConsentState = { analytics: null, ads: null };
+export type ConsentState = Record<ConsentCategory, Consent | null>;
+
+export const EMPTY_CONSENT: ConsentState = { analytics: null, ads: null, meta: null };
 
 // Serialized as `analytics=granted&ads=denied` in the slx_consent cookie.
 // Only answered categories are written, so a visitor who was never asked
@@ -28,23 +29,21 @@ export const EMPTY_CONSENT: ConsentState = { analytics: null, ads: null };
 export function parseConsentValue(raw: string | undefined): ConsentState {
   if (!raw) return EMPTY_CONSENT;
   if (raw === 'granted' || raw === 'denied') {
-    return { analytics: raw, ads: null };
+    return { ...EMPTY_CONSENT, analytics: raw };
   }
   const state: ConsentState = { ...EMPTY_CONSENT };
   for (const part of raw.split('&')) {
     const [key, value] = part.split('=');
-    if ((key === 'analytics' || key === 'ads') && (value === 'granted' || value === 'denied')) {
-      state[key] = value;
-    }
+    const category = CATEGORIES.find((c) => c === key);
+    if (category && (value === 'granted' || value === 'denied')) state[category] = value;
   }
   return state;
 }
 
 export function serializeConsent(state: ConsentState): string {
-  const parts: string[] = [];
-  if (state.analytics) parts.push(`analytics=${state.analytics}`);
-  if (state.ads) parts.push(`ads=${state.ads}`);
-  return parts.join('&');
+  return CATEGORIES.filter((c) => state[c])
+    .map((c) => `${c}=${state[c]}`)
+    .join('&');
 }
 
 // True when some active category has no stored answer yet, i.e. the banner
@@ -53,12 +52,9 @@ export function serializeConsent(state: ConsentState): string {
 // purpose does not stretch to a new one.
 export function needsChoice(
   state: ConsentState,
-  active: { analytics: boolean; ads: boolean },
+  active: Record<ConsentCategory, boolean>,
 ): boolean {
-  return (
-    (active.analytics && state.analytics === null) ||
-    (active.ads && state.ads === null)
-  );
+  return CATEGORIES.some((c) => active[c] && state[c] === null);
 }
 
 // The cookie wall leaves the legal pages readable: the banner links to the
@@ -87,4 +83,9 @@ export function statsUrl(url: string): string | null {
     [...u.searchParams].filter(([key]) => key.startsWith('utm_')),
   ).toString();
   return u.toString();
+}
+
+// Emailed links carry a one-time secret in one of these.
+export function hasLinkToken(url: string): boolean {
+  return /[?&]token(_hash)?=/.test(url);
 }

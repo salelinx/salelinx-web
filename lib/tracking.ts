@@ -1,11 +1,13 @@
-// Conversion + analytics event helpers for our own Google Ads campaigns
-// (we advertise SaleLinx on Google; nothing here shows ads on the site).
+import { metaEvent } from '@/lib/meta-pixel';
+
+// Conversion + analytics event helpers for our own Google and Meta ads
+// (nothing here shows ads on the site).
 //
 // Every function is a no-op unless the visitor granted the matching consent
 // category in the cookie banner: gtag only exists after CookieConsent loaded
 // it, and a denied category's tag is never configured, so firing into a
-// missing/unconfigured gtag sends nothing. Call sites therefore do not need
-// their own consent checks.
+// missing/unconfigured gtag sends nothing. metaEvent checks consent itself.
+// Call sites therefore do not need their own consent checks.
 //
 // Ads conversion labels come from the Google Ads UI (one per conversion
 // action) and ride env vars so campaigns can be set up without a deploy:
@@ -39,6 +41,13 @@ function adsConversion(label: keyof typeof LABELS) {
 export function trackSignupConversion(method: 'email' | 'google' = 'email') {
   gtagEvent('sign_up', { method });
   adsConversion('signup');
+  if (method === 'google') metaEvent('CompleteRegistration');
+}
+
+// Meta counts an email signup here, not on /auth/confirm: the confirmation
+// link rarely opens in the Instagram or Facebook browser the ad opened in.
+export function trackSignupSubmitted() {
+  metaEvent('CompleteRegistration');
 }
 
 // Fired once per Stripe Checkout success landing on /account. No value is
@@ -56,6 +65,7 @@ export function trackSignupConversion(method: 'email' | 'google' = 'email') {
 export function trackPurchaseConversion() {
   gtagEvent('subscription_started');
   adsConversion('purchase');
+  metaEvent('StartTrial');
 }
 
 // The real install happens on the Chrome Web Store listing, which we cannot

@@ -59,10 +59,9 @@ runbook does not add them. `deleted_accounts` is the same kind of exception: an
 email hash can be matched by anyone who knows the address, so it is
 pseudonymous personal data with a 24-month limit and a privacy-policy line.
 
-Not processed at all: third-party analytics or cross-site tracking data,
-browsing history, marketplace passwords or session tokens in readable form,
-card details (Stripe-hosted checkout), buyer conversation content on our
-servers. (First-party per-feature usage counts ARE recorded - see the usage
+Not processed at all: browsing history, marketplace passwords or session tokens
+in readable form, card details (Stripe-hosted checkout), buyer conversation
+content on our servers. (First-party per-feature usage counts ARE recorded - see the usage
 metering row - and Google Analytics and the Google Ads conversion tag run
 client-side on the website only after explicit per-category cookie consent,
 while Vercel Web Analytics counts page views without cookies (see below);
@@ -70,9 +69,27 @@ none of that contradicts this line, but do not shorten it back to a bare
 "no analytics". The Ads tag exists because we advertise SaleLinx on Google,
 never to show ads on the site, and it is configured for conversion
 measurement only: ad_personalization stays denied even with ads consent, so
-no remarketing audiences are built. Turning remarketing on would need a new
-consent category, a privacy-policy update, and a fresh look at this
+no remarketing audiences are built. Turning Google remarketing on would need a
+new consent category, a privacy-policy update, and a fresh look at this
 section.)
+
+### Meta Pixel
+
+Runs on the website only, after consent to its own `meta` category, because
+unlike the Google tag Meta may use what it receives to choose the ads a person
+sees. The banner and the privacy policy both say so; keep them that way. We and
+Meta are joint controllers for collecting the data and sending it to Meta, and
+Meta is the sole controller after that, so it is not one of our processors.
+
+`lib/meta-pixel.ts` sends `PageView`, `CompleteRegistration` (email form
+submitted, or first Google sign-in) and `StartTrial` (Checkout success), with no
+name, email or user id. The pixel reports the full page address and referrer, so
+it never loads or sends on, or straight after, a link that carries a token (`hasLinkToken()` in
+`lib/consent.ts`): a new emailed link with a secret in it must use `token` or
+`token_hash`, or be added there. Its automatic page views and button and
+metadata collection are switched off in code. Automatic advanced matching, which
+reads emails out of forms, is a setting in Meta's Events Manager and must stay
+off: turning it on needs the privacy policy changed first.
 
 ### Referral attribution cookie (slx_ref) - PECR position
 

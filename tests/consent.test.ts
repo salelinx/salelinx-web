@@ -3,6 +3,8 @@
 // category: consent given for one purpose does not stretch to another.
 import { describe, expect, it } from 'vitest';
 import {
+  EMPTY_CONSENT,
+  hasLinkToken,
   isConsentWallExempt,
   needsChoice,
   parseConsentValue,
@@ -12,54 +14,52 @@ import {
 
 describe('consent cookie parsing', () => {
   it('parses the per-category format', () => {
-    expect(parseConsentValue('analytics=granted&ads=denied')).toEqual({
+    expect(parseConsentValue('analytics=granted&ads=denied&meta=granted')).toEqual({
       analytics: 'granted',
       ads: 'denied',
+      meta: 'granted',
     });
-    expect(parseConsentValue('ads=granted')).toEqual({
-      analytics: null,
-      ads: 'granted',
-    });
+    expect(parseConsentValue('ads=granted')).toEqual({ ...EMPTY_CONSENT, ads: 'granted' });
   });
 
   it('treats legacy bare values as an analytics-only answer', () => {
-    expect(parseConsentValue('granted')).toEqual({ analytics: 'granted', ads: null });
-    expect(parseConsentValue('denied')).toEqual({ analytics: 'denied', ads: null });
+    expect(parseConsentValue('granted')).toEqual({ ...EMPTY_CONSENT, analytics: 'granted' });
+    expect(parseConsentValue('denied')).toEqual({ ...EMPTY_CONSENT, analytics: 'denied' });
   });
 
   it('ignores garbage', () => {
-    expect(parseConsentValue('ads=yes&x=granted&analytics')).toEqual({
-      analytics: null,
-      ads: null,
-    });
-    expect(parseConsentValue(undefined)).toEqual({ analytics: null, ads: null });
+    expect(parseConsentValue('ads=yes&x=granted&analytics')).toEqual(EMPTY_CONSENT);
+    expect(parseConsentValue(undefined)).toEqual(EMPTY_CONSENT);
   });
 
   it('round-trips, omitting unanswered categories', () => {
-    const state = { analytics: 'granted', ads: null } as const;
-    expect(serializeConsent(state)).toBe('analytics=granted');
+    const state = { analytics: 'granted', ads: null, meta: 'denied' } as const;
+    expect(serializeConsent(state)).toBe('analytics=granted&meta=denied');
     expect(parseConsentValue(serializeConsent(state))).toEqual(state);
   });
 });
 
 describe('needsChoice', () => {
-  const both = { analytics: true, ads: true };
+  const google = { analytics: true, ads: true, meta: false };
 
   it('opens the banner only while an active category is unanswered', () => {
-    expect(needsChoice({ analytics: null, ads: null }, both)).toBe(true);
-    expect(needsChoice({ analytics: 'denied', ads: 'granted' }, both)).toBe(false);
+    expect(needsChoice(EMPTY_CONSENT, google)).toBe(true);
+    expect(needsChoice({ analytics: 'denied', ads: 'granted', meta: null }, google)).toBe(false);
   });
 
   it('re-asks a legacy analytics-only chooser once ads activates', () => {
     const legacy = parseConsentValue('granted');
-    expect(needsChoice(legacy, { analytics: true, ads: false })).toBe(false);
-    expect(needsChoice(legacy, both)).toBe(true);
+    expect(needsChoice(legacy, { ...google, ads: false })).toBe(false);
+    expect(needsChoice(legacy, google)).toBe(true);
+  });
+
+  it('re-asks someone who answered for Google once Meta activates', () => {
+    const answered = parseConsentValue('analytics=granted&ads=granted');
+    expect(needsChoice(answered, { ...google, meta: true })).toBe(true);
   });
 
   it('never blocks on an inactive category', () => {
-    expect(
-      needsChoice({ analytics: null, ads: null }, { analytics: false, ads: false }),
-    ).toBe(false);
+    expect(needsChoice(EMPTY_CONSENT, { analytics: false, ads: false, meta: false })).toBe(false);
   });
 });
 
@@ -81,6 +81,14 @@ describe('statsUrl', () => {
 
   it('does not mistake a page that starts with auth for the auth section', () => {
     expect(statsUrl('https://salelinx.com/authors')).toBe('https://salelinx.com/authors');
+  });
+});
+
+describe('hasLinkToken', () => {
+  it('spots the emailed one-time links and nothing else', () => {
+    expect(hasLinkToken('https://salelinx.com/auth/confirm?type=signup&token_hash=abc')).toBe(true);
+    expect(hasLinkToken('https://salelinx.com/fr/account/delete-confirm?token=abc')).toBe(true);
+    expect(hasLinkToken('https://salelinx.com/auth/signup?utm_source=meta_ads&fbclid=x')).toBe(false);
   });
 });
 

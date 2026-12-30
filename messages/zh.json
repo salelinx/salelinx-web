@@ -52,6 +52,7 @@
   "CookieBanner": {
     "title": "帮助我们改进 SaleLinx",
     "body": "必要 Cookie 保证网站正常运行。如果您同意，分析 Cookie 会告诉我们哪些页面对卖家有帮助，以及是哪条广告把您带到这里，帮助我们改进 SaleLinx。您可以随时在 Cookie 设置中更改。",
+    "metaBody": "如果您同意，Meta 也会收到您访问的页面以及您是否注册或订阅的信息，并可用其决定向您展示哪些广告。",
     "privacyLink": "我们如何使用 Cookie",
     "acceptAll": "全部接受",
     "rejectAll": "全部拒绝",
@@ -64,6 +65,8 @@
     "analyticsDesc": "Google Analytics，用于了解网站的使用情况。",
     "adsLabel": "广告效果衡量",
     "adsDesc": "用于了解您是否通过我们在 Google 上投放的广告来到这里。本网站从不展示任何广告。",
+    "metaLabel": "Meta 广告",
+    "metaDesc": "告诉 Meta（Facebook 和 Instagram）您在本网站访问了哪些页面以及是否注册或订阅，用于衡量我们的广告效果。Meta 也可能用其决定向您展示哪些广告。",
     "statsLabel": "网站统计",
     "statsDesc": "不使用 Cookie 的访问计数，以及您注册时是如何找到我们的。关闭即可拒绝。",
     "settings": "Cookie 设置"

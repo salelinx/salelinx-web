@@ -9,6 +9,7 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { TERMS_VERSION } from "@/lib/site";
 import { marketingChoiceMetadata } from "@/lib/marketing-choice";
 import { readSignupSource } from "@/lib/signup-source";
+import { trackSignupSubmitted } from "@/lib/tracking";
 import { useAuthPreview } from "@/components/auth/AuthPreview";
 import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
@@ -84,6 +85,8 @@ export default function SignupPage() {
       setError(t("signup.emailInUse"));
       return;
     }
+
+    trackSignupSubmitted();
 
     // If email confirmation is disabled in Supabase, we get a session immediately.
     if (data.session) {
