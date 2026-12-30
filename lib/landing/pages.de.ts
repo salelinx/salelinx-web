@@ -193,7 +193,7 @@ export const LANDING_PAGES_DE: LandingPage[] = [
         a: 'Jede Plattform läuft unabhängig, und du kannst Voreinstellungen für deine häufigsten Einstellungen speichern.',
       },
     ],
-    doc: { label: 'Anleitung Auto-Angebote', path: '/docs/automate/auto-offers' },
+    doc: { label: 'Anleitung Auto-Annahme', path: '/docs/automate/auto-offers' },
     guides: ['vinted-gebuehren'],
   },
   {

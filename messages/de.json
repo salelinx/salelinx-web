@@ -1,7 +1,7 @@
 {
   "Layout": {
     "metaTitle": "SaleLinx - Vinted, Depop & eBay Crosslister",
-    "metaDescription": "Crosslisten zwischen Vinted, Depop und eBay per Klick. Massen-Relisting, Auto-Angebote, Preissenkungen, Versandetiketten. Chrome-Erweiterung, 14 Tage gratis."
+    "metaDescription": "Crosslisten zwischen Vinted, Depop und eBay per Klick. Massen-Relisting, Angebote senden, Preissenkungen, Versandetiketten. Chrome-Erweiterung, 14 Tage gratis."
   },
   "Header": {
     "navFeatures": "Funktionen",
@@ -729,7 +729,7 @@
         "name": "Ladenhüter"
       },
       "autoOffers": {
-        "name": "Auto-Angebote"
+        "name": "Angebote senden"
       },
       "linking": {
         "name": "Verknüpfen"
@@ -755,7 +755,7 @@
   "Pricing": {
     "sectionHeader": {
       "title": "Wähle ein Paket, wechsle oder kündige jederzeit",
-      "body": "Jedes Paket liefert dieselbe Erweiterung. Höhere Stufen erhöhen die monatlichen Limits und schalten schwerere Automatisierungen wie Auto-Angebote frei."
+      "body": "Jedes Paket liefert dieselbe Erweiterung. Höhere Stufen erhöhen die monatlichen Limits und schalten schwerere Automatisierungen wie Angebote senden frei."
     },
     "popular": "Beliebt",
     "whatsIncluded": "Was enthalten ist",
@@ -818,7 +818,7 @@
       "analytics": "Statistiken",
       "dead_stock": "Lagerhüter",
       "restocker": "Restocker",
-      "auto_offer": "Automatische Angebote",
+      "auto_offer": "Angebote senden",
       "shipping_labels": "Versandetiketten",
       "messages": "Nachrichten",
       "offers": "Angebote",
@@ -852,7 +852,7 @@
       },
       "automate": {
         "title": "Automatisierung",
-        "blurb": "Tote Bestände, automatische Angebote, Linking, Restocker, Preissenkungen.",
+        "blurb": "Tote Bestände, Angebote senden, Linking, Restocker, Preissenkungen.",
         "metaDescription": "Automatisiere deine Verkäufe mit SaleLinx: tote Bestände, automatisch angenommene Angebote, Angebote senden, Inserate verknüpfen und Preissenkungen."
       },
       "buyers": {

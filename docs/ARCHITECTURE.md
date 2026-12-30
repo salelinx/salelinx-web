@@ -9,7 +9,7 @@ For deeper dives, each section links to a subordinate doc.
 
 SaleLinx is a **Chrome extension that automates listing workflows on
 Depop and Vinted** - crosslisting, relisting, refreshing, following,
-auto-offers, and restocking - **and connects eBay** for crosslisting to and
+sending offers, and restocking - **and connects eBay** for crosslisting to and
 from eBay and managing eBay listings in My Listings. Users install it from
 the Chrome Web Store, sign in, link their Depop / Vinted shop and connect
 eBay, and the bot runs actions from their browser. eBay is the exception to

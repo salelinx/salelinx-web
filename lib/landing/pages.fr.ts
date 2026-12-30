@@ -193,7 +193,7 @@ export const LANDING_PAGES_FR: LandingPage[] = [
         a: 'Chaque marketplace fonctionne séparément, et vous pouvez enregistrer des préréglages pour les réglages que vous utilisez le plus.',
       },
     ],
-    doc: { label: 'Guide Offres auto', path: '/docs/automate/auto-offers' },
+    doc: { label: 'Guide Acceptation auto', path: '/docs/automate/auto-offers' },
     guides: ['frais-vinted-vendeur'],
   },
   {

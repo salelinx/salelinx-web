@@ -16,7 +16,7 @@ Icons that stand for a tool. Keep these meanings:
 | `search` | Dead stock |
 | `tag` | Offers, discounts |
 | `zap` | Auto-accept |
-| `send` | Auto-offers |
+| `send` | Send offers |
 | `message` | Messages |
 | `rotate` | Restocker |
 | `truck` | Labels |

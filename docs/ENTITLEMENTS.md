@@ -157,7 +157,7 @@ See migration `002_billing_tiers.sql` (creates `subscriptions`, `tier_limits`, `
 | Shipping labels             | `shipping_labels`        | ✗    | ✗       | ✓         | ✓         |
 | Account linking             | `account_linking`        | ✗    | ✗       | ✓         | ✓         |
 | Custom Analytics pages      | `custom_dashboards`      | ✗    | ✗       | ✓         | ✓         |
-| Auto-offers                 | `auto_offer`             | ✗    | ✗       | ✓         | ✓         |
+| Send offers                 | `auto_offer`             | ✗    | ✗       | ✓         | ✓         |
 | Offers (incoming)           | `offers`                 | ✗    | ✓       | ✓         | ✓         |
 | Messages                    | `messages`               | ✗    | ✓       | ✓         | ✓         |
 | Shop Designer               | `shop_designer`          | ✗    | ✓       | ✓         | ✓         |
@@ -169,7 +169,7 @@ See migration `002_billing_tiers.sql` (creates `subscriptions`, `tier_limits`, `
 
 The trial row has Starter's features with lower caps: 50 crosslists, 100 relists, 100 refreshes, follows and unfollows a day, 4-day support. The table shows the live values in `tier_limits` as of 6 Nov 2026.
 
-**Note:** the JSON feature key for auto-offers is `auto_offer` (singular), not `auto_offers`. Match the key exactly when reading - typos silently fail as "feature absent" = disabled.
+**Note:** the JSON feature key for Send offers is `auto_offer` (singular), not `auto_offers`. Match the key exactly when reading - typos silently fail as "feature absent" = disabled.
 
 Live caps have moved on from this seed: read `tier_limits`. Migration 066 gives the `trial` row Starter's features and limits, 067 caps Business at 2,000 crosslists and relists a month and 1,000 follows and unfollows a day, and 089 sets Starter and trial support to 4 days.
 
