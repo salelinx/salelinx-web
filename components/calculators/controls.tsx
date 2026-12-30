@@ -44,16 +44,16 @@ export function NumberField({
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-zinc-900">
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
         {label}
       </label>
       {hint ? (
-        <p id={hintId} className="mt-0.5 text-[0.8125rem] leading-snug text-zinc-500">
+        <p id={hintId} className="mt-0.5 text-[0.8125rem] leading-snug text-muted">
           {hint}
         </p>
       ) : null}
       <div
-        className="mt-2 flex cursor-text items-baseline rounded-xl border border-zinc-200 bg-white px-3.5 transition-colors focus-within:border-zinc-900 focus-within:ring-4 focus-within:ring-zinc-900/[0.06] hover:border-zinc-300"
+        className="mt-2 flex cursor-text items-baseline rounded-xl border border-ink/10 bg-white px-3.5 transition-colors focus-within:border-ink focus-within:ring-4 focus-within:ring-ink/[0.06] hover:border-ink/20"
         onPointerDown={(e) => {
           // A tap on the box's own padding (the £ sign, the edges) still lands in the field.
           if (e.target === e.currentTarget || (e.target as HTMLElement).tagName === 'SPAN') {
@@ -63,7 +63,7 @@ export function NumberField({
         }}
       >
         {prefix ? (
-          <span aria-hidden className={`me-1 text-zinc-400 ${size === 'lg' ? 'text-2xl' : 'text-base'}`}>
+          <span aria-hidden className={`me-1 text-ink/40 ${size === 'lg' ? 'text-2xl' : 'text-base'}`}>
             {prefix}
           </span>
         ) : null}
@@ -92,12 +92,12 @@ export function NumberField({
             onChange(max === undefined ? n : Math.min(n, max));
           }}
           onBlur={() => setDraft(null)}
-          className={`w-full min-w-0 bg-transparent font-medium tabular-nums text-zinc-950 outline-none placeholder:text-zinc-300 ${
+          className={`w-full min-w-0 bg-transparent font-medium tabular-nums text-ink outline-none placeholder:text-ink/25 ${
             size === 'lg' ? 'py-3 text-2xl tracking-tight' : 'py-2.5 text-base'
           }`}
           placeholder="0"
         />
-        {suffix ? <span aria-hidden className="ms-1 text-zinc-400">{suffix}</span> : null}
+        {suffix ? <span aria-hidden className="ms-1 text-ink/40">{suffix}</span> : null}
       </div>
     </div>
   );
@@ -126,14 +126,14 @@ export function Segmented<T extends string>({
   );
   return (
     <fieldset aria-describedby={hint ? hintId : undefined}>
-      <legend className="text-sm font-medium text-zinc-900">{legend}</legend>
+      <legend className="text-sm font-medium text-ink">{legend}</legend>
       {hint ? (
-        <p id={hintId} className="mt-0.5 text-[0.8125rem] leading-snug text-zinc-500">
+        <p id={hintId} className="mt-0.5 text-[0.8125rem] leading-snug text-muted">
           {hint}
         </p>
       ) : null}
       <div
-        className="relative mt-2 grid rounded-xl bg-zinc-100 p-1 [--seg-dir:1] rtl:[--seg-dir:-1]"
+        className="relative mt-2 grid rounded-xl bg-ink/[0.06] p-1 [--seg-dir:1] rtl:[--seg-dir:-1]"
         style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
       >
         {/* The white thumb slides to the chosen option. */}
@@ -156,7 +156,7 @@ export function Segmented<T extends string>({
               onChange={() => onChange(o.value)}
               className="peer sr-only"
             />
-            <span className="flex h-full cursor-pointer items-center justify-center rounded-[0.55rem] px-2 py-2 text-center text-[0.8125rem] font-medium leading-tight text-zinc-500 transition-colors duration-200 select-none hover:text-zinc-900 peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-900">
+            <span className="flex h-full cursor-pointer items-center justify-center rounded-[0.55rem] px-2 py-2 text-center text-[0.8125rem] font-medium leading-tight text-muted transition-colors duration-200 select-none hover:text-ink peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ink">
               {o.label}
             </span>
           </label>
@@ -182,11 +182,11 @@ export function Switch({
   return (
     <div className="flex items-start justify-between gap-4">
       <div>
-        <label htmlFor={id} className="block cursor-pointer text-sm font-medium text-zinc-900">
+        <label htmlFor={id} className="block cursor-pointer text-sm font-medium text-ink">
           {label}
         </label>
         {hint ? (
-          <p id={hintId} className="mt-0.5 text-[0.8125rem] leading-snug text-zinc-500">
+          <p id={hintId} className="mt-0.5 text-[0.8125rem] leading-snug text-muted">
             {hint}
           </p>
         ) : null}
@@ -198,8 +198,8 @@ export function Switch({
         aria-checked={checked}
         aria-describedby={hint ? hintId : undefined}
         onClick={() => onChange(!checked)}
-        className={`relative mt-0.5 inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 ${
-          checked ? 'bg-zinc-950' : 'bg-zinc-200 hover:bg-zinc-300'
+        className={`relative mt-0.5 inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${
+          checked ? 'bg-ink' : 'bg-ink/10 hover:bg-ink/20'
         }`}
       >
         <span
@@ -228,7 +228,7 @@ export function SelectField<T extends string>({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-zinc-900">
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
         {label}
       </label>
       <div className="relative mt-2">
@@ -236,7 +236,7 @@ export function SelectField<T extends string>({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value as T)}
-          className="w-full appearance-none rounded-xl border border-zinc-200 bg-white py-2.5 ps-3.5 pe-10 text-[0.9375rem] text-zinc-950 outline-none transition-colors hover:border-zinc-300 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/[0.06]"
+          className="w-full appearance-none rounded-xl border border-ink/10 bg-white py-2.5 ps-3.5 pe-10 text-[0.9375rem] text-ink outline-none transition-colors hover:border-ink/20 focus:border-ink focus:ring-4 focus:ring-ink/[0.06]"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>
@@ -247,7 +247,7 @@ export function SelectField<T extends string>({
         <svg
           aria-hidden
           viewBox="0 0 16 16"
-          className="pointer-events-none absolute end-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+          className="pointer-events-none absolute end-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40"
         >
           <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

@@ -5,23 +5,23 @@ import { Icon } from '@/components/Icon';
 export async function SupportCard() {
   const t = await getTranslations('Docs.support');
   return (
-    <div className="flex flex-col items-start gap-6 rounded-xl border border-black/10 bg-black/[0.03] p-8 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-white/[0.03]">
+    <div className="flex flex-col items-start gap-6 rounded-3xl bg-cream p-6 sm:rounded-[30px] sm:p-8 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white text-zinc-700 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-200">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink/[0.06] text-ink/80">
           <Icon name="life-buoy" />
         </span>
         <div>
-          <h3 className="text-lg font-semibold tracking-tight">
+          <h3 className="text-lg font-[650] tracking-[-0.025em] rtl:tracking-normal">
             {t('title')}
           </h3>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             {t('body')}
           </p>
         </div>
       </div>
       <Link
         href="/help/support"
-        className="shrink-0 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+        className="shrink-0 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
       >
         {t('cta')}
       </Link>

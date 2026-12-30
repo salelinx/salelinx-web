@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -35,9 +35,9 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="Add to Chrome"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
+              className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
           </>
         ),
@@ -55,29 +55,51 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
         keywords: ['browser', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
       },
       {
+        id: 'phone-app',
+        q: 'Is there a SaleLinx app for iPhone and Android?',
+        a: (
+          <>
+            <p>
+              {'Yes. The app is on the App Store and Google Play, and uses the same SaleLinx account and plan as the Chrome extension. It has My Listings, Crosslist, Relist, Linking, Grow, Shop Designer, Send Offers, Offers, Messages and Labels. Analytics, Refresh, Price Drops and the Restocker are in the Chrome extension only. More in'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                SaleLinx on your phone
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['app', 'iphone', 'ios', 'android', 'phone', 'mobile'],
+      },
+      {
         id: 'free-trial',
         q: 'Do I need to pay to try it?',
         a: (
           <div className="space-y-2">
             <p>
-              No. You get a 14-day free trial of the Starter plan, with the same
-              features as Starter and lower allowances (see{' '}
+              No. The Basic plan is completely free and needs no card. You can edit
+              your Depop, Vinted and eBay listings in bulk, see your Analytics, and
+              make {BASIC_LIMITS.crosslists_per_month} crosslists and{' '}
+              {BASIC_LIMITS.relists_per_month} relists a month.
+            </p>
+            <p>
+              Starter, the first paid plan, has a 14-day free trial with the same
+              features and lower allowances (see{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 pricing
               </Link>
               ). A card is required to start it, but nothing is charged during
-              the trial and you can cancel any time from your account page.
-              There is one trial per SaleLinx account and per Depop, Vinted or
-              eBay shop. If you don&rsquo;t cancel, your Starter subscription starts
-              automatically when the trial ends.
+              the trial and you can cancel any time from your account page. If you
+              don&rsquo;t cancel, your Starter subscription starts automatically
+              when the trial ends. There is one trial per SaleLinx account and per
+              Depop, Vinted or eBay shop.
             </p>
             <p>
-              Without a trial or a paid plan you are on Basic, which is free
-              and needs no card: My Listings, Analytics,{' '}
-              {BASIC_LIMITS.crosslists_per_month} crosslists and{' '}
-              {BASIC_LIMITS.relists_per_month} relists a month. A trial or
-              plan that ends drops you back to Basic, with your listings and
-              settings kept.
+              When a trial or plan ends you go back to Basic, with your listings
+              and settings kept.
             </p>
           </div>
         ),
@@ -865,7 +887,7 @@ export const FAQ_GROUPS_EN: FAQGroup[] = [
             linked marketplace accounts (including your eBay connection), usage
             history and support tickets are
             then deleted straight away, and any subscription is canceled with
-            no refund for the time left. You can also email{' '}
+            no refund for the time left. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone&apos;s Settings under your name {'>'} Subscriptions, or Apple keeps charging you. You can also email{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

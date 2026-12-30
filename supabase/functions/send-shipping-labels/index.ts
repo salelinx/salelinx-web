@@ -39,18 +39,8 @@
 // @ts-nocheck - this file runs under Deno, not the extension's TS config.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import {
-  COMPANY_INFO,
-  EMAIL_ASSETS,
-  emailLayout,
-  escapeHtml,
-  heading,
-  metaRow,
-  metaTable,
-  MONO_STACK,
-  paragraph,
-  theme,
-} from '../_shared/email-theme.ts';
+import { EMAIL_ASSETS } from '../_shared/email-theme.ts';
+import { labelsEmail } from './email.ts';
 import { corsHeaders as sharedCorsHeaders } from '../_shared/security.ts';
 import { envSubject } from '../_shared/email-subject.ts';
 
@@ -275,73 +265,7 @@ async function handleRequest(req: Request): Promise<Response> {
   // function logs are retained outside our control.
   console.log(`[send-shipping-labels] sending, count=${body.count}`);
 
-  const labelWord = body.count === 1 ? 'label' : 'labels';
-  const dateStr = new Date().toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-
-  // Subject and body are fixed server-side. Do not add caller overrides:
-  // this function sends from our verified domain and caller-controlled copy
-  // would turn it into a phishing relay.
-  const subject = `Shipping labels - ${body.count} ${labelWord} (${dateStr})`;
-
-  const text =
-    [
-      'Hi,',
-      '',
-      `Your shipping ${labelWord} ${body.count === 1 ? 'is' : 'are'} attached and ready to print.`,
-      '',
-      `  Count:  ${body.count} ${labelWord}`,
-      `  File:   ${body.filename}`,
-      `  Date:   ${dateStr}`,
-      '',
-      'For best results, print at 4 x 6 inches on thermal labels, or use scale-to-fit on A4. QR-only carriers (e.g. DPD, Vinted Go) are rendered as full-page packing slips alongside the recipient details.',
-      '',
-      supportTo
-        ? 'Reply to this email if anything looks off.'
-        : 'If anything looks off, contact us at salelinx.com/account/support.',
-      '',
-      'Thanks.',
-      '',
-      COMPANY_INFO,
-    ].join('\n');
-
-  // HTML version - most modern mail clients render this; plain-text fallback
-  // above covers the rest.
-  const html = emailLayout({
-    preheader: `${body.count} ${labelWord} attached, ready to print.`,
-    eyebrow: 'Shipping labels',
-    bodyHtml: `
-      ${heading(`Your ${labelWord} ${body.count === 1 ? 'is' : 'are'} ready`)}
-      ${paragraph(
-        `${body.count === 1 ? 'It is' : 'They are'} attached to this email and ready to print.`,
-        22,
-      )}
-      ${metaTable(
-        [
-          metaRow('Count', `${body.count} ${labelWord}`),
-          metaRow(
-            'File',
-            `<span style="font-family:${MONO_STACK};">${escapeHtml(body.filename)}</span>`,
-          ),
-          metaRow('Date', escapeHtml(dateStr)),
-        ].join(''),
-      )}
-      ${paragraph(
-        'For best results, print at 4 x 6 inches on thermal labels, or use scale-to-fit on A4. QR-only carriers (e.g. DPD, Vinted Go) are rendered as full-page packing slips alongside the recipient details.',
-        14,
-      )}
-      ${paragraph(
-        supportTo
-          ? 'Reply to this email if anything looks off.'
-          : 'If anything looks off, contact us at <a href="https://salelinx.com/account/support" style="color:' + theme.ink + ';">salelinx.com/account/support</a>.',
-        0,
-      )}
-    `,
-    footerNote: 'Generated automatically by your shipping workflow.',
-  });
+  const { subject, html, text } = labelsEmail(body.count, body.filename, Boolean(supportTo));
 
   const resp = await fetch('https://api.resend.com/emails', {
     method: 'POST',

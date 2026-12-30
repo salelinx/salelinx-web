@@ -54,7 +54,7 @@ extension sees, and vice versa.
 
 ### Website (`salelinx-web`) owns
 
-- Public marketing pages: the homepage (feature carousel, pricing, FAQ, then the public roadmap, whose cards live in `roadmap_items` and are edited in `/admin/roadmap`)
+- Public marketing pages: the homepage (video, tool wall, pricing, FAQ, then the public roadmap, whose cards live in `roadmap_items` and are edited in `/admin/roadmap`)
 - Legal pages (`/legal/*`)
 - Product content surfaces (`/docs`, `/docs/status`, `/docs/changelog`, `/faq`) and the SEO blog (`/blog`: UK guides in English, plus guides of their own for France and Germany at `/fr/blog` and `/de/blog`, and author pages)
 - Standalone `/features`, `/pricing` and `/roadmap` pages (Stripe `cancelUrl` points at `/pricing`)

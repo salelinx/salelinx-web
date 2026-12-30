@@ -97,16 +97,16 @@ export function DeleteAccountCard({
   }
 
   return (
-    <section id="danger" className="mt-6 scroll-mt-24 rounded-2xl border border-red-500/30 p-6">
-      <h2 className="text-xl font-semibold text-red-600 dark:text-red-400">
+    <section id="danger" className="mt-6 scroll-mt-24 rounded-3xl border border-red-500/30 bg-cream p-6">
+      <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal text-red-600">
         {t("title")}
       </h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-2 text-sm text-muted">
         {t("body")}
       </p>
 
       {status === "sent" ? (
-        <p className="mt-4 text-sm text-emerald-600 dark:text-emerald-400">
+        <p className="mt-4 text-sm text-emerald-600">
           {t.rich("sentBody", {
             email: () => <strong>{email}</strong>,
           })}
@@ -118,16 +118,16 @@ export function DeleteAccountCard({
             setError(null);
             setStatus("open");
           }}
-          className="mt-4 rounded-full border border-red-500/40 px-5 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+          className="mt-4 inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium text-red-600 ring-1 ring-inset ring-red-500/40 transition-colors hover:bg-red-50"
         >
           {t("cta")}
         </button>
       ) : (
         <form
           onSubmit={requestDeletion}
-          className="mt-4 flex max-w-sm flex-col gap-3 rounded-xl border border-red-500/30 bg-red-50 p-4 dark:bg-red-950/30"
+          className="mt-4 flex max-w-sm flex-col gap-3 rounded-xl border border-red-500/30 bg-red-50 p-4"
         >
-          <p className="text-sm text-red-900 dark:text-red-200">
+          <p className="text-sm text-red-900">
             {t.rich(hasPassword ? "confirmBody" : "confirmBodyNoPassword", {
               email: () => <strong>{email}</strong>,
             })}
@@ -143,17 +143,17 @@ export function DeleteAccountCard({
               }}
               placeholder={t("passwordPlaceholder")}
               autoComplete="current-password"
-              className="w-full rounded-lg border border-red-500/30 bg-white px-4 py-3 text-sm dark:bg-transparent"
+              className="w-full rounded-xl border border-red-500/30 bg-white px-4 py-3 text-sm"
             />
           )}
           {error && (
-            <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+            <p className="text-sm text-red-700">{error}</p>
           )}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="submit"
               disabled={status === "sending" || (hasPassword && !password)}
-              className="rounded-full bg-red-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-60"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-red-600 px-5 font-medium text-white transition-colors hover:bg-red-700 disabled:opacity-60"
             >
               {status === "sending" ? t("sending") : t("confirm")}
             </button>
@@ -165,7 +165,7 @@ export function DeleteAccountCard({
                 setError(null);
               }}
               disabled={status === "sending"}
-              className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium disabled:opacity-60 dark:border-white/20"
+              className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white disabled:opacity-60"
             >
               {t("cancel")}
             </button>

@@ -1,16 +1,12 @@
 import { getTranslations } from 'next-intl/server';
-import { Reveal } from '@/components/Reveal';
+import { SectionHeading } from '@/components/home/SectionHeading';
 import { RoadmapColumn } from '@/components/roadmap/RoadmapColumn';
 import { getCachedRoadmapItems } from '@/lib/roadmap/data';
-import { ROADMAP_STATUSES, itemsByStatus } from '@/lib/roadmap/types';
+import { itemsByStatus, type RoadmapStatus } from '@/lib/roadmap/types';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const ORDER: RoadmapStatus[] = ['shipped', 'building', 'exploring'];
 
-// The public roadmap. `standalone` is the /roadmap page (h1, no eyebrow);
-// the default is the last homepage section, under the FAQ. Same split as
-// PricingSection. Cards come from roadmap_items and are edited in
-// /admin/roadmap; the header, column and tag labels stay in messages/*.json
-// under Roadmap.
+// Cards come from roadmap_items, edited in /admin/roadmap.
 export async function RoadmapSection({ standalone = false }: { standalone?: boolean } = {}) {
   const [t, items] = await Promise.all([
     getTranslations('Roadmap'),
@@ -18,45 +14,45 @@ export async function RoadmapSection({ standalone = false }: { standalone?: bool
   ]);
 
   // Read failed. The homepage leaves the section out rather than show three
-  // empty columns, which would read as "nothing planned"; the /roadmap page
+  // empty groups, which would read as "nothing planned"; the /roadmap page
   // keeps its heading and drops only the board.
   if (!items && !standalone) return null;
 
   return (
     <section
       id="roadmap"
-      className={
-        standalone
-          ? 'pt-14 sm:pt-20'
-          : 'scroll-mt-20 border-t border-black/10 pt-14 sm:pt-20 dark:border-white/10'
-      }
+      className={`py-14 sm:py-20 ${standalone ? '' : 'scroll-mt-20'}`}
     >
       {standalone ? (
-        <div className="pb-12">
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+        <div className="pb-10 text-ink sm:pb-14">
+          <h1 className="text-balance text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] sm:text-[3.5rem] rtl:tracking-normal">
             {t('sectionHeader.title')}
           </h1>
-          <p className="mt-5 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 max-w-xl text-pretty text-[1.0625rem] leading-normal text-muted sm:text-lg">
             {t('sectionHeader.body')}
           </p>
         </div>
       ) : (
-        <Reveal as="div" className="pb-12 text-center">
-          <span className={`${MONO} text-zinc-500 dark:text-zinc-400`}>
-            {t('sectionHeader.eyebrow')}
-          </span>
-          <h2 className="mx-auto mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
-            {t('sectionHeader.title')}
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-balance text-base text-zinc-600 dark:text-zinc-400">
-            {t('sectionHeader.body')}
-          </p>
-        </Reveal>
+        <SectionHeading title={t('sectionHeader.title')} body={t('sectionHeader.body')} />
       )}
 
       {items && (
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-8">
-          {ROADMAP_STATUSES.map((status) => (
+        <div className="relative lg:mt-7 lg:grid lg:grid-cols-3">
+          <svg
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 hidden h-px w-full translate-x-7 overflow-visible lg:block rtl:-translate-x-7 rtl:-scale-x-100"
+            fill="none"
+            strokeWidth="8"
+            strokeLinecap="round"
+          >
+            <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+              <path d="M2 1.5 9 5 2 8.5Z" className="fill-depop stroke-depop" strokeWidth="1.5" strokeLinejoin="round" />
+            </marker>
+            <line x1="0" x2="33.333%" className="stroke-vinted" />
+            <line x1="33.333%" x2="66.667%" className="stroke-ebay" strokeDasharray="0.1 20" />
+            <line x1="66.667%" x2="100%" className="stroke-depop" strokeDasharray="0.1 20" markerEnd="url(#roadmap-arrow)" />
+          </svg>
+          {ORDER.map((status) => (
             <RoadmapColumn
               key={status}
               status={status}
@@ -66,22 +62,17 @@ export async function RoadmapSection({ standalone = false }: { standalone?: bool
         </div>
       )}
 
-      {/* Fixed height in 80px steps: the grid rows count up from the footer, so this rule lands on one. */}
-      <div className="mt-16 h-80 border-t border-black/10 pt-10 sm:h-60 dark:border-white/10">
-        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-center sm:gap-12">
-          <div>
-            <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('request.eyebrow')}</span>
-            <p className="mt-2 max-w-xl text-zinc-600 dark:text-zinc-400">
-              {t('request.body')}
-            </p>
-          </div>
-          <a
-            href="mailto:hello@salelinx.com"
-            className="shrink-0 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
-          >
-            {t('request.cta')}
-          </a>
+      <div className="mt-10 flex flex-col items-start gap-6 rounded-3xl bg-cream p-6 text-ink sm:rounded-[30px] sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h3 className="text-2xl font-[650] tracking-[-0.02em]">{t('request.eyebrow')}</h3>
+          <p className="mt-1 max-w-2xl text-muted">{t('request.body')}</p>
         </div>
+        <a
+          href="mailto:hello@salelinx.com"
+          className="inline-flex h-12 shrink-0 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
+        >
+          {t('request.cta')}
+        </a>
       </div>
     </section>
   );

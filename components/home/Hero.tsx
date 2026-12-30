@@ -1,191 +1,211 @@
-import type { ReactNode } from "react";
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { Reveal } from "@/components/Reveal";
-import { BrandWordmark } from "@/components/BrandWordmark";
-import { InstallExtensionButton } from "@/components/InstallExtensionButton";
-import { AuthSwitch } from "@/components/AuthSwitch";
-import { RollingPhrase } from "./RollingPhrase";
-import { HeroGrid } from "./HeroGrid";
-import { YouTubeVideo } from "@/components/YouTubeVideo";
+import type { CSSProperties, ReactNode } from 'react';
+import { getImageProps } from 'next/image';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { DeviceInstallButton, OtherInstallLogos } from '@/components/AppButtons';
+import { AuthSwitch } from '@/components/AuthSwitch';
+import { YouTubeVideo } from '@/components/YouTubeVideo';
+import { BUTTON as PAGE_BUTTON } from './FinalCta';
+import { LaptopScreen } from './LaptopScreen';
+import { AnalyticsPhone, CrosslistPhone } from './PhoneScreens';
+import { CONTAINER, SectionHeading } from './SectionHeading';
+import { ShopBlocks } from './ShopBlocks';
 
-// Sizes chosen so each wordmark's cap-height optically matches the
-// surrounding text. depop's viewBox is tight to letter bounds, so 0.85em
-// reads roughly the same as a capital letter. Vinted's letters fill ~85%
-// of its (cropped) viewBox so we go slightly larger.
-const HERO_BRAND_TAGS = {
-  depop: () => (
-    <BrandWordmark
-      brand="depop"
-      variant="wordmark"
-      height="0.85em"
-      className="mx-[0.06em]"
+const BUTTON =
+  'inline-flex h-[clamp(2.75rem,7.5svh,3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[0.9375rem] font-medium transition-colors sm:h-[clamp(2.75rem,6.5svh,3.25rem)] sm:text-base';
+const OUTLINE = `${BUTTON} text-ink ring-1 ring-inset ring-ink/15 hover:bg-ink/5`;
+
+function Picture({
+  src,
+  width,
+  height,
+  sizes,
+  media,
+  className,
+  style,
+}: {
+  src: string;
+  width: number;
+  height: number;
+  sizes: string;
+  media: string;
+  className: string;
+  style?: CSSProperties;
+}) {
+  const { props } = getImageProps({ alt: '', src, width, height, sizes, quality: 90 });
+  return (
+    <picture>
+      <source media={media} srcSet={props.srcSet} sizes={sizes} width={width} height={height} />
+      {/* No src, so a screen the media query leaves out never downloads it. */}
+      <img alt="" className={className} style={style} />
+    </picture>
+  );
+}
+
+function DeviceLayer({ name, className = '', style }: { name: string; className?: string; style?: CSSProperties }) {
+  return (
+    <Picture
+      src={`/home/wide-${name}.webp`}
+      width={3840}
+      height={1587}
+      sizes="(min-width: 1440px) 1174px, 82vw"
+      media="(min-width: 640px)"
+      className={`absolute inset-0 size-full ${className}`}
+      style={style}
     />
-  ),
-  vinted: () => (
-    <BrandWordmark
-      brand="vinted"
-      variant="wordmark"
-      height="1em"
-      className="mx-[0.06em]"
+  );
+}
+
+function Phone({ src, delay, children }: { src: string; delay?: string; children: ReactNode }) {
+  return (
+    <div
+      className="hero-phone relative aspect-[1843/3444] h-full [container-type:inline-size]"
+      style={{ animationDelay: delay }}
+    >
+      <Picture src={src} width={1843} height={3444} sizes="45vw" media="(max-width: 639.98px)" className="size-full" />
+      {children}
+    </div>
+  );
+}
+
+const OUT_LEFT = 'translate-x-[calc(34.3%-33.33cqw)]';
+const OUT_RIGHT = 'translate-x-[calc(33.33cqw-34.3%)]';
+
+function PhoneShadow({ x, className, delay }: { x: number; className: string; delay?: string }) {
+  const at = `${x}% 84%`;
+  return (
+    <div
+      className={`hero-shadow absolute inset-0 ${className}`}
+      style={{
+        background: `radial-gradient(ellipse 8% 3.2% at ${at}, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.14) 55%, transparent)`,
+        transformOrigin: at,
+        animationDelay: delay,
+      }}
     />
-  ),
-  // The three marketplaces as a row of their own under the headline. Sizes
-  // even out each logo's lowercase height; the row is scaled down so it
-  // supports the headline rather than outweighing it.
-  //
-  // The logos are SVGs, so as text the h1 ended at "One tool for": that is
-  // what search and AI crawlers took as the page's main heading. The message
-  // carries the names inside the tag ("Depop, Vinted and eBay", translated),
-  // shown only to text readers, and the logo row is hidden from screen
-  // readers so they hear the names once.
-  logos: (names: ReactNode) => (
-    <span className="mt-[0.5em] block text-[0.8em] sm:mt-[0.4em]">
-      <span className="sr-only">{names}</span>
-      <span aria-hidden>
-        <BrandWordmark brand="depop" variant="wordmark" height="0.8em" className="logo-bob mx-[0.15em]" />
-        <BrandWordmark brand="vinted" variant="wordmark" height="1em" className="logo-bob mx-[0.15em] [animation-delay:-1.5s]" />
-        <BrandWordmark brand="ebay" variant="wordmark" height="1em" className="logo-bob mx-[0.15em] [animation-delay:-3s]" />
-      </span>
-    </span>
-  ),
-};
+  );
+}
+
+function AlsoOn({ label, chromeLabel, className }: { label: string; chromeLabel: string; className: string }) {
+  return (
+    <div className={`flex items-center justify-center text-sm text-muted ${className}`}>
+      <span className="me-1">{label}</span>
+      <OtherInstallLogos
+        chromeLabel={chromeLabel}
+        className="grid size-8 place-items-center text-ink transition-opacity hover:opacity-70"
+      />
+    </div>
+  );
+}
+
+export async function HeroActions({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'Home' });
+  return (
+    <>
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <AuthSwitch
+          signedIn={null}
+          signedOut={
+            <Link href="/auth/signup" className={`${PAGE_BUTTON} bg-ink text-white hover:bg-ink/85`}>
+              {t('ctaGetStarted')}
+            </Link>
+          }
+        />
+        <DeviceInstallButton
+          label={t('ctaAddToChrome')}
+          className={`${PAGE_BUTTON} ring-1 ring-inset ring-ink/15 hover:bg-ink/5`}
+        />
+      </div>
+      <AlsoOn label={t('alsoOn')} chromeLabel={t('chromeOnComputer')} className="mt-2" />
+    </>
+  );
+}
 
 export async function Hero() {
-  const t = await getTranslations("Home");
+  const t = await getTranslations('Home');
 
-  // The hero holds the viewport on its own: it fills the screen below the
-  // sticky header (72px) and centres the headline in it, so the fold ends
-  // cleanly on the hero and the first scene starts just below it.
-  //
-  // This was 82svh for a while, deliberately trimmed so the crosslist scene
-  // peeked in at the bottom edge: a full-height hero means nothing moves until
-  // you have scrolled a whole viewport, and the peek was there to earn that
-  // first scroll. It was reverted because of what actually peeked. The scene
-  // is a two-column grid with items-center, so the tall panel column starts
-  // higher than the centred copy, and the only thing above the fold was the
-  // panel's two platform wordmarks floating with no heading near them. That
-  // read as stray logos, not as a section worth scrolling to.
-  //
-  // The scroll cue is now carried by the arrow under the CTAs instead. If the
-  // first-scroll rate drops, put the peek back by showing the scene's heading
-  // rather than the top of its panel, not by trimming svh again.
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-61px)] flex-col items-center justify-center overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {/* The hero draws its own grid over the page's, with rows that fit it
-            exactly and a fade relative to the hero itself (Chrome has no fixed
-            mask-attachment, so the page grid's rows would run straight through
-            the headline). */}
-        <div className="absolute inset-0 bg-[var(--background)]" />
-        <HeroGrid />
-        <div className="absolute inset-0 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]" />
-      </div>
-
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 py-10 text-center">
-        {/* The box keeps the old 3D canvas size so the hero spacing is
-            unchanged; the mark fills about as much of it as the 3D one did. */}
-        <div aria-hidden className="flex h-28 w-28 shrink-0 items-center justify-center sm:h-48 sm:w-48">
-          <Image
-            src="/salelinx-logo.png"
-            alt=""
-            width={625}
-            height={840}
-            priority
-            className="hero-logo h-[56%] w-auto"
-          />
-        </div>
-
-        <Reveal delay={120}>
-          <h1 className="mt-0 max-w-3xl sm:mt-1 text-balance text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.03em] text-zinc-900 sm:text-6xl md:text-[4.5rem] dark:text-zinc-50">
-            {t.rich("heroTitle", HERO_BRAND_TAGS)}
+    <>
+      <section className="mx-auto flex max-h-[max(100svh-4rem,30.5rem)] w-full max-w-[1440px] flex-col px-4 pb-4 pt-[min(2.5rem,3.5svh)] sm:px-6 sm:pb-[min(2.5rem,3svh)] md:max-h-[max(100svh-76px,30rem)] lg:px-14">
+        <div className="shrink-0 text-center text-ink">
+          <h1 className="text-balance text-[min(2.75rem,11.5vw)] font-[650] leading-[1.02] tracking-[-0.035em] rtl:tracking-normal sm:text-[min(3.75rem,9svh)] lg:text-[min(4.5rem,9svh)]">
+            {t('heroTitle')}
           </h1>
-        </Reveal>
-
-        <Reveal delay={220}>
-          {/* Google stitched the rolling phrases into a run-on search snippet. */}
-          <p
-            data-nosnippet
-            className="mt-5 max-w-xl text-balance text-[13px] leading-relaxed text-zinc-600 sm:mt-[29px] sm:text-lg dark:text-zinc-400"
-          >
-            {t.rich("heroSubtitle", {
-              word: () => (
-                <RollingPhrase words={t.raw("heroWords") as string[]} />
-              ),
-            })}
+          <p className="mx-auto mt-[min(1rem,1.8svh)] max-w-[760px] text-pretty text-[1.0625rem] leading-normal text-muted sm:text-[min(1.25rem,2.8svh)]">
+            {t('heroSubtitle')
+              .split(/\b(Depop|Vinted|eBay)\b/)
+              .map((part, i) =>
+                i % 2 ? (
+                  <span key={i} className="font-semibold text-ink">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
           </p>
-        </Reveal>
-
-        <Reveal delay={320}>
-          <div className="mt-4 flex flex-nowrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
+          <div className="mt-[min(1.5rem,2.8svh)] flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <AuthSwitch
               signedIn={null}
               signedOut={
-                <Link
-                  href="/auth/signup"
-                  className="group relative inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_10px_30px_-12px_rgba(0,0,0,0.45)] transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
-                >
-                  {t("ctaGetStarted")}
-                  <svg
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    aria-hidden="true"
-                    className="h-[1.05em] w-[1.05em] transition-transform duration-200 group-hover:translate-x-0.5"
-                  >
-                    <path
-                      d="M5.5 3.5L9 7l-3.5 3.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                <Link href="/auth/signup" className={`${BUTTON} bg-ink text-white hover:bg-ink/85`}>
+                  {t('ctaGetStarted')}
                 </Link>
               }
             />
-            <InstallExtensionButton
-              label={t("ctaAddToChrome")}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium sm:px-5 sm:py-2.5 sm:text-base text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
-            />
+            <DeviceInstallButton label={t('ctaAddToChrome')} className={OUTLINE} />
           </div>
-          <p className="mt-3 text-[11px] text-zinc-500 sm:mt-4 sm:text-sm dark:text-zinc-400">{t("ctaNote")}</p>
-        </Reveal>
+          <AlsoOn label={t('alsoOn')} chromeLabel={t('chromeOnComputer')} className="mt-[min(0.5rem,1svh)]" />
+        </div>
 
-        <Reveal delay={420} className="mt-10 w-full max-w-3xl sm:mt-12">
-          <YouTubeVideo
-            id="9jv2Ppa6iNM"
-            poster="/videos/hero-thumbnail.webp"
-            label={t("videoLabel")}
-            className="rounded-2xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
+        <div className="relative mt-[min(1rem,1.8svh)] flex h-[92vw] [container-type:size] min-h-0 shrink justify-center overflow-x-clip sm:mt-2 sm:h-[min(34vw,486px)]">
+          <ShopBlocks
+            className="absolute inset-x-0 bottom-0 h-[70%] overflow-hidden rounded-3xl sm:h-[74.7%] sm:rounded-[30px]"
+            cell="items-end pb-[5cqh]"
+            unit="1cqh"
           />
-        </Reveal>
-      </div>
+          <div className="hero-devices flex h-[87%] gap-[3cqw] sm:hidden">
+            <Phone src="/home/phone.webp">
+              <CrosslistPhone />
+            </Phone>
+            <Phone src="/home/phone-android.webp" delay="-2.6s">
+              <AnalyticsPhone />
+            </Phone>
+          </div>
+          <div className="hero-devices relative aspect-[3000/1240] h-full shrink-0 max-sm:hidden">
+            <div className="absolute inset-0 origin-[50%_70%] scale-[1.03]">
+              <DeviceLayer name="base" />
+              <LaptopScreen />
+            </div>
+            <PhoneShadow x={15.7} className={OUT_LEFT} />
+            <PhoneShadow x={84.3} className={OUT_RIGHT} delay="-2.6s" />
+            <DeviceLayer name="left" className={`hero-phone ${OUT_LEFT}`} />
+            <DeviceLayer name="right" className={`hero-phone ${OUT_RIGHT}`} style={{ animationDelay: '-2.6s' }} />
+          </div>
+        </div>
+      </section>
 
-      {/* The demo itself now lives in ScrollWorldDemo, mounted as its own
-          section in page.tsx. It has to sit outside this element because the
-          hero clips overflow, and a clipping ancestor kills position: sticky.
-          This chevron is the handoff into it. */}
-      <div className="flex justify-center px-6 pb-10">
-        <Reveal delay={420}>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 14 14"
-            fill="none"
-            aria-hidden="true"
-            className="hero-preview-arrow text-zinc-400 dark:text-zinc-500"
-          >
-            <path
-              d="M7 3.5v6.5M4 7l3 3 3-3"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Reveal>
-      </div>
-    </section>
+      <section>
+        <div className={`${CONTAINER} pt-14 sm:pt-20`}>
+          <SectionHeading title={t('video.title')} body={t('video.body')} />
+        </div>
+        <div className="bg-linear-to-b from-transparent from-50% to-ink to-50%">
+          <div className={CONTAINER}>
+            <YouTubeVideo
+              id="9jv2Ppa6iNM"
+              poster="/videos/hero-thumbnail.webp"
+              label={t('video.question')}
+              className="mx-auto max-w-[1120px] rounded-3xl sm:rounded-[30px]"
+            >
+              <span className="absolute inset-y-0 left-[6.2cqw] flex w-[36cqw] items-center break-keep text-left text-[6.8cqw] font-[650] leading-none tracking-[-0.04em] text-ink rtl:tracking-normal">
+                {t('video.question')}
+              </span>
+              <span className="absolute bottom-3 right-3 rounded-md bg-ink px-1.5 py-0.5 text-xs font-medium text-white sm:bottom-6 sm:right-6 sm:px-2 sm:py-1 sm:text-base">
+                4:44
+              </span>
+            </YouTubeVideo>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

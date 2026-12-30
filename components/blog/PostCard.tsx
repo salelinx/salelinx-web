@@ -1,9 +1,9 @@
 import { Link } from '@/i18n/navigation';
 import { BLOG_COPY } from '@/lib/blog/copy';
-import { categoryTitle, formatPostDate } from '@/lib/blog/posts';
+import { formatPostDate } from '@/lib/blog/posts';
 import type { BlogLocale, PostMetadata } from '@/lib/blog/types';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const META = 'text-sm text-muted';
 
 export function PostCard({
   post,
@@ -25,7 +25,7 @@ export function PostCard({
     <Link
       href={`/blog/${post.slug}`}
       locale={linkLocale}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition hover:border-black/30 dark:border-white/15 dark:bg-zinc-950 dark:hover:border-white/40"
+      className="flex h-full flex-col overflow-hidden rounded-3xl bg-white text-ink ring-1 ring-inset ring-ink/10 transition-shadow hover:ring-ink/30"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -34,19 +34,16 @@ export function PostCard({
         width={640}
         height={360}
         loading="lazy"
-        className="aspect-[16/9] w-full border-b border-black/10 object-cover dark:border-white/15"
+        className="aspect-[16/9] w-full object-cover"
       />
       <div className="flex flex-1 flex-col p-6">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
-          {categoryTitle(post.category, locale)}
-        </span>
-        <Heading className="mt-3 text-lg font-semibold leading-snug tracking-tight text-balance">
+        <Heading className="text-xl font-[650] leading-snug tracking-[-0.02em] text-balance">
           {post.title}
         </Heading>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 flex-1 text-[0.9375rem] leading-normal text-muted">
           {post.description}
         </p>
-        <span className={`${MONO} mt-5 text-zinc-500 dark:text-zinc-500`}>
+        <span className={`${META} mt-5`}>
           {formatPostDate(post.published, locale)} &middot; {BLOG_COPY[locale].minRead(post.readingMinutes)}
         </span>
       </div>

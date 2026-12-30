@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -34,9 +34,9 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
               </Link>
               。
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="添加到 Chrome"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
+              className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
           </>
         ),
@@ -54,25 +54,47 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
         keywords: ['浏览器', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
       },
       {
+        id: 'phone-app',
+        q: 'SaleLinx 有 iPhone 和 Android 应用吗？',
+        a: (
+          <>
+            <p>
+              {'有。应用已在 App Store 和 Google Play 上架，使用与 Chrome 扩展相同的 SaleLinx 账号和套餐。应用包含 My Listings、Crosslist、Relist、Linking、Grow、Shop Designer、Send Offers、Offers、Messages 和 Labels。Analytics、Refresh、Price Drops 和 Restocker 仅在 Chrome 扩展中提供。详情见'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                手机应用指南
+              </Link>
+              。
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['应用', '手机', 'app', 'iphone', 'ios', 'android'],
+      },
+      {
         id: 'free-trial',
         q: '试用需要付费吗？',
         a: (
           <div className="space-y-2">
             <p>
-              不需要。你可以免费试用 Starter 套餐 14 天，功能和 Starter 相同，但
-              用量额度更低（见{' '}
+              不需要。基础版完全免费，也无需绑卡。你可以批量编辑 Depop、Vinted 和 eBay
+              上的商品，查看数据分析，每月还有{' '}
+              {BASIC_LIMITS.crosslists_per_month} 次跨平台发布和{' '}
+              {BASIC_LIMITS.relists_per_month} 次重新发布。
+            </p>
+            <p>
+              Starter 是第一个付费套餐，可免费试用 14 天，功能相同，但用量额度更低（见{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 价格页面
               </Link>
               ）。开始试用需要绑定支付卡，但试用期内不会扣款，你也可以随时在
-              账户页面取消。每个 SaleLinx 账户、每个 Depop、Vinted 或 eBay 店铺
-              都只能试用一次。如果你没有取消，试用结束后会自动开始 Starter 订阅。
+              账户页面取消。如果你没有取消，试用结束后会自动开始 Starter 订阅。
+              每个 SaleLinx 账户、每个 Depop、Vinted 或 eBay 店铺都只能试用一次。
             </p>
             <p>
-              没有试用或付费套餐时，你使用的是基础版，免费且无需绑卡：我的商品和数据分析，每月{' '}
-              {BASIC_LIMITS.crosslists_per_month} 次跨平台发布和{' '}
-              {BASIC_LIMITS.relists_per_month}{' '}
-              次重新发布。试用或套餐结束后会回到基础版，你的商品和设置都会保留。
+              试用或套餐结束后会回到基础版，你的商品和设置都会保留。
             </p>
           </div>
         ),
@@ -783,7 +805,7 @@ export const FAQ_GROUPS_ZH: FAQGroup[] = [
             60 分钟内、保持登录状态打开它，并再确认一次。之后你的账户、商品、
             图片、已关联的平台账号（包括你的 eBay 连接）、使用记录和支持工单
             会立即删除，任何订阅都会
-            取消，剩余时间不予退款。你也可以用账户上的邮箱地址发邮件到{' '}
+            取消，剩余时间不予退款。如果你是在 iPhone 应用里订阅的，只有你自己能取消该订阅：请在 iPhone 的“设置”中点击你的姓名 {'>'}“订阅”进行取消，否则 Apple 会继续扣费。你也可以用账户上的邮箱地址发邮件到{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

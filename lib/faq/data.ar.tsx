@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -34,9 +34,9 @@ export const FAQ_GROUPS_AR: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="أضف إلى Chrome"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
+              className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
           </>
         ),
@@ -54,27 +54,49 @@ export const FAQ_GROUPS_AR: FAQGroup[] = [
         keywords: ['متصفح', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
       },
       {
+        id: 'phone-app',
+        q: 'هل يوجد تطبيق SaleLinx لهواتف iPhone و Android؟',
+        a: (
+          <>
+            <p>
+              {'نعم. التطبيق متوفر على App Store و Google Play، ويستخدم حساب SaleLinx نفسه والخطة نفسها مثل إضافة Chrome. يضم My Listings و Crosslist و Relist و Linking و Grow و Shop Designer و Send Offers و Offers و Messages و Labels. أما Analytics و Refresh و Price Drops و Restocker فمتوفرة في إضافة Chrome فقط. التفاصيل في'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                دليل تطبيق الهاتف
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['تطبيق', 'هاتف', 'app', 'iphone', 'ios', 'android'],
+      },
+      {
         id: 'free-trial',
         q: 'هل يجب أن أدفع لتجربته؟',
         a: (
           <div className="space-y-2">
             <p>
-              لا. تحصل على تجربة مجانية لمدة 14 يوماً من خطة Starter، بالميزات
+              لا. الخطة الأساسية مجانية تماماً ولا تحتاج إلى بطاقة. يمكنك تعديل
+              إعلاناتك على Depop و Vinted و eBay بالجملة، والاطلاع على التحليلات،
+              وإجراء {BASIC_LIMITS.crosslists_per_month} عمليات نشر متقاطع و
+              {BASIC_LIMITS.relists_per_month} عمليات إعادة نشر شهرياً.
+            </p>
+            <p>
+              أما Starter، أول خطة مدفوعة، فلها تجربة مجانية لمدة 14 يوماً بالميزات
               نفسها لكن بحصص استخدام أقل (اطلع على{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 الأسعار
               </Link>
               ). البطاقة مطلوبة لبدئها، لكن لا يُخصم أي مبلغ خلال فترة التجربة
-              ويمكنك الإلغاء في أي وقت من صفحة حسابك. هناك تجربة واحدة لكل حساب
-              SaleLinx ولكل متجر على Depop أو Vinted أو eBay. إن لم تُلغِ، يبدأ اشتراك
-              Starter تلقائياً عند انتهاء التجربة.
+              ويمكنك الإلغاء في أي وقت من صفحة حسابك. إن لم تُلغِ، يبدأ اشتراك
+              Starter تلقائياً عند انتهاء التجربة. هناك تجربة واحدة لكل حساب
+              SaleLinx ولكل متجر على Depop أو Vinted أو eBay.
             </p>
             <p>
-              بدون تجربة أو خطة مدفوعة تكون على الخطة الأساسية، وهي مجانية ولا
-              تحتاج إلى بطاقة: إعلاناتي والتحليلات و
-              {BASIC_LIMITS.crosslists_per_month} عمليات نشر متقاطع و
-              {BASIC_LIMITS.relists_per_month} عمليات إعادة نشر شهرياً. عند
-              انتهاء التجربة أو الخطة تعود إلى الخطة الأساسية، مع الاحتفاظ
+              عند انتهاء التجربة أو الخطة تعود إلى الخطة الأساسية، مع الاحتفاظ
               بإعلاناتك وإعداداتك.
             </p>
           </div>
@@ -832,7 +854,7 @@ export const FAQ_GROUPS_AR: FAQGroup[] = [
             رابط تأكيد بالبريد: افتحه خلال 60 دقيقة وأنت مسجّل الدخول، ثم أكّد
             مرة أخيرة. عندها يُحذف حسابك وإعلاناتك وصورك وحسابات المنصات
             المرتبطة (ومنها ربطك بـ eBay) وسجل الاستخدام وتذاكر الدعم فوراً، ويُلغى أي اشتراك دون
-            استرداد للمدة المتبقية. ويمكنك أيضاً مراسلتنا على{' '}
+            استرداد للمدة المتبقية. إذا اشتركت من تطبيق iPhone، فأنت وحدك من يستطيع إلغاء ذلك الاشتراك: ألغِه من إعدادات iPhone، ضمن اسمك {'>'} الاشتراكات، وإلا فستستمر Apple في تحصيل الرسوم منك. ويمكنك أيضاً مراسلتنا على{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

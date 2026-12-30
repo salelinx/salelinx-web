@@ -1,15 +1,25 @@
 import { getTranslations } from 'next-intl/server';
-import { Icon } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
 import { Link } from '@/i18n/navigation';
 import { RoadmapCard } from './RoadmapCard';
 import type { RoadmapItem, RoadmapStatus } from '@/lib/roadmap/types';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
-
-const DOT: Record<RoadmapStatus, string> = {
-  exploring: 'bg-zinc-400 dark:bg-zinc-600',
-  building: 'bg-amber-500',
-  shipped: 'bg-emerald-500',
+const STAGE: Record<RoadmapStatus, { icon: IconName; rail: string; node: string }> = {
+  shipped: {
+    icon: 'send',
+    rail: 'border-vinted',
+    node: 'bg-vinted',
+  },
+  building: {
+    icon: 'hammer',
+    rail: 'border-dashed border-ebay',
+    node: 'bg-ebay',
+  },
+  exploring: {
+    icon: 'search',
+    rail: 'border-dashed border-depop',
+    node: 'bg-depop',
+  },
 };
 
 export async function RoadmapColumn({
@@ -20,45 +30,47 @@ export async function RoadmapColumn({
   items: RoadmapItem[];
 }) {
   const t = await getTranslations('Roadmap');
+  const stage = STAGE[status];
   return (
-    <section className="flex flex-col">
-      <header className="pb-6">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
-          {t(`columns.${status}.eyebrow`)}
-        </span>
-        <div className="mt-3 flex items-center gap-2.5">
-          <span
-            className={`inline-block h-2 w-2 rounded-full ${DOT[status]}`}
-          />
-          <h2 className="text-2xl font-semibold tracking-tight">
+    <section
+      className={`relative ms-7 border-s-4 pb-10 ps-12 text-ink last:pb-0 lg:ms-0 lg:border-0 lg:pb-0 lg:pe-6 lg:ps-0 lg:pt-12 lg:last:pe-0 ${stage.rail}`}
+    >
+      <span
+        className={`absolute -start-[30px] top-0 grid size-14 place-items-center rounded-full text-white ring-[6px] ring-background lg:start-0 lg:-translate-y-1/2 ${stage.node}`}
+      >
+        {status === 'building' && (
+          <span className="absolute inset-1.5 animate-[ping_2.5s_cubic-bezier(0,0,0.2,1)_infinite] rounded-full bg-ebay motion-reduce:hidden" />
+        )}
+        <Icon name={stage.icon} className="relative size-6" />
+      </span>
+      <header className="pt-2 lg:pt-0">
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-[2rem] font-[650] leading-tight tracking-[-0.03em] rtl:tracking-normal">
             {t(`columns.${status}.title`)}
           </h2>
-          <span className={`${MONO} ml-1 text-zinc-600 dark:text-zinc-400`}>{items.length}</span>
+          <span className="rounded-full bg-ink/[0.07] px-2.5 py-0.5 text-sm font-semibold tabular-nums">
+            {items.length}
+          </span>
         </div>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-          {t(`columns.${status}.blurb`)}
-        </p>
+        <p className="mt-1 text-[0.9375rem] text-muted">{t(`columns.${status}.blurb`)}</p>
       </header>
 
       {items.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="mt-6 grid gap-3">
           {items.map((item) => (
             <RoadmapCard key={item.id} item={item} />
           ))}
         </ul>
       ) : (
-        <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-black/10 p-8 text-sm text-zinc-600 dark:border-white/10 dark:text-zinc-400">
-          {t('empty')}
-        </div>
+        <p className="mt-5 text-[0.9375rem] text-muted">{t('empty')}</p>
       )}
-
       {status === 'shipped' && (
         <Link
           href="/docs/changelog"
-          className="mt-5 inline-flex items-center gap-1.5 self-start text-sm text-zinc-700 hover:text-black dark:text-zinc-300 dark:hover:text-white"
+          className="mt-4 inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline"
         >
           {t('columns.shipped.changelogLink')}
-          <Icon name="arrow-right" className="h-4 w-4" />
+          <Icon name="arrow-right" className="size-4 rtl:rotate-180" />
         </Link>
       )}
     </section>

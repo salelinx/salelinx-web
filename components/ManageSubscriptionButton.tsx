@@ -56,16 +56,16 @@ export function ManageSubscriptionButton({
         type="button"
         onClick={onClick}
         disabled={loading}
-        className={`mt-4 rounded-full px-5 py-2.5 text-sm font-medium disabled:opacity-60 ${
+        className={`mt-4 inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium transition-colors disabled:opacity-60 ${
           secondary
-            ? "border border-black/10 hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
-            : "bg-black text-white dark:bg-white dark:text-black"
+            ? "ring-1 ring-inset ring-ink/20 hover:bg-white"
+            : "bg-ink text-white hover:bg-ink/85"
         }`}
       >
         {loading ? t("loading") : t("cta")}
       </button>
       {error && (
-        <p className="mt-2 w-full text-sm text-red-600 dark:text-red-400">
+        <p className="mt-2 w-full text-sm text-red-600">
           {t("errorAlert")}
         </p>
       )}

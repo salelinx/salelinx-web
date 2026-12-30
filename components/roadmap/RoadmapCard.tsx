@@ -1,9 +1,29 @@
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
-import { Icon } from '@/components/Icon';
+import { Wordmark } from '@/components/BrandWordmark';
+import { Icon, type IconName } from '@/components/Icon';
 import { MARKETPLACE_LABELS } from '@/lib/docs/status';
-import { localized, roadmapMeta, type RoadmapItem } from '@/lib/roadmap/types';
+import {
+  ROADMAP_MARKETPLACES,
+  localized,
+  roadmapMeta,
+  type RoadmapItem,
+  type RoadmapStatus,
+  type RoadmapTagKey,
+} from '@/lib/roadmap/types';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const TAG_ICON: Record<RoadmapTagKey, IconName> = {
+  inventory: 'box',
+  automation: 'zap',
+  ai: 'sparkle',
+  insights: 'chart',
+  marketplaces: 'globe',
+};
+
+const CHIP: Record<RoadmapStatus, string> = {
+  shipped: 'bg-ink text-white',
+  building: 'bg-[#fdeccb] text-[#7a4b00]',
+  exploring: 'border border-ink/15 text-muted',
+};
 
 export async function RoadmapCard({ item }: { item: RoadmapItem }) {
   const [t, locale, format] = await Promise.all([
@@ -11,7 +31,6 @@ export async function RoadmapCard({ item }: { item: RoadmapItem }) {
     getLocale(),
     getFormatter(),
   ]);
-  const isShipped = item.status === 'shipped';
 
   const meta = roadmapMeta(item);
   const metaLabel =
@@ -35,49 +54,32 @@ export async function RoadmapCard({ item }: { item: RoadmapItem }) {
           })
         : t(`meta.${meta.key}`);
   return (
-    <li className="group rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/30 dark:border-white/10 dark:bg-zinc-950 dark:hover:border-white/30">
-      <div className="flex flex-wrap items-center gap-1.5">
-        {item.marketplaces.map((m) => (
-          <span
-            key={m}
-            className={`${MONO} inline-flex rounded-full border border-black/10 px-2 py-0.5 text-zinc-600 dark:border-white/15 dark:text-zinc-400`}
-          >
-            {MARKETPLACE_LABELS[m]}
-          </span>
-        ))}
-        {item.tag ? (
-          <span
-            className={`${MONO} inline-flex rounded-full border border-black/10 px-2 py-0.5 text-zinc-600 dark:border-white/15 dark:text-zinc-400`}
-          >
-            {t(`tag.${item.tag}`)}
-          </span>
-        ) : null}
-      </div>
-
-      <h3 className="mt-3 flex items-start gap-2 text-base font-semibold tracking-tight">
-        {isShipped ? (
-          <span
-            aria-hidden
-            className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-          >
-            <Icon name="arrow-right" className="h-3 w-3" />
-          </span>
-        ) : null}
-        <span
-          className={
-            isShipped ? 'text-zinc-700 dark:text-zinc-300' : undefined
-          }
-        >
-          {localized(item.title, locale)}
+    <li className="rounded-3xl bg-cream p-5 sm:p-6">
+      <div className="flex items-center gap-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-background">
+          <Icon name={item.tag ? TAG_ICON[item.tag] : 'circle'} />
+          {item.tag ? <span className="sr-only">{t(`tag.${item.tag}`)}</span> : null}
         </span>
-      </h3>
-
-      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em]">
+          {localized(item.title, locale)}
+        </h3>
+      </div>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
         {localized(item.description, locale)}
       </p>
-
-      <div className="mt-4 border-t border-black/5 pt-3 dark:border-white/5">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{metaLabel}</span>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+        <span
+          className={`rounded-full px-3 py-1 text-[0.8125rem] font-semibold ${CHIP[item.status]}`}
+        >
+          {metaLabel}
+        </span>
+        <span className="flex items-center gap-3 text-base empty:hidden">
+          {ROADMAP_MARKETPLACES.filter((m) => item.marketplaces.includes(m)).map((m) => (
+            <Wordmark key={m} brand={m}>
+              {MARKETPLACE_LABELS[m]}
+            </Wordmark>
+          ))}
+        </span>
       </div>
     </li>
   );

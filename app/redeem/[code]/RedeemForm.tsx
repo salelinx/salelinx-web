@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { redeemCode, type RedeemResult } from "./actions";
 
 const BUTTON =
-  "rounded-full bg-black px-6 py-3 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-black";
+  "inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-50";
 
 function formatDate(iso: string | null): string {
   if (!iso) return "";
@@ -24,9 +24,9 @@ export function RedeemForm({ code }: { code: string }) {
   if (result?.ok) {
     const until = formatDate(result.expiresAt);
     return (
-      <div className="mt-8 rounded-2xl border border-black/10 p-6 text-left dark:border-white/20">
+      <div className="mt-8 rounded-3xl bg-cream p-6 text-left">
         <p className="text-lg font-medium">You are all set.</p>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-muted">
           Your account is on the {result.tierId} plan
           {until ? ` until ${until}` : ""}. Install the extension and sign in
           with this same account.
@@ -54,7 +54,7 @@ export function RedeemForm({ code }: { code: string }) {
         {pending ? "Redeeming..." : "Redeem this code"}
       </button>
       {result && !result.ok ? (
-        <p className="mt-4 text-sm text-red-600 dark:text-red-400">
+        <p className="mt-4 text-sm text-red-600">
           {result.error}
         </p>
       ) : null}

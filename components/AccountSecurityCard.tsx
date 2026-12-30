@@ -239,23 +239,23 @@ export function AccountSecurityCard({
   return (
     <section
       id="security"
-      className="mt-6 scroll-mt-24 rounded-2xl border border-black/10 p-6 dark:border-white/10"
+      className="mt-6 scroll-mt-24 rounded-3xl bg-cream p-6"
     >
-      <h2 className="text-xl font-semibold">{t("title")}</h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{t("title")}</h2>
+      <p className="mt-2 text-sm text-muted">
         {t("body")}
       </p>
 
       <div className="mt-6 space-y-6">
         <div>
           <h3 className="text-base font-medium">{t("passwordHeading")}</h3>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             {t.rich(hasPassword ? "passwordBody" : "passwordBodyGoogle", {
               email: () => <strong>{email}</strong>,
             })}
           </p>
           {pwStatus === "sent" ? (
-            <p className="mt-3 text-sm text-emerald-600 dark:text-emerald-400">
+            <p className="mt-3 text-sm text-emerald-600">
               {t.rich("passwordSent", {
                 email: () => <strong>{email}</strong>,
               })}
@@ -265,7 +265,7 @@ export function AccountSecurityCard({
               type="button"
               onClick={sendPasswordLink}
               disabled={pwStatus === "sending"}
-              className="mt-3 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+              className="mt-3 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
             >
               {pwStatus === "sending"
                 ? t("sending")
@@ -279,16 +279,16 @@ export function AccountSecurityCard({
           )}
         </div>
 
-        <div className="border-t border-black/10 pt-6 dark:border-white/10">
+        <div className="border-t border-ink/10 pt-6">
           <h3 className="text-base font-medium">{t("emailHeading")}</h3>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             {t.rich("emailCurrent", {
               email: () => <strong>{email}</strong>,
             })}
           </p>
 
           {emailStatus === "sent" && sentTo ? (
-            <p className="mt-3 text-sm text-emerald-600 dark:text-emerald-400">
+            <p className="mt-3 text-sm text-emerald-600">
               {t.rich("emailSent", {
                 email: () => <strong>{sentTo}</strong>,
               })}
@@ -300,7 +300,7 @@ export function AccountSecurityCard({
                 setEmailStatus("open");
                 setEmailError(null);
               }}
-              className="mt-3 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+              className="mt-3 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             >
               {t("changeEmail")}
             </button>
@@ -319,13 +319,13 @@ export function AccountSecurityCard({
                 }}
                 placeholder={t("newEmailPlaceholder")}
                 autoComplete="email"
-                className="w-full rounded-lg border border-black/10 px-4 py-3 text-sm dark:border-white/20 dark:bg-transparent"
+                className="w-full rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15"
               />
               <div className="flex items-center gap-2">
                 <button
                   type="submit"
                   disabled={emailStatus === "sending"}
-                  className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+                  className="inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
                 >
                   {emailStatus === "sending"
                     ? t("sending")
@@ -339,7 +339,7 @@ export function AccountSecurityCard({
                     setEmailError(null);
                   }}
                   disabled={emailStatus === "sending"}
-                  className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium disabled:opacity-60 dark:border-white/20"
+                  className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white disabled:opacity-60"
                 >
                   {t("cancel")}
                 </button>
@@ -352,14 +352,14 @@ export function AccountSecurityCard({
         </div>
 
         {showTwoFactor && (
-          <div className="border-t border-black/10 pt-6 dark:border-white/10">
+          <div className="border-t border-ink/10 pt-6">
             <h3 className="text-base font-medium">{t("mfaHeading")}</h3>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-muted">
               {t("mfaBody")}
             </p>
 
             {mfaStatus === "loading" && (
-              <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">{t("mfaLoading")}</p>
+              <p className="mt-3 text-sm text-muted">{t("mfaLoading")}</p>
             )}
 
             {mfaStatus === "off" && (
@@ -367,7 +367,7 @@ export function AccountSecurityCard({
                 type="button"
                 onClick={startEnroll}
                 disabled={mfaBusy}
-                className="mt-3 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+                className="mt-3 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
               >
                 {mfaBusy ? t("mfaWorking") : t("mfaEnable")}
               </button>
@@ -375,7 +375,7 @@ export function AccountSecurityCard({
 
             {mfaStatus === "enrolling" && qrCode && (
               <form onSubmit={activateMfa} className="mt-3 max-w-sm space-y-3">
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                <p className="text-sm text-muted">
                   {t("mfaScan")}
                 </p>
                 {/* eslint-disable-next-line @next/next/no-img-element -- data-URI SVG from supabase-js, not an optimizable asset */}
@@ -385,7 +385,7 @@ export function AccountSecurityCard({
                   className="h-40 w-40 rounded-lg bg-white p-2"
                 />
                 {totpSecret && (
-                  <p className="break-all text-xs text-zinc-600 dark:text-zinc-400">
+                  <p className="break-all text-xs text-muted">
                     {t("mfaManual")}{" "}
                     <code className="font-mono">{totpSecret}</code>
                   </p>
@@ -399,13 +399,13 @@ export function AccountSecurityCard({
                   inputMode="numeric"
                   autoComplete="one-time-code"
                   maxLength={6}
-                  className="w-full rounded-lg border border-black/10 px-4 py-3 text-sm dark:border-white/20 dark:bg-transparent"
+                  className="w-full rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15"
                 />
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
                     disabled={mfaBusy || mfaCode.trim().length < 6}
-                    className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+                    className="inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
                   >
                     {mfaBusy ? t("mfaWorking") : t("mfaActivate")}
                   </button>
@@ -413,7 +413,7 @@ export function AccountSecurityCard({
                     type="button"
                     onClick={cancelEnroll}
                     disabled={mfaBusy}
-                    className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium disabled:opacity-60 dark:border-white/20"
+                    className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white disabled:opacity-60"
                   >
                     {t("cancel")}
                   </button>
@@ -423,7 +423,7 @@ export function AccountSecurityCard({
 
             {mfaStatus === "on" && (
               <div className="mt-3">
-                <p className="text-sm text-emerald-600 dark:text-emerald-400">
+                <p className="text-sm text-emerald-600">
                   {t("mfaOn")}
                 </p>
                 <button
@@ -433,7 +433,7 @@ export function AccountSecurityCard({
                     setMfaError(null);
                     setMfaStatus("disabling");
                   }}
-                  className="mt-3 rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium dark:border-white/20"
+                  className="mt-3 inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
                 >
                   {t("mfaDisable")}
                 </button>
@@ -442,7 +442,7 @@ export function AccountSecurityCard({
 
             {mfaStatus === "disabling" && (
               <form onSubmit={disableMfa} className="mt-3 max-w-sm space-y-3">
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                <p className="text-sm text-muted">
                   {t("mfaDisablePrompt")}
                 </p>
                 <input
@@ -454,13 +454,13 @@ export function AccountSecurityCard({
                   inputMode="numeric"
                   autoComplete="one-time-code"
                   maxLength={6}
-                  className="w-full rounded-lg border border-black/10 px-4 py-3 text-sm dark:border-white/20 dark:bg-transparent"
+                  className="w-full rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15"
                 />
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
                     disabled={mfaBusy || mfaCode.trim().length < 6}
-                    className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+                    className="inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
                   >
                     {mfaBusy ? t("mfaWorking") : t("mfaDisable")}
                   </button>
@@ -471,7 +471,7 @@ export function AccountSecurityCard({
                       setMfaError(null);
                     }}
                     disabled={mfaBusy}
-                    className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium disabled:opacity-60 dark:border-white/20"
+                    className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white disabled:opacity-60"
                   >
                     {t("cancel")}
                   </button>

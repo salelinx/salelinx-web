@@ -46,42 +46,42 @@ export function ReferralsCard({
   return (
     <section
       id="referrals"
-      className="mt-6 scroll-mt-24 rounded-2xl border border-black/10 p-6 dark:border-white/10"
+      className="mt-6 scroll-mt-24 rounded-3xl bg-cream p-6"
     >
-      <h2 className="text-xl font-semibold">{t("title")}</h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{t("title")}</h2>
+      <p className="mt-2 text-sm text-muted">
         {t("body")}
       </p>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <code className="min-w-0 flex-1 truncate rounded-lg border border-black/10 px-4 py-3 text-sm dark:border-white/20">
+        <code className="min-w-0 flex-1 truncate rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15">
           {link}
         </code>
         <button
           type="button"
           onClick={copyLink}
-          className="shrink-0 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+          className="shrink-0 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
         >
           {copied ? t("copied") : t("copy")}
         </button>
       </div>
 
-      <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-black/10 pt-5 text-sm dark:border-white/10">
+      <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-ink/10 pt-5 text-sm">
         {stats.map((s) => (
           <div key={s.label}>
-            <dt className="text-zinc-600 dark:text-zinc-400">{s.label}</dt>
+            <dt className="text-muted">{s.label}</dt>
             <dd className="mt-0.5 text-base font-medium">{s.value}</dd>
           </div>
         ))}
       </dl>
 
       {creditEarned && (
-        <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+        <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
           {t("creditEarned", { amount: creditEarned })}
         </p>
       )}
 
-      <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p className="mt-4 text-xs text-muted">
         {t("termsNote")}{" "}
         <Link href="/legal/referral-terms" className="underline">
           {t("termsLink")}

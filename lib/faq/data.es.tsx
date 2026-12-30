@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -34,9 +34,9 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="Añadir a Chrome"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
+              className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
           </>
         ),
@@ -53,28 +53,50 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
         keywords: ['navegador', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
       },
       {
+        id: 'phone-app',
+        q: '¿Hay una app de SaleLinx para iPhone y Android?',
+        a: (
+          <>
+            <p>
+              {'Sí. La app está en el App Store y en Google Play, y usa la misma cuenta de SaleLinx y el mismo plan que la extensión de Chrome. Incluye Mis anuncios, Crosslist, Republicar, Vincular, Crecer, Diseñador de tienda, Enviar ofertas, Ofertas, Mensajes y Etiquetas. Estadísticas, Refrescar, Rebajas y el Restocker solo están en la extensión de Chrome. Más información en'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                SaleLinx en tu móvil
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['app', 'iphone', 'ios', 'android', 'móvil', 'teléfono'],
+      },
+      {
         id: 'free-trial',
         q: '¿Hace falta pagar para probarlo?',
         a: (
           <div className="space-y-2">
             <p>
-              No. Tienes una prueba gratuita de 14 días del plan Starter, con las
-              mismas funciones que Starter y límites más bajos (consulta{' '}
+              No. El plan Básico es totalmente gratis y no necesita tarjeta. Puedes
+              editar en masa tus anuncios de Depop, Vinted y eBay, ver tus
+              Estadísticas y hacer {BASIC_LIMITS.crosslists_per_month} publicaciones
+              cruzadas y {BASIC_LIMITS.relists_per_month} republicaciones al mes.
+            </p>
+            <p>
+              Starter, el primer plan de pago, tiene una prueba gratuita de 14 días,
+              con las mismas funciones y límites más bajos (consulta{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 los precios
               </Link>
               ). Se requiere una tarjeta para empezarla, pero no se cobra nada
               durante la prueba y puedes cancelar en cualquier momento desde tu
-              página de cuenta. Hay una prueba por cuenta de SaleLinx y por
-              tienda de Depop, Vinted o eBay. Si no cancelas, tu suscripción Starter
-              empieza automáticamente al terminar la prueba.
+              página de cuenta. Si no cancelas, tu suscripción Starter empieza
+              automáticamente al terminar la prueba. Hay una prueba por cuenta de
+              SaleLinx y por tienda de Depop, Vinted o eBay.
             </p>
             <p>
-              Sin prueba ni plan de pago estás en Básico, que es gratis y no
-              necesita tarjeta: Mis anuncios, Estadísticas,{' '}
-              {BASIC_LIMITS.crosslists_per_month} publicaciones cruzadas y{' '}
-              {BASIC_LIMITS.relists_per_month} republicaciones al mes. Cuando
-              una prueba o un plan termina, vuelves a Básico y conservas tus
+              Cuando una prueba o un plan termina, vuelves a Básico y conservas tus
               anuncios y ajustes.
             </p>
           </div>
@@ -873,7 +895,7 @@ export const FAQ_GROUPS_ES: FAQGroup[] = [
             iniciada y confirma una vez más. Tu cuenta, anuncios, imágenes,
             cuentas de marketplace vinculadas (incluida tu conexión con eBay),
             historial de uso y tickets de soporte se eliminan en ese momento, y cualquier suscripción se
-            cancela sin reembolso por el tiempo restante. También puedes
+            cancela sin reembolso por el tiempo restante. Si te suscribiste en la app para iPhone, solo tú puedes cancelar esa suscripción: hazlo en los Ajustes de tu iPhone, en tu nombre {'>'} Suscripciones, o Apple seguirá cobrándote. También puedes
             escribir a{' '}
             <a
               href="mailto:support@salelinx.com"

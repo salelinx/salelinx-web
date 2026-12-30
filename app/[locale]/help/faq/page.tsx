@@ -9,7 +9,7 @@ import { faqJsonLd } from '@/lib/faq/jsonld';
 import type { Locale } from '@/lib/i18n/locales';
 import { pageMetadata } from '@/lib/site';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const LABEL = 'text-sm font-medium';
 
 export async function generateMetadata({
   params,
@@ -39,17 +39,17 @@ export default async function FAQPage({
   const jsonLd = faqJsonLd({ locale, items: groups.flatMap((g) => g.items) });
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6">
+    <main className="home-page mx-auto w-full max-w-4xl px-6 text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="pt-20 pb-10 sm:pt-24">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('eyebrow')}</span>
-        <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+      <section className="pt-8 pb-10 sm:pt-14">
+        <span className={`${LABEL} text-muted`}>{t('eyebrow')}</span>
+        <h1 className="mt-3 max-w-3xl text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] rtl:tracking-normal sm:text-[3.5rem]">
           {t('title')}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-2xl text-[1.0625rem] leading-normal text-muted sm:text-xl">
           {t.rich('body', {
             docs: (chunks) => (
               <Link href="/docs" className="underline underline-offset-4">
@@ -64,10 +64,10 @@ export default async function FAQPage({
             <a
               key={g.slug}
               href={`#${g.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-4 py-1.5 text-sm text-zinc-700 transition hover:border-black/30 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-white/40"
+              className="inline-flex items-center gap-1.5 rounded-full bg-cream px-4 py-1.5 text-sm text-ink/80 transition-colors hover:bg-white"
             >
               {g.title}
-              <span className="text-xs text-zinc-600 dark:text-zinc-400">{g.items.length}</span>
+              <span className="text-xs text-muted">{g.items.length}</span>
             </a>
           ))}
         </nav>
@@ -77,14 +77,14 @@ export default async function FAQPage({
         <FAQList groups={groups} />
       </section>
 
-      <section className="border-t border-black/10 py-16 dark:border-white/10">
+      <section className="border-t border-ink/10 py-16">
         <SupportCard />
       </section>
 
-      <section className="border-t border-black/10 py-10 dark:border-white/10">
+      <section className="border-t border-ink/10 py-10">
         <Link
           href="/docs"
-          className="inline-flex items-center gap-2 text-sm text-zinc-700 hover:text-black dark:text-zinc-300 dark:hover:text-white"
+          className="inline-flex items-center gap-2 text-sm text-ink/80 hover:text-ink"
         >
           <Icon name="book" className="h-4 w-4" />
           {t('docsLink')}

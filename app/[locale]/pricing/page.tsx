@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { CONTAINER } from '@/components/home/SectionHeading';
 import { PricingSection } from '@/components/features/PricingSection';
 import { getCachedTierConfigs } from '@/lib/supabase/tier-config';
 import { pageMetadata } from '@/lib/site';
@@ -44,7 +45,7 @@ export default async function PricingPage({
   });
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-6">
+    <main className={`home-page ${CONTAINER}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

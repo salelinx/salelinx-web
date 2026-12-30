@@ -13,7 +13,7 @@ import { categoryJsonLd } from '@/lib/docs/jsonld';
 import { TRANSLATED_DOCS_LOCALES } from '@/lib/docs/manifest';
 import { pageMetadata } from '@/lib/site';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const LABEL = 'text-sm font-medium';
 
 // Only the pages generateStaticParams lists exist. Rendering an unknown slug
 // on demand reached notFound() in a static route, and next-intl then read the
@@ -68,7 +68,7 @@ export default async function CategoryPage({
   });
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-12">
+    <main className="home-page mx-auto w-full max-w-6xl px-6 py-12 text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -83,21 +83,21 @@ export default async function CategoryPage({
             ]}
           />
           <header className="mt-8 flex items-start gap-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03] text-zinc-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink/[0.06] text-ink/80">
               <Icon name={cat.icon} className="h-6 w-6" />
             </span>
             <div>
-              <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('categoryPageEyebrow')}</span>
-              <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+              <span className={`${LABEL} text-muted`}>{t('categoryPageEyebrow')}</span>
+              <h1 className="mt-1 text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-4xl">
                 {t(`category.${cat.slug}.title`)}
               </h1>
-              <p className="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">
+              <p className="mt-3 max-w-2xl text-muted">
                 {t(`category.${cat.slug}.blurb`)}
               </p>
             </div>
           </header>
 
-          <ul className="mt-10 divide-y divide-black/10 dark:divide-white/10">
+          <ul className="mt-10 divide-y divide-ink/10">
             {articles.map((a) => (
               <li key={a.metadata.slug}>
                 <Link
@@ -110,20 +110,20 @@ export default async function CategoryPage({
                         {a.metadata.title}
                       </h2>
                       {a.metadata.status === 'stub' ? (
-                        <span className={`${MONO} rounded border border-black/10 px-1.5 py-0.5 text-zinc-600 dark:border-white/15 dark:text-zinc-400`}>
+                        <span className={`rounded-full bg-ink/[0.06] px-2 py-0.5 text-xs font-medium text-muted`}>
                           {t('articleStub')}
                         </span>
                       ) : null}
                     </div>
                     {a.metadata.description ? (
-                      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-1 text-sm text-muted">
                         {a.metadata.description}
                       </p>
                     ) : null}
                   </div>
                   <Icon
                     name="arrow-right"
-                    className="mt-2 h-4 w-4 shrink-0 text-zinc-400 transition group-hover:text-black dark:group-hover:text-white"
+                    className="mt-2 h-4 w-4 shrink-0 text-ink/40 transition group-hover:text-ink"
                   />
                 </Link>
               </li>

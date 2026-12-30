@@ -1,72 +1,45 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Reveal } from '@/components/Reveal';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { DeviceInstallButton } from '@/components/AppButtons';
 import { AuthSwitch } from '@/components/AuthSwitch';
+import { CONTAINER } from './SectionHeading';
+import { ShopBlocks } from './ShopBlocks';
 
-export async function FinalCta({ title, body }: { title?: string; body?: string } = {}) {
+export const BUTTON =
+  'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-base font-medium transition-colors sm:h-[3.25rem]';
+const OUTLINE = `${BUTTON} ring-1 ring-inset ring-white/25 hover:bg-white/10`;
+
+export async function FinalCta() {
   const t = await getTranslations('Home.finalCta');
 
   return (
-    <section className="cta-band">
-      {/* Same py-14 sm:py-20 as every other section. It used to keep a larger
-          bottom as the end of the page; the FAQ comes after it now and carries
-          that instead. */}
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-14 text-center sm:py-20">
-        <Reveal delay={0}>
-          <h2 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-zinc-950 sm:text-5xl md:text-6xl dark:text-white">
-            {title ?? t('title')}
+    <section className={`${CONTAINER} py-14 sm:py-20`}>
+      <Reveal className="overflow-hidden rounded-3xl bg-ink text-center text-white sm:rounded-[30px]">
+        <div className="px-5 py-14 sm:px-10 sm:py-20">
+          <h2 className="mx-auto max-w-4xl text-balance text-[2.25rem] font-[650] leading-[1.04] tracking-[-0.03em] sm:text-[3.25rem] lg:text-[4rem] rtl:tracking-normal">
+            {t('title')}
           </h2>
-        </Reveal>
-
-        <Reveal delay={120}>
-          <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
-            {body ?? t('body')}
+          <p className="mx-auto mt-4 max-w-xl text-balance text-[1.0625rem] leading-normal text-white/75 sm:text-xl">
+            {t('body')}
           </p>
-        </Reveal>
-
-        <Reveal delay={220}>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <AuthSwitch
               signedIn={null}
               signedOut={
-                <Link
-                  href="/auth/signup"
-                  className="group relative inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.1)_inset,0_20px_60px_-20px_rgba(0,0,0,0.5)] transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:shadow-[0_1px_0_rgba(255,255,255,0.4)_inset,0_20px_60px_-20px_rgba(16,185,129,0.6)] dark:hover:bg-zinc-100"
-                >
+                <Link href="/auth/signup" className={`${BUTTON} bg-white text-ink hover:bg-white/90`}>
                   {t('primary')}
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  >
-                    <path
-                      d="M5.5 3.5L9 7l-3.5 3.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
                 </Link>
               }
             />
-            <Link
-              href="/pricing"
-              className="inline-flex items-center rounded-full border border-black/10 bg-white/70 px-6 py-3 text-sm font-medium text-zinc-900 backdrop-blur transition hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.08]"
-            >
+            <Link href="/pricing" className={OUTLINE}>
               {t('secondary')}
             </Link>
-            <InstallExtensionButton
-              label={t('tertiary')}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-6 py-3 text-sm font-medium text-zinc-900 backdrop-blur transition hover:border-black/20 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-50 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
-            />
+            <DeviceInstallButton label={t('tertiary')} className={OUTLINE} />
           </div>
-        </Reveal>
-      </div>
+        </div>
+        <ShopBlocks className="h-20 sm:h-28" cell="items-center" unit="clamp(3.5px, 0.4vw, 5.5px)" />
+      </Reveal>
     </section>
   );
 }

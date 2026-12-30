@@ -3,19 +3,16 @@
 // Landing page for every auth email link (recovery, signup, magiclink,
 // email_change, invite).
 //
-// CRITICAL: do not verify on mount. The whole point of this page is that mail
-// scanners and link-tracking proxies fetch email URLs on delivery, and any GET
-// against Supabase's /auth/v1/verify spends the one-time token before the user
-// ever clicks. Verification therefore happens only in the button's onClick.
-// Adding a useEffect that auto-verifies would reintroduce the exact bug this
-// page exists to fix.
+// CRITICAL: only signup may verify on mount. A mail scanner that runs JavaScript
+// spends the token, which leaves any other type with a dead link.
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { trackSignupConversion } from "@/lib/tracking";
+import { AUTH_BUTTON, AUTH_H1, AUTH_MAIN } from "@/components/auth/styles";
 
 type EmailOtpType =
   | "signup"
@@ -90,7 +87,7 @@ function normaliseType(raw: string | null): EmailOtpType {
 // useSearchParams needs a Suspense boundary, otherwise the prerender bails.
 export default function ConfirmPage() {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-sm px-6 py-20" />}>
+    <Suspense fallback={<main className={AUTH_MAIN} />}>
       <ConfirmInner />
     </Suspense>
   );
@@ -111,7 +108,13 @@ function ConfirmInner() {
   const next =
     type === "recovery" ? "/auth/reset-password" : safeNext(params.get("next"));
 
-  const [status, setStatus] = useState<"idle" | "verifying">("idle");
+  const isSignup = type === "signup";
+  const toWelcome = isSignup && next === "/get-started";
+  const autoStarted = useRef(false);
+
+  const [status, setStatus] = useState<
+    "idle" | "verifying" | "used" | "done"
+  >(isSignup ? "verifying" : "idle");
   const [error, setError] = useState<string | null>(null);
 
   async function onConfirm() {
@@ -126,26 +129,48 @@ function ConfirmInner() {
     });
 
     if (error) {
+      if (isSignup && error.code === "otp_expired") {
+        setStatus("used");
+        return;
+      }
       setStatus("idle");
-      setError(error.message);
+      if (!isSignup) setError(error.message);
       return;
     }
 
     // The verified-email moment is the "signup" conversion for our Google
     // Ads campaigns (no-op without the visitor's ads consent).
-    if (type === "signup") trackSignupConversion();
+    if (isSignup) trackSignupConversion();
 
-    router.push(next);
+    if (isSignup && !toWelcome) setStatus("done");
+    else goNext();
+  }
+
+  function goNext() {
+    router.replace(toWelcome ? "/get-started?confirmed=1" : next);
     router.refresh();
   }
 
+  useEffect(() => {
+    if (status !== "done") return;
+    const timer = setTimeout(goNext, 3000);
+    return () => clearTimeout(timer);
+  });
+
+  useEffect(() => {
+    // Strict Mode runs effects twice, and the second call would find the token spent.
+    if (!isSignup || autoStarted.current) return;
+    autoStarted.current = true;
+    void onConfirm();
+  });
+
   if (!tokenHash) {
     return (
-      <main className="mx-auto w-full max-w-sm px-6 py-20">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <main className={AUTH_MAIN}>
+        <h1 className={AUTH_H1}>
           {t("confirm.invalidTitle")}
         </h1>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-sm text-muted">
           {t("confirm.invalidBody")}
         </p>
         <Link
@@ -158,20 +183,72 @@ function ConfirmInner() {
     );
   }
 
+  if (status === "done") {
+    return (
+      <main className={AUTH_MAIN}>
+        <div role="status">
+          <h1 className={AUTH_H1}>
+            {t("confirm.doneTitle")}
+          </h1>
+        </div>
+        <button
+          type="button"
+          onClick={goNext}
+          className={`${AUTH_BUTTON} mt-8`}
+        >
+          {t("confirm.doneContinue")}
+        </button>
+      </main>
+    );
+  }
+
+  if (status === "used") {
+    return (
+      <main className={AUTH_MAIN}>
+        <h1 className={AUTH_H1}>
+          {t("confirm.usedTitle")}
+        </h1>
+        <p className="mt-4 text-sm text-muted">
+          {t("confirm.usedBody")}
+        </p>
+        <Link
+          href={{ pathname: "/auth/login", query: { next } }}
+          className={`${AUTH_BUTTON} mt-8`}
+        >
+          {t("signup.signIn")}
+        </Link>
+        <Link
+          href="/auth/signup"
+          className="mt-4 inline-block text-sm underline"
+        >
+          {t("confirm.usedSignUpAgain")}
+        </Link>
+      </main>
+    );
+  }
+
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t(type === "recovery" ? "confirm.recoveryTitle" : "confirm.title")}
       </h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        {t(type === "recovery" ? "confirm.recoveryBody" : "confirm.body")}
-      </p>
+      {isSignup ? (
+        status === "idle" && (
+          <p role="alert" className="mt-2 text-sm text-muted">
+            {t("confirm.retryBody")}
+          </p>
+        )
+      ) : (
+        <p className="mt-2 text-sm text-muted">
+          {t(type === "recovery" ? "confirm.recoveryBody" : "confirm.body")}
+        </p>
+      )}
 
       <button
         type="button"
         onClick={onConfirm}
         disabled={status === "verifying"}
-        className="mt-8 w-full rounded-lg bg-black px-4 py-3 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+        className={`${AUTH_BUTTON} mt-8`}
       >
         {status === "verifying"
           ? t("confirm.submitSubmitting")

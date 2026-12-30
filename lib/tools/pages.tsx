@@ -44,7 +44,7 @@ export interface ToolPage {
   checked: string;
 }
 
-const A = 'underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900';
+const A = 'underline decoration-ink/20 underline-offset-4 hover:decoration-ink';
 
 const base: FeeInputs = {
   ...DEFAULT_FEE_INPUTS,

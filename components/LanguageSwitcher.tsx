@@ -93,7 +93,7 @@ export function LanguageSwitcher({
         aria-label={t("label")}
         disabled={isPending}
         onClick={() => (open ? close() : setOpen(true))}
-        className={`flex items-center justify-center rounded-full border border-black/10 transition-colors hover:bg-black/5 disabled:opacity-60 dark:border-white/15 dark:hover:bg-white/5 ${triggerClassName ?? "h-7 w-7"}`}
+        className={`flex items-center justify-center rounded-full border border-ink/10 transition-colors hover:bg-ink/5 disabled:opacity-60 ${triggerClassName ?? "h-7 w-7"}`}
       >
         <Flag code={locale} className="h-4 w-4" />
       </button>
@@ -101,7 +101,7 @@ export function LanguageSwitcher({
       {open ? (
         <ul
           role="listbox"
-          className={`popover-pop${closing ? " is-closing" : ""} absolute end-0 top-full z-20 mt-2 min-w-[10rem] origin-top-right overflow-hidden rounded-xl border border-black/10 bg-white shadow-lg dark:border-white/10 dark:bg-zinc-950`}
+          className={`popover-pop${closing ? " is-closing" : ""} absolute end-0 top-full z-20 mt-2 min-w-[10rem] origin-top-right overflow-hidden rounded-2xl bg-cream shadow-lg ring-1 ring-ink/10`}
         >
           {LOCALES.map((code) => {
             const active = code === locale;
@@ -112,8 +112,8 @@ export function LanguageSwitcher({
                   role="option"
                   aria-selected={active}
                   onClick={() => select(code)}
-                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-start text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5 ${
-                    active ? "font-medium" : "text-zinc-700 dark:text-zinc-300"
+                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-start text-sm transition-colors hover:bg-white ${
+                    active ? "font-medium" : "text-ink/80"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -142,7 +142,7 @@ function Flag({ code, className }: { code: Locale; className?: string }) {
   if (code === "ar") {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-900 text-[0.6rem] font-semibold leading-none text-white ring-1 ring-black/10 dark:bg-white dark:text-zinc-900 dark:ring-white/20 ${className ?? ""}`}
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink text-[0.6rem] font-semibold leading-none text-white ring-1 ring-ink/10 ${className ?? ""}`}
         aria-hidden
       >
         ع
@@ -152,7 +152,7 @@ function Flag({ code, className }: { code: Locale; className?: string }) {
 
   return (
     <span
-      className={`inline-block shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 dark:ring-white/20 ${className ?? ""}`}
+      className={`inline-block shrink-0 overflow-hidden rounded-full ring-1 ring-ink/10 ${className ?? ""}`}
       aria-hidden
     >
       <svg

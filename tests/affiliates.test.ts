@@ -25,7 +25,9 @@ import {
   AFFILIATE_DISCOUNT_PERCENT,
   AFFILIATE_HOLD_DAYS,
   AFFILIATE_LINK_SHAPE,
+  affiliateMonthlyEarning,
 } from "@/lib/affiliates";
+import { TIER_PRICES } from "@/lib/pricing";
 import {
   affiliateLink,
   affiliateStatementCsv,
@@ -99,6 +101,12 @@ describe("commission", () => {
     expect(affiliateCommission(base, 3000)).toBe(230);
     // With the 20% first-month discount: £6.39, fee 30p, net 609.
     expect(affiliateCommission(commissionBase(609, 639, 0), 3000)).toBe(183);
+  });
+
+  it("shows the same earnings on /affiliates", () => {
+    expect(affiliateMonthlyEarning(TIER_PRICES.starter.gbp)).toBe("£2.30");
+    expect(affiliateMonthlyEarning(TIER_PRICES.pro.gbp)).toBe("£4.37");
+    expect(affiliateMonthlyEarning(TIER_PRICES.business.gbp)).toBe("£7.33");
   });
 
   it("leaves the VAT share out of the base", () => {

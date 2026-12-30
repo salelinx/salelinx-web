@@ -10,7 +10,7 @@ import { getPublicFeatureStatus } from "@/lib/docs/feature-status";
 import type { Marketplace } from "@/lib/docs/types";
 import { pageMetadata } from "@/lib/site";
 
-const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
+const LABEL = "text-sm font-medium";
 
 export async function generateMetadata({
   params,
@@ -59,19 +59,19 @@ export default async function StatusPage() {
   }, []);
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-12">
+    <main className="home-page mx-auto w-full max-w-4xl px-6 py-12 text-ink">
       {/* No breadcrumb: this page sits under /docs/status for URL-history
           reasons, but it is not a docs article. A "Docs > Status" trail
           offered to send someone reading an outage notice back to the
           walkthroughs, which is not where they were headed. */}
       <header>
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
+        <span className={`${LABEL} text-muted`}>
           {t('status.eyebrow')}
         </span>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="mt-1 text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-4xl">
           {t("status.title")}
         </h1>
-        <p className="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 max-w-2xl text-muted">
           {t("status.intro")}
         </p>
       </header>
@@ -80,14 +80,14 @@ export default async function StatusPage() {
           features running against them. Neither is a subheading of the other -
           a user arriving here wants whichever one matches their symptom. */}
       <section className="mt-12">
-        <h2 className="text-xl font-semibold tracking-tight">
+        <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">
           {t("status.marketplacesHeading")}
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 max-w-2xl text-sm text-muted">
           {t("status.marketplacesBody")}
         </p>
 
-        <ul className="mt-6 divide-y divide-black/10 dark:divide-white/10">
+        <ul className="mt-6 divide-y divide-ink/10">
         {statuses.map((s) => {
           const meta = STATE_META[s.state];
           return (
@@ -106,19 +106,19 @@ export default async function StatusPage() {
                       {MARKETPLACE_LABELS[s.marketplace]}
                     </h2>
                     <span
-                      className={`${MONO} rounded-full border px-2 py-0.5 ${meta.badge}`}
+                      className={`rounded-full border px-2 py-0.5 text-xs font-medium ${meta.badge}`}
                     >
                       {t(`status.state.${s.state}`)}
                     </span>
                   </div>
                   {s.note ? (
-                    <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
+                    <p className="mt-2 max-w-2xl text-sm text-muted">
                       {s.note}
                     </p>
                   ) : null}
                 </div>
               </div>
-              <span className="shrink-0 text-xs text-zinc-600 sm:text-end dark:text-zinc-400">
+              <span className="shrink-0 text-xs text-muted sm:text-end">
                 {t('status.updatedPrefix', { date: s.updatedAt })}
               </span>
             </li>
@@ -132,10 +132,10 @@ export default async function StatusPage() {
           a Vinted change takes out Vinted crosslisting while Depop keeps
           working. */}
       <section className="mt-12">
-        <h2 className="text-xl font-semibold tracking-tight">
+        <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">
           {t("status.featuresHeading")}
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 max-w-2xl text-sm text-muted">
           {t("status.featuresBody")}
         </p>
 
@@ -146,16 +146,16 @@ export default async function StatusPage() {
         <div className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[32rem] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-black/10 dark:border-white/10">
+              <tr className="border-b border-ink/10">
                 <th
-                  className={`${MONO} py-2 text-start font-normal text-zinc-600 dark:text-zinc-400`}
+                  className={`py-2 text-start text-sm font-medium text-muted`}
                 >
                   {t("status.featureColumn")}
                 </th>
                 {(["depop", "vinted"] as const).map((marketplace) => (
                   <th
                     key={marketplace}
-                    className={`${MONO} py-2 text-start font-normal text-zinc-600 dark:text-zinc-400`}
+                    className={`py-2 text-start text-sm font-medium text-muted`}
                   >
                     {MARKETPLACE_LABELS[marketplace]}
                   </th>
@@ -166,7 +166,7 @@ export default async function StatusPage() {
               {featureRows.map((row) => (
                 <tr
                   key={row.label}
-                  className="border-b border-black/5 dark:border-white/5"
+                  className="border-b border-ink/5"
                 >
                   <th
                     scope="row"
@@ -179,7 +179,7 @@ export default async function StatusPage() {
                     {row.notes.map((n) => (
                       <span
                         key={n.marketplace}
-                        className="mt-1 block text-xs text-zinc-600 dark:text-zinc-400"
+                        className="mt-1 block text-xs text-muted"
                       >
                         {row.notes.length > 1
                           ? `${MARKETPLACE_LABELS[n.marketplace]}: ${n.note}`
@@ -195,7 +195,7 @@ export default async function StatusPage() {
                       return (
                         <td
                           key={marketplace}
-                          className="py-3 pr-4 align-top text-xs text-zinc-400"
+                          className="py-3 pr-4 align-top text-xs text-ink/40"
                         >
                           {t("status.notAvailable")}
                         </td>
@@ -209,7 +209,7 @@ export default async function StatusPage() {
                             className={`inline-block h-2 w-2 shrink-0 rounded-full ${meta.dot}`}
                           />
                           <span
-                            className={`${MONO} rounded-full border px-2 py-0.5 ${meta.badge}`}
+                            className={`rounded-full border px-2 py-0.5 text-xs font-medium ${meta.badge}`}
                           >
                             {t(`status.state.${cell.state}`)}
                           </span>
@@ -229,28 +229,28 @@ export default async function StatusPage() {
           user hits (CAPTCHA, expired login, no open tab) are deliberately
           excluded from those signals, so without this the page would tell them
           "operational" and nothing else. */}
-      <section className="mt-14 rounded-lg border border-black/10 p-6 dark:border-white/10">
+      <section className="mt-14 rounded-3xl bg-cream p-6">
         <h2 className="text-lg font-medium tracking-tight">
           {t("status.selfHelpHeading")}
         </h2>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           {t("status.selfHelpBody")}
         </p>
-        <ul className="mt-4 space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+        <ul className="mt-4 space-y-3 text-sm text-muted">
           <li className="flex gap-3">
-            <span aria-hidden="true" className="text-zinc-400">
+            <span aria-hidden="true" className="text-ink/40">
               -
             </span>
             {t("status.selfHelpCaptcha")}
           </li>
           <li className="flex gap-3">
-            <span aria-hidden="true" className="text-zinc-400">
+            <span aria-hidden="true" className="text-ink/40">
               -
             </span>
             {t("status.selfHelpLogin")}
           </li>
           <li className="flex gap-3">
-            <span aria-hidden="true" className="text-zinc-400">
+            <span aria-hidden="true" className="text-ink/40">
               -
             </span>
             {t("status.selfHelpTab")}
@@ -259,18 +259,18 @@ export default async function StatusPage() {
         <p className="mt-4 text-sm">
           <Link
             href="/help/support"
-            className="underline underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100"
+            className="underline underline-offset-4 hover:text-ink"
           >
             {t("status.selfHelpContact")}
           </Link>
         </p>
       </section>
 
-      <p className="mt-12 text-sm text-zinc-600 dark:text-zinc-400">{t("status.footnote")}</p>
+      <p className="mt-12 text-sm text-muted">{t("status.footnote")}</p>
       {/* Stated plainly: this is our inference from our own users' traffic, not
           an official feed. Publishing a claim about someone else's
           infrastructure without saying so would be dishonest. */}
-      <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">{t("status.inferredNote")}</p>
+      <p className="mt-3 text-sm text-muted">{t("status.inferredNote")}</p>
     </main>
   );
 }

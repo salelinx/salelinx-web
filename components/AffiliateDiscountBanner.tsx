@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { AFFILIATE_DISCOUNT_PERCENT } from "@/lib/affiliates";
+import { useAuthPreview } from "./auth/AuthPreview";
+import { DiscountBanner } from "./ReferralDiscountBanner";
 
 // "Your partner discount is waiting" strip for visitors who came through an
 // affiliate link (/p/CODE, docs/AFFILIATES.md). The discount itself is applied
@@ -18,6 +20,7 @@ import { AFFILIATE_DISCOUNT_PERCENT } from "@/lib/affiliates";
 export function AffiliateDiscountBanner() {
   const t = useTranslations("Partner");
   const [show, setShow] = useState(false);
+  const preview = useAuthPreview() === "partner";
 
   useEffect(() => {
     let cancelled = false;
@@ -42,11 +45,7 @@ export function AffiliateDiscountBanner() {
     };
   }, []);
 
-  if (!show) return null;
+  if (!show && !preview) return null;
 
-  return (
-    <div className="mb-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 text-center text-sm font-medium text-emerald-700 dark:text-emerald-400">
-      {t("banner", { percent: AFFILIATE_DISCOUNT_PERCENT })}
-    </div>
-  );
+  return <DiscountBanner>{t("banner", { percent: AFFILIATE_DISCOUNT_PERCENT })}</DiscountBanner>;
 }

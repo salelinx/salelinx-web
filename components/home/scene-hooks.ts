@@ -2,12 +2,6 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-/**
- * Shared by the scenes added alongside the dead stock, price drop, refresher
- * and auto-offer panels. HeroPreview and RestockerScene still keep their own
- * copies; they are identical, so either can move over here when next touched.
- */
-
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**

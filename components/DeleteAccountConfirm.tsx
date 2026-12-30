@@ -68,25 +68,25 @@ export function DeleteAccountConfirm({ token }: { token: string }) {
   }
 
   return (
-    <div className="mt-8 rounded-2xl border border-red-500/30 bg-red-50 p-6 dark:bg-red-950/30">
-      <p className="text-sm text-red-900 dark:text-red-200">
+    <div className="mt-8 rounded-2xl border border-red-500/30 bg-red-50 p-6">
+      <p className="text-sm text-red-900">
         {t("body")}
       </p>
       {error && (
-        <p className="mt-3 text-sm text-red-700 dark:text-red-300">{error}</p>
+        <p className="mt-3 text-sm text-red-700">{error}</p>
       )}
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => void confirmDelete()}
           disabled={status === "deleting"}
-          className="rounded-full bg-red-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-60"
+          className="inline-flex h-12 items-center justify-center rounded-xl bg-red-600 px-5 font-medium text-white transition-colors hover:bg-red-700 disabled:opacity-60"
         >
           {status === "deleting" ? t("deleting") : t("confirm")}
         </button>
         <Link
           href="/account"
-          className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium dark:border-white/20"
+          className="inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white"
         >
           {t("keepAccount")}
         </Link>

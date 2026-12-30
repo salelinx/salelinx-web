@@ -30,15 +30,15 @@ export async function DocsSidebar({
             <div key={cat.slug}>
               <Link
                 href={`/docs/${cat.slug}`}
-                className={`font-mono text-[0.68rem] uppercase tracking-[0.12em] ${
+                className={`font-[650] ${
                   activeCategory === cat.slug
-                    ? 'text-black dark:text-white'
-                    : 'text-zinc-600 hover:text-black dark:hover:text-white dark:text-zinc-400'
+                    ? 'text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {t(`category.${cat.slug}.title`)}
               </Link>
-              <ul className="mt-3 space-y-2 border-l border-black/10 pl-4 dark:border-white/10">
+              <ul className="mt-3 space-y-2 border-l border-ink/10 pl-4">
                 {articles.map((a) => {
                   const isActive =
                     activeCategory === cat.slug &&
@@ -49,8 +49,8 @@ export async function DocsSidebar({
                         href={`/docs/${a.metadata.category}/${a.metadata.slug}`}
                         className={`block leading-snug transition ${
                           isActive
-                            ? 'text-black dark:text-white'
-                            : 'text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white'
+                            ? 'text-ink'
+                            : 'text-muted hover:text-ink'
                         }`}
                       >
                         {a.metadata.title}

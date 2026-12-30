@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "Sell across Depop, Vinted and eBay from one place.",
     "sectionProduct": "Product",
+    "sectionTools": "Tools",
     "sectionResources": "Resources",
     "sectionLegal": "Legal",
     "linkFeatures": "Features",
@@ -39,6 +40,7 @@
     "linkTools": "Calculators",
     "linkChangelog": "Changelog",
     "linkStatus": "Status",
+    "linkAffiliates": "Affiliate program",
     "linkPrivacy": "Privacy",
     "linkTerms": "Terms",
     "linkDpa": "Data Processing Addendum",
@@ -94,131 +96,68 @@
     "checkStatus": "Check service status"
   },
   "Home": {
-    "introducing": "Introducing SaleLinx",
     "heroEyebrow": "Live for <depop></depop> + <vinted></vinted>",
-    "heroTitle": "One tool for <logos>Depop, Vinted and eBay</logos>",
-    "heroSubtitle": "So you can <word></word>",
-    "heroWords": [
-      "crosslist items in seconds.",
-      "relist items automatically.",
-      "refresh listings instantly.",
-      "restock items in one click!",
-      "answer buyers in one click.",
-      "list 10x faster.",
-      "save hours each week.",
-      "never miss a sale!",
-      "stay on top of messages.",
-      "grow your shop, no grind.",
-      "skip the manual work.",
-      "focus on what sells.",
-      "ship more, stress less.",
-      "sell smarter, not harder."
-    ],
+    "heroTitle": "Run every shop from one place",
+    "heroSubtitle": "Crosslist, answer offers and see your profit across Depop, Vinted and eBay",
     "ctaSeePricing": "See pricing",
     "ctaSeeFeatures": "See features",
     "ctaGetStarted": "Get started",
     "ctaAddToChrome": "Add to Chrome",
     "ctaSignIn": "Sign in",
-    "previewEyebrow": "Try the live demo",
-    "preview": {
-      "tabs": {
-        "listings": "Listings",
-        "analytics": "Analytics",
-        "crosslist": "Crosslist",
-        "shopDesigner": "Shop designer",
-        "restocker": "Restocker",
-        "relister": "Relister",
-        "priceDrops": "Price drops",
-        "followBot": "Follow bot",
-        "offers": "Offers",
-        "autoOffers": "Auto-offers",
-        "conversations": "Conversations",
-        "labels": "Labels"
-      },
-      "headers": {
-        "listings": {
-          "title": "My listings",
-          "meta": "128 in store"
-        },
-        "crosslist": {
-          "title": "Crosslist",
-          "meta": "Vinted to Depop"
-        },
-        "shopDesigner": {
-          "title": "Shop designer",
-          "meta": "Depop layout"
-        },
-        "restocker": {
-          "title": "Restocker",
-          "meta": "Every 6h"
-        },
-        "relister": {
-          "title": "Relister",
-          "meta": "Refreshing rank"
-        },
-        "priceDrops": {
-          "title": "Price drops",
-          "meta": "4 scheduled"
-        },
-        "followBot": {
-          "title": "Follow bot",
-          "meta": "218 / 500 today"
-        },
-        "offers": {
-          "title": "Offers",
-          "meta": "6 pending"
-        },
-        "autoOffers": {
-          "title": "Auto-offers",
-          "meta": "Live"
-        },
-        "conversations": {
-          "title": "Inbox",
-          "meta": "3 unread"
-        },
-        "labels": {
-          "title": "Labels",
-          "meta": "5 to print"
-        }
-      }
+    "guides": {
+      "title": "Guides and calculators",
+      "taxCta": "Work out my tax",
+      "feeCalculators": "Fee calculators",
+      "all": "See all guides"
     },
     "finalCta": {
-      "title": "Run all your shops from one panel.",
-      "body": "Install in a click. Start a 14-day free trial of Starter, card required.",
+      "title": "Run all your shops from one panel",
+      "body": "Install in a click. Basic is free with no card, and Starter has a 14-day free trial.",
       "primary": "Get started free",
       "secondary": "See pricing",
       "tertiary": "Add to Chrome"
     },
-    "panelCarousel": {
-      "eyebrow": "Inside the panel",
-      "title": "Everything runs from one panel",
-      "subtitle": "Real screenshots from a live Depop shop."
-    },
-    "featuresSection": {
-      "eyebrow": "Features",
-      "title": "Every tool, right where you sell.",
-      "scenes": {
-        "crosslist": "Pick any listing and SaleLinx fills it in on Depop, Vinted or eBay for you.",
-        "listings": "Depop, Vinted and eBay listings in one list. Edits and relists save straight to eBay.",
-        "bulkEdit": "Select any number of listings, then change prices and photos, start a Depop sale or copy them as drafts.",
-        "restocker": "Sell it on one app and it comes down from the others, automatically.",
-        "analytics": "Depop, Vinted and eBay sales in one tab, with the profit you kept after item costs and expenses.",
-        "deadStock": "Every listing scored on age, views and likes, with a fix for each one that isn't selling.",
-        "priceDrops": "Prices step down on a schedule you set, and never below your floor.",
-        "refresher": "Your shop re-saved from the bottom up, so it jumps back to the top in the same order.",
-        "followBot": "Automatically follow the buyers most likely to shop with you.",
-        "inbox": "Every offer and message from all your shops, in one list.",
-        "sendOffers": "Everyone who liked or watched an item gets an offer at the discount you pick, never below your floor.",
-        "autoOffers": "Offers above your limit are accepted for you. Everything else waits for you to decide.",
-        "labels": "Every label for the day, merged into one PDF to print."
+    "toolWall": {
+      "title": "20 tools\n1 panel",
+      "body": "It runs on <depop>Depop</depop>, <vinted>Vinted</vinted> and <ebay>eBay</ebay>,\nright where you already sell",
+      "groups": {
+        "list": "List it",
+        "seen": "Get it seen",
+        "sell": "Sell it",
+        "after": "After the sale"
       },
-      "prev": "Previous feature",
-      "next": "Next feature"
+      "tools": {
+        "crosslist": "Copies a listing to your other shops, with sizes and categories filled in",
+        "listings": "Every item from all three shops in one grid",
+        "bulkEdit": "Change prices, titles and photos on a whole batch at once",
+        "shopDesigner": "Drag your Depop shop into the order you want",
+        "linking": "Matches the same item across your shops",
+        "refresh": "Moves your Depop listings back to the top, on a schedule",
+        "relist": "Recreates tired listings so they come back as new in search",
+        "followBot": "Follows the people most likely to buy from you",
+        "priceDrops": "Lowers prices on a schedule and stops at your minimum",
+        "deadStock": "Shows what isn't selling and the money tied up in it",
+        "offers": "Accept, counter or decline from every shop in one place",
+        "autoAccept": "Takes the good offers for you, by the rules you set",
+        "autoOffers": "Sends an offer to everyone who liked your item",
+        "messages": "Every buyer chat in one inbox",
+        "restocker": "Sold on one shop, taken down from the others",
+        "labels": "Merges a whole day's labels into one PDF",
+        "analytics": "What you really made, after item costs and expenses",
+        "createListing": "Write a listing once and make it on all your shops at once",
+        "autoFill": "Reads your photo and fills in the title, description and category",
+        "csvImport": "Turns a spreadsheet of stock into listings",
+        "backup": "Keeps a copy of your listings and photos, even after one is removed"
+      }
     },
-    "pricingEyebrow": "Pricing",
     "faqMore": "See all questions",
-    "ctaNote": "14-day free trial · Cancel anytime",
-    "videoLabel": "Watch the SaleLinx walkthrough"
+    "alsoOn": "Also on",
+    "chromeOnComputer": "Chrome on a computer",
+    "video": {
+      "title": "See it in action",
+      "body": "A tour of the whole panel in under five minutes",
+      "question": "How does SaleLinx work?"
+    }
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -303,7 +242,13 @@
       "submitSubmitting": "Verifying…",
       "invalidTitle": "Link incomplete",
       "invalidBody": "This link is missing information we need. It may have been altered by your email client.",
-      "requestNew": "Request a new link"
+      "requestNew": "Request a new link",
+      "doneTitle": "Your email has been confirmed",
+      "doneContinue": "Continue",
+      "retryBody": "That did not go through. Please press Confirm.",
+      "usedTitle": "This link has been used or has expired",
+      "usedBody": "Your email may already be confirmed, so try signing in first.",
+      "usedSignUpAgain": "Sign up again to get a new link"
     },
     "linkError": {
       "title": "That link did not work",
@@ -413,7 +358,7 @@
   },
   "DeleteAccount": {
     "title": "Delete account",
-    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "Permanently delete your account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "cta": "Delete account",
     "confirmBody": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Enter your password to continue.",
     "confirmBodyNoPassword": "We'll send a confirmation link to <email></email>. Nothing is deleted until you open that link and confirm one more time. Your account uses Google sign-in, so no password is needed.",
@@ -428,7 +373,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Delete your account?",
-    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. This cannot be undone.",
+    "body": "This is the final step. Confirming permanently deletes your SaleLinx account and everything in it: listings, images, linked marketplace accounts, usage history, and support tickets. Any active subscription is canceled immediately, with no refund for time left in the billing period. If you subscribed in the iPhone app, only you can cancel that subscription: do it in your iPhone's Settings under your name > Subscriptions, or Apple keeps charging you. This cannot be undone.",
     "confirm": "Permanently delete my account",
     "deleting": "Deleting...",
     "keepAccount": "Keep my account",
@@ -594,57 +539,7 @@
     "metaTitle": "Features: crosslist, relist and automate Depop, Vinted and eBay",
     "metaDescription": "Every SaleLinx feature for Depop, Vinted and eBay sellers: crosslisting, relisting, refreshing, restocking, offers, messages, shipping labels and analytics.",
     "hero": {
-      "title": "Everything SaleLinx does for you."
-    },
-    "sectionHeader": {
-      "eyebrow": "Section 01 / Features",
-      "title": "Everything else SaleLinx does.",
-      "body": "Grouped by what you actually do with it. Skim the categories or jump straight to the feature you came for."
-    },
-    "sectionNavAria": "Page sections",
-    "headlines": {
-      "eyebrow": "Start here",
-      "title": "What sellers install SaleLinx for.",
-      "description": "Most people come for one of these. The rest of the features are below.",
-      "learnMore": "Learn more",
-      "items": {
-        "crosslist": {
-          "short": "Crosslist",
-          "title": "Crosslist Depop, Vinted and eBay in one click",
-          "body": "Pick a listing, hit crosslist, and the other marketplace's form fills itself in. Categories, sizes and conditions are translated for you, so the copy is waiting on Depop, Vinted or eBay as a draft in seconds.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "relist": {
-          "short": "Relist",
-          "title": "Relist to stay on top",
-          "body": "Recreate tired listings with tweaked photos and titles, then delete the originals so they climb back up the search results. Run it yourself, or let it run on its own every few hours.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "restocker": {
-          "short": "Restocker",
-          "title": "Never oversell across shops",
-          "body": "Sells on Depop? SaleLinx removes the same item from Vinted in the same minute. Works the other way too, so you can list the same stock on both shops without worrying about double sales.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "oneInbox": {
-          "short": "Unified inbox",
-          "title": "Offers and messages in one place",
-          "body": "Every offer and every buyer message from both shops, merged into a single list. Set a rule to auto-accept good offers, so you only step in for the conversations that matter.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "labels": {
-          "short": "Shipping labels",
-          "title": "Shipping labels, ready to print in batches",
-          "body": "Download and merge label PDFs for a whole day of orders, so you can run them through the printer in one go instead of clicking through every sale.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        }
-      }
-    },
-    "ctaSection": {
-      "eyebrow": "Ready when you are",
-      "title": "Start in the browser you already sell from.",
-      "getStarted": "Get started",
-      "seePricing": "See pricing"
+      "title": "Everything SaleLinx does for you"
     },
     "chapter": {
       "listings": {
@@ -803,81 +698,63 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "Create listing"
+      },
+      "autoFill": {
+        "name": "AI auto-fill"
+      },
       "listings": {
-        "name": "My Listings",
-        "detail": "Every Depop, Vinted and eBay listing side by side. Sort and filter by price, date or status, quick-edit any item or change a whole batch at once, tidy photos with the built-in editor, schedule drafts to post later, and export everything to CSV."
+        "name": "My Listings"
       },
       "analytics": {
-        "name": "Analytics",
-        "detail": "Your Depop, Vinted and eBay sales in one tab: net profit after item costs and expenses, marketplaces side by side, and a ledger with a CSV export for tax time."
+        "name": "Analytics"
       },
       "grow": {
-        "name": "Grow",
-        "detail": "A follow bot that follows the followers or following of any account on Depop, Vinted and eBay. On Depop it can also target an account's buyers, its reviewers, or everyone who liked a listing, and the unfollow bot clears out old follows."
+        "name": "Grow"
       },
       "relist": {
-        "name": "Relist",
-        "detail": "Recreates tired listings with tweaked photos, title and price, then deletes the originals so they come back as new in search. Pick a whole batch and let it work through them."
+        "name": "Relist"
       },
       "refresh": {
-        "name": "Refresh",
-        "detail": "Re-saves your listings from the bottom up in one click, so they climb back up search and your shop keeps the order you set. Set it to run on its own every 4, 6, 8, 12 or 24 hours."
+        "name": "Refresh"
       },
       "crosslist": {
-        "name": "Crosslist",
-        "detail": "Post any listing between Depop, Vinted and eBay, in any direction, without retyping it. Categories, sizes, conditions, colours, brands and eBay item specifics are translated for you, and a review step lets you check and edit each item before it goes live, with eBay's fees shown first. Paste several listing links to add them in one go. Bringing stock in from elsewhere? Import a dotb or Shopify CSV."
+        "name": "Crosslist"
       },
       "shopDesigner": {
-        "name": "Shop Designer",
-        "detail": "Drag listings into the order you want buyers to see, and SaleLinx re-saves them so your Depop shop matches."
+        "name": "Shop Designer"
       },
       "deadStock": {
-        "name": "Dead Stock",
-        "detail": "Flags listings that are old and getting little attention, shows how much money is tied up in them, and lets you cut the price 10%, relist or delete in one click."
+        "name": "Dead Stock"
       },
       "autoOffers": {
-        "name": "Auto-Offers",
-        "detail": "Buyers who liked one of your Vinted listings get an offer from you automatically, turning interest into sales."
+        "name": "Auto-Offers"
       },
       "linking": {
-        "name": "Linking",
-        "detail": "Suggests which Depop, Vinted and eBay listings are the same item and links them in one click. Linked items show as one row and switch on the Restocker."
+        "name": "Linking"
       },
       "restocker": {
-        "name": "Restocker",
-        "detail": "When an item sells on one shop, SaleLinx removes or restocks the matching listings on the others straight away, so you can list the same stock everywhere without double sales. Works on items you have linked."
+        "name": "Restocker"
       },
       "priceDrops": {
-        "name": "Price Drops",
-        "detail": "Pick the listings, a percentage and how often, and SaleLinx lowers the price on schedule until it reaches the minimum you set."
+        "name": "Price Drops"
       },
       "offers": {
-        "name": "Offers",
-        "detail": "Every offer from all your shops side by side, to accept, counter or decline without switching tabs. Set an auto-accept rule, a percentage of the asking price plus a minimum, and the good offers are taken for you."
+        "name": "Offers"
       },
       "messages": {
-        "name": "Messages",
-        "detail": "Buyer messages from Depop, Vinted and eBay in a single inbox, so nothing gets missed."
+        "name": "Messages"
       },
       "labels": {
-        "name": "Labels",
-        "detail": "Select a day's Depop, Vinted and eBay orders and SaleLinx merges their labels into one PDF, ready to print in one go or email to yourself. It can also leave feedback on your completed Vinted orders for you."
+        "name": "Labels"
       }
     },
-    "only": {
-      "depop": "Depop only",
-      "vinted": "Vinted only"
-    },
-    "learnMore": "Learn more",
-    "finalCta": {
-      "title": "That's all 14. One panel, every shop.",
-      "body": "Try every feature free for 14 days, then pick the plan that fits your shop."
-    }
+    "learnMore": "Learn more"
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "Section 02 / Pricing",
-      "title": "Pick a plan. Switch any time. Cancel any time.",
+      "title": "Pick a plan, switch or cancel any time",
       "body": "Every plan ships the same extension. Higher tiers raise monthly caps and unlock the heavier automations like auto-offers and restocker."
     },
     "popular": "Popular",
@@ -887,10 +764,10 @@
     "startStarterNow": "Start Starter now",
     "perMonth": "/mo",
     "vatNote": "Prices shown are the final price you pay. No VAT is added. Cancel any time. Cancel before your 14-day free trial ends and you pay nothing. Payments are non-refundable.",
-    "basicNote": "<strong>Basic is free.</strong> Without a plan you still get My Listings, Analytics, {crosslists} crosslists and {relists} relists a month. No card needed.",
+    "basicNote": "<strong>Basic is free.</strong> Without a plan you still get My Listings, Create listing with Auto-fill, Analytics, {crosslists} crosslists and {relists} relists a month. No card needed.",
     "ebayNote": "Most features work on Depop, Vinted and eBay. Follows, unfollows and the Restocker work on Depop and Vinted only, and Auto-refresh and Shop designer on Depop only.",
     "unlimited": "Unlimited",
-    "notIncluded": "not included",
+    "everythingIn": "Everything in {plan}",
     "cloudStorage": "Cloud storage",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -903,6 +780,12 @@
       "cta": "Start free trial"
     },
     "tier": {
+      "basic": {
+        "name": "Basic",
+        "tagline": "No card needed",
+        "price": "Free",
+        "cta": "Try now"
+      },
       "starter": {
         "tagline": "Hobbyists"
       },
@@ -924,6 +807,11 @@
       "support_response_hours": "Support response"
     },
     "feature": {
+      "create_listing": "Create listing",
+      "ai_autofill": "AI auto-fill",
+      "bulk_edit": "Bulk edit",
+      "duplicate": "Duplicate listings",
+      "csv_import": "CSV import",
       "auto_refresh": "Auto-refresh",
       "cloud_sync": "Cloud sync",
       "shop_designer": "Shop designer",
@@ -1049,7 +937,7 @@
     "metaTitle": "Frequently asked questions",
     "metaDescription": "Quick answers to common questions about SaleLinx: the free trial, billing and plans, your account, privacy and fixing problems with the Chrome extension.",
     "eyebrow": "FAQ",
-    "title": "Frequently asked questions.",
+    "title": "Frequently asked questions",
     "body": "Quick answers to the questions we hear most. Looking for a full walkthrough instead? <docs>Browse the docs</docs>.",
     "search": {
       "placeholder": "Search FAQ...",
@@ -1060,24 +948,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "Roadmap",
-      "title": "Where SaleLinx is going.",
+      "title": "Where SaleLinx is going",
       "body": "A public view of what's being scoped, built, and already shipped. Dates are targets, not commitments."
     },
     "empty": "Nothing here yet.",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / Later",
         "title": "Exploring",
         "blurb": "Ideas we're scoping. No promises on timing."
       },
       "building": {
-        "eyebrow": "02 / Next",
         "title": "Building",
         "blurb": "Actively in development. Coming soon."
       },
       "shipped": {
-        "eyebrow": "03 / Done",
         "title": "Shipped",
         "blurb": "Available in the latest extension release.",
         "changelogLink": "See the full changelog"
@@ -1163,6 +1047,7 @@
     "metaTitle": "Welcome to SaleLinx",
     "title": "Welcome to SaleLinx",
     "subtitle": "Add SaleLinx to Chrome to get started.",
+    "appSubtitle": "Get the SaleLinx app to get started.",
     "addToChrome": "Add to Chrome",
     "toAccount": "Go to my account",
     "phoneSubtitle": "SaleLinx is a Chrome extension, so it installs on a computer, not a phone.",

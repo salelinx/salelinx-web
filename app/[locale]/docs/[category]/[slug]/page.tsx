@@ -16,7 +16,7 @@ import { articleJsonLd } from '@/lib/docs/jsonld';
 import { TRANSLATED_DOCS_LOCALES } from '@/lib/docs/manifest';
 import { pageMetadata } from '@/lib/site';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const LABEL = 'text-sm font-medium';
 
 // Only the pages generateStaticParams lists exist. Rendering an unknown slug
 // on demand reached notFound() in a static route, and next-intl then read the
@@ -79,7 +79,7 @@ export default async function ArticlePage({
   });
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-12">
+    <main className="home-page mx-auto w-full max-w-6xl px-6 py-12 text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -98,8 +98,8 @@ export default async function ArticlePage({
             ]}
           />
           <div className="mt-6 flex items-center gap-3">
-            <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{categoryTitle}</span>
-            <span className={`${MONO} text-zinc-400`}>
+            <span className={`${LABEL} text-muted`}>{categoryTitle}</span>
+            <span className={`${LABEL} text-ink/40`}>
               {t('articleUpdated', { date: article.metadata.updated })}
             </span>
           </div>

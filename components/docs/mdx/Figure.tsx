@@ -13,7 +13,7 @@ export function Figure({
 }) {
   return (
     <figure className="my-6">
-      <div className="overflow-x-auto rounded-lg border border-black/10 bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02] [&>svg]:min-w-xl">
+      <div className="overflow-x-auto rounded-2xl bg-cream [&>svg]:min-w-xl">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={src} alt={alt ?? ''} className="block w-full" />
@@ -22,7 +22,7 @@ export function Figure({
         )}
       </div>
       {caption ? (
-        <figcaption className="mt-2 text-center text-xs text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-2 text-center text-xs text-muted">
           {caption}
         </figcaption>
       ) : null}

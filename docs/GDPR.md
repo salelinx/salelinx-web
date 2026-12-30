@@ -29,7 +29,7 @@ a data flow, update this file, the policy, and the record below in the same PR.
 | Signup source | First-touch source of the visit that led to signup: utm source/medium/campaign or ad click id type, referring host, landing path, time, device type (phone, tablet or computer) (`signup_source` in auth user metadata; `lib/signup-source.ts`, held in `localStorage` key `slx_src` across visits with consent, or read at signup without consent outside the UK/EEA/CH) | Users who signed up on the site | Consent in the UK/EEA/CH, legitimate interest elsewhere; see "Signup source" below | Supabase auth user metadata, shown in `/admin/users` and as counts per source in `/admin/analytics/funnel` | Life of account |
 | Account country | Two-letter country code of the most recent signed-in site visit, from Vercel's `x-vercel-ip-country` (`country` in auth app metadata, set by `set_my_country()` from `proxy.ts`; 031_user_country.sql). Accounts created before 10 Oct 2026 were backfilled once from their stored Supabase Auth session IP, looked up offline. The IP itself is never stored by us | Users | Legitimate interest (knowing which markets customers are in) | Supabase auth app metadata, shown in `/admin/users` | Life of account; overwritten on each change |
 | Transactional email | Recipient address, message content | Users | Contract | Resend (delivery logs) | Per Resend retention |
-| Trial reminder and win-back email | Which reminders were sent and when, win-back send time, unsubscribe timestamp (025_trial_nudges.sql, 026_winback_email.sql), the user's yes/no answer and when they gave it (`marketing_opt_out`, `marketing_choice_at` in auth user metadata; 028_marketing_opt_out.sql, 034_marketing_explicit_yes.sql, `lib/marketing-choice.ts`); address read from auth at send time | Users who signed up but never started a trial, and users whose plan or trial ended, in both cases only if they answered yes | Consent (PECR reg 22). Every account is asked yes or no with neither preselected: on the signup form, or by `MarketingChoicePrompt` on the first signed-in visit for accounts that never saw the form. Only a yes is emailed. A no is never emailed, and an account that has not answered yet is not emailed either until it answers (034; before that, unanswered accounts were emailed under the soft opt-in). Changeable on `/account` (Email preferences); unsubscribe link and List-Unsubscribe header on every message. Exception: day-1 "add SaleLinx to Chrome" and day-4 "how to install" emails to accounts that have not installed the extension within 7 days of signup, sent regardless of the answer as a service message about the account they created (contract), with no offer in it; an unsubscribe still stops it (049) | Supabase `trial_nudges` (no client policies), Resend | Life of account (FK cascades) |
+| Trial reminder and win-back email | Which reminders were sent and when, win-back send time, unsubscribe timestamp (025_trial_nudges.sql, 026_winback_email.sql), the user's yes/no answer and when they gave it (`marketing_opt_out`, `marketing_choice_at` in auth user metadata; 028_marketing_opt_out.sql, 034_marketing_explicit_yes.sql, `lib/marketing-choice.ts`); address read from auth at send time | Users who signed up but never started a trial, and users whose plan or trial ended, in both cases only if they answered yes | Consent (PECR reg 22). Every account is asked yes or no with neither preselected: on the signup form, or by `MarketingChoicePrompt` on the first signed-in visit for accounts that never saw the form. Only a yes is emailed. A no is never emailed, and an account that has not answered yet is not emailed either until it answers (034; before that, unanswered accounts were emailed under the soft opt-in). Changeable on `/account` (Email preferences); unsubscribe link and List-Unsubscribe header on every message. Exception: day-1 "install SaleLinx" and day-4 "how to install" emails to accounts that have not installed the extension within 7 days of signup, sent regardless of the answer as a service message about the account they created (contract), with no offer in it; an unsubscribe still stops it (049) | Supabase `trial_nudges` (no client policies), Resend | Life of account (FK cascades) |
 | Uninstall feedback | Reason chip, optional free-text comment, extension version, panel locale. Anonymous by design: no user id, email, or IP (013_uninstall_feedback.sql; /uninstall page, which tells the user it is anonymous and asks them not to include personal details) | Former users, unidentifiable | Legitimate interest | Supabase `uninstall_feedback` (anon insert-only; admins read it through `is_admin()`, migration 063) | Indefinite. Because rows carry no identifier, a specific person's row cannot be located, so erasure-on-request is not possible; instead, review free-text comments periodically and redact any volunteered personal details with Remove comment on `/admin/finance/cancellations` > Feedback (migration 063: clears the comment and audit-logs the removal without the text) |
 | Cancellation feedback | The reason picked and the optional comment written when cancelling in the Stripe Customer Portal (`cancellation_details` on the subscription) | Customers who cancel | Legitimate interest (understanding why customers leave) | Stripe only (processor). Read in transit by the `admin-cancellation-stats` Edge Function for `/admin/finance/cancellations`; never stored or logged by us | Stripe's retention. Account deletion deletes the Stripe customer, but Stripe keeps the subscription object, so the function drops the comment of any deleted customer and the console never shows it |
 | Label emails | Merged label PDF containing buyer name and delivery details, recipient address | Users and their buyers | Processor acting on the user's instruction | Transits Edge Function + Resend only; not stored by us | Not stored |
@@ -293,7 +293,7 @@ Google-only accounts, which have no password; the emailed link is their
 step-up), then a confirmation link emailed to the account address (60-minute
 expiry), then a final confirm on `/account/delete-confirm`. It runs the `delete-account` Edge
 Function, which performs the same steps as the staff paths below (storage,
-Stripe customer, auth user) with no staff involvement. Because staff are not
+Stripe customer, Google Play renewal, auth user) with no staff involvement. Because staff are not
 notified, sweep the `support@salelinx.com` inbox periodically for threads
 whose senders no longer have accounts (the manual follow-up in step 3 below
 has no trigger for self-serve deletions).
@@ -308,7 +308,8 @@ Trigger: user emails a deletion request from their account email address
    ask them to confirm from that address).
 2. Delete via either path (both run the same steps: storage objects, the
    Stripe customer - cancels any subscription; Stripe keeps invoices for tax
-   law, which the policy discloses - then the auth user, which cascades all
+   law, which the policy discloses - then any Google Play subscription, which
+   stops renewing, then the auth user, which cascades all
    user-owned rows including tickets, rating answers (`review_responses`),
    failed task reports (`task_reports`) and
    `ebay_tokens`; the grant on eBay's side is useless without the tokens, and
@@ -320,12 +321,17 @@ Trigger: user emails a deletion request from their account email address
    - **Script:** dry run `node scripts/delete-user-account.mjs user@example.com`,
      then re-run with `--execute`. Requires `SUPABASE_SERVICE_ROLE_KEY` in the
      environment or `.env.local` (dashboard > Settings > API; never commit it).
+     Refuses an account with a Google Play subscription, which only the admin
+     console can cancel.
    Affiliate data goes with it: `affiliate_customers` and
    `affiliate_link_claims` cascade, and `affiliate_commissions` keeps its
    amounts with `user_id` set to NULL (accounting records; the remaining
    Stripe ids point at records Stripe keeps for tax law, as for invoices).
    `store_payments` rows are kept the same way.
 3. Manual follow-ups neither path can do:
+   - An Apple subscription (`subscriptions.apple_original_transaction_id`)
+     cannot be cancelled by us. Check before deleting, and tell the user to
+     cancel it in their iPhone's Settings or Apple keeps charging them.
    - Delete the user's threads from the `support@salelinx.com` inbox.
    - If they emailed other addresses, purge those too.
    - An affiliate PARTNER asking for erasure is not an account deletion (a

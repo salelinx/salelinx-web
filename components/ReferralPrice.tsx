@@ -39,9 +39,9 @@ export function ReferralPrice({
 
   if (!discounted) {
     return (
-      <p className="mt-6 text-4xl font-bold">
+      <p className="mt-6 text-5xl font-[650] tracking-[-0.03em]">
         {price}
-        <span className="text-base font-normal text-zinc-500 dark:text-zinc-400">
+        <span className="text-base font-normal tracking-normal opacity-75">
           {suffix}
         </span>
       </p>
@@ -49,18 +49,16 @@ export function ReferralPrice({
   }
 
   return (
-    <p className="mt-6 text-4xl font-bold">
-      <span className="mr-2 text-2xl font-semibold text-zinc-400 line-through dark:text-zinc-500">
+    <p className="mt-6 text-5xl font-[650] tracking-[-0.03em]">
+      <span className="mr-2 text-2xl font-semibold line-through opacity-50">
         {price}
       </span>
-      <span className="text-emerald-600 dark:text-emerald-400">
-        {discounted}
-      </span>
-      <span className="text-base font-normal text-zinc-500 dark:text-zinc-400">
+      {discounted}
+      <span className="text-base font-normal tracking-normal opacity-75">
         {suffix}
       </span>
       {durationNote && (
-        <span className="mt-1 block text-xs font-normal text-emerald-600 dark:text-emerald-400">
+        <span className="mt-1 block text-sm font-medium tracking-normal opacity-75">
           {durationNote}
         </span>
       )}

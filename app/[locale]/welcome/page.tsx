@@ -10,7 +10,7 @@ import { BrandWordmark } from '@/components/BrandWordmark';
 // user has no idea where the product lives. Same treatment as /uninstall:
 // noindexed and out of the sitemap, reachable only through the install.
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const CHIP = 'inline-flex h-12 items-center rounded-xl bg-cream px-6 transition-colors hover:bg-white';
 
 export async function generateMetadata({
   params,
@@ -46,28 +46,24 @@ export default async function WelcomePage({
   ];
 
   return (
-    <main className="mx-auto flex min-h-[70vh] w-full max-w-2xl flex-col justify-center gap-10 px-6 py-16">
+    <main className="home-page mx-auto flex min-h-[70vh] w-full max-w-2xl flex-col justify-center gap-8 px-4 py-12 text-ink sm:px-6 sm:py-16">
       <div>
-        <p className={`${MONO} text-emerald-600 dark:text-emerald-400`}>
-          {t('eyebrow')}
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+        <p className="font-medium text-emerald-700">{t('eyebrow')}</p>
+        <h1 className="mt-2 text-[2.25rem] font-[650] leading-tight tracking-[-0.03em] sm:text-5xl rtl:tracking-normal">
           {t('title')}
         </h1>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t('subtitle')}</p>
+        <p className="mt-3 text-lg text-muted">{t('subtitle')}</p>
       </div>
 
-      <ol className="flex flex-col gap-5">
+      <ol className="flex flex-col gap-6 rounded-3xl bg-cream p-6 sm:rounded-[30px] sm:p-10">
         {steps.map((s) => (
           <li key={s.num} className="flex gap-4">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white dark:bg-white dark:text-zinc-900">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-white">
               {s.num}
             </span>
             <div>
-              <p className="font-semibold">{s.title}</p>
-              <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                {s.text}
-              </p>
+              <p className="text-lg font-semibold">{s.title}</p>
+              <p className="mt-0.5 text-muted">{s.text}</p>
             </div>
           </li>
         ))}
@@ -81,19 +77,15 @@ export default async function WelcomePage({
           href="https://www.depop.com"
           aria-label={t('openDepop')}
           title={t('openDepop')}
-          className="inline-flex items-center rounded-full border border-zinc-300 px-6 py-2.5 transition-colors hover:border-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:border-zinc-500 dark:hover:bg-zinc-900"
+          className={CHIP}
         >
           <BrandWordmark brand="depop" variant="wordmark" height="1.05rem" />
         </a>
-        {/* Vinted's brand teal (#007782) is too dark to read on the dark
-            theme, so the mark lifts to the brighter dark-mode variant the
-            extension itself uses for Vinted (#09b1ba). CSS fill beats the
-            SVG's fill attribute, so no BrandWordmark change is needed. */}
         <a
           href="https://www.vinted.co.uk"
           aria-label={t('openVinted')}
           title={t('openVinted')}
-          className="inline-flex items-center rounded-full border border-zinc-300 px-6 py-2.5 transition-colors hover:border-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:border-zinc-500 dark:hover:bg-zinc-900 dark:[&_svg]:fill-[#09b1ba]"
+          className={CHIP}
         >
           <BrandWordmark brand="vinted" variant="wordmark" height="1.35rem" />
         </a>
@@ -101,13 +93,13 @@ export default async function WelcomePage({
           href="https://www.ebay.co.uk"
           aria-label={t('openEbay')}
           title={t('openEbay')}
-          className="inline-flex items-center rounded-full border border-zinc-300 px-6 py-2.5 transition-colors hover:border-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:border-zinc-500 dark:hover:bg-zinc-900"
+          className={CHIP}
         >
           <BrandWordmark brand="ebay" variant="wordmark" height="1.3rem" />
         </a>
         <Link
           href="/docs"
-          className="text-sm text-zinc-500 underline underline-offset-2 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+          className="ms-1 text-sm text-muted underline underline-offset-2 hover:text-ink"
         >
           {t('docsLink')}
         </Link>

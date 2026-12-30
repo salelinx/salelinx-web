@@ -1,11 +1,8 @@
 // deno-lint-ignore-file
-// send-install-link: emails the caller's own address the Chrome Web Store
-// link, for people who sign up on a phone and cannot install the extension
-// there (/get-started calls it). A service email the user asked for, so it is
-// not gated on the marketing choice.
+// A service email the user asked for, so it is not gated on the marketing choice.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { CHROME_LOGO_ATTACHMENT, EMAIL_ASSETS } from "../_shared/email-theme.ts";
+import { INSTALL_ASSETS } from "../_shared/email-theme.ts";
 import { corsHeaders as sharedCorsHeaders } from "../_shared/security.ts";
 import { envSubject } from "../_shared/email-subject.ts";
 import { installLinkEmail, type Locale, SUPPORTED_LOCALES } from "./email.ts";
@@ -30,7 +27,7 @@ async function sendEmail(to: string, locale: Locale): Promise<void> {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject: envSubject(subject), html, text, attachments: [...EMAIL_ASSETS, CHROME_LOGO_ATTACHMENT] }),
+    body: JSON.stringify({ from, to: [to], subject: envSubject(subject), html, text, attachments: INSTALL_ASSETS }),
   });
   if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
 }

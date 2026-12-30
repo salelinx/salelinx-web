@@ -19,6 +19,7 @@ const sources = [
   'lib/landing/pages.de.ts',
   'lib/tools/pages.tsx',
   'app/[locale]/tools/page.tsx',
+  'app/[locale]/affiliates/page.tsx',
   ...readdirSync(path.join(ROOT, 'content/docs'), { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.mdx'))
     .map((file) => `content/docs/${file}`),

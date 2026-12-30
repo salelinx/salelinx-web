@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { useAuthPreview } from "@/components/auth/AuthPreview";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -15,9 +17,11 @@ export default function ResetPasswordPage() {
   // updateUser needs a recovery session. Reaching this page without one used to
   // render a form that could only fail on submit, so check up front and send
   // the user somewhere useful instead.
-  const [session, setSession] = useState<"checking" | "present" | "missing">(
+  const [checked, setSession] = useState<"checking" | "present" | "missing">(
     "checking",
   );
+  const preview = useAuthPreview();
+  const session = preview === "present" || preview === "missing" ? preview : checked;
 
   useEffect(() => {
     const supabase = createBrowserClient();
@@ -58,21 +62,21 @@ export default function ResetPasswordPage() {
   }
 
   if (session === "checking") {
-    return <main className="mx-auto w-full max-w-sm px-6 py-20" />;
+    return <main className={AUTH_MAIN} />;
   }
 
   if (session === "missing") {
     return (
-      <main className="mx-auto w-full max-w-sm px-6 py-20">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <main className={AUTH_MAIN}>
+        <h1 className={AUTH_H1}>
           {t("resetPassword.noSessionTitle")}
         </h1>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-sm text-muted">
           {t("resetPassword.noSessionBody")}
         </p>
         <Link
           href="/auth/forgot-password"
-          className="mt-8 block w-full rounded-lg bg-black px-4 py-3 text-center text-white dark:bg-white dark:text-black"
+          className={`${AUTH_BUTTON} mt-8`}
         >
           {t("linkError.requestNew")}
         </Link>
@@ -81,8 +85,8 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t("resetPassword.title")}
       </h1>
 
@@ -95,7 +99,7 @@ export default function ResetPasswordPage() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder={t("resetPassword.newPwPlaceholder")}
           autoComplete="new-password"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         <input
           type="password"
@@ -105,12 +109,12 @@ export default function ResetPasswordPage() {
           onChange={(e) => setConfirm(e.target.value)}
           placeholder={t("resetPassword.confirmPlaceholder")}
           autoComplete="new-password"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full rounded-lg bg-black px-4 py-3 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+          className={AUTH_BUTTON}
         >
           {status === "submitting"
             ? t("resetPassword.submitSubmitting")

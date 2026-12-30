@@ -25,31 +25,31 @@ export function CompareTable({
 }) {
   return (
     <figure className="my-8">
-      <div role="group" aria-label={caption} className="divide-y divide-black/10 rounded-xl border border-black/10 text-sm sm:hidden dark:divide-white/10 dark:border-white/15">
+      <div role="group" aria-label={caption} className="divide-y divide-ink/10 rounded-2xl bg-cream text-sm sm:hidden">
         {rows.map(([label, ...cells], r) => (
           <dl key={r} className="px-4 py-3">
-            <div className="font-semibold text-zinc-900 dark:text-zinc-100">{label}</div>
+            <div className="font-semibold text-ink">{label}</div>
             {cells.map((cell, c) => (
               <div key={c} className="mt-2">
-                <dt className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
+                <dt className="text-xs text-muted">
                   {columns[c + 1]}
                 </dt>
-                <dd className="text-zinc-700 dark:text-zinc-300">{cell}</dd>
+                <dd className="text-ink/80">{cell}</dd>
               </div>
             ))}
           </dl>
         ))}
       </div>
-      <div className="hidden overflow-x-auto rounded-xl border border-black/10 sm:block dark:border-white/15">
+      <div className="hidden overflow-x-auto rounded-2xl bg-cream sm:block">
         <table className="w-full min-w-[34rem] border-collapse text-start text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead>
-            <tr className="bg-black/[0.03] dark:bg-white/[0.04]">
+            <tr>
               {columns.map((col, i) => (
                 <th
                   key={`${col}-${i}`}
                   scope="col"
-                  className="px-4 py-3 text-start font-mono text-[0.68rem] font-normal uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400"
+                  className="px-4 py-3 text-start font-medium text-muted"
                 >
                   {col}
                 </th>
@@ -58,15 +58,15 @@ export function CompareTable({
           </thead>
           <tbody>
             {rows.map(([label, ...cells], r) => (
-              <tr key={r} className="border-t border-black/10 align-top dark:border-white/10">
+              <tr key={r} className="border-t border-ink/10 align-top">
                 <th
                   scope="row"
-                  className="px-4 py-3 text-start font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="px-4 py-3 text-start font-semibold text-ink"
                 >
                   {label}
                 </th>
                 {cells.map((cell, c) => (
-                  <td key={c} className="px-4 py-3 text-zinc-700 dark:text-zinc-300">
+                  <td key={c} className="px-4 py-3 text-ink/80">
                     {cell}
                   </td>
                 ))}
@@ -76,7 +76,7 @@ export function CompareTable({
         </table>
       </div>
       {note ? (
-        <figcaption className="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-3 text-xs leading-relaxed text-muted">
           {note}
         </figcaption>
       ) : null}

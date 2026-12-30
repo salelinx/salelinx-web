@@ -54,7 +54,7 @@ export function BarSeg({
       style={{ width: `${Math.max(0, width)}%`, transitionTimingFunction: EASE }}
     >
       <span
-        className={`absolute inset-y-0 start-0 end-[2px] rounded-[3px] ${dashed ? 'border border-dashed border-zinc-400' : ''}`}
+        className={`absolute inset-y-0 start-0 end-[2px] rounded-[3px] ${dashed ? 'border border-dashed border-ink/30' : ''}`}
         style={dashed ? undefined : style}
       />
     </span>
