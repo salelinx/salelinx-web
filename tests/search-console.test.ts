@@ -167,6 +167,19 @@ describe("planIndexRequests", () => {
     expect([...plan.doneToday]).toEqual(["p0"]);
   });
 
+  it("counts the English pages still to request", () => {
+    const pages = ["/blog/a", "/blog/b", "/docs", "/fr/docs"].map(
+      (path) => `https://salelinx.com${path}`,
+    );
+    const plan = planIndexRequests(
+      pages,
+      new Map(pages.map((u, i) => [u, status(i === 0, i === 0)])),
+      new Map([[pages[1], "2026-12-27T08:00:00+00:00"]]),
+      now,
+    );
+    expect(plan.englishLeft).toBe(1);
+  });
+
   it("brings a page back when it is still waiting after 30 days", () => {
     const asked = (date: string) =>
       planIndexRequests(["p0"], statuses, new Map([["p0", date]]), now).today;
