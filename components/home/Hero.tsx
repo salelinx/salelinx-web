@@ -56,12 +56,9 @@ function DeviceLayer({ name, className = '', style }: { name: string; className?
   );
 }
 
-function Phone({ src, delay, children }: { src: string; delay?: string; children: ReactNode }) {
+function Phone({ src, children }: { src: string; children: ReactNode }) {
   return (
-    <div
-      className="hero-phone relative aspect-[1843/3444] h-full [container-type:inline-size]"
-      style={{ animationDelay: delay }}
-    >
+    <div className="relative aspect-[1843/3444] h-full [container-type:inline-size]">
       <Picture src={src} width={1843} height={3444} sizes="45vw" media="(max-width: 639.98px)" className="size-full" />
       {children}
     </div>
@@ -164,11 +161,11 @@ export async function Hero() {
             unit="1cqh"
           />
           <div className="hero-devices flex h-[87%] gap-[3cqw] sm:hidden">
+            <Phone src="/home/phone-android.webp">
+              <AnalyticsPhone />
+            </Phone>
             <Phone src="/home/phone.webp">
               <CrosslistPhone />
-            </Phone>
-            <Phone src="/home/phone-android.webp" delay="-2.6s">
-              <AnalyticsPhone />
             </Phone>
           </div>
           <div className="hero-devices relative aspect-[3000/1240] h-full shrink-0 max-sm:hidden">
