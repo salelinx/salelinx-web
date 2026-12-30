@@ -64,12 +64,12 @@ export async function ToolWall() {
             </p>
           </div>
         </div>
-        <div className="tool-wall mt-10 h-[460px] sm:h-[560px] lg:mt-0 lg:h-full" dir="ltr" aria-hidden>
+        <div className="tool-wall mt-10 h-[578px] sm:h-[560px] lg:mt-0 lg:h-full" dir="ltr" aria-hidden>
           <div className="tool-wall-tilt">
             {COLUMNS.map((column) => (
               <div key={column[0]} className="tool-wall-column">
                 {[...column, ...column].map((tool, i) => (
-                  <div key={i} className="mb-[22px] flex h-[306px] flex-col rounded-3xl bg-white px-5 pb-5 pt-[18px] text-sm leading-snug text-ink">
+                  <div key={i} className="mb-[22px] flex h-[306px] w-[420px] shrink-0 flex-col max-sm:mr-[22px] rounded-3xl bg-white px-5 pb-5 pt-[18px] text-sm leading-snug text-ink">
                     <span className="text-lg font-[650]">{name(tool)}</span>
                     <div className="my-auto">{TOOL_DEMOS[tool]}</div>
                   </div>

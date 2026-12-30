@@ -1246,6 +1246,27 @@ span.restock-at-risk {
 @keyframes tool-wall-drift {
   to { transform: translateY(-50%); }
 }
+@keyframes tool-wall-slide {
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 639px) {
+  .tool-wall {
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .tool-wall-tilt,
+  [dir='rtl'] .tool-wall-tilt {
+    inset: 0 auto auto 0;
+    display: block;
+    height: auto;
+    transform: scale(0.6);
+    transform-origin: 0 0;
+  }
+  .tool-wall-column {
+    display: flex;
+    width: max-content;
+    animation-name: tool-wall-slide;
+  }
+}
 @media (min-width: 1024px) {
   .tool-wall {
     position: absolute;
