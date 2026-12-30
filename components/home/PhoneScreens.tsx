@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { CopyCells, Heading, Logo, ROWS, Rolling, SHOPS, ShopCard, Stat, Trend, play } from './LaptopScreen';
+import { CopyCard, Heading, Logo, ROWS, Rolling, SHOPS, Stat, Trend, play } from './LaptopScreen';
 import { useTick } from './scene-hooks';
 
 const SECONDS = 9;
@@ -29,11 +29,9 @@ export function CrosslistPhone() {
         className="absolute inset-x-0 top-[112px] flex h-[628px] flex-col gap-3 bg-white px-3 pt-3.5 font-normal"
         style={play('laptop-fade', 0, 0.3, 'ease')}
       >
-        <Heading name="Crosslist" from="Vinted to Depop and eBay" to="4 listings crosslisted" at={3.6} />
-        {ROWS.map((brand, row) => (
-          <ShopCard key={brand} brand={brand} className="grid grid-cols-4 gap-2 p-2.5">
-            <CopyCells row={row} pitch={176 + 12} className="h-24" />
-          </ShopCard>
+        <Heading name="Crosslist" from="Vinted to Depop and eBay" to="Live on all 3 shops" at={3.5} />
+        {ROWS.map((brand, i) => (
+          <CopyCard key={brand} i={i} stacked />
         ))}
       </div>
     </Screen>

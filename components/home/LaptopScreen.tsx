@@ -367,59 +367,67 @@ export function CrosslistScene({ onDone }: SceneProps) {
 }
 
 export const ROWS: Brand[] = ['vinted', 'depop', 'ebay'];
-const COPIED = ITEMS.slice(0, 4);
-const dropAt = (row: number, col: number) => 0.5 + col * 0.35 + row * 0.45;
+const HOP_AT = [0, 0.9, 2.3];
+const HOP_S = 0.8;
 
-export function CopyCells({ row, pitch, className = '' }: { row: number; pitch: number; className?: string }) {
-  return COPIED.map((item, col) => (
-    <div key={item.name} className={`relative ${className}`}>
-      {row ? (
-        <>
+export function CopyCard({ i, stacked }: { i: number; stacked?: boolean }) {
+  const item = ITEMS[0];
+  const landed = HOP_AT[i] + HOP_S;
+  return (
+    <ShopCard brand={ROWS[i]} className={stacked ? 'flex items-center gap-3 p-2.5' : 'p-4'}>
+      <div className={`relative shrink-0 ${stacked ? 'size-24' : 'h-[266px]'}`}>
+        {i ? (
           <div
             className="absolute inset-0 rounded-xl border-2 border-dashed border-black/15"
-            style={play('laptop-out', dropAt(row, col) + 0.5, 0.2, 'ease')}
+            style={play('laptop-out', landed - 0.2, 0.2, 'ease')}
           />
-          <Tick delay={dropAt(row, col) + 0.55} className="absolute -right-1.5 -top-1.5 z-20" />
-        </>
-      ) : (
-        [0, 1, 2].map((to) => (
+        ) : (
+          <Photo src={item.src} className="size-full rounded-xl" />
+        )}
+        {i < 2 && (
           <Photo
-            key={to}
             src={item.src}
-            className="absolute inset-0 size-full rounded-xl ring-1 ring-black/10"
+            className="absolute inset-0 z-10 size-full rounded-xl"
             style={
-              to
-                ? ({
-                    '--x': '0px',
-                    '--y': `${to * pitch}px`,
-                    zIndex: 10,
-                    ...play('laptop-fly', dropAt(to, col), 0.55, 'cubic-bezier(0.45,0,0.25,1)'),
-                  } as CSSProperties)
-                : undefined
+              {
+                '--x': stacked ? '0px' : 'calc(100% + 48px)',
+                '--y': stacked ? '188px' : '0px',
+                ...play('laptop-fly', HOP_AT[i + 1], HOP_S, 'cubic-bezier(0.45,0,0.25,1)'),
+              } as CSSProperties
             }
           />
-        ))
-      )}
-    </div>
-  ));
+        )}
+      </div>
+      <div className={`min-w-0 flex-1 ${stacked ? '' : 'my-3'}`} style={i ? play('laptop-fade', landed, 0.3, 'ease') : undefined}>
+        <div className="truncate text-[15px]">{item.name}</div>
+        <div className="text-[25px] font-bold leading-tight">{item.price}</div>
+      </div>
+      <div
+        className={`relative grid shrink-0 place-items-center rounded-xl font-semibold text-[#6d6c76] ring-1 ring-inset ring-black/15 ${
+          stacked ? 'h-10 w-[92px] text-[14px]' : 'h-12 text-[16px]'
+        }`}
+      >
+        {i ? 'Not listed' : 'Live'}
+        {i > 0 && (
+          <span
+            className="absolute inset-0 grid place-items-center rounded-xl bg-[#0b6b49] text-white"
+            style={play('laptop-fade', landed, 0.25, 'ease')}
+          >
+            Listed
+          </span>
+        )}
+      </div>
+    </ShopCard>
+  );
 }
 
 function CopyScene({ onDone }: SceneProps) {
   return (
     <Frame active="Crosslist" seconds={5.8} onDone={onDone}>
-      <Heading name="Crosslist" from="Vinted to Depop and eBay" to="4 listings crosslisted" at={3.6} />
-      <div className="flex flex-col gap-3.5">
-        {ROWS.map((brand, row) => (
-          <div key={brand} className="flex h-[150px] rounded-2xl ring-1 ring-black/10">
-            <div className={`grid w-[168px] shrink-0 place-items-center rounded-l-2xl ${HEADER[brand]}`}>
-              <svg viewBox={GLYPH[brand].wordmark.viewBox} style={{ height: 30 }}>
-                {GLYPH[brand].wordmark.d}
-              </svg>
-            </div>
-            <div className="grid flex-1 grid-cols-4 gap-3 p-3">
-              <CopyCells row={row} pitch={150 + 14} />
-            </div>
-          </div>
+      <Heading name="Crosslist" from="Vinted to Depop and eBay" to="Live on all 3 shops" at={3.5} />
+      <div className="grid grid-cols-3 gap-4">
+        {ROWS.map((brand, i) => (
+          <CopyCard key={brand} i={i} />
         ))}
       </div>
     </Frame>
