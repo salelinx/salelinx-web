@@ -37,31 +37,31 @@ export default async function UninstallPage({
   const t = await getTranslations('Uninstall');
 
   return (
-    <main className="mx-auto flex min-h-[70vh] w-full max-w-xl flex-col justify-center gap-6 px-6 py-16">
+    <main className="home-page mx-auto flex min-h-[70vh] w-full max-w-xl flex-col justify-center gap-6 px-6 py-16 text-ink">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+        <h1 className="text-3xl font-[650] tracking-[-0.03em] rtl:tracking-normal">{t('title')}</h1>
+        <p className="mt-3 text-muted">
           {t('subtitle')}
         </p>
       </div>
 
       <UninstallSurvey />
 
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-muted">
         {t('privacyNote')}{' '}
         <Link
           href="/legal/privacy"
-          className="underline underline-offset-2 hover:text-zinc-700 dark:hover:text-zinc-200"
+          className="underline underline-offset-2 hover:text-ink/80"
         >
           {t('privacyLink')}
         </Link>
       </p>
 
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-muted">
         {t('reinstallHint')}{' '}
         <Link
           href="/help"
-          className="underline underline-offset-2 hover:text-zinc-700 dark:hover:text-zinc-200"
+          className="underline underline-offset-2 hover:text-ink/80"
         >
           {t('helpLink')}
         </Link>

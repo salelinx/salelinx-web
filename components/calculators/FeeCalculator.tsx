@@ -172,9 +172,9 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
 
   return (
     <div ref={panelRef}>
-      <div className="overflow-clip rounded-[1.75rem] border border-zinc-200 bg-white shadow-[0_1px_0_rgba(0,0,0,0.02),0_30px_60px_-30px_rgba(24,24,27,0.18)]">
+      <div className="overflow-clip rounded-3xl bg-cream sm:rounded-[30px]">
         <div className="grid lg:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)]">
-          <div className="border-b border-zinc-200 bg-zinc-50/60 lg:border-e lg:border-b-0">
+          <div className="border-b border-ink/10 bg-ink/[0.03] lg:border-e lg:border-b-0">
             <form
               onSubmit={(e) => e.preventDefault()}
               className="space-y-6 p-6 sm:p-8 lg:sticky lg:top-16 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]"
@@ -216,19 +216,19 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
               </div>
               {showsDepop ? depopOptions : null}
               {showsEbay ? ebayOptions : null}
-              <div className="border-t border-zinc-200 pt-5">
+              <div className="border-t border-ink/10 pt-5">
                 <button
                   type="button"
                   aria-expanded={moreOpen}
                   aria-controls="fee-more-options"
                   onClick={() => setMoreOpen((o) => !o)}
-                  className="-my-2 flex w-full items-center justify-between rounded-lg py-2 text-sm font-medium text-zinc-700 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+                  className="-my-2 flex w-full items-center justify-between rounded-lg py-2 text-sm font-medium text-ink/80 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   {showsEbay || showsDepop ? 'Other platform options' : 'Platform options'}
                   <svg
                     aria-hidden
                     viewBox="0 0 16 16"
-                    className={`h-4 w-4 text-zinc-400 transition-transform duration-300 motion-reduce:transition-none ${moreOpen ? 'rotate-180' : ''}`}
+                    className={`h-4 w-4 text-ink/40 transition-transform duration-300 motion-reduce:transition-none ${moreOpen ? 'rotate-180' : ''}`}
                   >
                     <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -254,7 +254,7 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
               {inputs.price > 0 ? `${headline} ${formatGbp(lead.keep)}, ${formatGbp(lead.profit)} profit.` : headline}
             </p>
             <div>
-              <p className="text-[0.9375rem] text-zinc-500">{headline}</p>
+              <p className="text-[0.9375rem] text-muted">{headline}</p>
               <p
                 ref={answerRef}
                 aria-hidden
@@ -263,26 +263,26 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
                 {formatGbp(heroShown)}
               </p>
               {inputs.price > 0 ? (
-                <p className="mt-3 text-[0.9375rem] text-zinc-600">
+                <p className="mt-3 text-[0.9375rem] text-muted">
                   {lead.profit >= 0 ? (
                     <>
-                      <span className="font-medium text-zinc-950">{formatGbp(lead.profit)} profit</span>{' '}
+                      <span className="font-medium text-ink">{formatGbp(lead.profit)} profit</span>{' '}
                       {inputs.itemCost + inputs.packaging > 0
                         ? `after the ${formatGbp(inputs.itemCost + inputs.packaging)} you spent`
                         : 'with nothing spent on it'}
                       {lead.margin !== null ? `, a ${formatPercent(lead.margin)} margin.` : '.'}
                     </>
                   ) : (
-                    <span className="font-medium text-zinc-950">
+                    <span className="font-medium text-ink">
                       A loss of {formatGbp(-lead.profit)} once your costs come off.
                     </span>
                   )}
                 </p>
               ) : null}
               {focused[1] && inputs.price > 0 ? (
-                <p className="mt-1 text-[0.9375rem] text-zinc-600">
+                <p className="mt-1 text-[0.9375rem] text-muted">
                   As an {focused[1].name.replace('eBay, ', 'eBay ')}, you keep{' '}
-                  <span className="font-medium text-zinc-950">{formatGbp(focused[1].keep)}</span>.
+                  <span className="font-medium text-ink">{formatGbp(focused[1].keep)}</span>.
                 </p>
               ) : null}
             </div>
@@ -291,11 +291,11 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
               <h3 className="text-sm font-semibold">
                 The same {inputs.price > 0 ? formatGbp(inputs.price) : ''} sale on each platform
               </h3>
-              <span className="shrink-0 text-xs text-zinc-500">You keep</span>
+              <span className="shrink-0 text-xs text-muted">You keep</span>
             </div>
-            <ol className="mt-2 border-t border-zinc-200">
+            <ol className="mt-2 border-t border-ink/10">
               {results.map((r) => (
-                <li key={r.id} ref={flipRef(r.id)} className="relative border-b border-zinc-200 bg-white">
+                <li key={r.id} ref={flipRef(r.id)} className="relative border-b border-ink/10 bg-cream">
                   <PlatformRow
                     result={r}
                     inputs={inputs}
@@ -313,9 +313,9 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
             <Legend showPostage={!inputs.buyerPaysPostage} />
 
             {inputs.price > 0 ? (
-              <div className="mt-9 rounded-2xl border border-zinc-200 p-5 sm:p-6">
+              <div className="mt-9 rounded-2xl border border-ink/10 p-5 sm:p-6">
                 <h3 className="text-sm font-semibold">Over a tax year</h3>
-                <p className="mt-1 text-[0.8125rem] text-zinc-500">
+                <p className="mt-1 text-[0.8125rem] text-muted">
                   Sell this on {PLATFORM_META[yearSale.id].short} every month and see what HMRC would want,{' '}
                   {year.short}.
                   {yearSale.id !== lead.id ? ' Resellers sell on eBay as a business, so this uses business fees.' : ''}
@@ -354,7 +354,7 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
             ) : null}
           </section>
         </div>
-        <div className="flex flex-col gap-3 border-t border-zinc-200 px-6 py-4 text-[0.8125rem] text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="flex flex-col gap-3 border-t border-ink/10 px-6 py-4 text-[0.8125rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
             Fees checked {FEES_CHECKED} (Etsy {ETSY_FEES_CHECKED}) against each platform’s own fee page. No
             sign-up. What you type stays in your browser unless you copy a link to share it.
@@ -370,7 +370,7 @@ export function FeeCalculator({ focus }: { focus?: PlatformId[] }) {
                 setCopied(false);
               }
             }}
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-zinc-200 px-4 py-2 font-medium text-zinc-800 transition-colors hover:border-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:self-auto"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/10 px-4 py-2 font-medium text-ink/80 transition-colors hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:self-auto"
           >
             <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5">
               <path
@@ -429,8 +429,8 @@ function PlatformRow({
       aria-controls={`receipt-${r.id}`}
       aria-label={`${meta.name}: you keep ${formatGbp(r.keep)}. ${open ? 'Hide' : 'Show'} the breakdown`}
       onClick={onToggle}
-      className={`grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2.5 px-1 py-4 text-start transition-colors hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-900 sm:grid-cols-[9.5rem_minmax(0,1fr)_minmax(5.75rem,auto)] ${
-        open ? 'bg-zinc-50/70' : ''
+      className={`grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2.5 px-1 py-4 text-start transition-colors hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink sm:grid-cols-[9.5rem_minmax(0,1fr)_minmax(5.75rem,auto)] ${
+        open ? 'bg-ink/[0.03]' : ''
       }`}
     >
       <span className="flex min-w-0 items-center gap-2.5">
@@ -441,7 +441,7 @@ function PlatformRow({
         <svg
           aria-hidden
           viewBox="0 0 16 16"
-          className={`h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+          className={`h-3.5 w-3.5 shrink-0 text-ink/40 transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
         >
           <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -455,7 +455,7 @@ function PlatformRow({
           <BarSeg width={pct(buyerFee)} style={hatch(meta.color, 40)} />
         </span>
         <span
-          className="absolute -top-1.5 -bottom-1.5 w-[2px] rounded-full bg-zinc-900 shadow-[0_0_0_1.5px_white] transition-[inset-inline-start,opacity] duration-500 motion-reduce:transition-none"
+          className="absolute -top-1.5 -bottom-1.5 w-[2px] rounded-full bg-ink shadow-[0_0_0_1.5px_var(--color-cream)] transition-[inset-inline-start,opacity] duration-500 motion-reduce:transition-none"
           style={{
             insetInlineStart: `calc(${pct(price)}% - 2px)`,
             opacity: price > 0 ? 1 : 0,
@@ -471,18 +471,18 @@ function PlatformRow({
 function Legend({ showPostage }: { showPostage: boolean }) {
   const swatch = 'inline-block h-2.5 w-4 rounded-[3px]';
   return (
-    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-zinc-500">
+    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
       <li className="flex items-center gap-2">
         <span aria-hidden className={swatch} style={{ background: 'linear-gradient(90deg,#09B1BA 0 33%,#FF2300 33% 66%,#0064D2 66%)' }} />
         Your profit
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden className={`${swatch} bg-zinc-300`} />
+        <span aria-hidden className={`${swatch} bg-ink/20`} />
         Your costs back
       </li>
       {showPostage ? (
         <li className="flex items-center gap-2">
-          <span aria-hidden className={`${swatch} border border-dashed border-zinc-400`} />
+          <span aria-hidden className={`${swatch} border border-dashed border-ink/30`} />
           Postage you pay
         </li>
       ) : null}
@@ -491,7 +491,7 @@ function Legend({ showPostage }: { showPostage: boolean }) {
         Fees, the platform&rsquo;s money
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden className="inline-block h-3.5 w-[2px] rounded-full bg-zinc-900" />
+        <span aria-hidden className="inline-block h-3.5 w-[2px] rounded-full bg-ink" />
         Your price. Fees past it are paid by the buyer
       </li>
     </ul>
@@ -512,12 +512,12 @@ function Line({
   strong?: boolean;
 }) {
   return (
-    <div className={`flex items-baseline justify-between gap-6 py-1.5 ${strong ? 'border-t border-zinc-200 pt-2.5' : ''}`}>
-      <dt className={strong ? 'font-semibold text-zinc-950' : 'text-zinc-700'}>
+    <div className={`flex items-baseline justify-between gap-6 py-1.5 ${strong ? 'border-t border-ink/10 pt-2.5' : ''}`}>
+      <dt className={strong ? 'font-semibold text-ink' : 'text-ink/80'}>
         {label}
-        {detail ? <span className="block text-xs text-zinc-500">{detail}</span> : null}
+        {detail ? <span className="block text-xs text-muted">{detail}</span> : null}
       </dt>
-      <dd className={`shrink-0 tabular-nums ${strong ? 'font-semibold text-zinc-950' : 'text-zinc-700'}`}>
+      <dd className={`shrink-0 tabular-nums ${strong ? 'font-semibold text-ink' : 'text-ink/80'}`}>
         {sign === '-' ? '− ' : sign === '+' ? '+ ' : ''}
         {formatGbp(amount)}
       </dd>
@@ -541,7 +541,7 @@ function Receipt({ result: r, inputs, best }: { result: PlatformResult; inputs: 
     <div className="px-1 pb-6 sm:ps-[10.5rem]">
       <div className="grid gap-x-10 gap-y-6 text-sm md:grid-cols-2">
         <div>
-          <p className="mb-1 text-xs font-medium text-zinc-500">What the buyer pays</p>
+          <p className="mb-1 text-xs font-medium text-muted">What the buyer pays</p>
           <dl>
           <Line label="Your price" amount={inputs.price} />
           {fee.kind !== 'none' ? <Line label={fee.label.replace(', paid by the buyer', '')} detail={feeDetail} amount={fee.amount} sign="+" /> : null}
@@ -550,7 +550,7 @@ function Receipt({ result: r, inputs, best }: { result: PlatformResult; inputs: 
           </dl>
         </div>
         <div>
-          <p className="mb-1 text-xs font-medium text-zinc-500">What you take home</p>
+          <p className="mb-1 text-xs font-medium text-muted">What you take home</p>
           <dl>
           <Line label="Your price" amount={inputs.price} />
           {r.sellerFees.length === 0 ? (
@@ -567,27 +567,27 @@ function Receipt({ result: r, inputs, best }: { result: PlatformResult; inputs: 
         </div>
       </div>
       {match !== null ? (
-        <p className="mt-5 rounded-xl bg-zinc-100/80 px-4 py-3 text-sm text-zinc-700">
+        <p className="mt-5 rounded-xl bg-ink/[0.06] px-4 py-3 text-sm text-ink/80">
           To keep {formatGbp(best.keep)} here, as you would on {PLATFORM_META[best.id].short}, list it at{' '}
-          <span className="font-semibold text-zinc-950 tabular-nums">{formatGbp(match)}</span>.
+          <span className="font-semibold text-ink tabular-nums">{formatGbp(match)}</span>.
         </p>
       ) : null}
       {inputs.buyerPaysPostage && inputs.postage > 0 && r.id !== 'vinted' ? (
-        <p className="mt-3 text-[0.8125rem] text-zinc-500">
+        <p className="mt-3 text-[0.8125rem] text-muted">
           The buyer&apos;s {formatGbp(inputs.postage)} postage pays for your label, so it nets out of what you keep.
         </p>
       ) : null}
       {r.notes.map((n) => (
-        <p key={n} className="mt-3 text-[0.8125rem] text-zinc-500">
+        <p key={n} className="mt-3 text-[0.8125rem] text-muted">
           {n}
         </p>
       ))}
       <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.8125rem]">
-        <a href={meta.feePage} target="_blank" rel="noopener noreferrer" className="text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950 hover:decoration-zinc-500">
+        <a href={meta.feePage} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-ink/20 underline-offset-4 hover:text-ink hover:decoration-ink/50">
           {meta.short.replace(/ (private|business)$/, '')}&rsquo;s fee page
         </a>
         {meta.guide ? (
-          <Link href={meta.guide} className="text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950 hover:decoration-zinc-500">
+          <Link href={meta.guide} className="text-muted underline decoration-ink/20 underline-offset-4 hover:text-ink hover:decoration-ink/50">
             Our guide to {meta.short.replace(/ (private|business)$/, '')} fees
           </Link>
         ) : null}
@@ -631,7 +631,7 @@ function YearSummary({
   } else if (t.status === 'under-allowance') {
     body = (
       <>
-        That comes to <strong className="font-semibold text-zinc-950">{formatGbpWhole(p.sales)}</strong> of
+        That comes to <strong className="font-semibold text-ink">{formatGbpWhole(p.sales)}</strong> of
         sales, under the {formatGbpWhole(year.tradingAllowance)} trading allowance. No tax,
         and nothing to tell HMRC.
       </>
@@ -657,22 +657,22 @@ function YearSummary({
     body = (
       <>
         That comes to {formatGbpWhole(p.sales)} of sales and {formatGbpWhole(p.profit)} profit. Set aside about{' '}
-        <strong className="font-semibold text-zinc-950">{formatGbp(t.total)}</strong> for tax, or{' '}
-        <strong className="font-semibold text-zinc-950">{formatGbp(p.perSale)} from each sale</strong>.
+        <strong className="font-semibold text-ink">{formatGbp(t.total)}</strong> for tax, or{' '}
+        <strong className="font-semibold text-ink">{formatGbp(p.perSale)} from each sale</strong>.
       </>
     );
   }
 
   return (
-    <div className="mt-5 border-t border-zinc-200 pt-4">
-      <p className="text-[0.9375rem] leading-relaxed text-zinc-600">
+    <div className="mt-5 border-t border-ink/10 pt-4">
+      <p className="text-[0.9375rem] leading-relaxed text-muted">
         {perMonth > 0 ? <>{perMonth} a month on {platform}. </> : null}
         {body}
       </p>
       <Link
         href="/tools/reseller-tax-calculator"
         onClick={handOff}
-        className="mt-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm font-medium text-zinc-950 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900"
+        className="mt-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink"
       >
         See the full tax breakdown
       </Link>

@@ -7,6 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/auth/safe-next";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 function LoginForm() {
   const router = useRouter();
@@ -60,7 +61,7 @@ function LoginForm() {
     <>
       {/* Sign-in with Google auto-provisions an account for first-time Google
           users, so the terms notice must appear before the button here too. */}
-      <p className="mt-6 text-xs text-zinc-500 dark:text-zinc-400">
+      <p className="mt-6 text-xs text-muted">
         {t.rich("login.legalNotice", {
           terms: (chunks) => (
             <Link href="/legal/terms" className="underline">
@@ -79,10 +80,10 @@ function LoginForm() {
         <GoogleSignInButton next={next} />
       </div>
 
-      <div className="my-6 flex items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
-        <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
+      <div className="my-6 flex items-center gap-3 text-xs text-muted">
+        <div className="h-px flex-1 bg-ink/10" />
         {t("orDivider")}
-        <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
+        <div className="h-px flex-1 bg-ink/10" />
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4">
@@ -94,7 +95,7 @@ function LoginForm() {
           placeholder={t("emailPlaceholder")}
           aria-label={t("emailPlaceholder")}
           autoComplete="email"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         <input
           type="password"
@@ -104,12 +105,12 @@ function LoginForm() {
           placeholder={t("passwordPlaceholder")}
           aria-label={t("passwordPlaceholder")}
           autoComplete="current-password"
-          className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+          className={AUTH_INPUT}
         />
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full rounded-lg bg-black px-4 py-3 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+          className={AUTH_BUTTON}
         >
           {status === "submitting"
             ? t("login.submitSubmitting")
@@ -136,8 +137,8 @@ export default function LoginPage() {
   // useSearchParams needs a Suspense boundary or the route opts out of static
   // rendering at build time. The heading stays outside it, in the server HTML.
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t("login.title")}
       </h1>
       <Suspense>

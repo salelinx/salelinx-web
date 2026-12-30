@@ -41,8 +41,8 @@ export default async function DeleteConfirmPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-xl px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight text-red-600 dark:text-red-400">
+    <main className="home-page mx-auto w-full max-w-xl px-6 py-16 text-ink">
+      <h1 className="text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal text-red-600">
         {t("title")}
       </h1>
       <DeleteAccountConfirm token={token} />

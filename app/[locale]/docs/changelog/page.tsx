@@ -9,7 +9,7 @@ import {
 import type { Locale } from '@/lib/i18n/locales';
 import { pageMetadata } from '@/lib/site';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const LABEL = 'text-sm font-medium';
 
 export async function generateMetadata({
   params,
@@ -37,7 +37,7 @@ export default async function ChangelogPage({
   const entries = listChangelog(locale as Locale);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-12">
+    <main className="home-page mx-auto w-full max-w-3xl px-6 py-12 text-ink">
       <Breadcrumbs
         trail={[
           { label: t('breadcrumbDocs'), href: '/docs' },
@@ -45,11 +45,11 @@ export default async function ChangelogPage({
         ]}
       />
       <header className="mt-8">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('changelog.eyebrow')}</span>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+        <span className={`${LABEL} text-muted`}>{t('changelog.eyebrow')}</span>
+        <h1 className="mt-1 text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-4xl">
           {t('changelog.title')}
         </h1>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 text-muted">
           {t('changelog.body')}
         </p>
       </header>
@@ -58,19 +58,19 @@ export default async function ChangelogPage({
         {entries.map(({ metadata, default: Body }) => (
           <section
             key={metadata.date}
-            className="border-t border-black/10 pt-10 dark:border-white/10"
+            className="border-t border-ink/10 pt-10"
           >
-            <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
+            <span className={`${LABEL} text-muted`}>
               {formatChangelogDate(metadata.date, locale as Locale)}
             </span>
             <div className="mt-2">
               <Body
                 components={{
                   h1: ({ children }) => (
-                    <h2 className="mt-2 mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">{children}</h2>
+                    <h2 className="mt-2 mb-6 text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-4xl">{children}</h2>
                   ),
                   h2: ({ children }) => (
-                    <h3 className="mt-10 mb-4 text-xl font-semibold tracking-tight sm:text-2xl">{children}</h3>
+                    <h3 className="mt-10 mb-4 text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-2xl">{children}</h3>
                   ),
                 }}
               />

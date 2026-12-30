@@ -45,17 +45,17 @@ export const STATE_META: Record<
   ok: {
     dot: 'bg-emerald-500',
     badge:
-      'border-emerald-500/30 bg-emerald-500/[0.08] text-emerald-700 dark:text-emerald-400',
+      'border-emerald-500/30 bg-emerald-500/[0.08] text-emerald-700',
   },
   degraded: {
     dot: 'bg-amber-500',
     badge:
-      'border-amber-500/30 bg-amber-500/[0.08] text-amber-700 dark:text-amber-400',
+      'border-amber-500/30 bg-amber-500/[0.08] text-amber-700',
   },
   down: {
     dot: 'bg-rose-500',
     badge:
-      'border-rose-500/30 bg-rose-500/[0.08] text-rose-700 dark:text-rose-400',
+      'border-rose-500/30 bg-rose-500/[0.08] text-rose-700',
   },
 };
 

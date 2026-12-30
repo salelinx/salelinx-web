@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
+const LABEL = "text-sm font-medium";
 const LINK =
-  "rounded-full border border-black/10 px-6 py-3 text-sm font-medium dark:border-white/20";
+  "inline-flex h-12 items-center justify-center rounded-xl px-5 font-medium ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white";
 
 export default async function RedeemPage({
   params,
@@ -41,24 +41,24 @@ export default async function RedeemPage({
   const signedIn = Boolean(auth?.user);
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 pt-10 pb-24">
+    <main className="home-page mx-auto w-full max-w-2xl px-6 pt-10 pb-24 text-ink">
       {/* Someone arriving from a cold email decides in about two seconds
           whether this is really us, so the wordmark leads. */}
-      <Link href="/" className="text-lg font-semibold tracking-tight">
+      <Link href="/" className="text-lg font-[650] tracking-[-0.025em] rtl:tracking-normal">
         SaleLinx
       </Link>
-      <hr className="mt-4 mb-12 border-black/10 dark:border-white/15" />
+      <hr className="mt-4 mb-12 border-ink/10" />
 
-      <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
+      <span className={`${LABEL} text-muted`}>
         Creator code
       </span>
-      <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h1 className="mt-6 text-4xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-5xl">
         {normalised}
       </h1>
 
       {signedIn ? (
         <>
-          <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">
+          <p className="mt-6 text-lg text-muted">
             Redeem this and your account moves onto the plan it carries. No card
             needed, and it will not renew into a charge when it runs out.
           </p>
@@ -66,14 +66,14 @@ export default async function RedeemPage({
         </>
       ) : (
         <>
-          <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">
+          <p className="mt-6 text-lg text-muted">
             Create an account or sign in first, then open this link again to
             redeem it. The code stays valid until you do.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/auth/signup"
-              className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             >
               Create an account
             </Link>

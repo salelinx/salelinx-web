@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "在一个地方同时经营 Depop、Vinted 和 eBay。",
     "sectionProduct": "产品",
+    "sectionTools": "工具",
     "sectionResources": "资源",
     "sectionLegal": "法律",
     "linkFeatures": "功能",
@@ -39,6 +40,7 @@
     "linkTools": "计算器",
     "linkChangelog": "更新日志",
     "linkStatus": "平台状态",
+    "linkAffiliates": "联盟计划",
     "linkPrivacy": "隐私政策",
     "linkTerms": "服务条款",
     "linkDpa": "数据处理附录",
@@ -94,131 +96,68 @@
     "checkStatus": "查看服务状态"
   },
   "Home": {
-    "introducing": "隆重推出 SaleLinx",
     "heroEyebrow": "已支持 <depop></depop> + <vinted></vinted>",
-    "heroTitle": "一个工具，搞定 <logos>Depop、Vinted 和 eBay</logos>",
-    "heroSubtitle": "让你可以<word></word>",
-    "heroWords": [
-      "几秒内跨平台上架商品。",
-      "自动重新上架商品。",
-      "立即刷新商品。",
-      "一键同步库存！",
-      "一键回复买家。",
-      "上架速度快 10 倍。",
-      "每周省下好几个小时。",
-      "不再错过任何一单！",
-      "随时掌握消息动态。",
-      "轻松把店铺做大。",
-      "省掉重复的手动操作。",
-      "专注在卖得动的商品上。",
-      "多发货，少焦虑。",
-      "更聪明地卖，而不是更累地卖。"
-    ],
+    "heroTitle": "一处管理所有店铺",
+    "heroSubtitle": "在 Depop、Vinted 和 eBay 之间同步商品、回复报价并查看利润",
     "ctaSeePricing": "查看价格",
     "ctaSeeFeatures": "查看功能",
     "ctaGetStarted": "开始使用",
     "ctaAddToChrome": "添加到 Chrome",
     "ctaSignIn": "登录",
-    "previewEyebrow": "试用在线演示",
-    "preview": {
-      "tabs": {
-        "listings": "商品",
-        "analytics": "数据分析",
-        "crosslist": "跨平台上架",
-        "shopDesigner": "店铺设计器",
-        "restocker": "库存同步",
-        "relister": "重新上架",
-        "priceDrops": "降价",
-        "followBot": "关注机器人",
-        "offers": "报价",
-        "autoOffers": "自动报价",
-        "conversations": "对话",
-        "labels": "面单"
-      },
-      "headers": {
-        "listings": {
-          "title": "我的商品",
-          "meta": "店内 128 件"
-        },
-        "crosslist": {
-          "title": "跨平台上架",
-          "meta": "Vinted 到 Depop"
-        },
-        "shopDesigner": {
-          "title": "店铺设计器",
-          "meta": "Depop 布局"
-        },
-        "restocker": {
-          "title": "库存同步",
-          "meta": "每 6 小时"
-        },
-        "relister": {
-          "title": "重新上架",
-          "meta": "刷新排名"
-        },
-        "priceDrops": {
-          "title": "降价",
-          "meta": "已安排 4 项"
-        },
-        "followBot": {
-          "title": "关注机器人",
-          "meta": "今日 218 / 500"
-        },
-        "offers": {
-          "title": "报价",
-          "meta": "6 条待处理"
-        },
-        "autoOffers": {
-          "title": "自动报价",
-          "meta": "运行中"
-        },
-        "conversations": {
-          "title": "收件箱",
-          "meta": "3 条未读"
-        },
-        "labels": {
-          "title": "面单",
-          "meta": "5 张待打印"
-        }
-      }
+    "guides": {
+      "title": "卖家指南",
+      "taxCta": "计算我的税额",
+      "feeCalculators": "费用计算器",
+      "all": "查看全部指南"
     },
     "finalCta": {
-      "title": "在一个面板里管理你所有的店铺。",
-      "body": "一键安装。开始 14 天 Starter 免费试用，需要绑定支付卡。",
+      "title": "在一个面板里管理你所有的店铺",
+      "body": "一键安装。基础版免费且无需绑卡，Starter 可免费试用 14 天。",
       "primary": "免费开始使用",
       "secondary": "查看价格",
       "tertiary": "添加到 Chrome"
     },
-    "panelCarousel": {
-      "eyebrow": "面板内部",
-      "title": "一切都在一个面板中完成",
-      "subtitle": "来自真实 Depop 店铺的截图。"
-    },
-    "featuresSection": {
-      "eyebrow": "功能",
-      "title": "所有工具，就在你销售的地方。",
-      "scenes": {
-        "crosslist": "选择任意商品，SaleLinx 帮你在 Depop、Vinted 或 eBay 上填好。",
-        "listings": "Depop、Vinted 和 eBay 的商品集中在一个列表。修改和重新上架会直接保存到 eBay。",
-        "bulkEdit": "选中任意数量的商品，批量修改价格和照片、开启 Depop 折扣，或复制为草稿。",
-        "restocker": "在一个平台售出，其他平台自动下架。",
-        "analytics": "Depop、Vinted 和 eBay 的销售集中在一个标签页，显示扣除商品成本和支出后你真正留下的利润。",
-        "deadStock": "按上架时长、浏览量和点赞数为每件商品打分，并为滞销商品给出处理建议。",
-        "priceDrops": "价格按你设定的周期自动下调，绝不低于你的底价。",
-        "refresher": "从下往上重新保存你的店铺，按原有顺序重回顶部。",
-        "followBot": "自动关注最有可能向你购买的买家。",
-        "inbox": "所有店铺的议价和消息，集中在一个列表。",
-        "sendOffers": "每个点赞或关注商品的人都会收到你设定折扣的报价，绝不低于你的底价。",
-        "autoOffers": "高于你设定比例的议价自动接受，其余的等你决定。",
-        "labels": "当天所有运单合并成一个 PDF，直接打印。"
+    "toolWall": {
+      "title": "20 个工具\n1 个面板",
+      "body": "在 <depop>Depop</depop>、<vinted>Vinted</vinted> 和 <ebay>eBay</ebay> 上运行，\n就在你本来销售的地方",
+      "groups": {
+        "list": "上架",
+        "seen": "获得曝光",
+        "sell": "成交",
+        "after": "售出之后"
       },
-      "prev": "上一个功能",
-      "next": "下一个功能"
+      "tools": {
+        "crosslist": "把商品复制到你的其他店铺，尺码和分类自动填好",
+        "listings": "三个店铺的所有商品集中在一个网格",
+        "bulkEdit": "一次性批量修改价格、标题和照片",
+        "shopDesigner": "拖动排列你的 Depop 店铺顺序",
+        "linking": "匹配你各个店铺里的同一件商品",
+        "refresh": "按计划把你的 Depop 商品重新顶到前面",
+        "relist": "重新创建旧商品，让它们在搜索中以新品出现",
+        "followBot": "关注最有可能向你购买的人",
+        "priceDrops": "按计划降价，到你的底价就停止",
+        "deadStock": "显示哪些商品卖不动，以及压在里面的资金",
+        "offers": "在一个地方接受、还价或拒绝所有店铺的报价",
+        "autoAccept": "按你设定的规则自动接受合适的报价",
+        "autoOffers": "向每个点赞你商品的人发送报价",
+        "messages": "所有买家聊天集中在一个收件箱",
+        "restocker": "在一个店铺售出，其他店铺自动下架",
+        "labels": "把一整天的面单合并成一个 PDF",
+        "analytics": "扣除商品成本和支出后，你真正赚到的钱",
+        "createListing": "商品只写一次，同时发布到你的所有店铺",
+        "autoFill": "读取你的照片，自动填写标题、描述和分类",
+        "csvImport": "把库存表格导入为商品",
+        "backup": "保存商品和照片的副本，即使商品被下架也还在"
+      }
     },
-    "pricingEyebrow": "价格",
     "faqMore": "查看全部问题",
-    "ctaNote": "14 天免费试用 · 随时取消",
-    "videoLabel": "观看 SaleLinx 功能演示"
+    "alsoOn": "也支持",
+    "chromeOnComputer": "电脑版 Chrome",
+    "video": {
+      "title": "看看实际效果",
+      "body": "不到五分钟，看完整个面板",
+      "question": "SaleLinx 如何运作？"
+    }
   },
   "LanguageSwitcher": {
     "label": "语言",
@@ -303,7 +242,13 @@
       "submitSubmitting": "正在验证…",
       "invalidTitle": "链接不完整",
       "invalidBody": "这个链接缺少我们需要的信息，可能被你的邮件客户端改动过。",
-      "requestNew": "申请一个新链接"
+      "requestNew": "申请一个新链接",
+      "doneTitle": "你的邮箱已确认",
+      "doneContinue": "继续",
+      "retryBody": "确认未成功，请点击“确认”。",
+      "usedTitle": "这个链接已被使用或已过期",
+      "usedBody": "你的邮箱可能已经确认，请先尝试登录。",
+      "usedSignUpAgain": "重新注册以获取新链接"
     },
     "linkError": {
       "title": "这个链接无法使用",
@@ -413,7 +358,7 @@
   },
   "DeleteAccount": {
     "title": "删除账户",
-    "body": "永久删除你的账户以及其中的一切：商品、图片、已连接的平台账号、使用记录和支持工单。生效中的订阅会立即取消，账单周期内剩余的时间不予退款。此操作无法撤销。",
+    "body": "永久删除你的账户以及其中的一切：商品、图片、已连接的平台账号、使用记录和支持工单。生效中的订阅会立即取消，账单周期内剩余的时间不予退款。如果你是在 iPhone 应用里订阅的，只有你自己能取消该订阅：请在 iPhone 的“设置”中点击你的姓名 >“订阅”进行取消，否则 Apple 会继续扣费。此操作无法撤销。",
     "cta": "删除账户",
     "confirmBody": "我们会向 <email></email> 发送确认链接。在你打开链接并再确认一次之前，不会删除任何内容。请输入密码以继续。",
     "confirmBodyNoPassword": "我们会向 <email></email> 发送确认链接。在你打开链接并再确认一次之前，不会删除任何内容。你的账户使用 Google 登录，所以不需要密码。",
@@ -428,7 +373,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "确定删除你的账户吗？",
-    "body": "这是最后一步。确认后将永久删除你的 SaleLinx 账户以及其中的一切：商品、图片、已连接的平台账号、使用记录和支持工单。生效中的订阅会立即取消，账单周期内剩余的时间不予退款。此操作无法撤销。",
+    "body": "这是最后一步。确认后将永久删除你的 SaleLinx 账户以及其中的一切：商品、图片、已连接的平台账号、使用记录和支持工单。生效中的订阅会立即取消，账单周期内剩余的时间不予退款。如果你是在 iPhone 应用里订阅的，只有你自己能取消该订阅：请在 iPhone 的“设置”中点击你的姓名 >“订阅”进行取消，否则 Apple 会继续扣费。此操作无法撤销。",
     "confirm": "永久删除我的账户",
     "deleting": "正在删除...",
     "keepAccount": "保留我的账户",
@@ -594,57 +539,7 @@
     "metaTitle": "功能：Depop、Vinted 和 eBay 的跨平台上架、重新上架与自动化",
     "metaDescription": "SaleLinx 为 Depop、Vinted 和 eBay 卖家提供的全部功能：跨平台上架、重新上架、刷新、库存同步、报价、消息、快递面单、销售数据分析等，都在一个浏览器面板里完成。",
     "hero": {
-      "title": "SaleLinx 能为你做的一切。"
-    },
-    "sectionHeader": {
-      "eyebrow": "第 01 部分 / 功能",
-      "title": "SaleLinx 还能做的其他事。",
-      "body": "按你实际的使用场景分组。可以快速浏览各个分类，也可以直接跳到你想找的功能。"
-    },
-    "sectionNavAria": "页面章节",
-    "headlines": {
-      "eyebrow": "从这里开始",
-      "title": "卖家安装 SaleLinx 的理由。",
-      "description": "大多数人是为了其中之一而来。其余功能都在下面。",
-      "learnMore": "了解更多",
-      "items": {
-        "crosslist": {
-          "short": "跨平台上架",
-          "title": "一键在 Depop、Vinted 和 eBay 之间跨平台上架",
-          "body": "选中一个商品，点击跨平台上架，另一个平台的表单就会自动填好。分类、尺码和成色都会替你转换，几秒钟后副本就会以草稿形式出现在 Depop、Vinted 或 eBay。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "relist": {
-          "short": "重新上架",
-          "title": "重新上架，保持靠前",
-          "body": "用调整过的图片和标题重建陈旧的商品，然后删掉原来的，让它重新爬回搜索结果前面。可以自己动手运行，也可以让它每隔几小时自动运行。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "restocker": {
-          "short": "库存同步",
-          "title": "两个店铺都不会超卖",
-          "body": "在 Depop 卖出了？SaleLinx 会在同一分钟内把 Vinted 上的同款下架。反过来也一样，所以同一批库存可以放心同时挂在两个店铺。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "oneInbox": {
-          "short": "统一收件箱",
-          "title": "报价和消息集中一处",
-          "body": "两个店铺的每一条报价和每一条买家消息，都汇总到同一个列表。设置规则自动接受合适的报价，你只需要处理真正重要的对话。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "labels": {
-          "short": "快递面单",
-          "title": "快递面单，可以批量打印",
-          "body": "把一整天订单的面单 PDF 下载并合并，一次性送进打印机，不用挨个订单去点。",
-          "works": "<depop></depop> + <vinted></vinted>"
-        }
-      }
-    },
-    "ctaSection": {
-      "eyebrow": "你随时可以开始",
-      "title": "就在你平时卖货的浏览器里开始。",
-      "getStarted": "开始使用",
-      "seePricing": "查看价格"
+      "title": "SaleLinx 能为你做的一切"
     },
     "chapter": {
       "listings": {
@@ -803,81 +698,63 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "创建商品"
+      },
+      "autoFill": {
+        "name": "AI 自动填写"
+      },
       "listings": {
-        "name": "我的商品",
-        "detail": "Depop、Vinted 和 eBay 的所有商品并排显示。按价格、日期或状态排序和筛选，快速编辑单件商品或一次批量修改，用内置编辑器整理照片，安排草稿稍后发布，还能把全部商品导出为 CSV。"
+        "name": "我的商品"
       },
       "analytics": {
-        "name": "数据分析",
-        "detail": "Depop、Vinted 和 eBay 的销售汇总在一个标签页里：扣除商品成本和支出后的净利润、各平台并排对比，以及可导出 CSV、方便报税的账目。"
+        "name": "数据分析"
       },
       "grow": {
-        "name": "涨粉",
-        "detail": "关注机器人可以关注 Depop、Vinted 和 eBay 上任意账号的粉丝或其关注的人。在 Depop 上还能以某个账号的买家、评价者或点赞某件商品的所有人为目标，取消关注机器人则帮你清理旧的关注。"
+        "name": "涨粉"
       },
       "relist": {
-        "name": "重新上架",
-        "detail": "用微调过的照片、标题和价格重新创建表现乏力的商品，然后删除原商品，让它们在搜索中以新品身份重新出现。选好一整批，交给它逐个处理。"
+        "name": "重新上架"
       },
       "refresh": {
-        "name": "刷新",
-        "detail": "一键从下往上重新保存你的商品，让它们在搜索中重新靠前，同时店铺保持你设定的顺序。可设置每 4、6、8、12 或 24 小时自动运行。"
+        "name": "刷新"
       },
       "crosslist": {
-        "name": "跨平台上架",
-        "detail": "在 Depop、Vinted 和 eBay 之间任意方向发布商品，无需重新输入。类目、尺码、成色、颜色、品牌和 eBay 商品属性都会自动转换，审核步骤让你在上线前检查和编辑每件商品，并先显示 eBay 费用。粘贴多个商品链接即可一次添加。库存来自别处？导入 dotb 或 Shopify 的 CSV 即可。"
+        "name": "跨平台上架"
       },
       "shopDesigner": {
-        "name": "店铺设计器",
-        "detail": "把商品拖成你希望买家看到的顺序，SaleLinx 会重新保存它们，让你的 Depop 店铺保持一致。"
+        "name": "店铺设计器"
       },
       "deadStock": {
-        "name": "滞销库存",
-        "detail": "标记出上架已久、关注度低的商品，显示压在其中的资金，并让你一键降价 10%、重新上架或删除。"
+        "name": "滞销库存"
       },
       "autoOffers": {
-        "name": "自动报价",
-        "detail": "点赞过你 Vinted 商品的买家会自动收到你的报价，把关注变成成交。"
+        "name": "自动报价"
       },
       "linking": {
-        "name": "关联",
-        "detail": "自动识别哪些 Depop、Vinted 和 eBay 商品是同一件，一键关联。关联后的商品显示为一行，并启用库存同步。"
+        "name": "关联"
       },
       "restocker": {
-        "name": "库存同步",
-        "detail": "当商品在一个店铺售出，SaleLinx 会立即下架或补货其他店铺里的对应商品，让你在各个平台上架同一批库存也不会超卖。适用于已关联的商品。"
+        "name": "库存同步"
       },
       "priceDrops": {
-        "name": "降价",
-        "detail": "选择商品、降价比例和频率，SaleLinx 会按计划降价，直到达到你设定的最低价。"
+        "name": "降价"
       },
       "offers": {
-        "name": "报价",
-        "detail": "所有店铺的报价并排显示，无需切换标签页即可接受、还价或拒绝。设置自动接受规则，即要价的百分比加上一个最低价，合适的报价会自动帮你接下。"
+        "name": "报价"
       },
       "messages": {
-        "name": "消息",
-        "detail": "Depop、Vinted 和 eBay 的买家消息集中在一个收件箱，不会漏掉任何一条。"
+        "name": "消息"
       },
       "labels": {
-        "name": "面单",
-        "detail": "选中某一天的 Depop、Vinted 和 eBay 订单，SaleLinx 会把它们的面单合并成一个 PDF，可一次性打印或发到你的邮箱。它还能替你给已完成的 Vinted 订单留下评价。"
+        "name": "面单"
       }
     },
-    "only": {
-      "depop": "仅限 Depop",
-      "vinted": "仅限 Vinted"
-    },
-    "learnMore": "了解更多",
-    "finalCta": {
-      "title": "这就是全部 14 项。一个面板，所有店铺。",
-      "body": "免费试用全部功能 14 天，然后选择适合你店铺的方案。"
-    }
+    "learnMore": "了解更多"
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "第 02 部分 / 价格",
-      "title": "选一个套餐。随时切换，随时取消。",
+      "title": "选一个套餐，随时切换或取消",
       "body": "每个套餐用的都是同一个扩展。级别越高，每月额度越大，还会解锁自动报价、库存同步这类更重的自动化功能。"
     },
     "popular": "热门",
@@ -890,7 +767,7 @@
     "basicNote": "<strong>基础版免费。</strong>没有订阅时，你仍可使用我的商品和数据分析，每月 {crosslists} 次跨平台发布和 {relists} 次重新发布。无需绑卡。",
     "ebayNote": "大多数功能适用于 Depop、Vinted 和 eBay。关注、取消关注和库存同步仅适用于 Depop 和 Vinted，自动刷新和店铺设计器仅适用于 Depop。",
     "unlimited": "无限",
-    "notIncluded": "不包含",
+    "everythingIn": "包含{plan}全部功能",
     "cloudStorage": "云端存储",
     "storageGb": "{value} GB",
     "storageMb": "{value} MB",
@@ -903,6 +780,12 @@
       "cta": "开始免费试用"
     },
     "tier": {
+      "basic": {
+        "name": "基础版",
+        "tagline": "无需绑卡",
+        "price": "免费",
+        "cta": "立即试用"
+      },
       "starter": {
         "tagline": "业余卖家"
       },
@@ -924,6 +807,11 @@
       "support_response_hours": "支持响应"
     },
     "feature": {
+      "create_listing": "创建商品",
+      "ai_autofill": "AI 自动填写",
+      "bulk_edit": "批量编辑",
+      "duplicate": "复制商品",
+      "csv_import": "CSV 导入",
       "auto_refresh": "自动刷新",
       "cloud_sync": "云端同步",
       "shop_designer": "店铺设计器",
@@ -1049,7 +937,7 @@
     "metaTitle": "常见问题解答",
     "metaDescription": "关于 SaleLinx 的常见问题快速解答：免费试用、账单与套餐、你的账户、隐私，以及 Chrome 扩展的故障排查。",
     "eyebrow": "常见问题",
-    "title": "常见问题。",
+    "title": "常见问题",
     "body": "我们被问得最多的问题的快速解答。想看完整的操作步骤？<docs>浏览文档</docs>。",
     "search": {
       "placeholder": "搜索常见问题...",
@@ -1060,24 +948,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "路线图",
-      "title": "SaleLinx 要往哪里走。",
+      "title": "SaleLinx 要往哪里走",
       "body": "公开展示正在评估、正在开发和已经发布的内容。日期是目标，不是承诺。"
     },
     "empty": "这里还没有内容。",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / 以后",
         "title": "探索中",
         "blurb": "我们正在评估的想法。时间上不做承诺。"
       },
       "building": {
-        "eyebrow": "02 / 接下来",
         "title": "开发中",
         "blurb": "正在积极开发，即将推出。"
       },
       "shipped": {
-        "eyebrow": "03 / 已完成",
         "title": "已发布",
         "blurb": "已在最新版扩展中提供。",
         "changelogLink": "查看完整更新日志"
@@ -1163,6 +1047,7 @@
     "metaTitle": "欢迎使用 SaleLinx",
     "title": "欢迎使用 SaleLinx",
     "subtitle": "将 SaleLinx 添加到 Chrome 即可开始。",
+    "appSubtitle": "下载 SaleLinx 应用即可开始。",
     "addToChrome": "添加到 Chrome",
     "toAccount": "前往我的账户",
     "phoneSubtitle": "SaleLinx 是 Chrome 扩展，只能安装在电脑上，无法安装在手机上。",

@@ -3,10 +3,9 @@ import { PricingCards } from "@/components/features/PricingCards";
 import { ReferralDiscountBanner } from "@/components/ReferralDiscountBanner";
 import { AffiliateDiscountBanner } from "@/components/AffiliateDiscountBanner";
 import { Icon, type IconName } from "@/components/Icon";
+import { SectionHeading } from "@/components/home/SectionHeading";
 import type { TierConfig, TierId } from "@/lib/types/tiers";
 import { BASIC_LIMITS } from "@/lib/basic-plan";
-
-const MONO = "font-mono text-[0.68rem] uppercase tracking-[0.12em]";
 
 const PAID_TIER_ORDER: Exclude<TierId, "trial">[] = ["starter", "pro", "business"];
 
@@ -26,20 +25,24 @@ const TIER_META: Record<
 };
 
 const FEATURE_ICONS: Record<string, IconName> = {
-  analytics: "chart",
-  auto_refresh: "clock",
-  cloud_sync: "lock",
+  create_listing: "plus",
+  ai_autofill: "sparkles",
+  bulk_edit: "rows",
+  duplicate: "copy",
+  csv_import: "file",
+  analytics: "line-chart",
+  auto_refresh: "refresh",
   shop_designer: "layout",
   dead_stock: "search",
-  restocker: "rotate",
-  auto_offer: "zap",
-  shipping_labels: "box",
-  messages: "message",
+  restocker: "cube",
+  auto_offer: "heart",
+  shipping_labels: "truck",
+  messages: "chat-bubble",
   offers: "tag",
-  auto_markdown: "sparkle",
+  auto_markdown: "trending-down",
   account_linking: "link",
-  preset_sync: "sync",
-  custom_dashboards: "grid",
+  preset_sync: "bookmark",
+  custom_dashboards: "chart",
 };
 
 const LIMIT_ORDER = [
@@ -53,17 +56,20 @@ const LIMIT_ORDER = [
   "support_response_hours",
 ] as const;
 
-// The Analytics tab is on every plan, Basic included, so it has no key in
-// tier_limits.features and the extension never gates it. It is listed so the
-// cards don't suggest it is paid: the row under it, dead_stock, is the Dead
-// stock view inside Analytics, which is Starter and up.
-const ALWAYS_INCLUDED = new Set<string>(["analytics"]);
+// On every plan, so none of these has a key in tier_limits.features.
+const BASIC_FEATURES = [
+  "create_listing",
+  "ai_autofill",
+  "bulk_edit",
+  "analytics",
+  "duplicate",
+  "csv_import",
+] as const;
 
 const FEATURE_ORDER = [
   "messages",
   "offers",
   "preset_sync",
-  "analytics",
   "dead_stock",
   "shop_designer",
   "auto_offer",
@@ -74,6 +80,8 @@ const FEATURE_ORDER = [
   "restocker",
   "auto_markdown",
 ] as const;
+
+const BOLD = new Set<string>(["restocker", "auto_markdown"]);
 
 type LimitKey = (typeof LIMIT_ORDER)[number];
 
@@ -102,179 +110,141 @@ function makeFormatLimit(
   };
 }
 
+function limitRows(limits: TierConfig["limits"]) {
+  return LIMIT_ORDER.filter((k) => limits[k] !== undefined && (k !== "cloud_storage_bytes" || limits[k] !== 0)).length;
+}
+
 function FeatureList({
   tier,
+  rows,
+  below,
   formatLimit,
   t,
 }: {
-  tier: TierConfig;
+  tier: Pick<TierConfig, "limits" | "features">;
+  rows: number;
+  below?: { name: string; features: TierConfig["features"] };
   formatLimit: (key: LimitKey, value: number | null) => string;
   t: (key: string, values?: Record<string, string | number>) => string;
 }) {
   return (
-    <ul className="mt-6 space-y-2 text-sm">
-      {LIMIT_ORDER.filter(
-        (k) => k !== "cloud_storage_bytes" && tier.limits[k] !== undefined,
-      ).map((key) => (
-        <li key={key} className="flex justify-between gap-2">
-          <span className="text-zinc-600 dark:text-zinc-400">
-            {t(`limit.${key}`)}
-          </span>
-          <span className="font-medium">
-            {formatLimit(key, tier.limits[key])}
-          </span>
-        </li>
-      ))}
-
-      {(() => {
-        const storage = tier.limits.cloud_storage_bytes;
-        const included =
-          storage !== undefined && (storage === null || storage > 0);
-        return (
-          <li
-            className={`flex items-center gap-2 ${
-              included ? "" : "text-zinc-400 dark:text-zinc-600"
-            }`}
-          >
-            <Icon name="cloud" className="h-4 w-4 shrink-0" />
-            <span
-              className={`flex-1 ${included ? "" : "line-through decoration-zinc-300 dark:decoration-zinc-700"}`}
-            >
-              {t("cloudStorage")}
-              <NotIncluded included={included} t={t} />
+    <div className="@container mt-6 text-[0.9375rem]">
+      <ul className="space-y-2.5">
+        {LIMIT_ORDER.filter(
+          (k) => k !== "cloud_storage_bytes" && tier.limits[k] !== undefined,
+        ).map((key) => (
+          <li key={key} className="flex justify-between gap-2">
+            <span className="opacity-75">
+              {t(`limit.${key}`)}
             </span>
-            {included && storage !== undefined && (
+            <span className="font-medium">
+              {formatLimit(key, tier.limits[key])}
+            </span>
+          </li>
+        ))}
+
+        {(() => {
+          const storage = tier.limits.cloud_storage_bytes;
+          const included =
+            storage !== undefined && (storage === null || storage > 0);
+          if (!included) return null;
+          return (
+            <li className="flex items-center gap-2">
+              <Icon name="cloud" className="h-4 w-4 shrink-0" />
+              <span className="flex-1">{t("cloudStorage")}</span>
               <span className="font-medium">
                 {formatLimit("cloud_storage_bytes", storage)}
               </span>
-            )}
-          </li>
-        );
-      })()}
+            </li>
+          );
+        })()}
 
-      {FEATURE_ORDER.map((key) => {
-        const included = ALWAYS_INCLUDED.has(key) || Boolean(tier.features[key]);
-        return (
+        {Array.from({ length: rows - limitRows(tier.limits) }, (_, i) => (
+          <li key={i} aria-hidden className="max-md:hidden">&nbsp;</li>
+        ))}
+      </ul>
+
+      <ul className="mt-5 grid gap-x-1.5 gap-y-2.5 border-t border-current/10 pt-5 text-[0.8125rem] hyphens-auto @[14rem]:grid-cols-[auto_auto] @[19rem]:gap-x-3 @[19rem]:text-sm">
+        {below && <li className="col-span-full font-medium">{t("everythingIn", { plan: below.name })}</li>}
+        {(below
+          ? FEATURE_ORDER.filter((key) => tier.features[key] && !below.features[key])
+          : BASIC_FEATURES
+        ).map((key) => (
           <li
             key={key}
-            className={`flex items-center gap-2 ${
-              included ? "" : "text-zinc-400 dark:text-zinc-600"
-            }`}
+            className={`flex items-center gap-1.5 @[19rem]:gap-2 ${BOLD.has(key) ? "font-bold" : ""} ${key === "custom_dashboards" ? "col-span-full" : ""}`}
           >
-            <Icon name={FEATURE_ICONS[key]} className="h-4 w-4 shrink-0" />
-            <span
-              className={
-                included
-                  ? ""
-                  : "line-through decoration-zinc-300 dark:decoration-zinc-700"
-              }
-            >
-              {t(`feature.${key}`)}
-              <NotIncluded included={included} t={t} />
-            </span>
+            <Icon name={FEATURE_ICONS[key]} className="size-3.5 shrink-0 @[19rem]:size-4" />
+            {t(`feature.${key}`)}
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </div>
   );
-}
-
-// A missing feature is shown only by grey strikethrough, which is styling:
-// screen readers, and the search and AI crawlers that read the page as text,
-// saw every feature listed under every plan, so an answer engine could say
-// Starter has the Restocker. This puts "(not included)" in the text itself.
-function NotIncluded({
-  included,
-  t,
-}: {
-  included: boolean;
-  t: (key: string) => string;
-}) {
-  if (included) return null;
-  return <span className="sr-only">{` (${t("notIncluded")})`}</span>;
 }
 
 export async function PricingSection({
   tiers,
   standalone = false,
-  eyebrow,
-  centered = false,
 }: {
   tiers: TierConfig[];
   standalone?: boolean;
-  eyebrow?: string;
-  centered?: boolean;
 }) {
   const t = await getTranslations("Pricing");
   const formatLimit = makeFormatLimit(t);
 
-  const cards = PAID_TIER_ORDER.flatMap((tierId) => {
+  const rows = Math.max(...tiers.map((tier) => limitRows(tier.limits)));
+
+  const paid = PAID_TIER_ORDER.flatMap((tierId) => {
     const tier = tiers.find((row) => row.tier_id === tierId);
-    if (!tier) return [];
+    return tier ? [{ tierId, tier }] : [];
+  });
+  const cards = paid.map(({ tierId, tier }, i) => {
+    const below = i
+      ? { name: TIER_META[paid[i - 1].tierId].name, features: paid[i - 1].tier.features }
+      : { name: t("tier.basic.name"), features: {} };
     return {
       tierId,
       ...TIER_META[tierId],
       priceId: PRICE_IDS[tierId],
-      features: <FeatureList tier={tier} formatLimit={formatLimit} t={t} />,
+      features: <FeatureList tier={tier} rows={rows} below={below} formatLimit={formatLimit} t={t} />,
     };
   });
-
-  const Heading = standalone ? "h1" : "h2";
 
   return (
     <section
       id="pricing"
-      className={
-        standalone
-          ? "py-14 sm:py-20"
-          : "scroll-mt-20 border-t border-black/10 py-14 sm:py-20 dark:border-white/10"
-      }
+      className={`py-14 sm:py-20 ${standalone ? "" : "scroll-mt-20"}`}
     >
-      <div className={centered ? "pb-12 text-center" : "pb-12"}>
-        {!standalone && (
-          <span className={`${MONO} text-zinc-500 dark:text-zinc-400`}>
-            {eyebrow ?? t("sectionHeader.eyebrow")}
-          </span>
-        )}
-        <Heading
-          className={
-            centered
-              ? "mx-auto mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50"
-              : "mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
-          }
-        >
-          {t("sectionHeader.title")}
-        </Heading>
-        <p className={`mt-5 max-w-2xl text-base text-zinc-600 dark:text-zinc-400 ${centered ? "mx-auto text-balance" : ""}`}>
-          {t("sectionHeader.body")}
-        </p>
-      </div>
+      {standalone ? (
+        <div className="pb-10 text-ink sm:pb-14">
+          <h1 className="text-balance max-w-3xl text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] sm:text-[3.5rem] rtl:tracking-normal">
+            {t("sectionHeader.title")}
+          </h1>
+          <p className="mt-4 max-w-xl text-pretty text-[1.0625rem] leading-normal text-muted sm:text-lg">
+            {t("sectionHeader.body")}
+          </p>
+        </div>
+      ) : (
+        <SectionHeading title={t("sectionHeader.title")} body={t("sectionHeader.body")} />
+      )}
       <ReferralDiscountBanner />
       <AffiliateDiscountBanner />
 
-      <PricingCards cards={cards} />
+      <PricingCards
+        cards={cards}
+        basicFeatures={
+          <FeatureList
+            tier={{ limits: BASIC_LIMITS, features: {} }}
+            rows={rows}
+            formatLimit={formatLimit}
+            t={t}
+          />
+        }
+      />
 
-      {/* Basic, the free plan, gets a line rather than a card: the cards are
-          the plans you can buy, and Basic is what an account has without one.
-          Its allowances are not in tier_limits, so they come from
-          lib/basic-plan.ts. */}
-      <p className="mt-8 max-w-2xl text-sm text-zinc-600 dark:text-zinc-300">
-        {t.rich("basicNote", {
-          strong: (chunks) => (
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-50">{chunks}</strong>
-          ),
-          crosslists: BASIC_LIMITS.crosslists_per_month,
-          relists: BASIC_LIMITS.relists_per_month,
-        })}
-      </p>
-
-      {/* The cards list every feature, and a few of them don't work on
-          eBay. Said once here rather than on each card. */}
-      <p className="mt-4 max-w-2xl text-xs text-zinc-500 dark:text-zinc-400">
-        {t("ebayNote")}
-      </p>
-      <p className="mt-2 max-w-2xl text-xs text-zinc-500 dark:text-zinc-400">
-        {t("vatNote")}
+      <p className={`mt-6 max-w-5xl text-pretty text-[0.8125rem] leading-normal text-muted ${standalone ? "" : "mx-auto text-center"}`}>
+        {t("ebayNote")} {t("vatNote")}
       </p>
     </section>
   );

@@ -35,13 +35,13 @@ export async function generateMetadata({
   });
 }
 
-const LAST_UPDATED = "2 December 2026";
+const LAST_UPDATED = "27 December 2026";
 
 const SECTIONS: LegalSection[] = [
   {
     heading: "About the affiliate program",
     paragraphs: [
-      "These terms govern the SaleLinx affiliate program, operated by SaleLinx Ltd, a company registered in England and Wales with company number 17351832 and registered office at 34 Sussex Place, London, W2 2TH (\"SaleLinx\", \"we\", \"us\"). The program is by invitation: you take part once we have agreed with you that you will, and given you a code. You must be 18 or over to take part. These terms apply together with anything else we agree with you in writing; where the two differ, what we agreed in writing wins.",
+      "These terms govern the SaleLinx affiliate program, operated by SaleLinx Ltd, a company registered in England and Wales with company number 17351832 and registered office at 34 Sussex Place, London, W2 2TH (\"SaleLinx\", \"we\", \"us\"). You can apply to join, or we may invite you. Either way, you take part once we have agreed with you that you will, and given you a code. You must be 18 or over to take part. These terms apply together with anything else we agree with you in writing; where the two differ, what we agreed in writing wins.",
       "As an affiliate (\"you\") you share your code, or a link that carries it, with people who might use SaleLinx. Customers who subscribe with it get a discount on their first month, and you earn a share of what they pay for as long as they keep paying. The specific conditions below apply.",
     ],
   },
@@ -137,14 +137,14 @@ export default async function AffiliateTermsPage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Legal.affiliateTerms" });
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+    <main className="home-page mx-auto w-full max-w-3xl px-6 py-16 text-ink">
+      <h1 className="text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-4xl">
         {t("title")}
       </h1>
-      <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="mt-2 text-sm text-muted">
         Last updated: {LAST_UPDATED}
       </p>
-      <p className="mt-6 text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="mt-6 text-sm text-muted">
         These terms are provided in English.
       </p>
       <LegalSections sections={SECTIONS} />

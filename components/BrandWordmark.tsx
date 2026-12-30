@@ -146,3 +146,17 @@ export function BrandWordmark({
     </span>
   );
 }
+
+const HEIGHT: Record<Brand, string> = { depop: '0.92em', vinted: '0.84em', ebay: '0.85em' };
+
+// Crawlers cannot read the SVG, so the name stays in the HTML as text.
+export function Wordmark({ brand, className, children }: { brand: Brand; className?: string; children: ReactNode }) {
+  return (
+    <>
+      <span className="sr-only">{children}</span>
+      <span aria-hidden>
+        <BrandWordmark brand={brand} variant="wordmark" height={HEIGHT[brand]} className={className} />
+      </span>
+    </>
+  );
+}

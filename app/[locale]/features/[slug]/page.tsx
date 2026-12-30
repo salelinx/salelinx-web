@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
-import { AuthSwitch } from '@/components/AuthSwitch';
+import { Icon } from '@/components/Icon';
+import { ToolScreen, type ScreenTool } from '@/components/features/ToolScreen';
+import { FinalCta } from '@/components/home/FinalCta';
+import { FaqRow } from '@/components/home/HomeFaq';
+import { HeroActions } from '@/components/home/Hero';
+import { CONTAINER, SectionHeading } from '@/components/home/SectionHeading';
+import { ShopBlocks } from '@/components/home/ShopBlocks';
 import { getPost } from '@/lib/blog/posts';
 import {
   LANDING_COPY,
@@ -46,7 +50,35 @@ export async function generateMetadata({
   });
 }
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const TOOLS: Record<string, ScreenTool | undefined> = {
+  crosslist: 'crosslist',
+  'vinted-to-ebay': 'crosslist',
+  'create-listing': 'createListing',
+  'ai-auto-fill': 'autoFill',
+  'csv-import': 'csvImport',
+  'my-listings': 'listings',
+  'bulk-edit': 'bulkEdit',
+  'ebay-bulk-edit': 'bulkEdit',
+  'shop-designer': 'shopDesigner',
+  'link-listings': 'linking',
+  'depop-auto-refresh': 'refresh',
+  'relist-depop-vinted': 'relist',
+  'depop-vinted-follow-bot': 'followBot',
+  'automatic-price-drops': 'priceDrops',
+  'dead-stock': 'deadStock',
+  offers: 'offers',
+  'auto-accept-offers': 'autoAccept',
+  'send-offers': 'autoOffers',
+  messages: 'messages',
+  restocker: 'restocker',
+  'print-shipping-labels': 'labels',
+  analytics: 'analytics',
+  'cloud-backup': 'backup',
+};
+
+const SECTION = `${CONTAINER} pt-14 sm:pt-20`;
+const CHIP =
+  'inline-flex h-11 items-center rounded-xl px-4 text-[0.9375rem] font-medium ring-1 ring-inset ring-ink/15 transition-colors hover:bg-ink/5';
 
 export default async function LandingPage({
   params,
@@ -59,6 +91,8 @@ export default async function LandingPage({
   if (!page) notFound();
   const contentLocale = landingLocaleFor(slug, locale);
   const c = LANDING_COPY[contentLocale];
+  const t = await getTranslations({ locale: contentLocale, namespace: 'Home' });
+  const tool = TOOLS[slug];
   const url = absoluteUrl(contentLocale, `/features/${slug}`);
   // A French or German page links only French or German guides; the English
   // pages link the English ones.
@@ -101,123 +135,123 @@ export default async function LandingPage({
   };
 
   return (
-    <main lang={contentLocale} className="mx-auto w-full max-w-3xl px-6">
+    <main lang={contentLocale} className="home-page flex flex-1 flex-col text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="pt-20 pb-10 sm:pt-28">
-        <Link href="/features" className={`${MONO} text-zinc-600 dark:text-zinc-400`}>
+      <section className={`${CONTAINER} pt-8 text-center sm:pt-14`}>
+        <Link
+          href="/features"
+          className="inline-flex h-8 items-center rounded-full bg-cream px-3.5 text-sm font-medium text-muted transition-colors hover:text-ink"
+        >
           {c.features}
         </Link>
-        <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+        <h1 className="mx-auto mt-5 max-w-5xl text-balance text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] sm:text-[3.5rem] lg:text-[4.25rem] rtl:tracking-normal">
           {page.title}
         </h1>
-        <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">{page.intro}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <AuthSwitch
-            signedIn={
-              <InstallExtensionButton
-                label={c.addToChrome}
-                className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
-              />
-            }
-            signedOut={
-              <Link
-                href="/auth/signup"
-                className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
-              >
-                {c.trial}
-              </Link>
-            }
-          />
-          <Link
-            href="/pricing"
-            className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium dark:border-white/20"
-          >
-            {c.pricing}
-          </Link>
-        </div>
-        {page.image && (
-          <Image
-            src={page.image.src}
-            alt={page.image.alt}
-            width={720}
-            height={378}
-            quality={90}
-            className="mt-12 h-auto w-full rounded-2xl border border-black/10 dark:border-white/15"
-          />
+        {tool && (
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-[1.0625rem] leading-normal text-muted sm:text-xl">
+            {t(`toolWall.tools.${tool}`)}
+          </p>
         )}
-      </section>
-
-      <section className="border-t border-black/10 py-12 dark:border-white/10">
-        <h2 className="text-2xl font-semibold tracking-tight">{c.howItWorks}</h2>
-        <ol className="mt-6 list-decimal space-y-3 pl-5 text-zinc-700 dark:text-zinc-300">
-          {page.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="border-t border-black/10 py-12 dark:border-white/10">
-        <h2 className="text-2xl font-semibold tracking-tight">{c.why}</h2>
-        <div className="mt-6 space-y-6">
-          {page.points.map(({ title, body }) => (
-            <div key={title}>
-              <h3 className="font-semibold">{title}</h3>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400">{body}</p>
+        <HeroActions locale={contentLocale} />
+        {tool && (
+          <div className="relative mt-10 pb-16 sm:mt-14 sm:pb-24">
+            <ShopBlocks
+              className="absolute inset-x-0 bottom-0 h-[62%] overflow-hidden rounded-3xl sm:rounded-[30px]"
+              cell="items-end pb-5 sm:pb-8"
+              unit="clamp(3.5px, 0.4vw, 5.5px)"
+            />
+            <div className="relative mx-auto aspect-[1000/625] w-[92%] max-w-[1000px]">
+              <ToolScreen tool={tool} />
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-black/10 py-12 dark:border-white/10">
-        <h2 className="text-2xl font-semibold tracking-tight">{c.questions}</h2>
-        <div className="mt-6 space-y-6">
-          {page.faq.map(({ q, a }) => (
-            <div key={q}>
-              <h3 className="font-semibold">{q}</h3>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400">{a}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 text-sm">
-          {c.walkthrough}{' '}
-          <Link href={page.doc.path} className="underline underline-offset-4">
-            {page.doc.label}
-          </Link>
-        </p>
-        {guides.length > 0 && (
-          <div className="mt-6 text-sm">
-            <p className="font-semibold">{c.related}</p>
-            <ul className="mt-2 space-y-1.5">
-              {guides.map((guide) => (
-                <li key={guide.slug}>
-                  <Link href={`/blog/${guide.slug}`} className="underline underline-offset-4">
-                    {guide.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         )}
       </section>
 
-      <section className="border-t border-black/10 py-12 dark:border-white/10">
-        <h2 className="text-lg font-semibold">{c.more}</h2>
-        <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+      <section className={SECTION}>
+        <p className="mx-auto max-w-3xl text-balance text-center text-xl font-medium leading-snug tracking-[-0.01em] sm:text-[1.75rem] sm:leading-[1.3] rtl:tracking-normal">
+          {page.intro}
+        </p>
+      </section>
+
+      <section className={SECTION}>
+        <SectionHeading title={c.howItWorks} />
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">
+          {page.steps.map((step, i) => (
+            <li key={step} className="rounded-3xl bg-cream p-6 sm:rounded-[30px] sm:p-7">
+              <span className="grid size-10 place-items-center rounded-full bg-ink font-semibold text-white">
+                {i + 1}
+              </span>
+              <p className="mt-5 text-pretty text-[1.0625rem] leading-normal">{step}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={SECTION}>
+        <div className="rounded-3xl bg-ink px-6 py-10 text-white sm:rounded-[30px] sm:px-12 sm:py-16">
+          <h2 className="text-balance text-[2rem] font-[650] leading-[1.05] tracking-[-0.03em] sm:text-[2.75rem] lg:text-[3.25rem] rtl:tracking-normal">
+            {c.why}
+          </h2>
+          <div className="mt-8 grid gap-x-10 gap-y-8 sm:mt-12 md:grid-flow-col md:auto-cols-fr">
+            {page.points.map(({ title, body }) => (
+              <div key={title} className="border-t border-white/20 pt-5">
+                <h3 className="text-[1.375rem] font-[650] leading-tight tracking-[-0.02em] rtl:tracking-normal">
+                  {title}
+                </h3>
+                <p className="mt-2 text-pretty leading-relaxed text-[#d5cfc4]">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-3xl px-4 pt-14 sm:px-6 sm:pt-20">
+        <SectionHeading title={c.questions} />
+        <ul className="flex flex-col gap-2">
+          {page.faq.map(({ q, a }, i) => (
+            <FaqRow key={q} name="feature-faq" open={i === 0} q={q}>
+              {a}
+            </FaqRow>
+          ))}
+          {guides.map((guide) => (
+            <li key={guide.slug}>
+              <Link
+                href={`/blog/${guide.slug}`}
+                className="flex items-center justify-between gap-6 rounded-2xl px-5 py-4 font-medium ring-1 ring-inset ring-ink/15 transition-colors hover:bg-ink/5 sm:px-6"
+              >
+                {guide.title}
+                <Icon name="arrow-right" className="size-5 shrink-0 rtl:rotate-180" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-center">
+          {c.walkthrough}{' '}
+          <Link href={page.doc.path} className="font-medium underline underline-offset-4">
+            {page.doc.label}
+          </Link>
+        </p>
+      </section>
+
+      <section className={SECTION}>
+        <SectionHeading title={c.more} />
+        <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2">
           {LANDING_PAGES.filter((p) => p.slug !== slug).map((p) => (
             <li key={p.slug}>
-              <Link
-                href={`/features/${p.slug}`}
-                className="text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white"
-              >
+              <Link href={`/features/${p.slug}`} className={CHIP}>
                 {getLandingPage(p.slug, locale)?.navLabel ?? p.navLabel}
               </Link>
             </li>
           ))}
         </ul>
       </section>
+
+      <div lang={locale}>
+        <FinalCta />
+      </div>
     </main>
   );
 }

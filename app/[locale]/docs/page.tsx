@@ -13,7 +13,7 @@ import type { Locale } from '@/lib/i18n/locales';
 import { TRANSLATED_DOCS_LOCALES } from '@/lib/docs/manifest';
 import { pageMetadata } from '@/lib/site';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const LABEL = 'text-sm font-medium';
 
 const TASK_PILLS: Array<{
   key: 'install' | 'connect' | 'crosslist' | 'manage';
@@ -54,13 +54,13 @@ export default async function DocsHomePage({
   const counts = getArticleCountByCategory(locale as Locale);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6">
-      <section className="pt-20 pb-12 sm:pt-24">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('eyebrow')}</span>
-        <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+    <main className="home-page mx-auto w-full max-w-6xl px-6 text-ink">
+      <section className="pt-8 pb-12 sm:pt-14">
+        <span className={`${LABEL} text-muted`}>{t('eyebrow')}</span>
+        <h1 className="mt-3 max-w-3xl text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] rtl:tracking-normal sm:text-[3.5rem]">
           {t('heroTitle')}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-2xl text-[1.0625rem] leading-normal text-muted sm:text-xl">
           {t.rich('heroBody', {
             faq: (chunks) => (
               <Link href="/help/faq" className="underline underline-offset-4">
@@ -81,9 +81,9 @@ export default async function DocsHomePage({
         </div>
       </section>
 
-      <section className="border-t border-black/10 py-16 dark:border-white/10">
+      <section className="border-t border-ink/10 py-16">
         <div className="mb-10 flex items-baseline justify-between">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="text-2xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-3xl">
             {t('browseByTopic')}
           </h2>
         </div>
@@ -98,21 +98,21 @@ export default async function DocsHomePage({
         </div>
       </section>
 
-      <section className="border-t border-black/10 py-16 dark:border-white/10">
+      <section className="border-t border-ink/10 py-16">
         <div className="mb-6">
-          <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('byMarketplaceEyebrow')}</span>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <span className={`${LABEL} text-muted`}>{t('byMarketplaceEyebrow')}</span>
+          <h2 className="mt-3 text-2xl font-[650] tracking-[-0.025em] rtl:tracking-normal sm:text-3xl">
             {t('byMarketplaceTitle')}
           </h2>
         </div>
         <MarketplaceLogoRow />
       </section>
 
-      <section className="border-t border-black/10 py-16 dark:border-white/10">
+      <section className="border-t border-ink/10 py-16">
         <WhatsNewStrip />
       </section>
 
-      <section className="border-t border-black/10 py-8 dark:border-white/10">
+      <section className="border-t border-ink/10 py-8">
         <DocsFAQLink />
       </section>
     </main>

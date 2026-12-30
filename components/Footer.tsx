@@ -5,11 +5,7 @@ import { SOCIALS } from '@/components/home/SocialLinks';
 import { LANDING_PAGES, getLandingPage } from '@/lib/landing/pages';
 import { TOOL_PAGES } from '@/lib/tools/pages';
 
-const MONO =
-  'font-mono text-[0.68rem] uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400';
-
-const linkClass =
-  'text-zinc-600 transition hover:text-black dark:text-zinc-400 dark:hover:text-white';
+const linkClass = 'text-muted transition-colors hover:text-ink';
 
 const FEE_LINKS = [
   ...TOOL_PAGES.map(({ slug, h1 }) => ({ href: `/tools/${slug}`, label: h1 })),
@@ -27,17 +23,17 @@ export async function Footer() {
   // bg-background keeps the page's column guides from striping the footer:
   // they stop at the footer's top rule.
   return (
-    <footer className="relative border-t border-black/10 bg-background dark:border-white/10">
-      <div className="mx-auto w-full max-w-7xl px-6 py-12">
+    <footer className="relative border-t border-ink/10 bg-background font-display">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-14">
         <div className={`grid grid-cols-2 gap-8 sm:grid-cols-4 ${showFees ? 'lg:grid-cols-5' : ''}`}>
           <div className={`col-span-2 ${showFees ? 'sm:col-span-4 lg:col-span-1' : 'sm:col-span-1'}`}>
             <Link
               href="/"
-              className="text-base font-semibold tracking-tight"
+              className="text-[1.1875rem] font-semibold tracking-tight"
             >
               SaleLinx
             </Link>
-            <p className="mt-3 max-w-xs text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-3 max-w-xs text-[0.9375rem] text-muted">
               {t('tagline')}
             </p>
             {/* Monochrome on purpose: three brand colours would be the
@@ -50,7 +46,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.name}
-                    className="grid h-9 w-9 place-items-center rounded-full border border-black/10 text-zinc-600 transition hover:border-black/20 hover:text-black dark:border-white/15 dark:text-zinc-400 dark:hover:border-white/25 dark:hover:text-white"
+                    className="grid size-10 place-items-center rounded-xl text-ink ring-1 ring-inset ring-ink/15 transition-colors hover:bg-ink/5"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
                       <path d={s.path} />
@@ -62,8 +58,8 @@ export async function Footer() {
           </div>
 
           <div>
-            <h3 className={MONO}>{t('sectionProduct')}</h3>
-            <ul className="mt-3 space-y-2 text-sm">
+            <h3 className="text-[0.9375rem] font-semibold text-ink">{t('sectionProduct')}</h3>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               <li>
                 <Link href="/features" className={linkClass}>
                   {t('linkFeatures')}
@@ -79,20 +75,17 @@ export async function Footer() {
                   {t('linkRoadmap')}
                 </Link>
               </li>
-              {LANDING_PAGES.map(({ slug, navLabel }) => (
-                <li key={slug}>
-                  <Link href={`/features/${slug}`} className={linkClass}>
-                    {/* French or German where the page is translated. */}
-                    {getLandingPage(slug, locale)?.navLabel ?? navLabel}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href="/affiliates" className={linkClass}>
+                  {t('linkAffiliates')}
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h3 className={MONO}>{t('sectionResources')}</h3>
-            <ul className="mt-3 space-y-2 text-sm">
+            <h3 className="text-[0.9375rem] font-semibold text-ink">{t('sectionResources')}</h3>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               <li>
                 <Link href="/help" className={linkClass}>
                   {t('linkHelp')}
@@ -133,8 +126,8 @@ export async function Footer() {
 
           {showFees && (
             <div>
-              <h3 className={MONO}>Fees and tax</h3>
-              <ul className="mt-3 space-y-2 text-sm">
+              <h3 className="text-[0.9375rem] font-semibold text-ink">Fees and tax</h3>
+              <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
                 {FEE_LINKS.map(({ href, label }) => (
                   <li key={href}>
                     <Link href={href} className={linkClass}>
@@ -147,8 +140,8 @@ export async function Footer() {
           )}
 
           <div>
-            <h3 className={MONO}>{t('sectionLegal')}</h3>
-            <ul className="mt-3 space-y-2 text-sm">
+            <h3 className="text-[0.9375rem] font-semibold text-ink">{t('sectionLegal')}</h3>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               <li>
                 <Link href="/legal/privacy" className={linkClass}>
                   {t('linkPrivacy')}
@@ -176,7 +169,24 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-black/5 pt-6 text-xs text-zinc-600 dark:border-white/5 dark:text-zinc-400">
+        <div className="mt-12 border-t border-ink/10 pt-8">
+          <h3 className="text-[0.9375rem] font-semibold text-ink">{t('sectionTools')}</h3>
+          <ul className="mt-4 columns-1 gap-8 text-[0.9375rem] sm:columns-2 lg:columns-4">
+            {LANDING_PAGES.map((english) => {
+              // French or German where the page is translated.
+              const page = getLandingPage(english.slug, locale) ?? english;
+              return (
+                <li key={page.slug} className="mb-2.5 break-inside-avoid">
+                  <Link href={`/features/${page.slug}`} className={linkClass}>
+                    {page.footerLabel ?? page.navLabel}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="mt-10 border-t border-ink/10 pt-6 text-sm text-muted">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>{t('copyright', { year })}</span>
             <span>{t('builtFor')}</span>

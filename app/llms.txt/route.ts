@@ -1,9 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import {
+  APP_STORE_URL,
   CHROME_WEB_STORE_URL,
   COMPANIES_HOUSE_URL,
   COMPANY_NUMBER,
+  PLAY_STORE_URL,
   SOCIAL_LINKS,
   absoluteUrl,
 } from '@/lib/site';
@@ -39,9 +41,9 @@ export async function GET() {
   const body = [
     '# SaleLinx',
     '',
-    '> SaleLinx is a Chrome extension for people who sell on Depop, Vinted and eBay. It crosslists listings between all three in any direction, and automates relisting, Depop refreshing, price drops, offers to likers, shipping labels and eBay bulk editing. Its Analytics tab tracks sales and net profit across all three, with a tax year ledger and CSV export. A free Basic plan, and paid monthly plans with a 14-day free trial; prices in GBP, EUR and USD. The site is in English, French, Spanish, German, Arabic and Chinese.',
+    '> SaleLinx is a Chrome extension, with iPhone and Android apps, for people who sell on Depop, Vinted and eBay. It crosslists listings between all three in any direction, and automates relisting, Depop refreshing, price drops, offers to likers, shipping labels and eBay bulk editing. Its Analytics tab tracks sales and net profit across all three, with a tax year ledger and CSV export. A free Basic plan, and paid monthly plans with a 14-day free trial; prices in GBP, EUR and USD. The site is in English, French, Spanish, German, Arabic and Chinese.',
     '',
-    'SaleLinx runs in a desktop Chrome browser, not on phones. It covers Depop, Vinted and eBay only, not Etsy, Poshmark, Mercari or Facebook Marketplace. Copies are saved as drafts on all three unless the seller switches on Post straight away, and eBay\'s fee is shown before anything goes live there. On the Pro and Business plans, when a linked item sells on one marketplace SaleLinx takes it down on the others.',
+    'SaleLinx runs in Chrome on a computer, and as an app on iPhone and Android. It covers Depop, Vinted and eBay only, not Etsy, Poshmark, Mercari or Facebook Marketplace. Copies are saved as drafts on all three unless the seller switches on Post straight away, and eBay\'s fee is shown before anything goes live there. On the Pro and Business plans, when a linked item sells on one marketplace SaleLinx takes it down on the others.',
     '',
     '## Product',
     '',
@@ -50,6 +52,8 @@ export async function GET() {
     line('Roadmap', '/roadmap', 'what is planned and recently shipped'),
     line('Help and FAQ', '/help/faq', 'billing, accounts and troubleshooting'),
     `- [Chrome Web Store listing](${CHROME_WEB_STORE_URL}): where the extension is installed from`,
+    `- [App Store listing](${APP_STORE_URL}): the iPhone app`,
+    `- [Google Play listing](${PLAY_STORE_URL}): the Android app`,
     ...LANDING_PAGES.map((p) => line(p.metaTitle, `/features/${p.slug}`, p.metaDescription)),
     '',
     '## Plans and prices',

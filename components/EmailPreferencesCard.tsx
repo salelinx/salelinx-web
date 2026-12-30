@@ -33,17 +33,17 @@ export function EmailPreferencesCard({ choice }: { choice: MarketingChoice }) {
   return (
     <section
       id="emails"
-      className="mt-6 scroll-mt-24 rounded-2xl border border-black/10 p-6 dark:border-white/10"
+      className="mt-6 scroll-mt-24 rounded-3xl bg-cream p-6"
     >
-      <h2 className="text-xl font-semibold">{t('title')}</h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{t('body')}</p>
+      <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{t('title')}</h2>
+      <p className="mt-2 text-sm text-muted">{t('body')}</p>
       <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
         <input
           type="checkbox"
           checked={wanted}
           disabled={busy}
           onChange={(e) => change(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-black dark:accent-white"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-black"
         />
         <span className="font-medium">{t('toggle')}</span>
       </label>

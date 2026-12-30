@@ -17,6 +17,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/auth/safe-next";
+import { useAuthPreview } from "@/components/auth/AuthPreview";
+import { AUTH_BUTTON, AUTH_H1, AUTH_INPUT, AUTH_MAIN } from "@/components/auth/styles";
 
 function MfaChallengeForm() {
   const t = useTranslations("Auth");
@@ -24,9 +26,11 @@ function MfaChallengeForm() {
   const next = safeNext(searchParams.get("next"));
 
   const [factorId, setFactorId] = useState<string | null>(null);
-  const [state, setState] = useState<"loading" | "ready" | "notEnrolled">(
+  const [loaded, setState] = useState<"loading" | "ready" | "notEnrolled">(
     "loading",
   );
+  const preview = useAuthPreview();
+  const state = preview === "ready" || preview === "notEnrolled" ? preview : loaded;
   const [code, setCode] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -79,23 +83,23 @@ function MfaChallengeForm() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <main className={AUTH_MAIN}>
+      <h1 className={AUTH_H1}>
         {t("mfa.title")}
       </h1>
 
       {state === "loading" && (
-        <p className="mt-8 text-sm text-zinc-600 dark:text-zinc-400">{t("mfa.loading")}</p>
+        <p className="mt-8 text-sm text-muted">{t("mfa.loading")}</p>
       )}
 
       {state === "notEnrolled" && (
         <div className="mt-8 space-y-4">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm text-muted">
             {t("mfa.notEnrolled")}
           </p>
           <Link
             href="/account"
-            className="inline-block rounded-lg bg-black px-4 py-3 text-sm text-white dark:bg-white dark:text-black"
+            className={AUTH_BUTTON}
           >
             {t("mfa.goToSecurity")}
           </Link>
@@ -104,7 +108,7 @@ function MfaChallengeForm() {
 
       {state === "ready" && (
         <>
-          <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 text-sm text-muted">
             {t("mfa.body")}
           </p>
           <form onSubmit={onSubmit} className="mt-8 space-y-4">
@@ -118,12 +122,12 @@ function MfaChallengeForm() {
               autoComplete="one-time-code"
               maxLength={6}
               autoFocus
-              className="w-full rounded-lg border border-black/10 px-4 py-3 dark:border-white/20 dark:bg-transparent"
+              className={AUTH_INPUT}
             />
             <button
               type="submit"
               disabled={status === "submitting" || code.trim().length < 6}
-              className="w-full rounded-lg bg-black px-4 py-3 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+              className={AUTH_BUTTON}
             >
               {status === "submitting"
                 ? t("mfa.submitSubmitting")

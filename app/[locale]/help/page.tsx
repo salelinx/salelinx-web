@@ -5,7 +5,7 @@ import { SupportCard } from '@/components/docs/SupportCard';
 import { Icon, type IconName } from '@/components/Icon';
 import { pageMetadata } from '@/lib/site';
 
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+const LABEL = 'text-sm font-medium';
 
 const CARDS: Array<{ key: 'faq' | 'docs' | 'status'; href: string; icon: IconName }> = [
   { key: 'faq', href: '/help/faq', icon: 'message' },
@@ -38,13 +38,13 @@ export default async function HelpPage({
   const t = await getTranslations('Help');
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6">
-      <section className="pt-20 pb-10 sm:pt-24">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{t('eyebrow')}</span>
-        <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+    <main className="home-page mx-auto w-full max-w-4xl px-6 text-ink">
+      <section className="pt-8 pb-10 sm:pt-14">
+        <span className={`${LABEL} text-muted`}>{t('eyebrow')}</span>
+        <h1 className="mt-3 max-w-3xl text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] rtl:tracking-normal sm:text-[3.5rem]">
           {t('title')}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-2xl text-[1.0625rem] leading-normal text-muted sm:text-xl">
           {t('body')}
         </p>
       </section>
@@ -55,16 +55,16 @@ export default async function HelpPage({
             <Link
               key={card.key}
               href={card.href}
-              className="group flex flex-col gap-3 rounded-xl border border-black/10 bg-white p-5 transition hover:border-black/30 dark:border-white/15 dark:bg-zinc-950 dark:hover:border-white/40"
+              className="group flex flex-col gap-3 rounded-3xl bg-cream p-5 transition-colors hover:bg-white"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-black/10 text-zinc-700 dark:border-white/10 dark:text-zinc-200">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink/[0.06] text-ink/80">
                 <Icon name={card.icon} className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="text-base font-semibold tracking-tight">
+                <h2 className="text-base font-[650] tracking-[-0.025em] rtl:tracking-normal">
                   {t(`${card.key}CardTitle`)}
                 </h2>
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-muted">
                   {t(`${card.key}CardBody`)}
                 </p>
               </div>
@@ -73,7 +73,7 @@ export default async function HelpPage({
         </div>
       </section>
 
-      <section className="border-t border-black/10 py-16 dark:border-white/10">
+      <section className="pb-16">
         <SupportCard />
       </section>
     </main>

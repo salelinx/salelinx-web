@@ -4,7 +4,7 @@
    this content file with no user-facing benefit. */
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -38,9 +38,9 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="Ajouter à Chrome"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
+              className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
           </>
         ),
@@ -58,29 +58,51 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
         keywords: ['navigateur', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
       },
       {
+        id: 'phone-app',
+        q: 'Existe-t-il une application SaleLinx pour iPhone et Android ?',
+        a: (
+          <>
+            <p>
+              {"Oui. L'application est sur l'App Store et Google Play, et utilise le même compte SaleLinx et la même formule que l'extension Chrome. Elle comprend Mes annonces, Crosslist, Republier, Liaison, Croissance, Designer, Offres auto, Offres, Messages et Étiquettes. Statistiques, Rafraîchir, Baisses de prix et le Restockeur ne sont que dans l'extension Chrome. Plus de détails dans"}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                SaleLinx sur votre téléphone
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['application', 'app', 'iphone', 'ios', 'android', 'téléphone', 'mobile'],
+      },
+      {
         id: 'free-trial',
         q: "Faut-il payer pour l'essayer ?",
         a: (
           <div className="space-y-2">
             <p>
-              Non. Vous bénéficiez d'un essai gratuit de 14 jours du forfait
-              Starter, avec les mêmes fonctionnalités que Starter mais des
-              quotas plus bas (voir{' '}
+              Non. Le forfait Basique est entièrement gratuit et sans carte. Vous
+              pouvez modifier vos annonces Depop, Vinted et eBay en masse, consulter
+              vos Statistiques et faire {BASIC_LIMITS.crosslists_per_month} crosslists et{' '}
+              {BASIC_LIMITS.relists_per_month} republications par mois.
+            </p>
+            <p>
+              Starter, le premier forfait payant, propose un essai gratuit de 14
+              jours, avec les mêmes fonctionnalités mais des quotas plus bas
+              (voir{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 les tarifs
               </Link>
               ). Une carte bancaire est requise pour le démarrer, mais rien
               n'est débité pendant l'essai et vous pouvez annuler à tout moment
-              depuis votre page de compte. Il y a un essai par compte SaleLinx
-              et par boutique Depop, Vinted ou eBay. Sans annulation, votre abonnement
-              Starter démarre automatiquement à la fin de l'essai.
+              depuis votre page de compte. Sans annulation, votre abonnement Starter
+              démarre automatiquement à la fin de l'essai. Il y a un essai par
+              compte SaleLinx et par boutique Depop, Vinted ou eBay.
             </p>
             <p>
-              Sans essai ni forfait payant, vous êtes sur Basique, gratuit et
-              sans carte&nbsp;: Mes annonces, Statistiques,{' '}
-              {BASIC_LIMITS.crosslists_per_month} crosslists et{' '}
-              {BASIC_LIMITS.relists_per_month} republications par mois. À la
-              fin d'un essai ou d'un forfait, vous revenez sur Basique, et vos
+              À la fin d'un essai ou d'un forfait, vous revenez sur Basique, et vos
               annonces et réglages sont conservés.
             </p>
           </div>
@@ -893,7 +915,7 @@ export const FAQ_GROUPS_FR: FAQGroup[] = [
             connexion eBay), historique
             d'utilisation et tickets d'assistance sont alors supprimés
             immédiatement, et tout abonnement est annulé sans remboursement du
-            temps restant. Vous pouvez aussi écrire à{' '}
+            temps restant. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom {'>'} Abonnements, sinon Apple continuera de vous facturer. Vous pouvez aussi écrire à{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

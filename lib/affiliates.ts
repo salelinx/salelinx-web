@@ -14,3 +14,10 @@ export const AFFILIATE_HOLD_DAYS = 30;
 
 /** The default share, as a percentage of what Stripe settled after its fee. */
 export const AFFILIATE_DEFAULT_PERCENT = 30;
+
+/** Stripe's UK card fee is 1.5% + 20p. */
+export function affiliateMonthlyEarning(price: string): string {
+  const pence = Math.round(Number(price.slice(1)) * 100);
+  const net = pence - Math.round(pence * 0.015 + 20);
+  return `£${(Math.round((net * AFFILIATE_DEFAULT_PERCENT) / 100) / 100).toFixed(2)}`;
+}

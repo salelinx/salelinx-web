@@ -15,8 +15,7 @@ import {
 } from '@/lib/blog/posts';
 import type { BlogLocale } from '@/lib/blog/types';
 import { pageMetadata } from '@/lib/site';
-
-const MONO = 'font-mono text-[0.68rem] uppercase tracking-[0.12em]';
+import { CONTAINER } from '@/components/home/SectionHeading';
 
 // An author's guides, so a byline leads somewhere and answer engines can tie
 // the posts to one person. Deliberately no bio, photo or social links: the
@@ -71,26 +70,26 @@ export default async function AuthorPage({
   const rest = others.flatMap((l: BlogLocale) => postsByAuthor(author, l).map((post) => ({ post, locale: l })));
 
   return (
-    <main lang={blogLocale} className="mx-auto w-full max-w-[78rem] px-6 pt-12 pb-20">
+    <main lang={blogLocale} className={`home-page ${CONTAINER} pt-8 pb-16 text-ink`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(authorJsonLd(author, blogLocale)) }}
       />
       <Breadcrumbs trail={[{ label: c.guides, href: '/blog' }, { label: name }]} />
 
-      <section className="pt-10 pb-8">
-        <span className={`${MONO} text-zinc-600 dark:text-zinc-400`}>{c.guides}</span>
-        <h1 className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{name}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">{c.author.intro(name)}</p>
-        <p className="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">{c.author.method}</p>
+      <section className="pt-8 pb-6">
+        <span className="font-medium text-muted">{c.guides}</span>
+        <h1 className="mt-3 text-[2.5rem] font-[650] leading-[1.03] tracking-[-0.035em] text-balance rtl:tracking-normal sm:text-[3.5rem]">{name}</h1>
+        <p className="mt-4 max-w-2xl text-[1.0625rem] leading-normal text-muted sm:text-xl">{c.author.intro(name)}</p>
+        <p className="mt-3 max-w-2xl text-muted">{c.author.method}</p>
       </section>
 
       {own.length > 0 ? (
         <section aria-labelledby="author-posts" className="py-8">
-          <h2 id="author-posts" className="text-2xl font-semibold tracking-tight">
+          <h2 id="author-posts" className="text-[1.75rem] font-[650] leading-tight tracking-[-0.025em] rtl:tracking-normal">
             {c.author.postsHeading(name)}
           </h2>
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {own.map((post) => (
               <li key={post.slug}>
                 <PostCard post={post} headingLevel="h3" locale={blogLocale} />
@@ -101,11 +100,11 @@ export default async function AuthorPage({
       ) : null}
 
       {rest.length > 0 ? (
-        <section aria-labelledby="author-other-posts" className="border-t border-black/10 py-8 dark:border-white/10">
-          <h2 id="author-other-posts" className="text-2xl font-semibold tracking-tight">
+        <section aria-labelledby="author-other-posts" className="border-t border-ink/10 py-8">
+          <h2 id="author-other-posts" className="text-[1.75rem] font-[650] leading-tight tracking-[-0.025em] rtl:tracking-normal">
             {c.author.otherLanguageHeading}
           </h2>
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map(({ post, locale: postLocale }) => (
               <li key={`${postLocale}-${post.slug}`} lang={postLocale}>
                 <PostCard post={post} headingLevel="h3" locale={postLocale} linkLocale={postLocale === 'en' ? undefined : postLocale} />

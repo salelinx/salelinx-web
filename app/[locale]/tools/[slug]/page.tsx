@@ -8,6 +8,7 @@ import { PostCta } from '@/components/blog/PostCta';
 import { FeeCalculator } from '@/components/calculators/FeeCalculator';
 import { TaxCalculator } from '@/components/calculators/TaxCalculator';
 import { ToolSwitcher } from '@/components/calculators/ToolSwitcher';
+import { FaqRow } from '@/components/home/HomeFaq';
 import { getPost } from '@/lib/blog/posts';
 import type { PostMetadata } from '@/lib/blog/types';
 import { organizationNode } from '@/lib/docs/jsonld';
@@ -94,14 +95,14 @@ export default async function ToolPage({
     .filter((m): m is PostMetadata => Boolean(m));
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <main className="home-page mx-auto w-full max-w-7xl px-4 text-ink sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="pt-8 pb-7 sm:pt-10 sm:pb-8">
         <Breadcrumbs trail={[{ label: 'Calculators', href: '/tools' }, { label: page.h1 }]} />
-        <h1 className="mt-6 max-w-4xl text-[2.4rem] leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-[3.5rem]">
+        <h1 className="mt-6 max-w-4xl text-[2.4rem] leading-[1.03] font-[650] tracking-[-0.035em] text-balance sm:text-[3.5rem]">
           {page.h1}
         </h1>
-        <p className="mt-4 max-w-3xl text-[1.0625rem] leading-relaxed text-pretty text-zinc-600 sm:text-lg">{page.answer}</p>
+        <p className="mt-4 max-w-3xl text-[1.0625rem] leading-normal text-pretty text-muted sm:text-xl">{page.answer}</p>
       </header>
 
       <ToolSwitcher current={slug} />
@@ -112,26 +113,25 @@ export default async function ToolPage({
       <article className="mx-auto max-w-3xl pt-20 sm:pt-28">
         {page.sections.map((s) => (
           <section key={s.heading} className="mt-14 first:mt-0">
-            <h2 className="text-2xl font-semibold tracking-tight text-balance">{s.heading}</h2>
-            <div className="text-[1.0625rem] leading-relaxed text-zinc-700 [&_li]:mt-2 [&_p]:mt-4 [&_strong]:font-semibold [&_strong]:text-zinc-950 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:ps-5 [&_ul]:marker:text-zinc-400">
+            <h2 className="text-[1.75rem] font-[650] leading-tight tracking-[-0.02em] text-balance">{s.heading}</h2>
+            <div className="text-[1.0625rem] leading-relaxed text-ink/80 [&_li]:mt-2 [&_p]:mt-4 [&_strong]:font-semibold [&_strong]:text-ink [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:ps-5 [&_ul]:marker:text-ink/40">
               {s.body}
             </div>
           </section>
         ))}
 
         <section className="mt-16" aria-labelledby="tool-faq">
-          <h2 id="tool-faq" className="text-2xl font-semibold tracking-tight">
+          <h2 id="tool-faq" className="text-[1.75rem] font-[650] leading-tight tracking-[-0.02em] text-balance">
             Questions
           </h2>
-          <div className="mt-4 border-t border-zinc-200">
-            {page.faq.map(({ q, a }) => (
-              <div key={q} className="border-b border-zinc-200 py-6">
-                <h3 className="text-[1.0625rem] font-semibold tracking-tight text-zinc-950">{q}</h3>
-                <p className="mt-2 leading-relaxed text-zinc-700">{a}</p>
-              </div>
+          <ul className="mt-6 flex flex-col gap-2">
+            {page.faq.map(({ q, a }, i) => (
+              <FaqRow key={q} name="tool-faq" open={i === 0} q={q}>
+                {a}
+              </FaqRow>
             ))}
-          </div>
-          <p className="mt-6 text-sm text-zinc-500">
+          </ul>
+          <p className="mt-6 text-sm text-muted">
             Written by the SaleLinx team, last checked {page.checked}. We are not accountants: this is general
             information, not financial or tax advice.
           </p>
@@ -140,7 +140,7 @@ export default async function ToolPage({
 
       {guides.length > 0 ? (
         <section aria-labelledby="tool-guides" className="mx-auto max-w-5xl pt-20">
-          <h2 id="tool-guides" className="text-2xl font-semibold tracking-tight">
+          <h2 id="tool-guides" className="text-[1.75rem] font-[650] leading-tight tracking-[-0.02em] text-balance">
             Guides that go deeper
           </h2>
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">

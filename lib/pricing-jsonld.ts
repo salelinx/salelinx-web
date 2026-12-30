@@ -89,7 +89,7 @@ export function pricingJsonLd({
         name: SITE_NAME,
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Browser Extension',
-        operatingSystem: 'Chrome',
+        operatingSystem: 'Chrome, iOS, Android',
         installUrl: CHROME_WEB_STORE_URL,
         publisher: { '@id': `${SITE_URL}/#organization` },
         offers: [trialOffer, ...planOffers],

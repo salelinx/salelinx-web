@@ -24,8 +24,8 @@ export function ToolSwitcher({ current }: { current: string }) {
         href={`/tools/${slug}`}
         aria-current={active ? 'page' : undefined}
         aria-label={short !== label ? label : undefined}
-        className={`rounded-full px-2 py-2 text-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 sm:shrink-0 sm:px-4 ${
-          active ? 'bg-zinc-950 text-white' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
+        className={`rounded-full px-2 py-2 text-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:shrink-0 sm:px-4 ${
+          active ? 'bg-ink text-white' : 'text-muted hover:bg-ink/[0.06] hover:text-ink'
         }`}
       >
         <span className="sm:hidden">{short}</span>
@@ -35,10 +35,10 @@ export function ToolSwitcher({ current }: { current: string }) {
   };
   return (
     <nav aria-label="Calculators">
-      <div className="grid grid-cols-5 gap-1 rounded-full border border-zinc-200 bg-white p-1 sm:inline-flex sm:items-center">
-        <span className="hidden ps-3 pe-1 text-sm text-zinc-400 sm:inline">Fees</span>
+      <div className="grid grid-cols-5 gap-1 rounded-full bg-cream p-1 sm:inline-flex sm:items-center">
+        <span className="hidden ps-3 pe-1 text-sm text-ink/40 sm:inline">Fees</span>
         {fees.map((p) => item(p.slug, p.navLabel))}
-        <span aria-hidden className="mx-1 hidden h-5 w-px bg-zinc-200 sm:block" />
+        <span aria-hidden className="mx-1 hidden h-5 w-px bg-ink/10 sm:block" />
         {tax.map((p) => item(p.slug, 'Tax for the year'))}
       </div>
     </nav>

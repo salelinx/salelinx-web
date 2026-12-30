@@ -11,7 +11,7 @@ export function VideoEmbed({
 }) {
   return (
     <figure className="my-6">
-      <div className="overflow-hidden rounded-lg border border-black/10 bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02]">
+      <div className="overflow-hidden rounded-2xl bg-cream">
         <video
           src={src}
           poster={poster}
@@ -22,7 +22,7 @@ export function VideoEmbed({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-2 text-center text-xs text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-2 text-center text-xs text-muted">
           {caption}
         </figcaption>
       ) : null}

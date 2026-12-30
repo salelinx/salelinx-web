@@ -66,19 +66,19 @@ export default async function AccountTicketsPage({ params }: Props) {
   );
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main className="home-page mx-auto w-full max-w-3xl px-6 py-16 text-ink">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-[650] tracking-[-0.025em] rtl:tracking-normal">
             {t("ticketsTitle")}
           </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted">
             {t("ticketsSubtitle")}
           </p>
         </div>
         <Link
           href="/help/support"
-          className="shrink-0 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+          className="shrink-0 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
         >
           {t("contactSupportCta")}
         </Link>

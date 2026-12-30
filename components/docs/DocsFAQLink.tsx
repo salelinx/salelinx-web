@@ -8,10 +8,10 @@ export async function DocsFAQLink() {
     <div className="flex justify-center text-center">
       <Link
         href="/help/faq"
-        className="group inline-flex flex-wrap items-center justify-center gap-x-2 text-sm text-zinc-600 transition hover:text-black dark:text-zinc-400 dark:hover:text-white"
+        className="group inline-flex flex-wrap items-center justify-center gap-x-2 text-sm text-muted transition hover:text-ink"
       >
         <span>{t('faqLinkPrompt')}</span>
-        <span className="inline-flex items-center gap-1 font-medium text-zinc-900 underline-offset-4 group-hover:underline dark:text-zinc-100">
+        <span className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 group-hover:underline">
           {t('faqLinkCta')}
           <Icon
             name="arrow-right"

@@ -62,11 +62,11 @@ export function MobileAnswerBar({
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
       style={{ transitionTimingFunction: EASE }}
-      className={`fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-4 rounded-2xl bg-zinc-950 px-5 py-3.5 text-start text-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-300 motion-reduce:transition-none lg:hidden ${
+      className={`fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-4 rounded-2xl bg-ink px-5 py-3.5 text-start text-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-300 motion-reduce:transition-none lg:hidden ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-[140%] opacity-0'
       }`}
     >
-      <span className="truncate text-sm text-zinc-300">{label}</span>
+      <span className="truncate text-sm text-ink/25">{label}</span>
       <span className="shrink-0 text-lg font-semibold tabular-nums">{figure}</span>
     </button>
   );

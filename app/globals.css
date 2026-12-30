@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 /* Dark variant applies when an ancestor has `.dark`, but a `.light` island
-   inside the dark tree opts back out (used for the HeroPreview panel which
-   should always render in its light theme). */
+   inside the dark tree opts back out. */
 @custom-variant dark (&:where(.dark, .dark *):not(.light, .light *));
 
 :root {
@@ -22,9 +21,7 @@
   --foreground: #ededed;
 }
 
-/* Island that opts out of dark mode (e.g., the HeroPreview demo panel,
-   which is designed to read like a desktop app screenshot regardless of
-   the page theme). Resets the cascading CSS vars to their light values
+/* Island that opts out of dark mode. Resets the cascading CSS vars to their light values
    and sets the inherited text colour. The `dark` custom-variant above
    skips elements inside `.light`, so `dark:` utilities don't apply. */
 .light {
@@ -44,6 +41,23 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-hanken);
+  --color-ink: #1d1a16;
+  --color-muted: #6b655c;
+  --color-cream: #f8f5ef;
+  --color-depop: #ff3b1d;
+  --color-vinted: #007782;
+  --color-ebay: #f5b417;
+}
+
+:root:has(.home-page) {
+  --background: #efebe4;
+  --background-band: #e6e1d8;
+  --grid-line: transparent;
+}
+
+body:has(.home-page) {
+  font-family: var(--font-hanken), system-ui, sans-serif;
 }
 
 html {
@@ -207,29 +221,6 @@ body::before {
   mask-image: none;
 }
 
-/* Section wrapper, kept as a layout primitive so existing pages keep the
-   same structure. Fully transparent with no dividers so the body's
-   corner-glow gradient flows through every section without hard edges
-   between hero, features, pricing, and the final CTA. */
-.section-band {
-  position: relative;
-}
-
-/* Final CTA band. Transparent like every other section so the body's
-   viewport-fixed corner glow flows through it. It used to paint its own
-   opaque copy of the body gradient + glows, which created a hard seam at
-   its top edge and a second, misaligned glow while scrolling. */
-/* Transparent in both themes: the light page shows through as white, and in
-   dark mode the body's corner glow flows through unbroken. Text colours live
-   on the elements themselves so each theme picks its own. */
-.cta-band {
-  position: relative;
-}
-
-.dark .cta-band {
-  color: #f5f5f4;
-}
-
 /* Motion primitives ported from the extension panel.
    Curves favour cubic-bezier(0.16, 1, 0.3, 1) for deceleration-forward
    entrances. Each "reveal" element starts hidden; once .in-view is added
@@ -248,41 +239,6 @@ body::before {
   }
 }
 
-@keyframes cascadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes panelSwap {
-  0% {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes wallFadeIn {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes wallCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
 @keyframes popIn {
   0% {
     opacity: 0;
@@ -298,17 +254,12 @@ body::before {
   }
 }
 
-.reveal,
-.reveal-pop {
+.reveal {
   opacity: 0;
 }
 
 .reveal.in-view {
   animation: tabSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.reveal-pop.in-view {
-  animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* While a BlockingWall is up, nothing but the root may be captured in a view
@@ -360,273 +311,13 @@ html:has([data-blocking-wall]) * {
   }
 }
 
-/* The hero's interactive preview gets a longer, gentler entrance so it
-   reads as the page's hero moment rather than a snappy card pop. Uses
-   a softer ease-out curve with no overshoot. */
-@keyframes heroPreviewReveal {
-  0% {
-    opacity: 0;
-    transform: scale(0.96) translateY(16px);
-    filter: blur(6px);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0);
-  }
-}
-
-.hero-preview-reveal.in-view {
-  animation: heroPreviewReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Cascade items get their own per-item delay via --stagger-delay
-   (set inline on each li/card). The parent triggers .in-view and the
-   children read the var to stagger. Curve and offsets are kept small so
-   the swap on tab change feels snappy rather than waterfall-y. */
-.cascade-item {
-  opacity: 0;
-  transform: translateY(-6px);
-}
-
-.in-view > .cascade-item,
-.in-view .cascade-list > .cascade-item {
-  animation: cascadeIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  animation-delay: calc(var(--stagger-delay, 0ms) * 0.45);
-}
-
-/* Panel-swap variant: when switching tabs we don't want a long staggered
-   waterfall, just a quick unified fade-slide so the whole panel feels
-   like one element transitioning in. */
-.panel-swap {
-  animation: panelSwap 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.panel-swap .cascade-item {
-  animation: cascadeIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  animation-delay: calc(var(--stagger-delay, 0ms) * 0.18);
-}
-
-/* Wrapper around the active panel: its inline height is driven by a
-   ResizeObserver in HeroPreview so the card grows/shrinks smoothly when
-   panels of different intrinsic heights swap in. */
-.panel-height-anim {
-  transition-property: height;
-  transition-duration: 320ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: height;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .panel-height-anim {
-    transition: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .reveal.in-view,
-  .reveal-pop.in-view,
-  .cascade-item,
-  .in-view > .cascade-item,
-  .in-view .cascade-list > .cascade-item,
-  .panel-swap,
-  .panel-swap .cascade-item {
+  .reveal.in-view {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
-  }
-}
-
-/* Down-arrow nudge on the "Try the live demo" pill above HeroPreview.
-   Small, looped, settles between bounces so it reads as a hint rather than
-   a distraction. */
-@keyframes heroPreviewArrowNudge {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(3px);
-  }
-}
-
-.hero-preview-arrow {
-  animation: heroPreviewArrowNudge 1.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-preview-arrow {
-    animation: none !important;
-  }
-}
-
-/* Hero preview ambient animations. Used in HeroPreview's Crosslist active
-   step (slow gradient sweep) and Conversations typing dots. */
-
-@keyframes heroProgressSweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.hero-progress-sweep {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(16, 185, 129, 0.55) 50%,
-    transparent 100%
-  );
-  animation: heroProgressSweep 1.8s ease-in-out infinite;
-}
-
-@keyframes heroTypingDot {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-  30% {
-    transform: translateY(-3px);
-    opacity: 1;
-  }
-}
-
-.hero-typing-dot {
-  animation: heroTypingDot 1.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-progress-sweep,
-  .hero-typing-dot {
-    animation: none !important;
-  }
-}
-
-/* Follow-bot list row entry: when React mounts a new top row (a new follow
-   arrived), animate its max-height from 0 → its natural height. The growth
-   smoothly pushes the existing rows below it down — the rest of the list
-   doesn't snap into place. Pair with overflow:hidden on the row so the
-   content inside doesn't overflow during the height ramp. */
-/* One follow row, fixed height. The list container can then be exactly
-   ROWS * this, which is what stops the counters below it from moving when a
-   row enters. Was `py-2.5` in the component, which left the row height at the
-   mercy of font metrics and made an exact container height impossible. */
-:root {
-  --hero-follow-row-h: 34px;
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --hero-follow-row-h: 38px;
-  }
-}
-
-.hero-follow-row {
-  height: var(--hero-follow-row-h);
-}
-
-@keyframes heroFollowRowEnter {
-  0% {
-    opacity: 0;
-    max-height: 0;
-    transform: translateY(-4px);
-  }
-  100% {
-    opacity: 1;
-    max-height: var(--hero-follow-row-h);
-    transform: translateY(0);
-  }
-}
-
-/* The negative margin-top that used to sit in the 0% frame countered a flex
-   gap the container does not have, so it yanked each row up 6px and let it
-   settle — more of the jitter this animation exists to hide. */
-.hero-follow-row-enter {
-  overflow: hidden;
-  animation: heroFollowRowEnter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-follow-row-enter {
-    animation: none !important;
-    opacity: 1 !important;
-    max-height: none !important;
-    transform: none !important;
-    margin-top: 0 !important;
-  }
-}
-
-/* Offers list row exit: when a card has been accepted/countered/declined
-   and its confirmation hold is over, collapse it out of the layout. Animates
-   max-height + padding + margin so the rows below slide up smoothly into
-   the freed space. Pair with overflow:hidden so content doesn't spill while
-   the height ramps to zero. */
-@keyframes heroOfferRowExit {
-  0% {
-    opacity: 1;
-    max-height: 110px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    margin-top: 0;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    max-height: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-top: -6px; /* eat the flex gap to fully close the slot */
-    transform: translateY(-6px);
-  }
-}
-
-.hero-offer-row-exit {
-  overflow: hidden;
-  animation: heroOfferRowExit 0.35s cubic-bezier(0.5, 0, 0.75, 0) both;
-}
-
-/* Confirmation pill swap-in: replaces the Accept/Counter/Decline button row
-   the moment the user clicks. Small grow-and-fade so the swap reads as a
-   reaction to the click rather than a snap. */
-@keyframes heroOfferConfirmIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.hero-offer-confirm-in {
-  animation: heroOfferConfirmIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform-origin: center;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-offer-row-exit,
-  .hero-offer-confirm-in {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    max-height: none !important;
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-    margin-top: 0 !important;
   }
 }
 
@@ -722,367 +413,28 @@ html:has([data-blocking-wall]) * {
   }
 }
 
-/* ── Crosslist copies: blurred underneath, sharp wiping down over it ────────
-   Runs in CSS. An earlier React version recomputed a mask gradient on every
-   100ms tick, so the edge advanced ten times a second through a full
-   re-render: visible jumps rather than a wipe. Here the browser interpolates
-   it on the compositor and React only flips a class.
-
-   The technique is a mask twice the element's height, slid upward. The top
-   half of the gradient is opaque and the bottom half transparent, so moving
-   the mask from 100% (element sees the transparent half) to 1% (element sees
-   the opaque half) sweeps the boundary downward. mask-position animates
-   cheaply; mask-image between two gradients does not reliably animate at all.
-
-   Each copy is its own transition, triggered when CrosslistPanel adds
-   .crosslist-fill-on, so the two copies in a loop can run one after the
-   other. The 2.2s must match CROSSLIST_COPY_TICKS there. Removing the class
-   snaps back with no transition, which is what resets a column between loops. */
-
-.crosslist-blurred {
-  filter: blur(5px);
-  /* Scaled up so the blur's soft edge is pushed outside the frame and clipped
-     by the wrapper, instead of feathering inward and leaving a pale border. */
-  transform: scale(1.06);
-}
-
-.crosslist-fill {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 43%,
-    transparent 50%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 43%,
-    transparent 50%,
-    transparent 100%
-  );
-  -webkit-mask-size: 100% 200%;
-  mask-size: 100% 200%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 0% 100%;
-  mask-position: 0% 100%;
-}
-
-/* Both Y stops are percentages and NEITHER is zero, which is load-bearing.
-   `mask-position: 0% 0%` computes to `0px 0px`, and a browser will not
-   interpolate `100%` against `0px`: it snaps straight from one to the other.
-   Ending at 1% keeps both ends in the same unit; the residual 1% of a mask
-   twice the element's height is 2% of the photo, below the feather width, so
-   the image still finishes completely sharp. */
-.crosslist-fill-on {
-  -webkit-mask-position: 0% 1%;
-  mask-position: 0% 1%;
-  transition:
-    -webkit-mask-position 2.2s linear,
-    mask-position 2.2s linear;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crosslist-fill-on {
-    transition: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-/* ── Shipping labels: sheets piling into one PDF ───────────────────────────
-   Five sheets fly in, stack, then converge and resolve into a single document.
-   6s loop, staggered 0.12s per sheet so it cascades rather than moving as a
-   block.
-
-   Timings are shared between the sheets and the document: the sheets clear
-   between 62% and 70%, and the document fades up across the same window, so
-   the pile becomes the PDF rather than one replacing the other. */
-
-.labels-merge {
-  position: relative;
-  width: 34px;
-  height: 40px;
-  flex-shrink: 0;
-}
-
-.labels-merge-sheet,
-.labels-merge-doc {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 30px;
-  border-radius: 2px;
-  border: 1.25px solid rgb(0 0 0 / 0.18);
-  background: #fff;
-}
-
-.dark .labels-merge-sheet,
-.dark .labels-merge-doc {
-  border-color: rgb(255 255 255 / 0.22);
-  background: #18181b;
-}
-
-.labels-merge-sheet {
-  animation: labels-merge-sheet 2.4s ease-in-out both;
-  animation-delay: calc(var(--sheet-i) * 0.1s);
-}
-
-@keyframes labels-merge-sheet {
-  0% {
-    opacity: 0;
-    transform: translate(10px, -14px) rotate(10deg);
-  }
-  /* Lands, each a little higher than the last so the pile visibly grows. */
-  14%,
-  58% {
-    opacity: 1;
-    transform: translate(0, calc(var(--sheet-i) * -1.6px)) rotate(0deg);
-  }
-  /* Converges to a single plane and hands over to the document, which fades
-     up across the same window. No loop now that a press starts it — it lands
-     on the finished state and stays there until the panel resets. */
-  78%,
-  100% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg);
-  }
-}
-
-.labels-merge-doc {
-  opacity: 0;
-  border-width: 1.5px;
-  animation: labels-merge-doc 2.4s ease-in-out both;
-}
-
-@keyframes labels-merge-doc {
-  0%,
-  62% {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  80%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .labels-merge-sheet {
-    animation: none;
-    opacity: 1;
-    transform: translateY(calc(var(--sheet-i) * -1.6px));
-  }
-  .labels-merge-doc {
-    animation: none;
-    opacity: 0;
-  }
-}
-
-/* The five order rows clearing out of the way as the merge starts. Staggered
-   from the top so it reads as the list being consumed into the pile rather
-   than the whole block blinking out. `forwards` holds them gone until React
-   resets the phase and removes the class. */
-/* Both class names are spelled out, and .cascade-item with them, to outweigh
-   `.in-view .cascade-list > .cascade-item` above. That rule is three classes;
-   a plainer `.labels-collapsing > li` is one class and a type, so it lost and
-   the rows sat at full opacity through the whole merge - the stack appeared
-   but nothing collapsed into it. */
-.cascade-list.labels-collapsing > li.cascade-item {
-  /* `both`, not `forwards`: the stagger delay would otherwise leave each row
-     on .cascade-item's base opacity 0, so rows 2-5 blinked out and popped back
-     in when their turn came. Backwards fill holds the `from` frame instead. */
-  animation: labels-row-collapse 0.42s cubic-bezier(0.4, 0, 1, 1) both;
-  animation-delay: calc(var(--row-i) * 0.07s);
-}
-
-/* The `from` is spelled out on purpose. Swapping a row's animation away from
-   cascadeIn drops it back to .cascade-item's base style, which is opacity 0 -
-   so an implicit `from` meant every row animated 0 -> 0 and simply blinked out
-   of existence. Starting explicitly at 1 is what makes the exit visible. */
-@keyframes labels-row-collapse {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  60% {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(18px) scale(0.94);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cascade-list.labels-collapsing > li.cascade-item {
-    animation: none;
-    opacity: 0.25;
-  }
-}
-
-/* Restocker scene: the sync travelling from the shop that sold to each one
-   that has to catch up. The lag between the counts is the whole feature, and
-   numbers changing a beat apart never showed it - nothing connected them.
-   `left` is animated rather than a transform because a percentage translateX
-   resolves against the dot's own width, not the gap it has to cross. The
-   scene sets --pulse-from and --pulse-to to the two columns' centres. */
-@keyframes restock-pulse {
-  from {
-    left: var(--pulse-from);
-    opacity: 0;
-  }
-  18%,
-  82% {
-    opacity: 1;
-  }
-  to {
-    left: var(--pulse-to);
-    opacity: 0;
-  }
-}
-
-.restock-pulse {
-  animation-name: restock-pulse;
-  animation-duration: 1.4s;
-  animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
-  animation-fill-mode: both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .restock-pulse {
-    animation: none;
-    opacity: 0;
-  }
-}
-
-/* Restocker product shot: a slow idle float.
-   The scene's only motion is two counts a beat apart, so between sales the
-   photo sat perfectly still and the whole panel read as a screenshot. This is
-   deliberately barely-there - 6px over 6 seconds - so it registers as alive
-   without competing with the sync, which is the thing worth watching. */
-@keyframes restock-idle-float {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-6px) scale(1.012);
-  }
-}
-
-.restock-idle {
-  animation: restock-idle-float 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .restock-idle {
-    animation: none;
-  }
-}
-
-/* Restocker near-miss: the shop still advertising stock that has already
-   gone. Lives here rather than in inline utilities so the base colour and the
-   red can be layered - the number keeps its normal colour class at all times
-   and this sits on top, so nothing is left uncoloured when it is not at risk.
-   span-qualified to outrank the Tailwind text colour at equal class count. */
-span.restock-at-risk {
-  color: var(--color-rose-600);
-  text-decoration-line: line-through;
-  text-decoration-thickness: 2px;
-}
-
-.dark span.restock-at-risk {
-  color: var(--color-rose-400);
-}
-
-/* A value or card replacing the one before it in a homepage scene (the
-   price-drop price, the auto-offer card). The element is keyed on what it
-   shows, so this runs once per swap rather than once per mount of the scene. */
-@keyframes scene-swap-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.scene-swap-in {
-  animation: scene-swap-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene-swap-in {
-    animation: none;
-  }
-}
-
-/* Feature ticker on the homepage overview.
-   Two identical copies of the list translate by exactly -50%, so the seam
-   lands where copy two starts and the loop is invisible. Changing the gap or
-   the copy count without changing this percentage breaks that. */
-@keyframes featureTicker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.feature-ticker {
-  animation: featureTicker 64s linear infinite;
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  /* Stop the motion, but leave the row scrollable by hand so the content is
-     still reachable rather than frozen at the first eight items. */
-  .feature-ticker {
-    animation: none;
-    transform: none;
-  }
-  .feature-ticker-viewport {
-    overflow-x: auto;
-  }
-}
-
 /* Homepage FAQ: question bubbles drift slowly in the gutters. */
 @keyframes faqBubbleFloat {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -14px, 0); }
+  50% { transform: translate3d(0, -12px, 0) rotate(3deg); }
+}
+@keyframes faqDot {
+  0%, 60%, 100% { opacity: 0.35; }
+  30% { opacity: 1; }
 }
 .faq-bubble {
   animation: faqBubbleFloat 7s ease-in-out infinite;
   will-change: transform;
 }
-.faq-cloud {
-  transition: translate 2400ms cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-.faq-cloud-pop {
-  transition:
-    scale 1800ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 1400ms ease-out;
-}
-.faq-cloud-pop.is-hidden {
-  scale: 0.7;
-  opacity: 0;
-}
-.faq-cloud-pop.is-leaving {
-  transition:
-    scale 1200ms ease-in-out,
-    opacity 1000ms ease-in-out;
+.faq-dot {
+  animation: faqDot 1.8s ease-in-out infinite;
 }
 .faq-disclosure::details-content {
   transition-duration: 450ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  .faq-bubble { animation: none; }
-  .faq-cloud,
-  .faq-cloud-pop { transition: none; }
+  .faq-bubble,
+  .faq-dot { animation: none; }
 }
 
 .confetti-piece {
@@ -1121,258 +473,112 @@ span.restock-at-risk {
   }
 }
 
-/* /features scene animations. Each runs only once its row is in view. */
-.fa * {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation-play-state: paused !important;
+.hero-devices {
+  animation: hero-devices-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.in-view .fa * {
-  animation-play-state: running !important;
+@keyframes hero-devices-in {
+  from { opacity: 0; transform: translateY(32px); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fa * {
-    animation: none !important;
-  }
+.hero-phone {
+  animation: hero-phone-float 3.2s ease-in-out infinite alternate;
 }
-@keyframes fa-pop {
-  0% { opacity: 0; transform: scale(0.85); }
-  12%, 82% { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0; transform: scale(0.85); }
+@keyframes hero-phone-float {
+  to { transform: translateY(-2.4%); }
 }
-@keyframes fa-appear {
-  0%, 70% { opacity: 0; }
-  80%, 95% { opacity: 1; }
-  100% { opacity: 0; }
+.hero-shadow {
+  animation: hero-shadow 3.2s ease-in-out infinite alternate;
 }
-@keyframes fa-draw {
-  0%, 8% { stroke-dashoffset: var(--len); }
-  35%, 85% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: var(--len); }
-}
-@keyframes fa-dash {
-  to { stroke-dashoffset: -18; }
-}
-@keyframes fa-pulse {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-@keyframes fa-relist-old {
-  0%, 35% { opacity: 1; transform: none; }
-  50%, 92% { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes fa-relist-new {
-  0%, 45% { opacity: 0; transform: translateY(50px); }
-  62%, 88% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes fa-refresh-row {
-  0% { opacity: 1; transform: translateY(0); }
-  18%, 25% { transform: translateY(36px); }
-  43%, 50% { transform: translateY(72px); }
-  68%, 75% { opacity: 1; transform: translateY(108px); }
-  80% { opacity: 0; transform: translateY(116px); }
-  81% { opacity: 0; transform: translateY(-12px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-/* --tx is how far the copy travels; the crosslist scene sends one copy to
-   each of its two target columns. No fallback value on purpose: the CSS build
-   inlines `var(--tx, 180px)` to its fallback, which sent both copies 180px.
-   Anything using fa-travel must set --tx. */
-@keyframes fa-travel {
-  0%, 12% { opacity: 0; transform: translate(0, 0); }
-  20% { opacity: 1; }
-  45% { transform: translate(calc(var(--tx) / 2), -34px); }
-  70% { opacity: 1; transform: translate(var(--tx), 0); }
-  78%, 100% { opacity: 0; transform: translate(var(--tx), 0); }
-}
-@keyframes fa-fill {
-  0%, 70% { transform: scaleX(0); }
-  82%, 95% { transform: scaleX(1); }
-  100% { transform: scaleX(0); }
-}
-/* Columns growing up from their baseline: set transform-origin to the bottom
-   inline, since `.fa *` centres it. */
-@keyframes fa-grow {
-  0%, 6% { transform: scaleY(0); }
-  28%, 86% { transform: scaleY(1); }
-  96%, 100% { transform: scaleY(0); }
-}
-@keyframes fa-swap {
-  0%, 20% { transform: none; }
-  45%, 70% { transform: translate(var(--dx), var(--dy)); }
-  92%, 100% { transform: none; }
-}
-@keyframes fa-dim {
-  0%, 22% { opacity: 1; }
-  35%, 80% { opacity: 0.3; }
-  95%, 100% { opacity: 1; }
-}
-@keyframes fa-rise {
-  0% { opacity: 0; transform: translateY(0); }
-  20% { opacity: 1; }
-  70%, 100% { opacity: 0; transform: translateY(-28px); }
-}
-@keyframes fa-stamp {
-  0%, 25% { opacity: 0; transform: scale(1.7); }
-  35%, 85% { opacity: 1; transform: scale(1); }
-  95%, 100% { opacity: 0; transform: scale(1); }
-}
-@keyframes fa-vanish {
-  0%, 40% { opacity: 1; transform: none; }
-  55%, 85% { opacity: 0.15; transform: scale(0.92); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes fa-step-draw {
-  0%, 25% { stroke-dashoffset: 220; opacity: 1; }
-  30%, 55% { stroke-dashoffset: 120; }
-  60%, 88% { stroke-dashoffset: 25; opacity: 1; }
-  96% { stroke-dashoffset: 25; opacity: 0; }
-  100% { stroke-dashoffset: 220; opacity: 0; }
-}
-@keyframes fa-step-move {
-  0%, 25% { transform: translate(0, 0); opacity: 1; }
-  30%, 55% { transform: translate(60px, 40px); }
-  60%, 88% { transform: translate(120px, 75px); opacity: 1; }
-  96% { transform: translate(120px, 75px); opacity: 0; }
-  100% { transform: translate(0, 0); opacity: 0; }
-}
-@keyframes fa-s1 {
-  0%, 26% { opacity: 1; }
-  29%, 100% { opacity: 0; }
-}
-@keyframes fa-s2 {
-  0%, 26% { opacity: 0; }
-  29%, 56% { opacity: 1; }
-  59%, 100% { opacity: 0; }
-}
-@keyframes fa-s3 {
-  0%, 56% { opacity: 0; }
-  59%, 100% { opacity: 1; }
-}
-@keyframes fa-of-in1 {
-  0%, 0% { opacity: 0; transform: translateX(30px); }
-  8%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
-}
-@keyframes fa-of-in2 {
-  0%, 8% { opacity: 0; transform: translateX(30px); }
-  16%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
-}
-@keyframes fa-of-in3 {
-  0%, 16% { opacity: 0; transform: translateX(30px); }
-  24%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
-}
-@keyframes fa-of-dec1 {
-  0%, 32% { opacity: 0; transform: scale(0.5); }
-  38%, 86% { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0; transform: scale(1); }
-}
-@keyframes fa-of-dec2 {
-  0%, 44% { opacity: 0; transform: scale(0.5); }
-  50%, 86% { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0; transform: scale(1); }
-}
-@keyframes fa-of-dec3 {
-  0%, 56% { opacity: 0; transform: scale(0.5); }
-  62%, 86% { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0; transform: scale(1); }
-}
-@keyframes fa-lb-drop1 {
-  0%, 0% { opacity: 0; transform: translateY(-40px); }
-  10%, 36% { opacity: 1; transform: none; }
-  46%, 100% { opacity: 0; transform: translateX(110px) scale(0.6); }
-}
-@keyframes fa-lb-drop2 {
-  0%, 10% { opacity: 0; transform: translateY(-40px); }
-  20%, 36% { opacity: 1; transform: none; }
-  46%, 100% { opacity: 0; transform: translateX(110px) scale(0.6); }
-}
-@keyframes fa-lb-drop3 {
-  0%, 20% { opacity: 0; transform: translateY(-40px); }
-  30%, 36% { opacity: 1; transform: none; }
-  46%, 100% { opacity: 0; transform: translateX(110px) scale(0.6); }
-}
-@keyframes fa-lb-sheet {
-  0%, 42% { opacity: 0; transform: translateX(-20px); }
-  50%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
-}
-@keyframes fa-lb-row1 {
-  0%, 50% { opacity: 0; transform: scaleX(0.4); }
-  56%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
-}
-@keyframes fa-lb-row2 {
-  0%, 56% { opacity: 0; transform: scaleX(0.4); }
-  62%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
-}
-@keyframes fa-lb-row3 {
-  0%, 62% { opacity: 0; transform: scaleX(0.4); }
-  68%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
-}
-@keyframes fa-lb-pill {
-  0%, 70% { opacity: 0; transform: scale(0.6); }
-  76%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: none; }
+@keyframes hero-shadow {
+  to { transform: scale(0.86); opacity: 0.7; }
 }
 
-/* The homepage hero's own grid (components/home/Hero.tsx), drawn over an
-   opaque layer that hides the page guides. It redraws them with rows sized by HeroGrid
-   to fit the hero exactly, so lines land on both the header edge and the
-   bottom of the screen. Columns match body::before (80px, centred). */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to top, var(--grid-line) 1px, transparent 1px);
-  background-size: 80px 100%, 100% 80px;
-  background-position: center top, left bottom;
-  -webkit-mask-image: radial-gradient(ellipse 50% 55% at 50% 50%, rgba(0, 0, 0, 0) 45%, black 100%);
-  mask-image: radial-gradient(ellipse 50% 55% at 50% 50%, rgba(0, 0, 0, 0) 45%, black 100%);
+/* The matrix3d values come from the 3D scene the laptop was rendered in. */
+.laptop-screen {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1000px;
+  height: 625px;
+  overflow: hidden;
+  border-radius: 15px;
+  transform-origin: 0 0;
+  transform: scale(var(--stage)) matrix3d(0.4017235, 0, 0, 0, -0.02907773, 0.3829772, 0, -0.00005815546, 0, 0, 1, 0, 299.1383, 13.14249, 0, 1);
 }
-.dark .hero-grid {
-  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
-  background-size: 80px 100%;
+/* tan(atan2()) turns the phone's width into a plain number to scale by. */
+.phone-screen {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 393px;
+  height: 852px;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, 1000px))) var(--quad);
 }
-
-/* The hero's three marketplace logos drift a couple of pixels up and down,
-   out of step with each other. Longhands, because the shorthand would reset
-   the per-logo animation-delay utilities and put them back in step. */
-.logo-bob {
-  animation-name: logo-bob;
-  animation-duration: 4.5s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+.phone-screen-left {
+  --quad: matrix3d(2.090953, 0.1098367, 0, 0.00005264428, -0.0815723, 2.050081, 0, -0.000003515952, 0, 0, 1, 0, 136.1574, 55.37404, 0, 1);
 }
-@keyframes logo-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-0.05em); }
+.phone-screen-right {
+  --quad: matrix3d(1.996993, -0.1076103, 0, -0.00005157719, 0.07647416, 2.008526, 0, -0.000003444684, 0, 0, 1, 0, 61.51453, 96.54245, 0, 1);
+}
+.laptop-screen.laptop-flat {
+  transform: scale(var(--stage));
+  box-shadow: 0 0 0 1px rgb(29 26 22 / 0.08), 0 40px 80px -30px rgb(29 26 22 / 0.45);
+}
+.laptop-cursor { animation: laptop-cursor 9s ease-in-out both; }
+.laptop-cursor-two { animation-name: laptop-cursor-two; }
+.laptop-answer { animation: laptop-answer 5s ease-in-out 0.9s both; }
+.laptop-march { animation: laptop-march 0.7s linear infinite; }
+.laptop-box { transform-box: fill-box; transform-origin: center; }
+@keyframes laptop-fade { from { opacity: 0; } }
+@keyframes laptop-out { to { opacity: 0; } }
+@keyframes laptop-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes laptop-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes laptop-point { from { opacity: 0; transform: translate(-190px, 70px); } }
+@keyframes laptop-press { 50% { transform: scale(0.92); } }
+@keyframes laptop-roll { from { transform: none; } }
+@keyframes laptop-draw { from { stroke-dashoffset: 1; } }
+@keyframes laptop-grow-x { from { transform: scaleX(0); } }
+@keyframes laptop-grow-y { from { transform: scaleY(0); } }
+@keyframes laptop-march { to { stroke-dashoffset: -14; } }
+@keyframes phone-tap {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 0.3; }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+@keyframes laptop-remove { to { opacity: 0.25; filter: grayscale(1); } }
+@keyframes laptop-move { to { transform: translate(var(--x, 0px), var(--y, 0px)); } }
+@keyframes laptop-fly {
+  0% { opacity: 0; transform: none; }
+  10% { opacity: 1; }
+  100% { opacity: 1; transform: translate(var(--x), var(--y)); }
+}
+@keyframes laptop-cursor {
+  0% { transform: translate(620px, 520px); }
+  10%, 12.5% { transform: translate(290px, 250px); }
+  17.8%, 20.3% { transform: translate(496px, 250px); }
+  25.6%, 28% { transform: translate(702px, 250px); }
+  34%, 38% { opacity: 1; transform: translate(895px, 88px); }
+  40%, 100% { opacity: 0; transform: translate(895px, 88px); }
+}
+@keyframes laptop-cursor-two {
+  0% { transform: translate(620px, 520px); }
+  10%, 12.5% { transform: translate(290px, 250px); }
+  17.8%, 20.3% { transform: translate(496px, 250px); }
+  26%, 30% { opacity: 1; transform: translate(895px, 88px); }
+  32%, 100% { opacity: 0; transform: translate(895px, 88px); }
+}
+@keyframes laptop-answer {
+  0% { opacity: 0; transform: translate(330px, 30px); }
+  12% { opacity: 1; }
+  18%, 25% { transform: translate(75px, 0); }
+  46%, 53% { transform: translate(467px, 0); }
+  74%, 82% { opacity: 1; transform: translate(625px, 0); }
+  90%, 100% { opacity: 0; transform: translate(625px, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-bob { animation: none; }
-}
-
-/* The hero logo settles in from slightly smaller, then floats, matching the
-   timing the 3D logo used to have. */
-.hero-logo {
-  animation:
-    hero-logo-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both,
-    hero-logo-float 5s ease-in-out 1.1s infinite;
-}
-@keyframes hero-logo-in {
-  from { opacity: 0; transform: scale(0.85); }
-}
-@keyframes hero-logo-float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(-2deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-logo { animation: none; }
+  .hero-devices, .hero-phone, .hero-shadow, .laptop-screen * { animation: none !important; }
+  .phone-screen { display: none; }
+  .laptop-flat :is([style*='laptop-out'], .laptop-cursor, .laptop-answer) { opacity: 0; }
+  .laptop-flat :is([style*='laptop-fly'], [style*='laptop-move']) { transform: translate(var(--x, 0px), var(--y, 0px)); }
+  .laptop-flat [style*='laptop-remove'] { opacity: 0.25; filter: grayscale(1); }
 }
 
 /* Calculators (/tools): a result block that changes kind (no tax, tax due,
@@ -1396,4 +602,91 @@ span.restock-at-risk {
   .slx-enter {
     animation: none;
   }
+}
+
+.tool-wall {
+  position: relative;
+  overflow: hidden;
+  content-visibility: auto;
+  mask-image: linear-gradient(transparent, #000 26%, #000 82%, transparent);
+}
+.tool-wall-tilt {
+  --mirror: 1;
+  --scale: 0.56;
+  position: absolute;
+  inset: -290px auto auto -60px;
+  display: grid;
+  grid-template-columns: repeat(3, 420px);
+  gap: 22px;
+  height: 1300px;
+  transform: perspective(2200px) rotateX(24deg) rotateY(calc(var(--mirror) * -14deg))
+    rotateZ(calc(var(--mirror) * 9deg)) scale(var(--scale));
+  transform-origin: 0 40%;
+}
+[dir='rtl'] .tool-wall-tilt {
+  --mirror: -1;
+  inset: -290px -60px auto auto;
+  transform-origin: 100% 40%;
+}
+.tool-wall-column {
+  height: max-content;
+  animation: tool-wall-drift 110s linear infinite;
+}
+.tool-wall-column:nth-child(2) {
+  animation-direction: reverse;
+  animation-delay: -40s;
+}
+.tool-wall-column:nth-child(3) {
+  animation-delay: -12s;
+}
+@keyframes tool-wall-drift {
+  to { transform: translateY(-50%); }
+}
+@keyframes tool-wall-slide {
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 639px) {
+  .tool-wall {
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .tool-wall-tilt,
+  [dir='rtl'] .tool-wall-tilt {
+    inset: 0 auto auto 0;
+    display: block;
+    height: auto;
+    transform: scale(0.6);
+    transform-origin: 0 0;
+  }
+  .tool-wall-column {
+    display: flex;
+    width: max-content;
+    animation-name: tool-wall-slide;
+  }
+}
+@media (min-width: 1024px) {
+  .tool-wall {
+    position: absolute;
+    inset: 0;
+  }
+  .tool-wall-tilt {
+    --scale: 0.72;
+    --edge: calc(max(50vw - 720px, 0px) + min(39vw, 540px));
+    inset: -200px auto auto var(--edge);
+  }
+  [dir='rtl'] .tool-wall-tilt {
+    inset: -200px var(--edge) auto auto;
+  }
+}
+@media (min-width: 1800px) {
+  .tool-wall-tilt {
+    --scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-wall-column {
+    animation-play-state: paused;
+  }
+}
+.tool-barcode {
+  background: repeating-linear-gradient(90deg, #1d1a16 0 2px, transparent 2px 5px, #1d1a16 5px 6px, transparent 6px 9px, #1d1a16 9px 13px, transparent 13px 15px);
 }

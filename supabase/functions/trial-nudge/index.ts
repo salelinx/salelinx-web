@@ -8,16 +8,16 @@ import { timingSafeEqual } from "../_shared/security.ts";
 import { envSubject } from "../_shared/email-subject.ts";
 import {
   button,
-  CHROME_LOGO_ATTACHMENT,
   CHROME_LOGO_CID,
   codeBlock,
   COMPANY_INFO,
   EMAIL_ASSETS,
   emailLayout,
   heading,
+  INSTALL_ASSETS,
   paragraph,
 } from "../_shared/email-theme.ts";
-import { STORE_URL } from "../send-install-link/email.ts";
+import { APP_LINKS_TEXT, appLinks, STORE_URL } from "../send-install-link/email.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
   apiVersion: "2025-02-24.acacia",
@@ -69,29 +69,31 @@ const STEPS: Step[] = [
   },
 ];
 
+const PHONE_LEAD = "On a phone? Get the SaleLinx app and sign in with the same account.";
+
 const INSTALL_STEPS: Step[] = [
   {
-    subject: "One step left: add SaleLinx to Chrome",
-    preheader: "Open this on your computer to finish setting up.",
+    subject: "One step left: install SaleLinx",
+    preheader: "Add it to Chrome on a computer, or get the app on your phone.",
     title: "Finish setting up SaleLinx",
     eyebrow: "Getting started",
     cta: "Add to Chrome",
     url: STORE_URL,
     body: [
-      "Your account is ready, but SaleLinx isn't installed yet. It's a Chrome extension, so it runs on a computer rather than a phone.",
-      "Open this email on your computer, add SaleLinx to Chrome, then sign in with the account you made. It takes about a minute.",
+      "Your account is ready, but SaleLinx isn't installed yet.",
+      "On a computer, add SaleLinx to Chrome, then sign in with the account you made. It takes about a minute.",
     ],
   },
   {
     subject: "How to install SaleLinx",
-    preheader: "Three steps on your computer.",
+    preheader: "Three steps on a computer, or get the app on your phone.",
     title: "Installing SaleLinx",
     eyebrow: "Getting started",
     cta: "Add to Chrome",
     url: STORE_URL,
     body: [
-      "SaleLinx still isn't on your computer, so here's how to get it set up.",
-      "1. On your computer, open this email in Chrome and press Add to Chrome below.",
+      "SaleLinx still isn't installed, so here's how to get it set up.",
+      "1. On a computer, open this email in Chrome and press Add to Chrome below.",
       "2. Click the puzzle piece at the top right of Chrome and pin SaleLinx.",
       "3. Open SaleLinx and sign in with the account you made.",
       `Stuck? Get help at ${SITE_URL}/help`,
@@ -190,14 +192,16 @@ async function send(userId: string, email: string, step: Step, code?: string): P
           codeBlock(code) +
           paragraph(`One use, just for you. Expires in ${CODE_DAYS} days.`, 24)
         : "") +
-      button(step.url ?? PRICING_URL, step.cta ?? "Start free trial", step.url ? CHROME_LOGO_CID : undefined),
+      button(step.url ?? PRICING_URL, step.cta ?? "Start free trial", step.url ? CHROME_LOGO_CID : undefined) +
+      (step.url ? appLinks(PHONE_LEAD) : ""),
     footerNote: `You're getting this because you signed up for SaleLinx. <a href="${unsubUrl}" style="color:inherit;">Unsubscribe</a>`,
     siteUrl: SITE_URL,
   });
   const offer = code
     ? `\n\n50% off your first month back, on any plan. Code: ${code} (one use, expires in ${CODE_DAYS} days)`
     : "";
-  const text = `${step.body.join("\n\n")}${offer}\n\n${step.cta ?? "Start free trial"}: ${step.url ?? PRICING_URL}\n\nUnsubscribe: ${unsubUrl}\n\n${COMPANY_INFO}`;
+  const apps = step.url ? `\n\n${PHONE_LEAD}\n${APP_LINKS_TEXT}` : "";
+  const text = `${step.body.join("\n\n")}${offer}\n\n${step.cta ?? "Start free trial"}: ${step.url ?? PRICING_URL}${apps}\n\nUnsubscribe: ${unsubUrl}\n\n${COMPANY_INFO}`;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -215,7 +219,7 @@ async function send(userId: string, email: string, step: Step, code?: string): P
         "List-Unsubscribe": `<${unsubUrl}>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       },
-      attachments: step.url ? [...EMAIL_ASSETS, CHROME_LOGO_ATTACHMENT] : EMAIL_ASSETS,
+      attachments: step.url ? INSTALL_ASSETS : EMAIL_ASSETS,
     }),
   });
   if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);

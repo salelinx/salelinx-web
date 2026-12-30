@@ -69,9 +69,9 @@ export function NewTicketForm({ userId }: Props) {
   }
 
   return (
-    <section className="mt-10 rounded-2xl border border-black/10 p-6 dark:border-white/10">
-      <h2 className="text-xl font-semibold">{t("newTicketTitle")}</h2>
-      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+    <section className="mt-10 rounded-3xl bg-cream p-6">
+      <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{t("newTicketTitle")}</h2>
+      <p className="mt-1 text-sm text-muted">
         {t("newTicketBody")}
       </p>
 
@@ -84,16 +84,16 @@ export function NewTicketForm({ userId }: Props) {
             id="ticket-type"
             value={type}
             onChange={(e) => setType(e.target.value as TicketType | "")}
-            className="mt-1.5 w-full max-w-xs rounded-lg border border-black/10 px-3 py-2.5 text-sm dark:border-white/20 dark:bg-transparent"
+            className="mt-1.5 w-full max-w-xs rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15"
           >
             {/* Options render in a native OS popup (always light), so give them
                 explicit dark-on-white colors; without this they inherit the
                 page's light text and are unreadable on the white menu. */}
-            <option value="" disabled className="bg-white text-zinc-600 dark:text-zinc-400">
+            <option value="" disabled className="bg-white text-muted">
               {t("typePlaceholder")}
             </option>
             {TICKET_TYPES.map((tt) => (
-              <option key={tt} value={tt} className="bg-white text-zinc-900">
+              <option key={tt} value={tt} className="bg-white text-ink">
                 {t(`type_${tt}`)}
               </option>
             ))}
@@ -114,7 +114,7 @@ export function NewTicketForm({ userId }: Props) {
             rows={5}
             maxLength={10000}
             placeholder={t("messagePlaceholder")}
-            className="mt-1.5 w-full rounded-lg border border-black/10 px-3 py-2.5 text-sm dark:border-white/20 dark:bg-transparent"
+            className="mt-1.5 w-full rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15"
           />
         </div>
 
@@ -123,7 +123,7 @@ export function NewTicketForm({ userId }: Props) {
             type="button"
             onClick={submitTicket}
             disabled={submitting || !message.trim() || !type}
-            className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+            className="inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
           >
             {submitting ? t("submitting") : t("submit")}
           </button>
@@ -138,8 +138,8 @@ export function NewTicketForm({ userId }: Props) {
         </div>
 
         {formStatus === "success" && (
-          <div className="rounded-lg border border-emerald-500/30 bg-emerald-50/60 p-4 text-sm dark:border-emerald-400/20 dark:bg-emerald-950/20">
-            <p className="text-emerald-700 dark:text-emerald-300">
+          <div className="rounded-lg border border-emerald-500/30 bg-emerald-50/60 p-4 text-sm">
+            <p className="text-emerald-700">
               {t("submitSuccess")}
             </p>
             <Link

@@ -27,6 +27,7 @@
   "Footer": {
     "tagline": "Vendez sur Depop, Vinted et eBay depuis un seul endroit.",
     "sectionProduct": "Produit",
+    "sectionTools": "Outils",
     "sectionResources": "Ressources",
     "sectionLegal": "Légal",
     "linkFeatures": "Fonctionnalités",
@@ -39,6 +40,7 @@
     "linkTools": "Calculateurs",
     "linkChangelog": "Changelog",
     "linkStatus": "Statut",
+    "linkAffiliates": "Programme d'affiliation",
     "linkPrivacy": "Confidentialité",
     "linkTerms": "Conditions",
     "linkDpa": "Avenant de traitement des données",
@@ -94,131 +96,68 @@
     "checkStatus": "Voir l'état du service"
   },
   "Home": {
-    "introducing": "Découvrez SaleLinx",
     "heroEyebrow": "Disponible pour <depop></depop> + <vinted></vinted>",
-    "heroTitle": "Un seul outil pour <logos>Depop, Vinted et eBay</logos>",
-    "heroSubtitle": "Pour que vous puissiez <word></word>",
-    "heroWords": [
-      "crosslister en quelques secondes.",
-      "republier automatiquement.",
-      "actualiser vos annonces instantanément.",
-      "réapprovisionner en un clic!",
-      "répondre aux acheteurs en un clic.",
-      "lister 10x plus vite.",
-      "gagner des heures chaque semaine.",
-      "ne plus rater une vente!",
-      "suivre tous vos messages.",
-      "faire grandir votre boutique sans stress.",
-      "zapper le travail manuel.",
-      "vous concentrer sur ce qui vend.",
-      "vendre plus, sans stress.",
-      "vendre malin, pas à la dure."
-    ],
+    "heroTitle": "Toutes vos boutiques au même endroit",
+    "heroSubtitle": "Publiez partout, répondez aux offres et suivez vos bénéfices sur Depop, Vinted et eBay",
     "ctaSeePricing": "Voir les tarifs",
     "ctaSeeFeatures": "Voir les fonctionnalités",
     "ctaGetStarted": "Commencer",
     "ctaAddToChrome": "Ajouter à Chrome",
     "ctaSignIn": "Se connecter",
-    "previewEyebrow": "Essayez la démo interactive",
-    "preview": {
-      "tabs": {
-        "listings": "Annonces",
-        "analytics": "Statistiques",
-        "crosslist": "Crosslist",
-        "shopDesigner": "Designer boutique",
-        "restocker": "Restocker",
-        "relister": "Relister",
-        "priceDrops": "Baisses de prix",
-        "followBot": "Bot d'abonnés",
-        "offers": "Offres",
-        "autoOffers": "Auto-offres",
-        "conversations": "Messages",
-        "labels": "Étiquettes"
-      },
-      "headers": {
-        "listings": {
-          "title": "Mes annonces",
-          "meta": "128 en boutique"
-        },
-        "crosslist": {
-          "title": "Crosslist",
-          "meta": "Vinted vers Depop"
-        },
-        "shopDesigner": {
-          "title": "Designer boutique",
-          "meta": "Mise en page Depop"
-        },
-        "restocker": {
-          "title": "Restocker",
-          "meta": "Toutes les 6h"
-        },
-        "relister": {
-          "title": "Relister",
-          "meta": "Remontée du classement"
-        },
-        "priceDrops": {
-          "title": "Baisses de prix",
-          "meta": "4 programmées"
-        },
-        "followBot": {
-          "title": "Bot d'abonnés",
-          "meta": "218 / 500 aujourd'hui"
-        },
-        "offers": {
-          "title": "Offres",
-          "meta": "6 en attente"
-        },
-        "autoOffers": {
-          "title": "Auto-offres",
-          "meta": "En direct"
-        },
-        "conversations": {
-          "title": "Boîte",
-          "meta": "3 non lus"
-        },
-        "labels": {
-          "title": "Étiquettes",
-          "meta": "5 à imprimer"
-        }
-      }
+    "guides": {
+      "title": "Guides pour vendeurs",
+      "taxCta": "Calculer mon impôt",
+      "feeCalculators": "Calculateurs de frais",
+      "all": "Voir tous les guides"
     },
     "finalCta": {
-      "title": "Pilotez toutes vos boutiques depuis un seul panneau.",
-      "body": "Installation en un clic. Essai gratuit de 14 jours de Starter, carte requise.",
+      "title": "Pilotez toutes vos boutiques depuis un seul panneau",
+      "body": "Installation en un clic. Basique est gratuit et sans carte, et Starter a un essai gratuit de 14 jours.",
       "primary": "Commencer gratuitement",
       "secondary": "Voir les tarifs",
       "tertiary": "Ajouter à Chrome"
     },
-    "panelCarousel": {
-      "eyebrow": "Dans le panneau",
-      "title": "Tout se pilote depuis un seul panneau",
-      "subtitle": "Captures réelles d'une boutique Depop active."
-    },
-    "featuresSection": {
-      "eyebrow": "Fonctionnalités",
-      "title": "Tous les outils, là où vous vendez.",
-      "scenes": {
-        "crosslist": "Choisissez une annonce, SaleLinx la remplit sur Depop, Vinted ou eBay pour vous.",
-        "listings": "Vos annonces Depop, Vinted et eBay dans une seule liste. Modifications et remises en vente sont enregistrées directement sur eBay.",
-        "bulkEdit": "Sélectionnez autant d'annonces que vous voulez, puis changez prix et photos, lancez des soldes Depop ou copiez-les en brouillons.",
-        "restocker": "Vendu sur une appli, retiré des autres, automatiquement.",
-        "analytics": "Vos ventes Depop, Vinted et eBay dans un seul onglet, avec ce qui vous reste après le coût des articles et vos dépenses.",
-        "deadStock": "Chaque annonce notée selon son âge, ses vues et ses likes, avec une solution pour celles qui ne se vendent pas.",
-        "priceDrops": "Les prix baissent au rythme que vous choisissez, jamais sous votre prix plancher.",
-        "refresher": "Votre boutique réenregistrée de bas en haut, pour remonter en tête dans le même ordre.",
-        "followBot": "Suivez automatiquement les acheteurs les plus susceptibles d'acheter chez vous.",
-        "inbox": "Toutes les offres et tous les messages de toutes vos boutiques, dans une seule liste.",
-        "sendOffers": "Chaque personne qui a liké ou suivi un article reçoit une offre à la remise choisie, jamais sous votre prix plancher.",
-        "autoOffers": "Les offres au-dessus de votre seuil sont acceptées pour vous. Les autres attendent votre décision.",
-        "labels": "Toutes les étiquettes du jour, fusionnées en un seul PDF à imprimer."
+    "toolWall": {
+      "title": "20 outils\n1 panneau",
+      "body": "Sur <depop>Depop</depop>, <vinted>Vinted</vinted> et <ebay>eBay</ebay>,\nlà où vous vendez déjà",
+      "groups": {
+        "list": "Mettre en ligne",
+        "seen": "Se faire voir",
+        "sell": "Vendre",
+        "after": "Après la vente"
       },
-      "prev": "Fonctionnalité précédente",
-      "next": "Fonctionnalité suivante"
+      "tools": {
+        "crosslist": "Copie une annonce dans vos autres boutiques, tailles et catégories déjà remplies",
+        "listings": "Tous les articles de vos trois boutiques dans une seule grille",
+        "bulkEdit": "Changez prix, titres et photos de tout un lot en une fois",
+        "shopDesigner": "Glissez vos articles Depop dans l’ordre que vous voulez",
+        "linking": "Retrouve le même article dans toutes vos boutiques",
+        "refresh": "Remonte vos annonces Depop en tête, à intervalles réguliers",
+        "relist": "Recrée vos anciennes annonces pour qu’elles redeviennent nouvelles dans la recherche",
+        "followBot": "Suit les personnes les plus susceptibles d’acheter chez vous",
+        "priceDrops": "Baisse les prix à votre rythme et s’arrête à votre minimum",
+        "deadStock": "Montre ce qui ne se vend pas et l’argent immobilisé",
+        "offers": "Acceptez, négociez ou refusez les offres de toutes vos boutiques au même endroit",
+        "autoAccept": "Accepte les bonnes offres pour vous, selon vos règles",
+        "autoOffers": "Envoie une offre à chaque personne qui a liké votre article",
+        "messages": "Toutes les conversations avec vos acheteurs au même endroit",
+        "restocker": "Vendu dans une boutique, retiré des autres",
+        "labels": "Réunit toutes les étiquettes du jour dans un seul PDF",
+        "analytics": "Ce que vous avez vraiment gagné, après le coût des articles et vos dépenses",
+        "createListing": "Rédigez une annonce une fois et créez-la dans toutes vos boutiques en même temps",
+        "autoFill": "Lit votre photo et remplit le titre, la description et la catégorie",
+        "csvImport": "Transforme un fichier de stock en annonces",
+        "backup": "Garde une copie de vos annonces et de leurs photos, même après un retrait"
+      }
     },
-    "pricingEyebrow": "Tarifs",
     "faqMore": "Voir toutes les questions",
-    "ctaNote": "Essai gratuit de 14 jours · Annulable à tout moment",
-    "videoLabel": "Regarder la présentation de SaleLinx"
+    "alsoOn": "Aussi sur",
+    "chromeOnComputer": "Chrome sur ordinateur",
+    "video": {
+      "title": "Découvrez-le en action",
+      "body": "Le tour complet du panneau en moins de cinq minutes",
+      "question": "Comment fonctionne SaleLinx ?"
+    }
   },
   "LanguageSwitcher": {
     "label": "Langue",
@@ -303,7 +242,13 @@
       "submitSubmitting": "Vérification…",
       "invalidTitle": "Lien incomplet",
       "invalidBody": "Il manque des informations dans ce lien. Il a peut-être été modifié par votre client de messagerie.",
-      "requestNew": "Demander un nouveau lien"
+      "requestNew": "Demander un nouveau lien",
+      "doneTitle": "Votre e-mail a été confirmé",
+      "doneContinue": "Continuer",
+      "retryBody": "La confirmation n'a pas abouti. Veuillez appuyer sur Confirmer.",
+      "usedTitle": "Ce lien a déjà été utilisé ou a expiré",
+      "usedBody": "Votre e-mail est peut-être déjà confirmé, essayez d'abord de vous connecter.",
+      "usedSignUpAgain": "Inscrivez-vous à nouveau pour recevoir un nouveau lien"
     },
     "linkError": {
       "title": "Ce lien n'a pas fonctionné",
@@ -413,7 +358,7 @@
   },
   "DeleteAccount": {
     "title": "Supprimer le compte",
-    "body": "Supprime définitivement votre compte et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
+    "body": "Supprime définitivement votre compte et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom > Abonnements, sinon Apple continuera de vous facturer. Cette action est irréversible.",
     "cta": "Supprimer le compte",
     "confirmBody": "Nous enverrons un lien de confirmation à <email></email>. Rien n'est supprimé tant que vous n'avez pas ouvert ce lien et confirmé une dernière fois. Saisissez votre mot de passe pour continuer.",
     "confirmBodyNoPassword": "Nous enverrons un lien de confirmation à <email></email>. Rien n'est supprimé tant que vous n'avez pas ouvert ce lien et confirmé une dernière fois. Votre compte utilise la connexion Google, aucun mot de passe n'est donc requis.",
@@ -428,7 +373,7 @@
   },
   "DeleteAccountConfirm": {
     "title": "Supprimer votre compte ?",
-    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement votre compte SaleLinx et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Cette action est irréversible.",
+    "body": "C'est la dernière étape. En confirmant, vous supprimez définitivement votre compte SaleLinx et tout ce qu'il contient : annonces, images, comptes de places de marché liés, historique d'utilisation et tickets d'assistance. Tout abonnement actif est annulé immédiatement, sans remboursement du temps restant sur la période de facturation. Si vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet abonnement : faites-le dans les Réglages de votre iPhone, sous votre nom > Abonnements, sinon Apple continuera de vous facturer. Cette action est irréversible.",
     "confirm": "Supprimer définitivement mon compte",
     "deleting": "Suppression...",
     "keepAccount": "Conserver mon compte",
@@ -594,57 +539,7 @@
     "metaTitle": "Fonctionnalités : crosslistez et automatisez Depop, Vinted et eBay",
     "metaDescription": "Toutes les fonctionnalités SaleLinx pour vendre sur Depop, Vinted et eBay : crosslisting, republication, actualisation, restockage, offres et statistiques.",
     "hero": {
-      "title": "Tout ce que SaleLinx fait pour vous."
-    },
-    "sectionHeader": {
-      "eyebrow": "Section 01 / Fonctionnalités",
-      "title": "Tout le reste que fait SaleLinx.",
-      "body": "Regroupé par usage. Survolez les catégories ou allez direct à la fonctionnalité qui vous intéresse."
-    },
-    "sectionNavAria": "Sections de la page",
-    "headlines": {
-      "eyebrow": "Commencez ici",
-      "title": "Pourquoi les vendeurs installent SaleLinx.",
-      "description": "La plupart viennent pour l'une de ces fonctions. Les autres sont juste en dessous.",
-      "learnMore": "En savoir plus",
-      "items": {
-        "crosslist": {
-          "short": "Crosslist",
-          "title": "Crosslistez Depop, Vinted et eBay en un clic",
-          "body": "Choisissez une annonce, cliquez sur crosslist et le formulaire de l'autre marketplace se remplit tout seul. Catégories, tailles et états sont traduits pour vous, et la copie vous attend en brouillon sur Depop, Vinted ou eBay en quelques secondes.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "relist": {
-          "short": "Republier",
-          "title": "Republiez pour rester en tête",
-          "body": "Recréez les annonces qui dorment avec photos et titres retouchés, puis supprimez les originales pour qu'elles remontent dans les résultats. Lancez-le vous-même ou laissez-le tourner tout seul toutes les quelques heures.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "restocker": {
-          "short": "Restocker",
-          "title": "Plus jamais de double vente",
-          "body": "Vendu sur Depop ? SaleLinx retire le même article de Vinted dans la minute. Fonctionne dans l'autre sens aussi, vous pouvez mettre le même stock sur les deux boutiques sans crainte.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "oneInbox": {
-          "short": "Boîte unifiée",
-          "title": "Offres et messages au même endroit",
-          "body": "Chaque offre et chaque message d'acheteur des deux boutiques, regroupés dans une liste unique. Définissez une règle pour accepter automatiquement les bonnes offres, vous n'intervenez que sur ce qui compte.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        },
-        "labels": {
-          "short": "Étiquettes d'expédition",
-          "title": "Étiquettes d'expédition, prêtes à imprimer par lots",
-          "body": "Téléchargez et fusionnez les PDF d'étiquettes pour toute une journée de commandes, vous les passez à l'imprimante d'un coup au lieu de cliquer vente par vente.",
-          "works": "<depop></depop> + <vinted></vinted>"
-        }
-      }
-    },
-    "ctaSection": {
-      "eyebrow": "Quand vous voulez",
-      "title": "Commencez dans le navigateur où vous vendez déjà.",
-      "getStarted": "Commencer",
-      "seePricing": "Voir les tarifs"
+      "title": "Tout ce que SaleLinx fait pour vous"
     },
     "chapter": {
       "listings": {
@@ -803,81 +698,63 @@
       }
     },
     "list": {
+      "createListing": {
+        "name": "Créer une annonce"
+      },
+      "autoFill": {
+        "name": "Remplissage auto par IA"
+      },
       "listings": {
-        "name": "Mes annonces",
-        "detail": "Toutes vos annonces Depop, Vinted et eBay côte à côte. Triez et filtrez par prix, date ou statut, modifiez rapidement un article ou tout un lot d'un coup, retouchez vos photos avec l'éditeur intégré, programmez des brouillons à publier plus tard et exportez le tout en CSV."
+        "name": "Mes annonces"
       },
       "analytics": {
-        "name": "Statistiques",
-        "detail": "Vos ventes Depop, Vinted et eBay dans un seul onglet : bénéfice net après le coût des articles et vos dépenses, vos plateformes côte à côte, et des comptes avec export CSV pour vos impôts."
+        "name": "Statistiques"
       },
       "grow": {
-        "name": "Croissance",
-        "detail": "Un bot qui suit les abonnés ou les abonnements de n'importe quel compte sur Depop, Vinted et eBay. Sur Depop, il peut aussi cibler les acheteurs d'un compte, ses évaluateurs ou tous ceux qui ont aimé une annonce, et le bot de désabonnement fait le ménage dans vos anciens abonnements."
+        "name": "Croissance"
       },
       "relist": {
-        "name": "Republier",
-        "detail": "Recrée les annonces qui s'essoufflent avec photos, titre et prix légèrement modifiés, puis supprime les originales pour qu'elles réapparaissent comme nouvelles dans la recherche. Sélectionnez tout un lot et laissez-le travailler."
+        "name": "Republier"
       },
       "refresh": {
-        "name": "Actualiser",
-        "detail": "Réenregistre vos annonces de bas en haut en un clic, pour qu'elles remontent dans la recherche tout en gardant l'ordre que vous avez choisi. Programmez-le pour qu'il tourne seul toutes les 4, 6, 8, 12 ou 24 heures."
+        "name": "Actualiser"
       },
       "crosslist": {
-        "name": "Crosslist",
-        "detail": "Publiez n'importe quelle annonce entre Depop, Vinted et eBay, dans tous les sens, sans rien retaper. Catégories, tailles, états, couleurs, marques et caractéristiques eBay sont convertis pour vous, et une étape de vérification vous permet de contrôler et modifier chaque article avant sa mise en ligne, avec les frais eBay affichés d'abord. Collez plusieurs liens d'annonces pour les ajouter d'un coup. Du stock venu d'ailleurs ? Importez un CSV dotb ou Shopify."
+        "name": "Crosslist"
       },
       "shopDesigner": {
-        "name": "Designer boutique",
-        "detail": "Faites glisser vos annonces dans l'ordre où vous voulez que les acheteurs les voient, et SaleLinx les réenregistre pour que votre boutique Depop suive."
+        "name": "Designer boutique"
       },
       "deadStock": {
-        "name": "Stock dormant",
-        "detail": "Repère les annonces anciennes qui attirent peu l'attention, montre combien d'argent y est immobilisé et vous permet de baisser le prix de 10 %, de republier ou de supprimer en un clic."
+        "name": "Stock dormant"
       },
       "autoOffers": {
-        "name": "Auto-offres",
-        "detail": "Les acheteurs qui ont aimé une de vos annonces Vinted reçoivent automatiquement une offre de votre part, pour transformer leur intérêt en ventes."
+        "name": "Auto-offres"
       },
       "linking": {
-        "name": "Liaison",
-        "detail": "Suggère quelles annonces Depop, Vinted et eBay correspondent au même article et les relie en un clic. Les articles liés s'affichent sur une seule ligne et activent le Restocker."
+        "name": "Liaison"
       },
       "restocker": {
-        "name": "Restocker",
-        "detail": "Quand un article se vend sur une boutique, SaleLinx retire ou réapprovisionne aussitôt les annonces correspondantes sur les autres, pour vendre le même stock partout sans double vente. Fonctionne sur les articles que vous avez liés."
+        "name": "Restocker"
       },
       "priceDrops": {
-        "name": "Baisses de prix",
-        "detail": "Choisissez les annonces, un pourcentage et une fréquence, et SaleLinx baisse le prix selon le planning jusqu'au minimum que vous avez fixé."
+        "name": "Baisses de prix"
       },
       "offers": {
-        "name": "Offres",
-        "detail": "Toutes les offres de toutes vos boutiques côte à côte, à accepter, contrer ou refuser sans changer d'onglet. Définissez une règle d'acceptation automatique, un pourcentage du prix demandé plus un minimum, et les bonnes offres sont acceptées pour vous."
+        "name": "Offres"
       },
       "messages": {
-        "name": "Messages",
-        "detail": "Les messages des acheteurs Depop, Vinted et eBay dans une seule boîte de réception, pour ne rien manquer."
+        "name": "Messages"
       },
       "labels": {
-        "name": "Étiquettes",
-        "detail": "Sélectionnez les commandes Depop, Vinted et eBay d'une journée et SaleLinx fusionne leurs étiquettes en un seul PDF, prêt à imprimer d'un coup ou à vous envoyer par e-mail. Il peut aussi laisser un avis sur vos commandes Vinted terminées à votre place."
+        "name": "Étiquettes"
       }
     },
-    "only": {
-      "depop": "Depop uniquement",
-      "vinted": "Vinted uniquement"
-    },
-    "learnMore": "En savoir plus",
-    "finalCta": {
-      "title": "Et voilà les 14. Un panneau, toutes vos boutiques.",
-      "body": "Essayez toutes les fonctionnalités gratuitement pendant 14 jours, puis choisissez le forfait adapté à votre boutique."
-    }
+    "learnMore": "En savoir plus"
   },
   "Pricing": {
     "sectionHeader": {
-      "eyebrow": "Section 02 / Tarifs",
-      "title": "Choisissez un forfait. Changez à tout moment. Annulez à tout moment.",
+      "title": "Choisissez un forfait, changez ou annulez à tout moment",
       "body": "Chaque forfait livre la même extension. Les niveaux supérieurs relèvent les plafonds et débloquent les automatisations lourdes, comme les offres auto."
     },
     "popular": "Populaire",
@@ -890,7 +767,7 @@
     "basicNote": "<strong>Basique est gratuit.</strong> Sans forfait, vous gardez Mes annonces, Statistiques, {crosslists} crosslists et {relists} republications par mois. Aucune carte requise.",
     "ebayNote": "La plupart des fonctionnalités marchent sur Depop, Vinted et eBay. Les abonnements, les désabonnements et le Restocker marchent seulement sur Depop et Vinted, et le Rafraîchissement automatique et le Shop designer seulement sur Depop.",
     "unlimited": "Illimité",
-    "notIncluded": "non inclus",
+    "everythingIn": "Tout ce qui est dans {plan}",
     "cloudStorage": "Stockage cloud",
     "storageGb": "{value} Go",
     "storageMb": "{value} Mo",
@@ -903,6 +780,12 @@
       "cta": "Démarrer l'essai gratuit"
     },
     "tier": {
+      "basic": {
+        "name": "Basique",
+        "tagline": "Sans carte bancaire",
+        "price": "Gratuit",
+        "cta": "Essayer maintenant"
+      },
       "starter": {
         "tagline": "Amateurs"
       },
@@ -924,6 +807,11 @@
       "support_response_hours": "Réponse du support"
     },
     "feature": {
+      "create_listing": "Créer une annonce",
+      "ai_autofill": "Remplissage auto par IA",
+      "bulk_edit": "Édition groupée",
+      "duplicate": "Dupliquer des annonces",
+      "csv_import": "Import CSV",
       "auto_refresh": "Rafraîchissement automatique",
       "cloud_sync": "Synchronisation cloud",
       "shop_designer": "Shop designer",
@@ -1049,7 +937,7 @@
     "metaTitle": "Questions fréquentes",
     "metaDescription": "Réponses rapides aux questions courantes sur SaleLinx : essai gratuit, facturation et abonnements, compte, confidentialité et dépannage de l'extension Chrome.",
     "eyebrow": "FAQ",
-    "title": "Questions fréquentes.",
+    "title": "Questions fréquentes",
     "body": "Réponses rapides aux questions que l'on nous pose le plus souvent. Vous cherchez un tutoriel complet ? <docs>Parcourir les docs</docs>.",
     "search": {
       "placeholder": "Rechercher dans la FAQ...",
@@ -1060,24 +948,20 @@
   },
   "Roadmap": {
     "sectionHeader": {
-      "eyebrow": "Feuille de route",
-      "title": "Où va SaleLinx.",
+      "title": "Où va SaleLinx",
       "body": "Une vue publique de ce qui est à l'étude, en construction et déjà livré. Les dates sont des cibles, pas des engagements."
     },
     "empty": "Rien pour l'instant.",
     "columns": {
       "exploring": {
-        "eyebrow": "01 / Plus tard",
         "title": "À l'étude",
         "blurb": "Des idées que nous étudions. Aucune promesse sur le calendrier."
       },
       "building": {
-        "eyebrow": "02 / Prochainement",
         "title": "En construction",
         "blurb": "En développement actif. Bientôt disponible."
       },
       "shipped": {
-        "eyebrow": "03 / Livré",
         "title": "Livré",
         "blurb": "Disponible dans la dernière version de l'extension.",
         "changelogLink": "Voir le changelog complet"
@@ -1163,6 +1047,7 @@
     "metaTitle": "Bienvenue sur SaleLinx",
     "title": "Bienvenue sur SaleLinx",
     "subtitle": "Ajoutez SaleLinx à Chrome pour commencer.",
+    "appSubtitle": "Téléchargez l'application SaleLinx pour commencer.",
     "addToChrome": "Ajouter à Chrome",
     "toAccount": "Aller à mon compte",
     "phoneSubtitle": "SaleLinx est une extension Chrome : elle s'installe sur un ordinateur, pas sur un téléphone.",

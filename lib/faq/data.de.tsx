@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { CHROME_WEB_STORE_URL } from '@/lib/site';
-import { InstallExtensionButton } from '@/components/InstallExtensionButton';
+import { AppStoreButton, DeviceInstallButton, GooglePlayButton } from '@/components/AppButtons';
 import { BASIC_LIMITS } from '@/lib/basic-plan';
 import type { FAQGroup } from './types';
 
@@ -34,9 +34,9 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
               </Link>
               .
             </p>
-            <InstallExtensionButton
+            <DeviceInstallButton
               label="Zu Chrome hinzufügen"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
+              className="mt-3 gap-2 inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85"
             />
           </>
         ),
@@ -53,30 +53,52 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
         keywords: ['browser', 'chrome', 'edge', 'safari', 'firefox', 'brave'],
       },
       {
+        id: 'phone-app',
+        q: 'Gibt es eine SaleLinx-App für iPhone und Android?',
+        a: (
+          <>
+            <p>
+              {'Ja. Die App gibt es im App Store und bei Google Play. Sie nutzt dasselbe SaleLinx-Konto und denselben Tarif wie die Chrome-Erweiterung. Sie enthält Meine Anzeigen, Crosslist, Neu einstellen, Verknüpfung, Wachstum, Shop-Designer, Auto-Angebote, Angebote, Nachrichten und Etiketten. Statistiken, Aktualisieren, Preissenkungen und den Restocker gibt es nur in der Chrome-Erweiterung. Mehr dazu in'}{' '}
+              <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
+                SaleLinx auf dem Handy
+              </Link>
+              .
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <AppStoreButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+              <GooglePlayButton className="inline-flex h-12 items-center gap-2 rounded-xl px-5 font-medium text-ink ring-1 ring-inset ring-ink/20 transition-colors hover:bg-white" />
+            </div>
+          </>
+        ),
+        keywords: ['app', 'iphone', 'ios', 'android', 'handy', 'smartphone'],
+      },
+      {
         id: 'free-trial',
         q: 'Muss ich bezahlen, um es auszuprobieren?',
         a: (
           <div className="space-y-2">
             <p>
-              Nein. Du bekommst eine kostenlose 14-Tage-Testphase des
-              Starter-Pakets, mit denselben Funktionen wie Starter, aber
-              niedrigeren Kontingenten (siehe{' '}
+              Nein. Das Paket Basis ist komplett kostenlos und braucht keine Karte.
+              Du kannst deine Anzeigen auf Depop, Vinted und eBay gesammelt
+              bearbeiten, deine Statistiken ansehen und {BASIC_LIMITS.crosslists_per_month}{' '}
+              Crosslists und {BASIC_LIMITS.relists_per_month} Relists pro Monat machen.
+            </p>
+            <p>
+              Starter, das erste bezahlte Paket, hat eine kostenlose
+              14-Tage-Testphase mit denselben Funktionen, aber niedrigeren
+              Kontingenten (siehe{' '}
               <Link href="/pricing" className="underline underline-offset-4">
                 Preise
               </Link>
               ). Zum Start ist eine Karte erforderlich, während der Testphase
               wird aber nichts abgebucht, und du kannst jederzeit über deine
-              Kontoseite kündigen. Es gibt eine Testphase pro SaleLinx-Konto und
-              pro Depop-, Vinted- oder eBay-Shop. Ohne Kündigung startet dein
-              Starter-Abo automatisch am Ende der Testphase.
+              Kontoseite kündigen. Ohne Kündigung startet dein Starter-Abo
+              automatisch am Ende der Testphase. Es gibt eine Testphase pro
+              SaleLinx-Konto und pro Depop-, Vinted- oder eBay-Shop.
             </p>
             <p>
-              Ohne Testphase oder bezahlten Tarif nutzt du Basis, kostenlos
-              und ohne Karte: Meine Anzeigen, Statistiken,{' '}
-              {BASIC_LIMITS.crosslists_per_month} Crosslists und{' '}
-              {BASIC_LIMITS.relists_per_month} Relists pro Monat. Endet eine
-              Testphase oder ein Tarif, bist du wieder auf Basis, und deine
-              Anzeigen und Einstellungen bleiben erhalten.
+              Endet eine Testphase oder ein Paket, bist du wieder auf Basis, und
+              deine Anzeigen und Einstellungen bleiben erhalten.
             </p>
           </div>
         ),
@@ -888,7 +910,7 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
             deine Inserate, Bilder, verknüpften Marktplatz-Konten
             (einschließlich deiner eBay-Verbindung), dein Nutzungsverlauf und deine Support-Tickets werden dann sofort
             gelöscht, und ein Abo wird ohne Erstattung der Restlaufzeit
-            gekündigt. Du kannst auch von der Adresse deines Kontos an{' '}
+            gekündigt. Wenn du das Abo in der iPhone-App abgeschlossen hast, kannst nur du es kündigen: in den Einstellungen deines iPhones unter deinem Namen {'>'} Abonnements, sonst bucht Apple weiter ab. Du kannst auch von der Adresse deines Kontos an{' '}
             <a
               href="mailto:support@salelinx.com"
               className="underline underline-offset-4"

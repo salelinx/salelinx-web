@@ -70,14 +70,14 @@ export function TicketList({ userId, initialTickets, initialReplies }: Props) {
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-black/10 p-6 dark:border-white/10">
+    <section className="mt-6 rounded-3xl bg-cream p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold">{t("myTicketsTitle")}</h2>
+        <h2 className="text-xl font-[650] tracking-[-0.025em] rtl:tracking-normal">{t("myTicketsTitle")}</h2>
         {closedCount > 0 && (
           <button
             type="button"
             onClick={() => setShowClosed((v) => !v)}
-            className="text-sm text-zinc-600 underline-offset-4 hover:text-black hover:underline dark:text-zinc-400 dark:hover:text-white"
+            className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
           >
             {showClosed
               ? t("hideClosed")
@@ -87,11 +87,11 @@ export function TicketList({ userId, initialTickets, initialReplies }: Props) {
       </div>
 
       {tickets.length === 0 ? (
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           {t("noTickets")}
         </p>
       ) : visible.length === 0 ? (
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           {t("noOpenTickets")}
         </p>
       ) : (
@@ -192,38 +192,38 @@ function UserTicketCard({
   }
 
   return (
-    <li className="rounded-xl border border-black/10 p-4 dark:border-white/10">
+    <li className="rounded-2xl bg-white p-4">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="rounded-full border border-black/10 px-2.5 py-0.5 text-xs font-medium dark:border-white/20">
+        <span className="rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium">
           {typeLabel}
         </span>
         <span
           className={
             isOpen
-              ? "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-              : "rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+              ? "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700"
+              : "rounded-full bg-ink/[0.06] px-2.5 py-0.5 text-xs font-medium text-muted"
           }
         >
           {isOpen ? t("statusOpen") : t("statusClosed")}
         </span>
-        <span className="text-xs text-zinc-600 dark:text-zinc-400">
+        <span className="text-xs text-muted">
           {formatWhen(ticket.created_at)}
         </span>
       </div>
 
-      <p className="mt-3 whitespace-pre-wrap text-sm text-zinc-800 dark:text-zinc-200">
+      <p className="mt-3 whitespace-pre-wrap text-sm text-ink/80">
         {ticket.message}
       </p>
 
       {replies.length > 0 && (
-        <div className="mt-4 space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
+        <div className="mt-4 space-y-3 border-t border-ink/10 pt-4">
           {replies.map((r) => (
             <div key={r.id}>
-              <div className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <div className="text-xs font-medium text-muted">
                 {r.is_admin ? t("authorSupport") : t("authorYou")} ·{" "}
                 {formatWhen(r.created_at)}
               </div>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-zinc-800 dark:text-zinc-200">
+              <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80">
                 {r.body}
               </p>
             </div>
@@ -239,12 +239,12 @@ function UserTicketCard({
         {/* A reply clears the countdown in the database, and onReplied
             refetches the ticket, so this disappears once they answer. */}
         {closesAt && hydrated && (
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
             {t("autoCloseNote", { date: formatDeadline(closesAt) })}
           </p>
         )}
         {!isOpen && (
-          <p className="text-xs text-zinc-600 dark:text-zinc-400">
+          <p className="text-xs text-muted">
             {t("replyReopensNote")}
           </p>
         )}
@@ -257,14 +257,14 @@ function UserTicketCard({
           rows={2}
           maxLength={10000}
           placeholder={t("replyPlaceholder")}
-          className="w-full rounded-lg border border-black/10 px-3 py-2 text-sm dark:border-white/20 dark:bg-transparent"
+          className="w-full rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-inset ring-ink/15"
         />
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={sendReply}
             disabled={sending || !body.trim()}
-            className="self-start rounded-full bg-black px-4 py-2 text-xs font-medium text-white disabled:opacity-60 dark:bg-white dark:text-black"
+            className="self-start inline-flex h-12 items-center rounded-xl bg-ink px-5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
           >
             {sending ? t("submitting") : t("replySend")}
           </button>
