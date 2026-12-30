@@ -1,7 +1,7 @@
 {
   "Layout": {
     "metaTitle": "SaleLinx - Crosslister Vinted, Depop et eBay",
-    "metaDescription": "Crosslistez Vinted, Depop et eBay en un clic. Republication en masse, offres auto, baisses de prix et étiquettes. Extension Chrome, essai gratuit 14 jours."
+    "metaDescription": "Crosslistez Vinted, Depop et eBay en un clic. Republication en masse, envoi d'offres, baisses de prix et étiquettes. Extension Chrome, essai gratuit 14 jours."
   },
   "Header": {
     "navFeatures": "Fonctionnalités",
@@ -729,7 +729,7 @@
         "name": "Stock dormant"
       },
       "autoOffers": {
-        "name": "Auto-offres"
+        "name": "Envoyer des offres"
       },
       "linking": {
         "name": "Liaison"
@@ -755,7 +755,7 @@
   "Pricing": {
     "sectionHeader": {
       "title": "Choisissez un forfait, changez ou annulez à tout moment",
-      "body": "Chaque forfait livre la même extension. Les niveaux supérieurs relèvent les plafonds et débloquent les automatisations lourdes, comme les offres auto."
+      "body": "Chaque forfait livre la même extension. Les niveaux supérieurs relèvent les plafonds et débloquent les automatisations lourdes, comme l'envoi d'offres."
     },
     "popular": "Populaire",
     "whatsIncluded": "Ce qui est inclus",
@@ -818,7 +818,7 @@
       "analytics": "Statistiques",
       "dead_stock": "Stock mort",
       "restocker": "Restocker",
-      "auto_offer": "Offres automatiques",
+      "auto_offer": "Envoi d'offres",
       "shipping_labels": "Étiquettes d'expédition",
       "messages": "Messages",
       "offers": "Offres",
@@ -852,7 +852,7 @@
       },
       "automate": {
         "title": "Automatisation",
-        "blurb": "Stock dormant, offres automatiques, linking, réapprovisionneur, baisses de prix.",
+        "blurb": "Stock dormant, envoi d'offres, linking, réapprovisionneur, baisses de prix.",
         "metaDescription": "Automatisez vos ventes avec SaleLinx : stock dormant, offres acceptées automatiquement, envoi d'offres, liaison d'annonces et baisses de prix."
       },
       "buyers": {

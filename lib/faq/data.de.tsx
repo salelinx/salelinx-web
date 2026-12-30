@@ -58,7 +58,7 @@ export const FAQ_GROUPS_DE: FAQGroup[] = [
         a: (
           <>
             <p>
-              {'Ja. Die App gibt es im App Store und bei Google Play. Sie nutzt dasselbe SaleLinx-Konto und denselben Tarif wie die Chrome-Erweiterung. Sie enthält Meine Anzeigen, Crosslist, Neu einstellen, Verknüpfung, Wachstum, Shop-Designer, Auto-Angebote, Angebote, Nachrichten und Etiketten. Statistiken, Aktualisieren, Preissenkungen und den Restocker gibt es nur in der Chrome-Erweiterung. Mehr dazu in'}{' '}
+              {'Ja. Die App gibt es im App Store und bei Google Play. Sie nutzt dasselbe SaleLinx-Konto und denselben Tarif wie die Chrome-Erweiterung. Sie enthält Meine Anzeigen, Crosslist, Neu einstellen, Verknüpfung, Wachstum, Shop-Designer, Angebote senden, Angebote, Nachrichten und Etiketten. Statistiken, Aktualisieren, Preissenkungen und den Restocker gibt es nur in der Chrome-Erweiterung. Mehr dazu in'}{' '}
               <Link href="/docs/getting-started/phone-app" className="underline underline-offset-4">
                 SaleLinx auf dem Handy
               </Link>

@@ -56,14 +56,15 @@ function DeviceLayer({ name, className = '', style }: { name: string; className?
   );
 }
 
-function Phone({ src, delay, children }: { src: string; delay?: string; children: ReactNode }) {
+// The renders lean 3 degrees inwards; upright cancels it.
+function Phone({ src, upright, children }: { src: string; upright: string; children: ReactNode }) {
   return (
-    <div
-      className="hero-phone relative aspect-[1843/3444] h-full [container-type:inline-size]"
-      style={{ animationDelay: delay }}
-    >
-      <Picture src={src} width={1843} height={3444} sizes="45vw" media="(max-width: 639.98px)" className="size-full" />
-      {children}
+    <div className="relative aspect-[1843/3444] h-full">
+      <div className="absolute inset-x-[10%] -bottom-[5%] h-[7%] rounded-full bg-[radial-gradient(closest-side,rgb(0_0_0/0.38),rgb(0_0_0/0.12)_60%,transparent)]" />
+      <div className={`relative size-full [container-type:inline-size] ${upright}`}>
+        <Picture src={src} width={1843} height={3444} sizes="45vw" media="(max-width: 639.98px)" className="size-full" />
+        {children}
+      </div>
     </div>
   );
 }
@@ -164,10 +165,10 @@ export async function Hero() {
             unit="1cqh"
           />
           <div className="hero-devices flex h-[87%] gap-[3cqw] sm:hidden">
-            <Phone src="/home/phone.webp">
+            <Phone src="/home/phone.webp" upright="-rotate-3">
               <CrosslistPhone />
             </Phone>
-            <Phone src="/home/phone-android.webp" delay="-2.6s">
+            <Phone src="/home/phone-android.webp" upright="rotate-3">
               <AnalyticsPhone />
             </Phone>
           </div>

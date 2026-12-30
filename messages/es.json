@@ -1,7 +1,7 @@
 {
   "Layout": {
     "metaTitle": "SaleLinx - Crosslister de Vinted, Depop y eBay",
-    "metaDescription": "Crosslista Vinted, Depop y eBay con un clic. Republicación masiva, ofertas auto, bajadas de precio y etiquetas. Extensión de Chrome, prueba gratis 14 días."
+    "metaDescription": "Crosslista Vinted, Depop y eBay con un clic. Republicación masiva, envío de ofertas, bajadas de precio y etiquetas. Extensión de Chrome, prueba gratis 14 días."
   },
   "Header": {
     "navFeatures": "Funciones",
@@ -729,7 +729,7 @@
         "name": "Stock estancado"
       },
       "autoOffers": {
-        "name": "Auto-ofertas"
+        "name": "Enviar ofertas"
       },
       "linking": {
         "name": "Vinculación"
@@ -755,7 +755,7 @@
   "Pricing": {
     "sectionHeader": {
       "title": "Elige un plan, cámbialo o cancélalo cuando quieras",
-      "body": "Todos los planes incluyen la misma extensión. Los niveles superiores suben los topes y desbloquean automatizaciones pesadas, como las ofertas automáticas."
+      "body": "Todos los planes incluyen la misma extensión. Los niveles superiores suben los topes y desbloquean automatizaciones pesadas, como el envío de ofertas."
     },
     "popular": "Popular",
     "whatsIncluded": "Qué incluye",
@@ -818,7 +818,7 @@
       "analytics": "Estadísticas",
       "dead_stock": "Stock muerto",
       "restocker": "Restocker",
-      "auto_offer": "Ofertas automáticas",
+      "auto_offer": "Envío de ofertas",
       "shipping_labels": "Etiquetas de envío",
       "messages": "Mensajes",
       "offers": "Ofertas",
@@ -852,7 +852,7 @@
       },
       "automate": {
         "title": "Automatización",
-        "blurb": "Stock estancado, ofertas automáticas, linking, reposicionador, bajadas de precio.",
+        "blurb": "Stock estancado, envío de ofertas, linking, reposicionador, bajadas de precio.",
         "metaDescription": "Automatiza tus ventas con SaleLinx: stock estancado, aceptación automática de ofertas, envío de ofertas, vinculación de anuncios y bajadas de precio."
       },
       "buyers": {

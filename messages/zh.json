@@ -1,7 +1,7 @@
 {
   "Layout": {
     "metaTitle": "SaleLinx - Vinted、Depop 和 eBay 跨平台上架工具",
-    "metaDescription": "SaleLinx 是面向 Vinted、Depop 和 eBay 卖家的 Chrome 扩展：一键跨平台上架，批量重新上架，自动报价，定时降价，还能把运单合并成一个 PDF 打印。免费试用 14 天，可随时取消。"
+    "metaDescription": "SaleLinx 是面向 Vinted、Depop 和 eBay 卖家的 Chrome 扩展：一键跨平台上架，批量重新上架，发送报价，定时降价，还能把运单合并成一个 PDF 打印。免费试用 14 天，可随时取消。"
   },
   "Header": {
     "navFeatures": "功能",
@@ -729,7 +729,7 @@
         "name": "滞销库存"
       },
       "autoOffers": {
-        "name": "自动报价"
+        "name": "发送报价"
       },
       "linking": {
         "name": "关联"
@@ -755,7 +755,7 @@
   "Pricing": {
     "sectionHeader": {
       "title": "选一个套餐，随时切换或取消",
-      "body": "每个套餐用的都是同一个扩展。级别越高，每月额度越大，还会解锁自动报价、库存同步这类更重的自动化功能。"
+      "body": "每个套餐用的都是同一个扩展。级别越高，每月额度越大，还会解锁发送报价、库存同步这类更重的自动化功能。"
     },
     "popular": "热门",
     "whatsIncluded": "包含内容",
@@ -818,7 +818,7 @@
       "analytics": "数据分析",
       "dead_stock": "滞销库存",
       "restocker": "库存同步",
-      "auto_offer": "自动报价",
+      "auto_offer": "发送报价",
       "shipping_labels": "快递面单",
       "messages": "消息",
       "offers": "报价",
@@ -852,7 +852,7 @@
       },
       "automate": {
         "title": "自动化",
-        "blurb": "滞销商品、自动报价、账号连接、库存同步、降价。",
+        "blurb": "滞销商品、发送报价、账号连接、库存同步、降价。",
         "metaDescription": "用 SaleLinx 自动化销售：滞销商品、自动接受报价、发送报价、关联商品、库存同步和定时降价。"
       },
       "buyers": {
