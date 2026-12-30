@@ -947,13 +947,6 @@
       "account_linking": "Inserate verknüpfen",
       "preset_sync": "Synchronisation der Voreinstellungen",
       "custom_dashboards": "Eigene Statistik-Seiten"
-    },
-    "basicDetail": {
-      "create_listing": "Aus einem Foto ausgefüllt, dann in deinen Shops erstellt",
-      "bulk_edit": "Preise, Titel und Fotos auf einmal ändern",
-      "analytics": "Was du in allen drei Shops wirklich verdient hast",
-      "duplicate": "Inserate als neue Entwürfe kopieren",
-      "csv_import": "Deinen Bestand aus einer Tabelle übernehmen"
     }
   },
   "Docs": {

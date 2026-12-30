@@ -109,13 +109,19 @@ function makeFormatLimit(
   };
 }
 
+function limitRows(limits: TierConfig["limits"]) {
+  return LIMIT_ORDER.filter((k) => limits[k] !== undefined && (k !== "cloud_storage_bytes" || limits[k] !== 0)).length;
+}
+
 function FeatureList({
   tier,
+  rows,
   basic = false,
   formatLimit,
   t,
 }: {
   tier: Pick<TierConfig, "limits" | "features">;
+  rows: number;
   basic?: boolean;
   formatLimit: (key: LimitKey, value: number | null) => string;
   t: (key: string, values?: Record<string, string | number>) => string;
@@ -151,34 +157,24 @@ function FeatureList({
             </li>
           );
         })()}
+
+        {Array.from({ length: rows - limitRows(tier.limits) }, (_, i) => (
+          <li key={i} aria-hidden className="max-md:hidden">&nbsp;</li>
+        ))}
       </ul>
 
-      {basic ? (
-        <ul className="mt-5 space-y-3.5 border-t border-current/10 pt-5 text-sm">
-          {BASIC_FEATURES.map((key) => (
-            <li key={key} className="flex gap-2.5">
-              <Icon name={FEATURE_ICONS[key]} className="mt-0.5 size-4 shrink-0" />
-              <div>
-                <p className="font-medium">{t(`feature.${key}`)}</p>
-                <p className="mt-0.5 text-pretty text-[0.8125rem] opacity-75">{t(`basicDetail.${key}`)}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ul className="mt-5 grid gap-x-1.5 gap-y-2.5 border-t border-current/10 pt-5 text-[0.8125rem] hyphens-auto @[14rem]:grid-cols-[auto_auto] @[19rem]:gap-x-3 @[19rem]:text-sm">
-          <li className="col-span-full font-medium">{t("everythingInBasic")}</li>
-          {FEATURE_ORDER.filter((key) => tier.features[key]).map((key) => (
-            <li
-              key={key}
-              className={`flex items-center gap-1.5 @[19rem]:gap-2 ${BOLD.has(key) ? "font-bold" : ""}`}
-            >
-              <Icon name={FEATURE_ICONS[key]} className="size-3.5 shrink-0 @[19rem]:size-4" />
-              {t(`feature.${key}`)}
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="mt-5 grid gap-x-1.5 gap-y-2.5 border-t border-current/10 pt-5 text-[0.8125rem] hyphens-auto @[14rem]:grid-cols-[auto_auto] @[19rem]:gap-x-3 @[19rem]:text-sm">
+        {!basic && <li className="col-span-full font-medium">{t("everythingInBasic")}</li>}
+        {(basic ? BASIC_FEATURES : FEATURE_ORDER.filter((key) => tier.features[key])).map((key) => (
+          <li
+            key={key}
+            className={`flex items-center gap-1.5 @[19rem]:gap-2 ${BOLD.has(key) ? "font-bold" : ""}`}
+          >
+            <Icon name={FEATURE_ICONS[key]} className="size-3.5 shrink-0 @[19rem]:size-4" />
+            {t(`feature.${key}`)}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -193,6 +189,8 @@ export async function PricingSection({
   const t = await getTranslations("Pricing");
   const formatLimit = makeFormatLimit(t);
 
+  const rows = Math.max(...tiers.map((tier) => limitRows(tier.limits)));
+
   const cards = PAID_TIER_ORDER.flatMap((tierId) => {
     const tier = tiers.find((row) => row.tier_id === tierId);
     if (!tier) return [];
@@ -200,7 +198,7 @@ export async function PricingSection({
       tierId,
       ...TIER_META[tierId],
       priceId: PRICE_IDS[tierId],
-      features: <FeatureList tier={tier} formatLimit={formatLimit} t={t} />,
+      features: <FeatureList tier={tier} rows={rows} formatLimit={formatLimit} t={t} />,
     };
   });
 
@@ -229,6 +227,7 @@ export async function PricingSection({
         basicFeatures={
           <FeatureList
             tier={{ limits: BASIC_LIMITS, features: {} }}
+            rows={rows}
             basic
             formatLimit={formatLimit}
             t={t}

@@ -947,13 +947,6 @@
       "account_linking": "商品关联",
       "preset_sync": "设置预设同步",
       "custom_dashboards": "自定义数据分析页面"
-    },
-    "basicDetail": {
-      "create_listing": "从照片自动填写，再发布到你的店铺",
-      "bulk_edit": "一次性修改价格、标题和照片",
-      "analytics": "三个店铺真正赚了多少",
-      "duplicate": "把商品复制成新草稿",
-      "csv_import": "从电子表格导入库存"
     }
   },
   "Docs": {

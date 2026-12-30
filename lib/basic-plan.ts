@@ -15,4 +15,5 @@
 export const BASIC_LIMITS = {
   crosslists_per_month: 5,
   relists_per_month: 5,
+  support_response_days: 7,
 } as const;

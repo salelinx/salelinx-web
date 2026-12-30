@@ -947,13 +947,6 @@
       "account_linking": "Vinculación de anuncios",
       "preset_sync": "Sincronización de ajustes guardados",
       "custom_dashboards": "Páginas de Estadísticas personalizadas"
-    },
-    "basicDetail": {
-      "create_listing": "Se rellena desde una foto y se crea en tus tiendas",
-      "bulk_edit": "Cambia precios, títulos y fotos de una vez",
-      "analytics": "Lo que has ganado de verdad en tus tres tiendas",
-      "duplicate": "Copia anuncios como nuevos borradores",
-      "csv_import": "Trae tu stock desde una hoja de cálculo"
     }
   },
   "Docs": {

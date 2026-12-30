@@ -947,13 +947,6 @@
       "account_linking": "Listing linking",
       "preset_sync": "Settings presets sync",
       "custom_dashboards": "Custom Analytics pages"
-    },
-    "basicDetail": {
-      "create_listing": "Fill it in from a photo, then make it on your shops",
-      "bulk_edit": "Change prices, titles and photos in one go",
-      "analytics": "What you really made across all three shops",
-      "duplicate": "Copy listings into new drafts",
-      "csv_import": "Bring your stock in from a spreadsheet"
     }
   },
   "Docs": {

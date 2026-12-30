@@ -947,13 +947,6 @@
       "account_linking": "Liaison des annonces",
       "preset_sync": "Synchronisation des préréglages",
       "custom_dashboards": "Pages Statistiques personnalisées"
-    },
-    "basicDetail": {
-      "create_listing": "Remplie depuis une photo, puis créée sur vos boutiques",
-      "bulk_edit": "Changez prix, titres et photos en une fois",
-      "analytics": "Ce que vous avez vraiment gagné sur vos trois boutiques",
-      "duplicate": "Copiez des annonces en nouveaux brouillons",
-      "csv_import": "Importez votre stock depuis un tableur"
     }
   },
   "Docs": {
