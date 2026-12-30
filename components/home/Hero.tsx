@@ -7,7 +7,7 @@ import { AuthSwitch } from '@/components/AuthSwitch';
 import { YouTubeVideo } from '@/components/YouTubeVideo';
 import { BUTTON as PAGE_BUTTON } from './FinalCta';
 import { LaptopScreen } from './LaptopScreen';
-import { CrosslistPhone, OffersPhone } from './PhoneScreens';
+import { AnalyticsPhone, CrosslistPhone } from './PhoneScreens';
 import { CONTAINER, SectionHeading } from './SectionHeading';
 import { ShopBlocks } from './ShopBlocks';
 
@@ -168,7 +168,7 @@ export async function Hero() {
               <CrosslistPhone />
             </Phone>
             <Phone src="/home/phone-android.webp" delay="-2.6s">
-              <OffersPhone />
+              <AnalyticsPhone />
             </Phone>
           </div>
           <div className="hero-devices relative aspect-[3000/1240] h-full shrink-0 max-sm:hidden">

@@ -37,7 +37,7 @@ const REVENUE = {
   vinted: [12, 13, 14, 13, 16, 16, 13, 14, 17, 20, 22, 21],
   ebay: [2, 2, 3, 3, 4, 4, 3, 5, 5, 6, 7, 8],
 };
-const SHOPS: { brand: Brand; total: string; bar: string }[] = [
+export const SHOPS: { brand: Brand; total: string; bar: string }[] = [
   { brand: 'depop', total: '£17,009', bar: 'bg-depop' },
   { brand: 'vinted', total: '£19,081', bar: 'bg-vinted' },
   { brand: 'ebay', total: '£5,152', bar: 'bg-ebay' },
@@ -339,51 +339,57 @@ export function CrosslistScene({ onDone }: SceneProps) {
   );
 }
 
-const SIDE_BY_SIDE: Brand[] = ['vinted', 'depop', 'ebay'];
-const COLUMN = (810 - 2 * 16) / 3 + 16;
-const LAND_AT = [1.7, 2.5, 3.3];
+const ROWS: Brand[] = ['vinted', 'depop', 'ebay'];
+const COPIED = ITEMS.slice(0, 4);
+const ROW = 150 + 14;
+const dropAt = (row: number, col: number) => 0.5 + col * 0.35 + row * 0.45;
 
 function CopyScene({ onDone }: SceneProps) {
   return (
     <Frame active="Crosslist" seconds={5.8} onDone={onDone}>
-      <Title from="Copying to Depop and eBay" to="3 items crosslisted" at={3.6} className="text-[23px]" />
-      <div className="grid grid-cols-3 gap-4">
-        {SIDE_BY_SIDE.map((brand, col) => (
-          <ShopCard key={brand} brand={brand} className="flex flex-col gap-3.5 p-4">
-            {PICKED.map((item, i) => (
-              <div key={item.name} className="relative flex items-center gap-3">
-                {col ? (
-                  <div
-                    className="size-[118px] shrink-0 rounded-xl border-2 border-dashed border-black/15"
-                    style={play('laptop-out', LAND_AT[i], 0.2, 'ease')}
-                  />
-                ) : (
-                  <>
-                    <Photo src={item.src} className="size-[118px] shrink-0 rounded-xl" />
-                    {[1, 2].map((to) => (
+      <Title from="Copying 4 listings to Depop and eBay" to="4 listings crosslisted" at={3.6} className="text-[23px]" />
+      <div className="flex flex-col gap-3.5">
+        {ROWS.map((brand, row) => (
+          <div key={brand} className="flex h-[150px] rounded-2xl ring-1 ring-black/10">
+            <div className={`grid w-[168px] shrink-0 place-items-center rounded-l-2xl ${HEADER[brand]}`}>
+              <svg viewBox={GLYPH[brand].wordmark.viewBox} style={{ height: 30 }}>
+                {GLYPH[brand].wordmark.d}
+              </svg>
+            </div>
+            <div className="grid flex-1 grid-cols-4 gap-3 p-3">
+              {COPIED.map((item, col) => (
+                <div key={item.name} className="relative">
+                  {row ? (
+                    <>
+                      <div
+                        className="absolute inset-0 rounded-xl border-2 border-dashed border-black/15"
+                        style={play('laptop-out', dropAt(row, col) + 0.5, 0.2, 'ease')}
+                      />
+                      <Tick delay={dropAt(row, col) + 0.55} className="absolute -right-1.5 -top-1.5 z-20" />
+                    </>
+                  ) : (
+                    [0, 1, 2].map((to) => (
                       <Photo
                         key={to}
                         src={item.src}
-                        className="absolute left-0 top-0 z-10 size-[118px] rounded-xl"
+                        className="absolute inset-0 size-full rounded-xl ring-1 ring-black/10"
                         style={
-                          {
-                            '--x': `${to * COLUMN}px`,
-                            '--y': '0px',
-                            ...play('laptop-fly', LAND_AT[i] - 0.8, 0.8, 'cubic-bezier(0.45,0,0.25,1)'),
-                          } as CSSProperties
+                          to
+                            ? ({
+                                '--x': '0px',
+                                '--y': `${to * ROW}px`,
+                                zIndex: 10,
+                                ...play('laptop-fly', dropAt(to, col), 0.55, 'cubic-bezier(0.45,0,0.25,1)'),
+                              } as CSSProperties)
+                            : undefined
                         }
                       />
-                    ))}
-                  </>
-                )}
-                <div className="min-w-0 leading-snug" style={col ? play('laptop-fade', LAND_AT[i], 0.3, 'ease') : undefined}>
-                  <div className="text-[15px] font-medium">{item.name}</div>
-                  <div className="mt-0.5 text-[19px] font-bold">{item.price}</div>
+                    ))
+                  )}
                 </div>
-                {col > 0 && <Tick delay={LAND_AT[i]} className="absolute -left-2 -top-2 z-20" />}
-              </div>
-            ))}
-          </ShopCard>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </Frame>
@@ -684,7 +690,7 @@ export function OffersScene({ onDone }: SceneProps) {
   );
 }
 
-function Rolling({ value, delay }: { value: string; delay: number }) {
+export function Rolling({ value, delay }: { value: string; delay: number }) {
   return (
     <span className="inline-flex h-[1.2em] overflow-hidden leading-[1.2] tabular-nums">
       {value.split('').map((c, i) =>
@@ -706,7 +712,7 @@ function Rolling({ value, delay }: { value: string; delay: number }) {
   );
 }
 
-function Trend({ w, h, delay }: { w: number; h: number; delay: number }) {
+export function Trend({ w, h, delay }: { w: number; h: number; delay: number }) {
   const line = (scale: number) =>
     RUNNING.map((v, i) => `${i ? 'L' : 'M'}${6 + (i / 11) * (w - 14)} ${h - 4 - (v / RUNNING[11]) * scale * (h - 14)}`).join('');
   const now = line(1);
@@ -727,7 +733,7 @@ function Trend({ w, h, delay }: { w: number; h: number; delay: number }) {
   );
 }
 
-function Stat({ label, value, delay, children }: { label: string; value: string; delay: number; children: ReactNode }) {
+export function Stat({ label, value, delay, children }: { label: string; value: string; delay: number; children: ReactNode }) {
   return (
     <div className="flex min-h-0 flex-col rounded-2xl px-4 pb-3 pt-3 ring-1 ring-black/10" style={play('laptop-rise', delay)}>
       <div className="text-[13.5px] text-[#6d6c76]">{label}</div>
