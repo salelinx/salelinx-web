@@ -8,22 +8,27 @@ import { setStatsOptOut, statsOptedOut } from '@/components/SiteStats';
 import { useHydrated } from '@/lib/use-hydrated';
 import {
   type Consent,
+  type ConsentCategory,
   type ConsentState,
   isConsentWallExempt,
   needsChoice,
   parseConsentValue,
   serializeConsent,
 } from '@/lib/consent';
+import { metaEvent, setMetaConsent } from '@/lib/meta-pixel';
 import { captureSignupSource, clearSignupSource } from '@/lib/signup-source';
 
-// Cookie consent banner + Google tag loader, one component so the "Google
-// tags only ever load after consent" invariant lives in a single file.
+// Cookie consent banner + Google tag loader, one component so the "tags only
+// ever load after consent" invariant lives in a single file. lib/meta-pixel.ts
+// loads nothing until this file calls setMetaConsent.
 //
-// Two optional categories, consented separately (ICO expects granular
-// choice): "analytics" (Google Analytics, NEXT_PUBLIC_GA_MEASUREMENT_ID) and
+// Three optional categories, consented separately (ICO expects granular
+// choice): "analytics" (Google Analytics, NEXT_PUBLIC_GA_MEASUREMENT_ID),
 // "ads" (the Google Ads conversion tag, NEXT_PUBLIC_GOOGLE_ADS_ID, which
 // measures whether our own ads on Google brought a visitor here - we
-// advertise SaleLinx on Google, we never show ads on salelinx.com).
+// advertise SaleLinx on Google, we never show ads on salelinx.com) and "meta"
+// (the Meta Pixel, NEXT_PUBLIC_META_PIXEL_ID, for our Facebook and Instagram
+// ads).
 //
 // PECR / UK GDPR requirements implemented here:
 // - gtag.js is injected only after at least one category is granted. No
@@ -36,7 +41,7 @@ import { captureSignupSource, clearSignupSource } from '@/lib/signup-source';
 // - Consent Mode v2 defaults everything to denied before the library boots;
 //   grants are per category. ad_personalization stays DENIED even with ads
 //   consent: we measure conversions, we do not build remarketing audiences.
-//   Turning remarketing on later needs its own consent category plus a
+//   Turning Google remarketing on later needs its own consent category plus a
 //   privacy-policy update, not a one-line change here.
 // - The choice is stored per category in the slx_consent cookie (itself
 //   strictly necessary, so no consent needed to set it) and re-asked after 6
@@ -52,14 +57,18 @@ import { captureSignupSource, clearSignupSource } from '@/lib/signup-source';
 //   Footer reopen, it is a corner card that leaves the page usable.
 //   No close button either way.
 //
-// The whole feature is gated on the env vars: with neither set (local dev,
+// The whole feature is gated on the env vars: with none set (local dev,
 // preview) the banner and the settings button do not render and the site
-// stays tag-free. With only one set, the other category is hidden.
+// stays tag-free. A category whose var is blank is hidden.
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
-const ACTIVE = { analytics: Boolean(GA_ID), ads: Boolean(ADS_ID) };
-const ANY_ACTIVE = ACTIVE.analytics || ACTIVE.ads;
+const ACTIVE = {
+  analytics: Boolean(GA_ID),
+  ads: Boolean(ADS_ID),
+  meta: Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID),
+};
+const ANY_ACTIVE = Object.values(ACTIVE).some(Boolean);
 
 const CONSENT_COOKIE = 'slx_consent';
 const CONSENT_MAX_AGE = 60 * 60 * 24 * 180; // re-ask after 6 months
@@ -130,7 +139,19 @@ function expireCookies(matches: (name: string) => boolean) {
     });
 }
 
-// Single place that turns a stored choice into gtag state. Safe to call
+type Choices = Record<ConsentCategory | 'stats', boolean>;
+
+function storedChoices(): Choices {
+  const stored = readConsentCookie();
+  return {
+    analytics: stored.analytics === 'granted',
+    ads: stored.ads === 'granted',
+    meta: stored.meta === 'granted',
+    stats: !statsOptedOut(),
+  };
+}
+
+// Single place that turns a stored choice into tag state. Safe to call
 // repeatedly (page loads, later changes of mind in the settings layer).
 function applyConsent(state: ConsentState) {
   const analytics: boolean = Boolean(GA_ID) && state.analytics === 'granted';
@@ -183,6 +204,10 @@ function applyConsent(state: ConsentState) {
 
   if (!analytics) expireCookies((n) => n === '_ga' || n.startsWith('_ga_'));
   if (!ads) expireCookies((n) => n.startsWith('_gcl'));
+
+  const meta = state.meta === 'granted';
+  setMetaConsent(meta);
+  if (!meta) expireCookies((n) => n === '_fbp' || n === '_fbc');
 }
 
 export function CookieConsent() {
@@ -201,16 +226,10 @@ export function CookieConsent() {
   const held = useRef<HTMLElement | null>(null);
   // Open on a Footer reopen: that visitor came to change a choice.
   const [choosing, setChoosing] = useState(false);
-  const [toggles, setToggles] = useState<{ analytics: boolean; ads: boolean; stats: boolean }>(
-    () => {
-      if (typeof document === 'undefined') return { analytics: false, ads: false, stats: true };
-      const stored = readConsentCookie();
-      return {
-        analytics: stored.analytics === 'granted',
-        ads: stored.ads === 'granted',
-        stats: !statsOptedOut(),
-      };
-    },
+  const [toggles, setToggles] = useState<Choices>(() =>
+    typeof document === 'undefined'
+      ? { analytics: false, ads: false, meta: false, stats: true }
+      : storedChoices(),
   );
   const t = useTranslations('CookieBanner');
   const pathname = usePathname();
@@ -234,18 +253,16 @@ export function CookieConsent() {
     // The footer's Cookie settings button reopens the banner with the current
     // choices pre-filled.
     const reopen = () => {
-      const stored = readConsentCookie();
-      setToggles({
-        analytics: stored.analytics === 'granted',
-        ads: stored.ads === 'granted',
-        stats: !statsOptedOut(),
-      });
+      setToggles(storedChoices());
       setChoosing(true);
       setOpen(true);
     };
     window.addEventListener(REOPEN_EVENT, reopen);
     return () => window.removeEventListener(REOPEN_EVENT, reopen);
   }, []);
+
+  // After the effect above, which sets the consent this checks.
+  useEffect(() => metaEvent('PageView'), [pathname]);
 
   const blocking = required && automatic === false && !isConsentWallExempt(pathname);
 
@@ -279,17 +296,21 @@ export function CookieConsent() {
 
   // Stats is not a consent category, so Reject all leaves it as the switch
   // shows rather than turning it off.
-  function decide(analytics: boolean, ads: boolean, stats: boolean) {
-    setStatsOptOut(!stats);
+  function decide(choices: Choices) {
+    setStatsOptOut(!choices.stats);
     const previous = readConsentCookie();
+    // Only active categories get an answer; an inactive one keeps whatever
+    // was stored so a temporarily unset env var does not erase a choice.
+    const answer = (c: ConsentCategory): Consent | null =>
+      ACTIVE[c] ? (choices[c] ? 'granted' : 'denied') : previous[c];
     const next: ConsentState = {
-      // Only active categories get an answer; an inactive one keeps whatever
-      // was stored so a temporarily unset env var does not erase a choice.
-      analytics: ACTIVE.analytics ? (analytics ? 'granted' : 'denied') : previous.analytics,
-      ads: ACTIVE.ads ? (ads ? 'granted' : 'denied') : previous.ads,
+      analytics: answer('analytics'),
+      ads: answer('ads'),
+      meta: answer('meta'),
     };
     writeConsentCookie(next);
     applyConsent(next);
+    if (previous.meta !== 'granted') metaEvent('PageView');
     setOpen(false);
     setRequired(false);
     setChoosing(false);
@@ -325,6 +346,7 @@ export function CookieConsent() {
       ) : null}
       <p className={`${textSize} leading-snug text-muted`}>
         {t('body')}
+        {ACTIVE.meta ? ` ${t('metaBody')}` : null}
       </p>
       <p className={`mt-1.5 ${textSize} leading-snug text-ink/40`}>
         <Link href="/legal/privacy#cookies" className={linkClass}>
@@ -363,6 +385,14 @@ export function CookieConsent() {
               onChange={(v) => setToggles((s) => ({ ...s, ads: v }))}
             />
           ) : null}
+          {ACTIVE.meta ? (
+            <ConsentRow
+              label={t('metaLabel')}
+              description={t('metaDesc')}
+              checked={toggles.meta}
+              onChange={(v) => setToggles((s) => ({ ...s, meta: v }))}
+            />
+          ) : null}
           <ConsentRow
             label={t('statsLabel')}
             description={t('statsDesc')}
@@ -373,17 +403,25 @@ export function CookieConsent() {
       ) : null}
 
       <div className={`grid grid-cols-2 ${blocking ? 'mt-6 gap-3' : 'mt-3 gap-2'}`}>
-        <button type="button" onClick={() => decide(false, false, toggles.stats)} className={buttonClass}>
+        <button
+          type="button"
+          onClick={() => decide({ analytics: false, ads: false, meta: false, stats: toggles.stats })}
+          className={buttonClass}
+        >
           {t('rejectAll')}
         </button>
-        <button type="button" onClick={() => decide(true, true, true)} className={buttonClass}>
+        <button
+          type="button"
+          onClick={() => decide({ analytics: true, ads: true, meta: true, stats: true })}
+          className={buttonClass}
+        >
           {t('acceptAll')}
         </button>
       </div>
       {choosing ? (
         <button
           type="button"
-          onClick={() => decide(toggles.analytics, toggles.ads, toggles.stats)}
+          onClick={() => decide(toggles)}
           className="mt-2 w-full rounded-xl px-3 py-1.5 text-[13px] font-medium text-muted transition hover:bg-white hover:text-ink"
         >
           {t('save')}

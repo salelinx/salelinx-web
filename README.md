@@ -99,7 +99,7 @@ app/
 
 components/
 ├── Header.tsx, Footer.tsx, MobileMenu.tsx, LanguageSwitcher.tsx, ThemeToggle.tsx
-├── CookieConsent.tsx        Consent banner - the ONLY place Google Analytics may load
+├── CookieConsent.tsx        Consent banner - the ONLY place Google tags or the Meta Pixel may be turned on
 ├── auth/                    Login/signup forms, GoogleSignInButton
 ├── features/, home/         Landing + features/pricing/roadmap section components
 ├── docs/                    Docs-only components (sidebar, search, cards, MDX widgets)

@@ -52,6 +52,7 @@
   "CookieBanner": {
     "title": "Hilf uns, SaleLinx zu verbessern",
     "body": "Essenzielle Cookies halten die Website am Laufen. Wenn du zustimmst, zeigen uns Analyse-Cookies, welche Seiten Verkäufern helfen und welche unserer Anzeigen dich hergebracht hat, damit wir SaleLinx verbessern können. Du kannst das jederzeit in den Cookie-Einstellungen ändern.",
+    "metaBody": "Wenn du zustimmst, erfährt auch Meta, welche Seiten du besuchst und ob du dich registrierst oder ein Abo abschließt, und kann damit auswählen, welche Werbung du siehst.",
     "privacyLink": "Wie wir Cookies verwenden",
     "acceptAll": "Alle akzeptieren",
     "rejectAll": "Alle ablehnen",
@@ -64,6 +65,8 @@
     "analyticsDesc": "Google Analytics, um zu verstehen, wie die Website genutzt wird.",
     "adsLabel": "Anzeigenmessung",
     "adsDesc": "Zeigt uns, ob dich eine unserer Google-Anzeigen hierher gebracht hat. Wir zeigen auf dieser Website nie Werbung an.",
+    "metaLabel": "Meta-Anzeigen",
+    "metaDesc": "Teilt Meta (Facebook und Instagram) mit, welche Seiten du hier besuchst und ob du dich registrierst oder ein Abo abschließt, um unsere Anzeigen zu messen. Meta kann damit auch auswählen, welche Werbung du siehst.",
     "statsLabel": "Website-Statistik",
     "statsDesc": "Besuchszahlen ohne Cookies und wie du uns gefunden hast, falls du dich registrierst. Zum Widersprechen ausschalten.",
     "settings": "Cookie-Einstellungen"

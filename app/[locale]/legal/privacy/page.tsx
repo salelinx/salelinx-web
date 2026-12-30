@@ -28,7 +28,7 @@ export async function generateMetadata({
   });
 }
 
-const LAST_UPDATED = "24 December 2026";
+const LAST_UPDATED = "30 December 2026";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -46,7 +46,7 @@ const SECTIONS: LegalSection[] = [
       "Shopify works like Depop and Vinted: if you link your Shopify store, the extension works with it in your Shopify admin, signed in in your browser, so no Shopify password, cookie or token reaches us. It works with your store's products and stock, and never reads your store's customers or orders.",
       "We only store listing content on our servers when you turn on cloud sync or backup features.",
       "Payments are handled by Stripe on our website, by Apple in the iPhone app, and by Google in the Android app. We never see or store your card details.",
-      "We do not sell or share your data with advertisers or data brokers, and we do not collect your browsing history.",
+      "We do not sell your data, we do not share it with data brokers, and we do not collect your browsing history. The one advertising company that receives data for its own use is Meta, only from salelinx.com and only if you accept Meta ads cookies (see the Cookies section). Nothing from the extension or the apps is included.",
       "Details about your buyers (names, delivery details on shipping labels) are processed on your device. They reach our systems in only three cases: if you use the email shipping labels feature, they are passed through to deliver your email; if you connect eBay, eBay includes buyer details with the sales it sends when SaleLinx loads your eBay listings, and our servers discard them straight away; and if you use Messages with eBay, your conversations with eBay members pass through our servers between eBay and your device. They are never stored.",
     ],
   },
@@ -113,7 +113,7 @@ const SECTIONS: LegalSection[] = [
       "To fix bugs and improve the product.",
     ],
     trailing: [
-      "We do not sell personal data, and we do not use it for third-party advertising.",
+      "We do not sell personal data, and we never use it to advertise anyone else's products. If you accept Meta ads cookies on our website, Meta can use what it receives to choose the ads it shows you, as described in the Cookies section.",
     ],
   },
   {
@@ -137,6 +137,7 @@ const SECTIONS: LegalSection[] = [
       "Google (Sign in with Google): if you choose to sign in with Google, Google processes your sign-in to authenticate you and shares your Google account email and basic profile with us. This happens only when you use the Google sign-in option, is necessary to provide that sign-in method, and is separate from analytics cookies and cookie consent.",
       "Google (Google Analytics): aggregated statistics about how the website is used, only if you consent to analytics cookies in the cookie banner.",
       "Google (Google Ads conversion measurement): confirmation that a visit or signup came from one of our own ads on Google, only if you consent to ad-measurement cookies in the cookie banner. We advertise SaleLinx on Google; we never show ads on salelinx.com. See the Cookies section for details.",
+      "Meta (Meta Pixel): which pages of salelinx.com you visit, and that you signed up or started a subscription, only if you consent to Meta ads cookies in the cookie banner. Unlike the other companies in this list, Meta also uses this data for its own purposes. We and Meta are jointly responsible for collecting it and sending it to Meta; Meta alone is responsible for what it does with it afterwards, under its own privacy policy. See the Cookies section for details.",
     ],
     trailing: [
       "Depending on the provider, data may be processed in the United Kingdom, the European Union, or the United States, with appropriate safeguards in place for international transfers.",
@@ -158,7 +159,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Legal bases",
     paragraphs: [
-      "Where UK GDPR or EU GDPR applies, we process your data on the following bases: performance of our contract with you (providing the service you signed up for, including authenticating you when you sign in with your email and password, with Google or with Apple), our legitimate interests (securing and improving the service, making sure each marketplace account gets only one free trial, crediting the person or affiliate partner who brought you to SaleLinx, and emailing you about SaleLinx, which you can object to at any time by unsubscribing or by switching it off on your account page), legal obligations (tax and accounting records), our contract with each affiliate partner (for the partner's own details and payouts), and your consent (optional analytics and ad-measurement cookies, which you can withdraw at any time via the Cookie settings link in the footer).",
+      "Where UK GDPR or EU GDPR applies, we process your data on the following bases: performance of our contract with you (providing the service you signed up for, including authenticating you when you sign in with your email and password, with Google or with Apple), our legitimate interests (securing and improving the service, making sure each marketplace account gets only one free trial, crediting the person or affiliate partner who brought you to SaleLinx, and emailing you about SaleLinx, which you can object to at any time by unsubscribing or by switching it off on your account page), legal obligations (tax and accounting records), our contract with each affiliate partner (for the partner's own details and payouts), and your consent (optional analytics, ad-measurement and Meta ads cookies, which you can withdraw at any time via the Cookie settings link in the footer).",
     ],
   },
   {
@@ -173,7 +174,7 @@ const SECTIONS: LegalSection[] = [
     heading: "Cookies",
     id: "cookies",
     paragraphs: [
-      "salelinx.com sets a small number of first-party cookies. None of them track you across other sites:",
+      "salelinx.com sets a small number of first-party cookies. None of them track you across other sites, except the Meta ads cookies if you accept them:",
     ],
     bullets: [
       "Sign-in cookies (names starting sb-): keep you logged in to your account. Set by our authentication provider, Supabase, and refreshed while you stay signed in. Essential.",
@@ -183,12 +184,13 @@ const SECTIONS: LegalSection[] = [
       "slx_aff: set only if you arrive through an affiliate partner's link (salelinx.com/p/...), and kept for up to 30 days so the partner's discount can be applied at checkout and the partner credited if you subscribe. It contains only the partner's code, is deleted on your first signed-in visit, and is not used for advertising or cross-site tracking. Following a referral link deletes it, and following a partner link deletes slx_ref, so only the last link you followed counts.",
       "Google Analytics cookies (_ga and _ga_..., optional, only with your consent): if you accept analytics cookies in our banner, Google Analytics sets these for up to 2 years to help us understand how visitors use the website, such as which pages are viewed and roughly where visitors come from. They are set only after you accept, and you can change your mind at any time via the Cookie settings link in the footer, which also removes them. Google processes this data on our behalf and it may be transferred to the United States with appropriate safeguards in place.",
       "Google Ads conversion cookies (names starting _gcl, optional, only with your consent): we advertise SaleLinx on Google, and if you accept ad-measurement cookies in our banner, Google sets these for up to 90 days so we can tell that a visit came from one of our own ads and measure whether our advertising works (for example, that an ad click led to a signup). We never show ads on salelinx.com, and we have configured these cookies for conversion measurement only, not for building advertising profiles of you or showing you personalised ads elsewhere. You can change your mind at any time via the Cookie settings link in the footer, which also removes them. Google processes this data on our behalf and it may be transferred to the United States with appropriate safeguards in place.",
+      "Meta ads cookies (_fbp and _fbc, optional, only with your consent): we advertise SaleLinx on Facebook and Instagram, and if you accept Meta ads cookies in our banner, the Meta Pixel sets these for up to 90 days, and may keep the same ad-click identifier in your browser's local storage. It tells Meta the address of each page you visit on salelinx.com, that you signed up or started a subscription, and technical details such as your network address and browser, so we can measure whether our ads work. Meta can match this to your Facebook or Instagram account and use it to choose the ads you see on its services. We do not send Meta your name, email address, listings or anything you type, and we never send it the address of a page opened from an account confirmation or deletion link. You can change your mind at any time via the Cookie settings link in the footer, which also removes them from your browser. Meta may transfer this data to the United States with appropriate safeguards in place.",
       "How you found us: when you sign up on the website, we save with your account how you reached salelinx.com on that visit (for example the website or campaign that linked to us, or that you clicked one of our ads), the page you landed on, and whether you were on a phone, tablet or computer, so we can see which channels bring us customers. If you are in the UK, the EEA or Switzerland we only do this if you accept analytics or ad-measurement cookies. Elsewhere we do it without asking, store nothing on your device for it, and you can object by switching off Site stats in Cookie settings in the footer. It is deleted when you delete your account.",
       "slx_src (browser local storage, optional, only with your consent): if you accept analytics or ad-measurement cookies, we also keep the above in your browser between visits, so a signup days later is still credited to the visit that first brought you here. It is removed from your browser if you withdraw consent.",
     ],
     trailing: [
       "Site statistics without cookies: we count page views with Vercel Web Analytics so we can see which pages are useful and improve the website. It sets no cookies and stores nothing on your device. Vercel recognises a visit only from the request itself, discards that after 24 hours, and gives us aggregate counts (pages viewed, the website that linked to us, country, device type and browser), never anything that identifies you. We do not report sign-in, password reset or admin pages, and we drop query strings except campaign (utm_) tags. Because this is only used to improve the website, it does not need your consent, but you can object at any time: switch off Site stats in Cookie settings in the footer. We then store slx_stats_optout in your browser's local storage to remember that, and send nothing.",
-      "We never show ads on salelinx.com, and we set no advertising or cross-site tracking cookies beyond the optional, consent-gated ad-measurement cookies described above.",
+      "We never show ads on salelinx.com, and we set no advertising or cross-site tracking cookies beyond the optional, consent-gated ad-measurement and Meta ads cookies described above.",
     ],
   },
   {
