@@ -583,7 +583,7 @@ export function MessagesScene({ onDone }: SceneProps) {
           ))}
         </div>
         <div className="relative flex-1 overflow-hidden rounded-2xl ring-1 ring-black/10">
-          {CHATS.map(({ brand, buyer, ask, reply, open, item }, i) => (
+          {CHATS.map(({ brand, buyer, ask, reply, open, item }) => (
             <div
               key={brand}
               className="absolute inset-0 flex flex-col bg-white"
@@ -648,7 +648,7 @@ export function OffersScene({ onDone }: SceneProps) {
     <Frame active="Offers" seconds={7.2} onDone={onDone}>
       <Heading name="Offers" from="3 new offers" to="3 offers answered" at={5.5} />
       <div className="relative grid grid-cols-3 gap-4">
-        {OFFERS.map(({ brand, offer, answer, at, item }, i) => (
+        {OFFERS.map(({ brand, offer, answer, at, item }) => (
           <ShopCard key={brand} brand={brand} className="p-4">
             <Photo src={item.src} className="h-[266px] w-full rounded-xl" />
             <div className="mt-3 truncate text-[15px]">{item.name}</div>
