@@ -1,0 +1,152 @@
+/* SaleLinx brand book, generated from tokens.json */
+:root, [data-theme="light"] {
+  --beige: #efebe4; /* The page. Text on it: ink or muted. */
+  --band: #e6e1d8; /* A slightly darker strip between sections. Text on it: ink. Muted text only at 24px or larger (4.4:1). */
+  --cream: #f8f5ef; /* Cards and question rows on beige. Text on it: ink or muted. */
+  --white: #ffffff; /* Cards on ink, the main button on ink, and text on ink, vinted and green. */
+  --ink: #1d1a16; /* All main text, the main button, and one dark section or card at a time. */
+  --ink-hover: rgba(29, 26, 22, 0.85); /* The main button on hover. */
+  --muted: #6b655c; /* Lead lines and supporting text on beige, cream and white. */
+  --on-ink: #d5cfc4; /* Supporting text on ink. */
+  --on-ink-small: #b8b1a5; /* Small labels on ink. */
+  --depop: #ff3b1d; /* The Depop block. White logo, or white text at 24px or larger only (3.6:1). Never means an error. */
+  --vinted: #007782; /* The Vinted block. White logo and white text. */
+  --ebay: #f5b417; /* The eBay block. Ink logo and ink text. Never white (1.8:1). */
+  --green: #0b6b49; /* Main buttons, ticks and selected outlines inside the panel, with white text. Not for website buttons. */
+  --mint: #dff3ea; /* Good news chips inside the panel. Text on it: green or ink. */
+  --line: rgba(29, 26, 22, 0.1); /* Hairlines inside a card. */
+  --line-button: rgba(29, 26, 22, 0.15); /* The outline of a second button or badge. The label carries it, the outline is only a hint. */
+  --line-on-ink: rgba(255, 255, 255, 0.25); /* The outline of a second button on ink. */
+  --hover: rgba(29, 26, 22, 0.05); /* Fill of an outlined button on hover. */
+  --hover-on-ink: rgba(255, 255, 255, 0.1); /* Fill of an outlined button on ink on hover. */
+}
+:root {
+  --space-2: 8px; /* Between question rows, and between buttons on phones. */
+  --space-3: 12px; /* Between buttons. */
+  --space-4: 16px; /* Between cards, under a heading, and the side margin on phones. */
+  --space-6: 24px; /* Inside a card, and the side margin on tablets. */
+  --space-8: 32px; /* Inside a wide card, and from heading to content on phones. */
+  --space-12: 48px; /* From heading to content. */
+  --space-14: 56px; /* Side margin on desktop, and above and below a section on phones. */
+  --space-20: 80px; /* Above and below a section on desktop. */
+  --radius-card: 30px; /* Cards and colour blocks on desktop. */
+  --radius-card-phone: 24px; /* Cards and colour blocks on phones, and tool cards. */
+  --radius-row: 16px; /* Question rows. */
+  --radius-button: 12px; /* Website buttons. */
+  --radius-panel-button: 9px; /* Buttons inside the panel. */
+  --radius-badge: 8px; /* Badges, and item photos inside the panel. */
+  --radius-chip: 7px; /* Chips inside the panel. */
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --text-hero: 650 72px/1.02 var(--font-sans); /* The main heading, once on a page. 60px on tablet, 44px on phones. */
+  --text-closing: 650 64px/1.04 var(--font-sans); /* The last call to action on a page. 52px on tablet, 36px on phones. */
+  --text-section: 650 52px/1.05 var(--font-sans); /* Every section heading. 44px on tablet, 32px on phones. */
+  --text-price: 650 48px/1 var(--font-sans); /* Prices, with "/mo" at 16px beside them. */
+  --text-card-title: 650 24px/1.25 var(--font-sans); /* Plan names and card headings. */
+  --text-group-title: 650 22px/1.25 var(--font-sans); /* Headings for a group of tools. */
+  --text-tool-title: 650 18px/1.4 var(--font-sans); /* The name of a tool on a card. */
+  --text-lead: 400 20px/1.5 var(--font-sans); /* The line under a heading, in muted. 17px on phones. */
+  --text-question: 600 18px/1.5 var(--font-sans); /* Questions in the FAQ. */
+  --text-body: 400 16px/1.6 var(--font-sans); /* Paragraphs and answers. */
+  --text-button: 500 16px/1 var(--font-sans); /* Buttons and menu links. */
+  --text-list: 400 15px/1.5 var(--font-sans); /* Rows inside a card, with values in weight 500. */
+  --text-badge: 500 14px/1.4 var(--font-sans); /* Badges and small labels. */
+  --text-fine-print: 400 13px/1.5 var(--font-sans); /* Notes under prices, in muted. The smallest size on the website. */
+}
+.hero {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.closing {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 1.04;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.section {
+  font-family: var(--font-sans);
+  font-size: 52px;
+  line-height: 1.05;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.price {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.group-title {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.tool-title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: 0em;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.question {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.button {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+.list {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.badge {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+.fine-print {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
