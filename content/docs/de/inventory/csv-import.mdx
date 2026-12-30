@@ -4,8 +4,7 @@ export const metadata = {
     'Lade einen Bestand aus einem Shopify-, dotb- oder SaleLinx-Export in einem Rutsch und stelle ihn auf Depop oder Vinted ein.',
   category: 'inventory',
   slug: 'csv-import',
-  order: 7,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['import', 'massen', 'csv'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -23,11 +22,25 @@ Den Import startest du im Tab **Meine Anzeigen** über den Button
 das alle deine Anzeigen als SaleLinx-CSV herunterlädt. Bei nur einer
 Handvoll Artikel ist [Crosslist](/docs/inventory/crosslist) schneller.
 
+Zum Importieren klickst du auf **CSV importieren**, wählst die Datei (höchstens
+20 MB), prüfst die Vorschau, wählst unter **Zielplattform** Vinted oder Depop
+(nicht eBay) und klickst auf **Import starten**. Öffne vorher den Marktplatz
+in einem Tab mit dem verknüpften Konto. Zeilen ohne Fotos werden übersprungen.
+Auf Depop wird die Beschreibung übernommen (der Titel nur, wenn sie leer ist)
+und die Anzeige erhält Großbritannien als Standort. Der Import ist in jedem
+Tarif enthalten, auch in Basic.
+
+## Tipps
+
+- Teste mit zwei oder drei Zeilen, bevor du den ganzen Bestand importierst.
+- Importiere dieselbe Datei nicht zweimal: Duplikate werden nicht erkannt.
+- Shopify-Dateien werden immer in Euro gelesen, prüfe also die Preise.
+
 <Callout>
 Vollständige deutsche Übersetzung folgt. Details zu den unterstützten
 Formaten, zu den Voraussetzungen, zum Ablauf des Imports (**Als
 Entwurf speichern**, **Import starten**), dazu, welche Felder
 ausgefüllt werden, welche Zeilen übersprungen werden, zum Export und
 zu den Abostufen findest du in der
-[englischen Version](/docs/inventory/csv-import).
+[englischen Version](/en/docs/inventory/csv-import).
 </Callout>

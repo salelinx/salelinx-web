@@ -4,8 +4,7 @@ export const metadata = {
     'Read and reply to buyer messages from Depop, Vinted and eBay in one panel, without leaving the page you\'re on.',
   category: 'buyers',
   slug: 'messages',
-  order: 2,
-  updated: '2026-11-17',
+  updated: '2026-12-30',
   tags: ['messages', 'conversations', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -61,10 +60,9 @@ example **3 buyers waiting on you**, and the number beside it is how
 many conversations are listed. Neither counts offer or sold
 conversations, and neither is an unread count.
 
-From version 1.1.12, conversations where you are the buyer also
+On Depop and Vinted, conversations where you are the buyer also
 appear, with a **Buying** chip, and the username on the card is the
-seller&rsquo;s. Earlier versions show only chats about your own
-listings.
+seller&rsquo;s.
 
 The **&times;** on a row hides it until the next refresh.
 
@@ -73,6 +71,9 @@ The **&times;** on a row hides it until the next refresh.
 Click a row to open the conversation on the right. Vinted threads are
 usually already loaded, so they open straight away. Depop threads load
 when you open them, so the first open takes a moment.
+
+Opening a conversation clears its unread badge in SaleLinx only. The
+marketplace isn&rsquo;t told you&rsquo;ve read it.
 
 Photos the other person sends show in the thread. An offer shows as
 **Offer** with its price, followed by **Accepted** or **Declined** once
@@ -83,6 +84,8 @@ it&rsquo;s answered. On Vinted, the menu on one of your own messages has
 
 The reply box sits under the open conversation. Type your message, then
 press Enter or click the send button. Shift+Enter adds a new line.
+Anything you haven&rsquo;t sent stays in the box while you look at
+other conversations.
 
 On Vinted and eBay, the attach button adds photos to a reply, up to 5
 in a message (JPEG, PNG or GIF). On eBay a photo needs a message with
@@ -101,8 +104,9 @@ panel doesn&rsquo;t do, such as blocking or reporting.
 
 ## Refreshing
 
-The tab loads when you open it. There&rsquo;s no automatic refresh
-on a timer. Coming back to the tab within two minutes (five for eBay)
+The tab loads when you open it. It doesn&rsquo;t reload on a timer while you&rsquo;re looking at it.
+While you&rsquo;re on another tab, SaleLinx checks every 5 minutes to
+keep the count next to **Messages** current. Coming back to the tab within two minutes (five for eBay)
 reuses the last results instead of asking the marketplaces again.
 
 To fetch fresh results, click the refresh button in the toolbar or
@@ -123,10 +127,19 @@ and each marketplace updates as soon as it answers.
   the same for Vinted) with a **Link account** button means you
   haven&rsquo;t linked that marketplace yet.
 
+## Tips
+
+- Start with **Waiting on you**: those buyers spoke last.
+- Widen the time window if a conversation is missing.
+- Use a row&rsquo;s **&times;** to clear it out of the way until you
+  next refresh.
+- Press **Open in** at the top of a chat to block or report someone.
+
 ## Plan and access
 
 Messages is included in the Trial, Starter, Pro and Business plans.
-See [pricing](/pricing) for what each plan includes.
+On Basic you can read your messages, but replying or deleting asks you
+to upgrade. See [pricing](/pricing) for what each plan includes.
 
 ## Next steps
 

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
-import { CATEGORIES } from "@/lib/docs/categories";
 import {
   ARTICLE_MODULES_BY_LOCALE,
   TRANSLATED_DOCS_LOCALES,
@@ -151,16 +150,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.4,
       alternates: alternatesFor(path, BLOG_LOCALES),
-    });
-  }
-
-  for (const { slug } of CATEGORIES) {
-    const path = `/docs/${slug}`;
-    entries.push({
-      url: absoluteUrl(routing.defaultLocale, path),
-      changeFrequency: "monthly",
-      priority: 0.7,
-      alternates: alternatesFor(path, TRANSLATED_DOCS_LOCALES),
     });
   }
 

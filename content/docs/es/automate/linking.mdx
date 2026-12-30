@@ -1,13 +1,12 @@
 export const metadata = {
   title: 'Vincular',
   description:
-    'Empareja anuncios de Depop con sus equivalentes en Vinted. Una puntuación sugiere la pareja y un clic los vincula para que el Restocker sepa que es el mismo.',
+    'Vincula el mismo artículo en Depop, Vinted y eBay. Una puntuación sugiere la pareja y SaleLinx retira los demás anuncios cuando uno se vende.',
   category: 'automate',
   slug: 'linking',
-  order: 3,
-  updated: '2026-12-26',
+  updated: '2026-12-30',
   tags: ['vincular', 'restocker', 'depop', 'vinted'],
-  marketplaces: ['depop', 'vinted'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
@@ -15,7 +14,8 @@ export const metadata = {
 
 La pestaña **Vincular** empareja los anuncios de un mismo artículo en
 Depop, Vinted y eBay para que el resto de SaleLinx sepa que son el mismo
-artículo físico. Cuando uno se vende, SaleLinx retira los demás. Lo
+artículo físico. Cuando uno se vende, SaleLinx retira los demás,
+salvo que queden varias unidades en stock. Lo
 comprueba cada 5&nbsp;minutos aproximadamente en Depop y Vinted, y cada 15
 en eBay, mientras Chrome esté abierto, así que no es instantáneo. El
 [Restocker](/docs/automate/restocker) también mantiene sincronizado el
@@ -28,9 +28,16 @@ publicaste tú en varias marketplaces y para los anuncios cuyo vínculo se
 eliminó. Necesitas una pestaña de Depop y otra de Vinted abiertas.
 Vincular y retirar anuncios está incluido en los planes Pro y Business.
 
+## Consejos
+
+- Revisa cada fila antes de **Vincular todo**: dos tallas del mismo
+  artículo pueden puntuar muy alto.
+- Deja abiertas una pestaña de Depop y otra de Vinted.
+- Si una tarjeta dice **Sigue activo**, resuélvelo enseguida.
+
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/automate/linking) para lo que
+[versión en inglés](/en/docs/automate/linking) para lo que
 necesitas, cómo leer la pestaña, el guardado en la nube desde la
 propia pestaña, el emparejamiento manual, la puntuación de
 coincidencia y sus bandas de color, los **Enlaces recomendados**, la

@@ -1,54 +1,53 @@
 export const metadata = {
   title: 'Angebote',
   description:
-    'Offene Angebote von Depop und Vinted in einem Postfach. Annehmen, Ablehnen oder Gegenangebot direkt im Panel, ohne den Marktplatz zu öffnen.',
+    'Offene Angebote von Depop, Vinted und eBay in einem Postfach. Annehmen, Ablehnen oder Gegenangebot direkt im Panel.',
   category: 'buyers',
   slug: 'offers',
-  order: 1,
-  updated: '2026-10-13',
-  tags: ['angebote', 'depop', 'vinted', 'voreinstellungen'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['angebote', 'depop', 'vinted', 'voreinstellungen', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
 # Angebote
 
-Der Tab **Angebote** sammelt deine offenen Angebote von Depop und
-Vinted an einem Ort, in zwei Spalten nebeneinander. Die Spalte des
-Marktplatzes, auf dem du gerade bist, steht links. Jede Karte zeigt
-den Artikel, den Benutzernamen des Käufers, wann das Angebot kam, den
-Angebotsbetrag, deinen Preis und den Rabatt, den der Käufer möchte,
-dazu drei Buttons: **Annehmen**, **Ablehnen** und **Gegenangebot**.
+Der Tab **Angebote** sammelt deine offenen Angebote von Depop, Vinted und
+eBay, mit einer Spalte je Marktplatz, damit du direkt im Panel antworten
+kannst. Die Spalte des Marktplatzes, auf dem du gerade bist, steht links.
+Jede Karte zeigt den Artikel, den Käufer, den Angebotsbetrag und deinen
+Preis, dazu drei Buttons: **Annehmen**, **Ablehnen** und
+**Gegenangebot**.
 
-Oben im Tab sitzt außerdem der Block
-[Angebote automatisch annehmen](/docs/automate/auto-offers), mit dem
-Angebote oberhalb einer Schwelle angenommen werden, ohne dass du
-klicken musst.
+Der Button **Auto-Annahme** in der Symbolleiste öffnet
+[Angebote automatisch annehmen](/docs/automate/auto-offers). Der Tab
+gehört zu **Starter, Pro und Business** sowie zur kostenlosen Testphase.
+Mit Basic siehst du deine Angebote, zum Antworten brauchst du ein
+höheres Abo. Das automatische Annehmen gibt es nur in **Pro und
+Business**.
 
 <Callout>
 Vollständige deutsche Übersetzung folgt. Details dazu, was angezeigt
-wird, zum Altersfilter (Vinted), zu den Aktionen (auch zu den
-Schnell-Gegenangeboten), zum Aktualisieren, zum geteilten
-Vinted-Zwischenspeicher mit Nachrichten, zum fehlenden
-Massen-Ablehnen und zu den Abostufen findest du in der
-[englischen Version](/docs/buyers/offers).
+wird, zum Zeitraum, zur Sortierung, zu den Aktionen, zum Aktualisieren
+und zu den Abostufen findest du in der
+[englischen Version](/en/docs/buyers/offers).
 </Callout>
 
 ## Voreinstellungen für das automatische Annehmen
 
 Die Einstellungen von
-[Angebote automatisch annehmen](/docs/automate/auto-offers) haben oben
+[Angebote automatisch annehmen](/docs/automate/auto-offers) haben
 eine Auswahl für Voreinstellungen. Eine Voreinstellung speichert den
 Mindestprozentsatz vom Listenpreis, die Preisuntergrenze, welche
-Plattformen (Depop, Vinted) geprüft werden und wie oft geprüft wird.
+Plattformen (Depop, Vinted, eBay) geprüft werden und wie oft geprüft wird.
 Eine Voreinstellung auszuwählen füllt alle Einstellungen auf einmal
 aus, und beim automatischen Annehmen ist die gewählte Voreinstellung
 sofort die aktive Regel. Zwei sind eingebaut:
 
-- **Standard** - 90 % vom Listenpreis, keine Preisuntergrenze, beide
-  Plattformen, Prüfung alle 15 Minuten.
-- **Vorsichtig** - 95 % vom Listenpreis, keine Preisuntergrenze, beide
-  Plattformen, Prüfung alle 30 Minuten.
+- **Standard** - 90 % vom Listenpreis, keine Preisuntergrenze, keine
+  Plattform angehakt, Prüfung alle 10 Minuten.
+- **Vorsichtig** - 95 % vom Listenpreis, keine Preisuntergrenze, keine
+  Plattform angehakt, Prüfung alle 30 Minuten.
 
 Eine Voreinstellung enthält bewusst nicht den Ein/Aus-Schalter des
 automatischen Annehmens. Es einzuschalten bleibt immer ein eigener,
@@ -69,3 +68,10 @@ SaleLinx-Konto, überstehen also eine Neuinstallation und folgen dir
 auf einen anderen Computer. Wie Synchronisation, Abmelden und die
 Auswahl pro Gerät funktionieren, steht unter
 [Konto und Abonnement](/docs/getting-started/account-and-subscription).
+
+## Tipps
+
+- Sortiere nach **Beste Angebote**, um die leichten Zusagen zuerst
+  abzuarbeiten.
+- Mach ein Gegenangebot statt abzulehnen, wenn der Betrag nah dran ist.
+- Vergrößere den **Zeitraum**, wenn ein älteres Vinted-Angebot fehlt.

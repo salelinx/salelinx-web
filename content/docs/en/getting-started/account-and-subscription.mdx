@@ -4,8 +4,7 @@ export const metadata = {
     'Sign in with Google or email, see what you have used this month, switch plans, manage billing and cancel your subscription from one place.',
   category: 'getting-started',
   slug: 'account-and-subscription',
-  order: 3,
-  updated: '2026-12-09',
+  updated: '2026-12-30',
   tags: ['billing', 'account', 'subscription', 'presets', 'sync'],
   marketplaces: [],
   status: 'published',
@@ -25,22 +24,24 @@ below).
 
 ## Using more than one computer
 
-You can stay signed in on several computers, but only one of them can use
+You can sign in on several computers and phones, but only one of them can use
 SaleLinx at a time. If your account is already in use somewhere else, the
 panel shows **In use on another device**. Click **Use here instead** to carry
-on from this computer. The other computer is then signed out of SaleLinx.
+on here. The other device is then signed out of SaleLinx, which also cancels
+its [queue](/docs/getting-started/queue), so let important runs finish first.
+If you would rather not take over, close the panel on the other device and the
+account frees up after about 10 minutes.
 
 ## Where to find it
 
 - **Website**: your account page is at <a href="/account" className="underline underline-offset-4 hover:text-black dark:hover:text-white">salelinx.com/account</a>.
   The **Account &amp; billing** link in the window that opens from the
   SaleLinx toolbar icon takes you there too.
-- **Extension**: the **Membership** card in the panel&rsquo;s **Settings**
-  tab shows your plan, and its **Manage** button opens your account page.
-  So does **Manage account on salelinx.com** under **SaleLinx account**
-  in the same tab, and **My Account** in the menu that opens when you
-  hover over the SaleLinx launcher. See
-  [Settings](/docs/getting-started/settings) for the rest of that tab.
+- **Extension**: **Manage account on salelinx.com** under **SaleLinx account**
+  in the panel&rsquo;s **Settings** tab, or **My Account** in the menu that
+  opens when you hover over the SaleLinx launcher. The **Membership** card in
+  the same tab shows your plan, and its **See plans** button shows the other
+  plans. See [Settings](/docs/getting-started/settings).
 
 ## Plans at a glance
 
@@ -96,8 +97,7 @@ price.
 
 ## Subscribing
 
-1. Open the [pricing page](/pricing). The **Upgrade** and **Go to Pricing**
-   buttons in the panel take you there too.
+1. Open the [pricing page](/pricing).
 2. Click **Subscribe** on the plan you want. If you aren&rsquo;t signed in on
    the website, it asks you to sign in first.
 3. Stripe Checkout opens. Tick the box to confirm your plan starts now,
@@ -110,6 +110,11 @@ your plan doesn&rsquo;t include.
 Your plan is active as soon as the payment goes through. You don&rsquo;t
 need to reinstall or sign in again: the panel picks up the new plan within a
 few minutes, the next time you load a Depop, Vinted or eBay page.
+
+In the iPhone and Android apps you choose Starter, Pro or Business inside the
+app, billed monthly through Apple or Google Play, and **Restore purchases**
+brings an earlier purchase back. An account is billed in one place at a time:
+if you already pay on salelinx.com, change your plan there.
 
 ## Upgrading during your trial
 
@@ -134,8 +139,10 @@ same place.
 
 ## Managing billing
 
-Click **Manage subscription** on your account page to open Stripe&rsquo;s
-billing portal. From there you can:
+For a plan bought on salelinx.com, click **Manage subscription** on your
+account page to open Stripe&rsquo;s billing portal. A plan bought in a phone
+app is changed or cancelled with Apple or Google Play instead, and your account
+page shows **Manage in Apple** or **Manage in Google Play**. From Stripe you can:
 
 - Change your plan.
 - Update your payment method.
@@ -192,7 +199,7 @@ history and support tickets. Any active subscription is canceled
 immediately, with no refund for time left in the billing period. If you
 subscribed in the iPhone app, only you can cancel that subscription: do it
 in your iPhone's Settings under your name > **Subscriptions**, or Apple
-keeps charging you. This cannot be undone.
+keeps charging you. A Google Play subscription stops renewing by itself. Deleting cannot be undone.
 
 ## Settings presets follow your account
 
@@ -204,10 +211,10 @@ You can save named presets for [Grow](/docs/inventory/bots),
 [Auto-Accept Offers](/docs/automate/auto-offers) (in its popup in the
 **Offers** tab). Each has a built-in **Default** preset, and all but Dead
 Stock also have **Careful**. The ones you save yourself are stored with
-your SaleLinx account rather than only in the browser. Syncing is part
-of every plan, including the trial; without an active plan your presets
-stay on the device you saved them on, and upload the next time a plan is
-active. While a plan is active:
+your SaleLinx account rather than only in the browser. Syncing comes
+with every paid plan and the trial. On Basic your presets stay on
+the device you saved them on, and upload once you have a paid plan or trial
+again. While syncing is on:
 
 - **They survive a reinstall** and appear on a second computer once you
   sign in there.

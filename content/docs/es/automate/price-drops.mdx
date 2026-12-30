@@ -4,10 +4,9 @@ export const metadata = {
     'Programa bajadas de precio porcentuales en anuncios estancados para mantener la visibilidad en las búsquedas y dar salida al stock lento.',
   category: 'automate',
   slug: 'price-drops',
-  order: 5,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['markdown', 'precio', 'automatización'],
-  marketplaces: ['depop', 'vinted'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
@@ -16,7 +15,7 @@ export const metadata = {
 **Bajadas de precio** reduce el precio de los anuncios que has
 incluido, según el calendario que fijas para cada artículo. Da salida
 al stock lento sin que tengas que acordarte de revisarlo, y nunca baja
-del precio mínimo que elijas.
+del precio mínimo que elijas. Funciona en Depop, Vinted y eBay.
 
 Las bajadas son acumulativas, no compuestas: cada bajada es un
 porcentaje del precio original, no del precio actual. Solo puedes
@@ -24,9 +23,17 @@ incluir anuncios activos guardados en la
 [nube](/docs/inventory/cloud-sync), y la función está incluida
 únicamente en el plan **Business**.
 
+## Consejos
+
+- Pon un precio mínimo al que todavía te compense vender.
+- Elige **Ahora** en los anuncios antiguos si no quieres que bajen en la
+  primera comprobación.
+- No compruebes con menos frecuencia que tu plazo más corto entre
+  bajadas.
+
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/automate/price-drops) para el cálculo
+[versión en inglés](/en/docs/automate/price-drops) para el cálculo
 acumulativo, qué anuncios puedes rastrear, la configuración de la
 regla de cada anuncio, el calendario de bajadas, cuándo se ejecutan
 las comprobaciones, el historial, cómo dejar de rebajar un artículo y

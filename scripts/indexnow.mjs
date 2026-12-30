@@ -30,7 +30,7 @@ const LOCALE_PREFIX = /^\/(fr|es|de|ar|zh)(?=\/|$)/;
 // change to app/ or components/ code alters how pages look, not what they say.
 const RULES = [
   [/^content\/blog\/(en|fr|de)\/([^/]+)\.mdx$/, (m) => [`/blog/${m[2]}`, "/blog"]],
-  [/^content\/docs\/[^/]+\/([^/]+)\/([^/]+)\.mdx$/, (m) => [`/docs/${m[1]}/${m[2]}`, `/docs/${m[1]}`]],
+  [/^content\/docs\/[^/]+\/([^/]+)\/([^/]+)\.mdx$/, (m) => [`/docs/${m[1]}/${m[2]}`]],
   [/^content\/changelog\//, () => ["/docs/changelog"]],
   [/^lib\/blog\/posts\.ts$/, () => ["/blog"]],
   [/^lib\/landing\//, () => ["/features/*"]],

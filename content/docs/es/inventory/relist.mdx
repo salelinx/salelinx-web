@@ -4,10 +4,9 @@ export const metadata = {
     'Recrea un anuncio desde cero con modificaciones de fotos opcionales y luego borra el original para que vuelva a aparecer como contenido nuevo en la búsqueda.',
   category: 'inventory',
   slug: 'relist',
-  order: 3,
-  updated: '2026-10-13',
-  tags: ['republicar', 'depop', 'vinted', 'ajustes guardados'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['republicar', 'depop', 'vinted', 'ebay', 'ajustes guardados'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
@@ -16,8 +15,9 @@ export const metadata = {
 **Republicar** es un refresco con más fuerza. Publica una copia nueva
 de un anuncio estancado y después elimina el original. Las fotos se
 guardan de nuevo con pequeños cambios (y, si quieres, también el
-título, la descripción y el precio), para que la copia salga como un
-anuncio nuevo y no como un duplicado del antiguo.
+título, la descripción y el precio). En eBay es al revés: primero se
+finaliza el anuncio y después se vuelve a publicar, sin cambios en las
+fotos.
 
 El resultado: tu artículo recibe una nueva fecha de publicación y
 vuelve a llegar a los compradores como stock nuevo, en lugar de seguir
@@ -27,7 +27,7 @@ conservan.
 
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/inventory/relist) para cuándo usarlo,
+[versión en inglés](/en/docs/inventory/relist) para cuándo usarlo,
 el funcionamiento detallado (primero publicar, después eliminar),
 cómo lanzar una republicación, los artículos en la nube y los
 vendidos, la ventana de confirmación (modificaciones de fotos, título,
@@ -44,12 +44,12 @@ republicación** (cambios de fotos, de título y de descripción, el
 cambio de precio y guardar como borrador). Elegir uno rellena todo de
 golpe. Hay dos incorporados:
 
-- **Predeterminado** - 10 segundos entre anuncios; modificaciones de
+- **Predeterminado** - 30 segundos entre anuncios; modificaciones de
   fotos activadas, con &plusmn;2&deg; de rotación, &plusmn;2 % de
   escala y &plusmn;1,8 % de brillo; cambios de título y descripción
   activados; cambio de precio desactivado; guardar como borrador
   desactivado.
-- **Prudente** - 20 segundos entre anuncios, y cada republicación se
+- **Prudente** - 60 segundos entre anuncios, y cada republicación se
   guarda como borrador. Más lento, y nada se publica hasta que lo
   publiques tú (los originales se eliminan igualmente).
 
@@ -66,3 +66,9 @@ Consulta
 [Cuenta y suscripción](/docs/getting-started/account-and-subscription)
 para saber cómo funcionan la sincronización, el cierre de sesión y
 la selección por dispositivo.
+
+## Consejos
+
+- Republica primero unos pocos anuncios y revísalos antes de un lote grande.
+- Para comprobar cada copia, guárdala como borrador. El artículo no está a la venta hasta que la publiques.
+- Usa el filtro de antigüedad para elegir solo los anuncios que llevan tiempo publicados.

@@ -1,29 +1,29 @@
 export const metadata = {
   title: 'Angebote automatisch annehmen',
   description:
-    'Nimm eingehende Käuferangebote oberhalb einer Prozent-Schwelle automatisch an, nach einem Zeitplan, den du festlegst.',
+    'Nimm eingehende Angebote von Depop, Vinted und eBay oberhalb einer Prozent-Schwelle automatisch an, nach einem Zeitplan, den du festlegst.',
   category: 'automate',
   slug: 'auto-offers',
-  order: 2,
-  updated: '2026-10-13',
-  tags: ['angebote', 'automatisch annehmen', 'automatisierung', 'depop', 'vinted', 'voreinstellungen'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['angebote', 'automatisch annehmen', 'automatisierung', 'depop', 'vinted', 'voreinstellungen', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
 # Angebote automatisch annehmen
 
-**Angebote automatisch annehmen** prüft deine offenen Depop- und
-Vinted-Angebote nach Zeitplan und nimmt alle an, die eine von dir
-festgelegte Schwelle erreichen. Das spart dir den manuellen Schritt
-bei Angeboten, zu denen du ohnehin Ja sagen würdest, während du
-größere oder interessantere Angebote weiter selbst bearbeitest.
+**Angebote automatisch annehmen** prüft deine offenen Depop-, Vinted- und
+eBay-Angebote nach Zeitplan und nimmt alle an, die deine Schwelle
+erreichen. Nutze es für Angebote, zu denen du ohnehin Ja sagen würdest,
+und bearbeite die übrigen selbst.
 
-Du findest es als Block **Angebote automatisch annehmen** oben im Tab
-**Angebote**, über der Liste der offenen Angebote. Es ist nicht der
-Tab **Auto-Angebote**: Der schickt Angebote *an* Leute, die deine
-Vinted-Artikel geliked haben, siehe
-[Angebote senden](/docs/automate/send-offers).
+Öffne den Tab **Angebote** und klicke in der Symbolleiste auf
+**Auto-Annahme**, um das Fenster **Angebote automatisch annehmen** zu
+öffnen. Anfangs ist kein Marktplatz angehakt. Es ist nicht der Tab
+**Auto-Angebote**: Der schickt Angebote *an* Leute, die deine
+Vinted-Artikel geliked haben oder deine eBay-Angebote beobachten, siehe
+[Angebote senden](/docs/automate/send-offers). Die Funktion gehört zu
+**Pro und Business**.
 
 <Callout>
 Vollständige deutsche Übersetzung folgt. Details zur
@@ -32,15 +32,23 @@ Preisuntergrenze), zur Einrichtung, dazu, warum die Marktplatz-Tabs
 offen bleiben müssen, zum Status und zu den zuletzt angenommenen
 Angeboten, zu den Kompromissen, zu dem, was die Funktion nicht tut,
 und zu den Abostufen findest du in der
-[englischen Version](/docs/automate/auto-offers).
+[englischen Version](/en/docs/automate/auto-offers).
 </Callout>
 
 ## Voreinstellungen
 
 Schwelle, Preisuntergrenze, Plattformen und Prüfintervall lassen sich
 auf einmal aus einer Voreinstellung übernehmen (**Standard**: 90 %,
-keine Untergrenze, beide Plattformen, alle 15 Minuten;
+keine Untergrenze, keine Plattform angehakt, alle 10 Minuten;
 **Vorsichtig**: 95 %, alle 30 Minuten), und du kannst eigene
 speichern. Der Ein/Aus-Schalter ist nie Teil einer Voreinstellung.
 Wie Voreinstellungen funktionieren und synchronisiert werden, steht
 unter [Angebote](/docs/buyers/offers).
+
+## Tipps
+
+- Beginne mit der Voreinstellung **Vorsichtig** und senke den Prozentsatz,
+  nachdem du **Kürzlich angenommen** ein paar Tage geprüft hast.
+- Setze eine Preisuntergrenze, wenn du Günstiges neben Teurem verkaufst.
+- Lass je einen angemeldeten Depop- und Vinted-Tab offen, solange Chrome
+  läuft, sonst finden diese Prüfungen nichts.

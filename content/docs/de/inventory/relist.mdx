@@ -4,10 +4,9 @@ export const metadata = {
     'Stellt eine eingeschlafene Anzeige als neue Kopie mit leicht veränderten Fotos ein und löscht das Original, damit sie als neue Ware in der Suche auftaucht.',
   category: 'inventory',
   slug: 'relist',
-  order: 3,
-  updated: '2026-10-13',
-  tags: ['neu einstellen', 'relist', 'depop', 'vinted', 'voreinstellungen'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['neu einstellen', 'relist', 'depop', 'vinted', 'ebay', 'voreinstellungen'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
@@ -16,14 +15,15 @@ export const metadata = {
 Der Tab **Neu einstellen** veröffentlicht eine brandneue Kopie einer
 eingeschlafenen Anzeige und löscht danach das Original. Die Fotos
 werden mit kleinen Änderungen neu gespeichert (auf Wunsch auch Titel,
-Beschreibung und Preis), damit die Kopie als neue Anzeige online geht
-und nicht als Duplikat der alten. Likes und Aufrufe der alten Anzeige
+Beschreibung und Preis). Likes und Aufrufe der alten Anzeige
 werden nicht übernommen.
 
 SaleLinx liest jede Anzeige live von Depop oder Vinted und legt eine
 Sicherungskopie in deinem Browser ab. Zuerst wird die neue Anzeige
 veröffentlicht, danach das Original gelöscht. Klappt das
-Veröffentlichen nicht, bleibt das Original unangetastet.
+Veröffentlichen nicht, bleibt das Original unangetastet. Auf eBay ist es
+umgekehrt: Die Anzeige wird zuerst beendet und dann neu eingestellt, ohne
+Foto-Änderungen.
 
 Die **Foto-Änderungen** sind eine leichte zufällige Drehung,
 Skalierung und Helligkeitsänderung. Auch wenn du sie ausschaltest,
@@ -41,7 +41,7 @@ Vollständige deutsche Übersetzung folgt. Details zum Ablauf, zu den
 Filtern im Tab, zum Bestätigungsfenster (Foto-, Titel-,
 Beschreibungs- und Preis-Änderungen, Speichern als Entwurf), zu
 Rabatten auf Depop, zur Taktung und zu deinem monatlichen Kontingent
-findest du in der [englischen Version](/docs/inventory/relist).
+findest du in der [englischen Version](/en/docs/inventory/relist).
 </Callout>
 
 ## Voreinstellungen
@@ -53,11 +53,11 @@ Bestätigungsfenster (Foto-, Titel- und Beschreibungs-Änderungen,
 Preis-Änderung, als Entwurf speichern). Eine Voreinstellung
 auszuwählen füllt alles auf einmal aus. Zwei sind eingebaut:
 
-- **Standard** - 10 Sekunden zwischen zwei Anzeigen; Foto-Änderungen
+- **Standard** - 30 Sekunden zwischen zwei Anzeigen; Foto-Änderungen
   an, mit &plusmn;2&deg; Drehung, &plusmn;2 % Skalierung und
   &plusmn;1,8 % Helligkeit; Titel- und Beschreibungs-Änderungen an;
   Preis-Änderung aus; Entwurf aus.
-- **Vorsichtig** - 20 Sekunden zwischen zwei Anzeigen, und jede Kopie
+- **Vorsichtig** - 60 Sekunden zwischen zwei Anzeigen, und jede Kopie
   landet als Entwurf. Langsamer, und nichts geht online, bevor du es
   veröffentlichst (die Originale werden trotzdem gelöscht).
 
@@ -74,3 +74,9 @@ SaleLinx-Konto, überstehen also eine Neuinstallation und folgen dir
 auf einen anderen Computer. Wie Synchronisation, Abmelden und die
 Auswahl pro Gerät funktionieren, steht unter
 [Konto und Abonnement](/docs/getting-started/account-and-subscription).
+
+## Tipps
+
+- Stelle zuerst ein paar Anzeigen neu ein und prüfe sie, bevor du viele auswählst.
+- Willst du jede Kopie prüfen, speichere sie als Entwurf. Der Artikel steht erst wieder zum Verkauf, wenn du sie veröffentlichst.
+- Mit dem Altersfilter wählst du nur Anzeigen, die schon länger online sind.

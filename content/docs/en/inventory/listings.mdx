@@ -4,8 +4,7 @@ export const metadata = {
     'The My Listings tab puts your Depop, Vinted and eBay listings in one grid you can search, filter, sort and act on in bulk.',
   category: 'inventory',
   slug: 'listings',
-  order: 1,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['listings', 'inventory', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -28,7 +27,7 @@ eBay listings come straight from eBay once your account is linked (see
 *eBay listings* below).
 
 Above the grid there is a sync status for each marketplace. It says how
-long ago that marketplace was read, such as **Just now** or **12m ago**,
+long ago that marketplace was read, such as **Now** or **12m ago**,
 and its colour tells you how fresh that is:
 
 - **Green** - read in the last five minutes. While a marketplace tab is
@@ -36,8 +35,9 @@ and its colour tells you how fresh that is:
   that window.
 - **Amber** - between 5 minutes and two hours old, or the last read came
   back incomplete.
-- **Red** - more than two hours old, never read (**Not synced**), or your
-  marketplace session has expired.
+- **Red** - more than two hours old, never read (**Not synced**), no
+  marketplace tab open, signed out, or signed into a different account from
+  the one you linked.
 - **Grey** - that marketplace account isn&rsquo;t linked to SaleLinx yet.
 
 When something needs fixing, the status gives you a one-click fix instead:
@@ -172,7 +172,13 @@ step in [Bulk editor](/docs/inventory/bulk-editor).
 ## Create listing
 
 **Create listing**, at the top of the tab, makes one new listing on any of
-Depop, Vinted and eBay in one go.
+Depop, Vinted and eBay in one go. Use it for a new item that isn&rsquo;t
+listed anywhere yet. To copy something already listed, use
+[Crosslist](/docs/inventory/crosslist).
+
+As the form opens, SaleLinx checks that each linked marketplace has a tab
+open and signed into the right account, and offers a fix for any that
+doesn&rsquo;t.
 
 1. Under **Where to list**, pick the marketplaces. Only the marketplaces
    you sell on appear, and one you haven&rsquo;t linked yet is greyed out.
@@ -180,7 +186,9 @@ Depop, Vinted and eBay in one go.
    cover. Depop takes up to 8 photos, Vinted 20 and eBay 24, and a
    marketplace that takes fewer than you added gets the first ones.
 3. Fill in the **Details**: **Title**, **Description**, **Category**,
-   **Price**, **Condition**, **Brand**, **Colour** and **Size**. With Vinted
+   **Price** (in your shop&rsquo;s currency), **Condition**, **Brand**,
+   **Colour** (up to two) and **Size**. eBay titles are limited to 80
+   characters and Vinted titles to 100. With Vinted
    picked there is also **Parcel size**, and with eBay picked, any item
    specifics eBay needs for the category.
 4. Check each marketplace&rsquo;s row, then click **Create listing** (or
@@ -225,12 +233,21 @@ form:
 The last two need a plan with cloud sync, and don&rsquo;t appear without
 one.
 
-The listings are made in the background, and show in the
-[queue](/docs/getting-started/queue) as **Create Listing**. Depop and
-Vinted need a tab open, and eBay drafts need a signed-in eBay tab. The form
-keeps what you&rsquo;ve entered if you close it; **Reset** clears it. If a
-marketplace fails, the form shows **Not made on** with the reason and a
-**Try again** button, which makes only what&rsquo;s missing.
+After you press the button, SaleLinx checks your tabs once more (**Cancel**
+is there if you change your mind), then the form closes and the listings are
+made in the background. They show in the
+[queue](/docs/getting-started/queue) as **Create Listing**, and a message
+tells you what was made and what wasn&rsquo;t. Depop and Vinted need a tab
+open, and eBay drafts need a signed-in eBay tab. With **Save as drafts**
+off, eBay also needs your postage set up, and Depop and Vinted drafts are
+posted one at a time after they are all made.
+
+The form keeps what you&rsquo;ve entered if you close it before creating;
+**Reset** clears it. If a marketplace fails, open **Create listing** again:
+it shows **Not made on** with the reason, a **Try again** button that makes
+only what&rsquo;s missing, and **Dismiss** to forget it (anything already
+made stays). If it says it stopped while making a listing, check your drafts
+on that marketplace first so you don&rsquo;t make it twice.
 
 To start from a draft you already have, select its row on its own and click
 **Create listing** in the selection toolbar. The form opens filled in from
@@ -295,6 +312,17 @@ The **Restock** switch and **Qty** stepper start and manage restocking for a
 row. They need the Business plan and a listing that is saved to the cloud
 and still active (or already being restocked). They don&rsquo;t work on
 eBay rows. See [Restocker](/docs/automate/restocker) for the full flow.
+
+## Tips
+
+- Leave **Save as drafts** on until you have checked a few results on each
+  marketplace, especially the matched categories.
+- Add your best photo first, then press **Auto-fill** before typing, as it
+  only fills empty fields.
+- If you sell on Vinted, keep it picked while filling in: you choose from
+  its category list, which is the most detailed for clothing.
+- If a sync status is not green, click it and use the fix it offers before
+  a bulk action.
 
 ## Language and theme
 

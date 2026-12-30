@@ -52,7 +52,9 @@ export type IconName =
   | 'file'
   | 'bookmark'
   | 'heart'
-  | 'trending-down';
+  | 'trending-down'
+  | 'phone'
+  | 'settings';
 
 const ICON_PATHS: Record<IconName, ReactNode> = {
   grid: (
@@ -275,6 +277,19 @@ const ICON_PATHS: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12" r="9" />
       <circle cx="12" cy="12" r="3.5" />
       <path d="m4.9 4.9 4.7 4.7M14.4 14.4l4.7 4.7M19.1 4.9l-4.7 4.7M9.6 14.4l-4.7 4.7" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2" />
+      <path d="M11 18h2" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M3 8h9M18 8h3M3 16h3M12 16h9" />
+      <circle cx="15" cy="8" r="3" />
+      <circle cx="9" cy="16" r="3" />
     </>
   ),
   'arrow-right': (

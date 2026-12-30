@@ -4,8 +4,7 @@ export const metadata = {
     'Acciones en lote para la selección en Mis anuncios: editar, descontar, duplicar, publicar, ocultar, guardar, vincular, hacer crosslist, exportar, republicar.',
   category: 'inventory',
   slug: 'bulk-editor',
-  order: 1.5,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['edición masiva', 'anuncios', 'fotos', 'descuento', 'eliminar', 'republicar', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
@@ -23,17 +22,25 @@ Siempre están **Editar**, **Actualizar**, **Duplicar**, **Vincular** (o
 **Desvincular**), **Nube**, **Exportar**, **Eliminar** y
 **Deseleccionar**, que vacía la selección. El resto depende de lo que
 hayas seleccionado. Si la selección incluye un anuncio de eBay,
-**Duplicar**, **Vincular**, **Publicar cruzado** y **Republicar** no
-aparecen: solo funcionan con Depop y Vinted.
+**Publicar cruzado** no aparece y **Duplicar** queda desactivado.
+**Vincular** y **Republicar** también funcionan con eBay.
 
 La mayoría de las acciones se ponen en cola y se ejecutan en segundo
 plano, anuncio por anuncio, con el progreso visible en la
 [cola](/docs/getting-started/queue) del panel. Puedes seguir trabajando
 o cerrar el panel mientras se ejecutan.
 
+## Consejos
+
+- Filtra primero la cuadrícula y luego selecciona todos los resultados: así
+  la acción abarca justo lo que quieres.
+- Guarda en la nube antes de eliminar si quizá quieras republicar más tarde.
+- Las publicaciones de borradores van espaciadas (más en Vinted), así que un
+  lote grande tarda, aunque cierres el panel.
+
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/inventory/bulk-editor) para la barra de
+[versión en inglés](/en/docs/inventory/bulk-editor) para la barra de
 herramientas y los planes, la edición (incluidas la edición masiva, el
 estado, las fotos y la división de fotos en Depop), los descuentos de
 Depop, el refresco, el crosslist, la duplicación, la publicación de

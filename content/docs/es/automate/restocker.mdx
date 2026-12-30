@@ -4,8 +4,7 @@ export const metadata = {
     'Sincroniza el stock. Republica los anuncios de Vinted vendidos mientras quede stock, une el stock de anuncios vinculados y retira el otro lado al agotarse.',
   category: 'automate',
   slug: 'restocker',
-  order: 4,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['restocker', 'stock', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -31,9 +30,18 @@ Solo se vuelven a publicar anuncios de Vinted. En Depop, SaleLinx
 escribe tu stock en el propio campo de cantidad de Depop. El Restocker
 está incluido únicamente en el plan **Business**.
 
+## Consejos
+
+- Anota una reposición menos que las unidades que tienes.
+- Un anuncio de Vinted rastreado que desaparece se da por vendido y se
+  republica si queda stock. Quítalo del seguimiento antes de borrarlo.
+- Inicia sesión en tus cuentas vinculadas de Vinted y Depop antes de
+  arrancar.
+- Usa **Exportar stock** antes de un cambio grande.
+
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/automate/restocker) para dónde está,
+[versión en inglés](/en/docs/automate/restocker) para dónde está,
 cómo añadir un artículo (desde Mis anuncios o desde la pestaña
 Restocker), los borradores, la exportación e importación de stock,
 cómo poner en marcha el Restocker, el funcionamiento detallado

@@ -1,34 +1,45 @@
 export const metadata = {
   title: 'Enviar ofertas',
   description:
-    'Envía una oferta con descuento a todos los que dieron me gusta a tus artículos de Vinted, con un precio mínimo que tú controlas.',
+    'Envía una oferta con descuento a quienes dieron me gusta a tus artículos de Vinted o siguen tus anuncios de eBay, con un precio mínimo que tú controlas.',
   category: 'automate',
   slug: 'send-offers',
-  order: 6,
-  updated: '2026-10-13',
-  tags: ['ofertas', 'auto-ofertas', 'me gusta', 'vinted', 'automatización'],
-  marketplaces: ['vinted'],
+  updated: '2026-12-30',
+  tags: ['ofertas', 'auto-ofertas', 'me gusta', 'vinted', 'automatización', 'ebay'],
+  marketplaces: ['vinted', 'ebay'],
   status: 'stub',
 };
 
 # Enviar ofertas
 
-La pestaña **Auto-Ofertas** del panel encuentra a quienes dieron me
-gusta a tus artículos de Vinted y envía a cada uno una oferta, con el
-descuento que elijas y nunca por debajo de tu precio mínimo. Así
-conviertes los me gusta en ventas sin escribir a nadie a mano. Quien
-ya ha recibido una oferta por un artículo no recibe otra por ese
-mismo artículo durante 30 días.
+La pestaña **Enviar ofertas** del panel encuentra a quienes dieron me
+gusta a tus artículos de Vinted o siguen tus anuncios de eBay y les
+envía una oferta, con el descuento que elijas y nunca por debajo de tu
+precio mínimo. Úsala cuando un artículo interesa pero no se vende. En
+Vinted, quien ya ha recibido una oferta por un artículo no recibe otra
+por ese mismo artículo durante 30 días. eBay solo permite una oferta por
+anuncio cada 48 horas.
 
 Es una función distinta de
 [Aceptar ofertas automáticamente](/docs/automate/auto-offers), que
-acepta las ofertas que los compradores te envían a ti. Auto-Ofertas
-es saliente: la oferta la haces tú.
+acepta las ofertas que los compradores te envían a ti. Aquí la oferta la
+haces tú. Puedes abrir la pestaña y escanear con cualquier plan; para
+enviar necesitas **Pro o Business**.
 
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/automate/send-offers) para cuándo
-usarla, el funcionamiento (escaneo de me gusta, descuento, precio
-mínimo, precio personalizado), las salvaguardas, las estadísticas y
-los planes que la incluyen.
+[versión en inglés](/en/docs/automate/send-offers) para cuándo
+usarla, el funcionamiento (escaneo, descuento, precio mínimo, mensaje,
+precio personalizado), las salvaguardas, las estadísticas y los planes
+que la incluyen.
 </Callout>
+
+## Consejos
+
+- Pon en **Precio mínimo** lo menos que aceptarías de verdad antes de
+  enviar.
+- Escanea cada pocos días: solo se leen tus 200 últimas notificaciones
+  de Vinted.
+- Revisa las casillas **Oferta** de tus artículos más caros y escribe tu
+  propio precio si el porcentaje es demasiado generoso.
+- Mantén una pestaña de Vinted abierta hasta que termine el envío.

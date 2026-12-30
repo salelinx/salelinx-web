@@ -1,34 +1,45 @@
 export const metadata = {
   title: 'Envoi d\'offres',
   description:
-    'Envoyez une offre remisée à chaque personne qui a liké vos articles Vinted, avec un prix plancher que vous contrôlez.',
+    'Envoyez une offre remisée aux personnes qui ont liké vos articles Vinted ou qui suivent vos annonces eBay, avec un prix minimum que vous fixez.',
   category: 'automate',
   slug: 'send-offers',
-  order: 6,
-  updated: '2026-10-13',
-  tags: ['offres', 'offres auto', 'likers', 'vinted', 'automatisation'],
-  marketplaces: ['vinted'],
+  updated: '2026-12-30',
+  tags: ['offres', 'offres auto', 'likers', 'vinted', 'automatisation', 'ebay'],
+  marketplaces: ['vinted', 'ebay'],
   status: 'stub',
 };
 
 # Envoi d'offres
 
-Une personne qui a liké un article est l'acheteur le plus chaud que
-vous ayez, et c'est souvent le prix qui la retient. L'onglet
-**Offres auto** du panneau repère les personnes qui ont liké vos
-articles Vinted et envoie une offre à chacune, avec la remise de votre
-choix et jamais sous votre prix plancher. Une personne qui a déjà reçu
-une offre sur un article n'en reçoit pas d'autre pendant 30&nbsp;jours.
+L'onglet **Offres auto** du panneau trouve les personnes qui ont liké
+vos articles Vinted ou qui suivent vos annonces eBay et leur envoie une
+offre, avec la remise de votre choix et jamais sous votre prix minimum.
+Utilisez-le quand un article intéresse mais ne se vend pas. Sur Vinted,
+une personne déjà sollicitée pour un article n'est pas recontactée pour
+le même article avant 30 jours. eBay n'autorise qu'une offre par annonce
+toutes les 48 heures.
 
-C'est une fonctionnalité différente de
-[l'acceptation automatique des offres](/docs/automate/auto-offers),
-qui accepte les offres que les acheteurs *vous* envoient. Ici, c'est
-vous qui faites l'offre.
+C'est une fonctionnalité distincte de
+l'[acceptation automatique des offres](/docs/automate/auto-offers), qui
+accepte les offres que les acheteurs vous envoient. Ici, c'est vous qui
+faites l'offre. Vous pouvez ouvrir l'onglet et scanner avec n'importe
+quel abonnement&nbsp;; l'envoi demande **Pro ou Business**.
 
 <Callout>
 Traduction française complète à venir. Voir la
-[version anglaise](/docs/automate/send-offers) pour le
-fonctionnement (scan des likers, remise, prix plancher, prix
+[version anglaise](/en/docs/automate/send-offers) pour quand l'utiliser,
+le déroulement (scan, remise, prix minimum, message, prix
 personnalisé), les garde-fous, les statistiques et les paliers
 d'abonnement.
 </Callout>
+
+## Conseils
+
+- Réglez **Prix minimum** sur le plus bas que vous accepteriez vraiment
+  avant d'envoyer.
+- Scannez tous les quelques jours&nbsp;: seules vos 200 dernières
+  notifications Vinted sont lues.
+- Vérifiez les cases **Offre** de vos articles les plus chers et saisissez
+  votre propre prix si le pourcentage est trop généreux.
+- Gardez un onglet Vinted ouvert jusqu'à la fin de l'envoi.

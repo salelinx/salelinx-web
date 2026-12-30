@@ -1,13 +1,12 @@
 export const metadata = {
   title: 'Verknüpfung',
   description:
-    'Verknüpfe Depop-Anzeigen mit ihrem Vinted-Gegenstück. Ein Fuzzy-Abgleich schlägt den Partner vor, ein Klick verknüpft beide, damit der Restocker sie erkennt.',
+    'Verknüpfe denselben Artikel auf Depop, Vinted und eBay. Ein Score schlägt den Partner vor, und SaleLinx nimmt die anderen Anzeigen nach einem Verkauf herunter.',
   category: 'automate',
   slug: 'linking',
-  order: 3,
-  updated: '2026-12-26',
+  updated: '2026-12-30',
   tags: ['verknüpfung', 'restocker', 'depop', 'vinted'],
-  marketplaces: ['depop', 'vinted'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
@@ -16,7 +15,7 @@ export const metadata = {
 Der Tab **Verknüpfung** verbindet die Anzeigen desselben Artikels auf
 Depop, Vinted und eBay, damit der Rest von SaleLinx weiß, dass es
 derselbe physische Artikel ist. Wird eine verkauft, nimmt SaleLinx die
-anderen herunter. Es prüft Depop und Vinted etwa alle 5&nbsp;Minuten und
+anderen herunter, außer es sind noch mehrere Stück auf Lager. Es prüft Depop und Vinted etwa alle 5&nbsp;Minuten und
 eBay etwa alle 15, solange Chrome offen ist, also nicht sofort. Der
 [Restocker](/docs/automate/restocker) hält außerdem den Bestand auf Depop
 und Vinted im Gleichschritt, und
@@ -29,6 +28,13 @@ du selbst auf mehreren Marktplätzen eingestellt hast, und für Anzeigen,
 deren Verknüpfung entfernt wurde. Verknüpfen und Herunternehmen gehören
 zu Pro und Business.
 
+## Tipps
+
+- Prüf jede Zeile vor **Alle verknüpfen**: Zwei Größen desselben
+  Artikels können sehr hoch punkten.
+- Lass je einen Depop- und Vinted-Tab offen.
+- Zeigt eine Karte **Noch aktiv**, kümmere dich gleich darum.
+
 <Callout>
 Vollständige deutsche Übersetzung folgt. Details zu den
 Voraussetzungen (Cloud-Speicherung, offene Depop- und Vinted-Tabs),
@@ -36,5 +42,5 @@ zum Aufbau des Tabs, zum Speichern in der Cloud direkt von hier, zum
 manuellen Verknüpfen, zum Match-Score und seinen Farbstufen, zu
 **Empfohlene Links**, zum Verknüpfen aus Meine Anzeigen, zum Trennen
 und zu den Abostufen findest du in der
-[englischen Version](/docs/automate/linking).
+[englischen Version](/en/docs/automate/linking).
 </Callout>

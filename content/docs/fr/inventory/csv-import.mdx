@@ -4,8 +4,7 @@ export const metadata = {
     'Chargez en masse un inventaire depuis un export CSV Shopify, dotb ou SaleLinx et publiez-le sur Depop ou Vinted sans ressaisir chaque annonce.',
   category: 'inventory',
   slug: 'csv-import',
-  order: 7,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['import', 'masse', 'csv'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -24,11 +23,25 @@ L'import se lance depuis le bouton **CSV** de la barre d'outils de
 défaut&nbsp;: la plupart des exports ne contiennent pas tous les
 détails exigés par la marketplace, et un brouillon vous laisse les
 compléter avant la mise en ligne. L'import CSV est inclus dans tous les
-forfaits, essai gratuit de 14&nbsp;jours compris.
+forfaits, Basic compris.
+
+Pour importer, cliquez sur **Importer CSV**, choisissez le fichier (20 Mo au
+maximum), vérifiez l'aperçu, choisissez Vinted ou Depop sous **Plateforme
+cible** (pas eBay), puis **Démarrer l'import**. Ouvrez d'abord la marketplace
+dans un onglet, connecté au compte lié. Les lignes sans photo sont ignorées.
+Sur Depop, la description est reprise (le titre seulement si elle est vide) et
+l'annonce est située au Royaume-Uni.
+
+## Conseils
+
+- Testez avec deux ou trois lignes avant d'importer tout l'inventaire.
+- N'importez pas deux fois le même fichier&nbsp;: les doublons ne sont pas
+  détectés.
+- Les fichiers Shopify sont toujours lus en euros&nbsp;: vérifiez les prix.
 
 <Callout>
 Traduction française complète à venir. Voir la
-[version anglaise](/docs/inventory/csv-import) pour les formats
+[version anglaise](/en/docs/inventory/csv-import) pour les formats
 pris en charge, la procédure d'import, ce qui est rempli
 automatiquement, les lignes ignorées, l'export et les paliers
 d'abonnement.

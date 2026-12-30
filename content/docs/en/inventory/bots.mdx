@@ -4,8 +4,7 @@ export const metadata = {
     'Grow your audience on Depop and Vinted: follow or unfollow any profile\'s followers and following, and on Depop your buyers, shop reviewers or listing likers.',
   category: 'inventory',
   slug: 'bots',
-  order: 2,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['grow', 'follow', 'unfollow', 'bots', 'depop', 'vinted', 'audience', 'presets'],
   marketplaces: ['depop', 'vinted'],
   status: 'published',
@@ -46,7 +45,8 @@ on**. SaleLinx picks it up from the page open behind the panel:
 There&rsquo;s no box to type a username in: browse to the profile you
 want, then open the panel. Your own profile works as a target too; the
 card shows a **You** badge, and the rows become **Your followers** and
-**Accounts you follow**.
+**Accounts you follow**. **Follow** is off on **Accounts you follow**,
+since you follow them already.
 
 You need to be logged in to the marketplace, with the account linked to
 SaleLinx. Otherwise every button is off, and hovering one tells you to
@@ -141,7 +141,8 @@ button that opens them. **Limits** sets when a run stops and
 - **Choose my own wait time** - off by default. Off uses a safe wait:
   5 to 8 seconds between actions on Depop, and a natural rhythm of
   about 7 seconds on Vinted. On, each action waits a random time
-  between the two numbers in **Wait between (seconds)**. Going faster
+  between the two numbers in **Wait between (seconds)**, each from 0.5 to
+  60. Going faster
   raises the risk of a block.
 
 Your daily allowance can also shorten a run (see below).
@@ -213,13 +214,22 @@ account as it&rsquo;s followed, unfollowed or skipped, with the reason
 for a skip (for example, already following or blacklisted). Starting a
 new run clears the log and the counters.
 
+## Tips
+
+- Pick profiles that sell what you sell, so the people you follow are more
+  likely to care about your shop.
+- Start with small runs and see how the marketplace responds.
+- On Depop, add the people you follow to the blacklist before a big
+  unfollow, so later runs don&rsquo;t follow them again.
+- Hover a button before clicking it to see exactly what the run will do.
+
 ## Plan and allowance
 
-The Grow tab is on every plan, including the 14-day free trial.
-There&rsquo;s no tab-level lock. What varies by plan is your daily
-follow allowance and your daily unfollow allowance, which are counted
-separately; higher plans raise or remove them. See [pricing](/pricing)
-for current numbers.
+Following and unfollowing need Starter or higher, including the free
+trial. On Basic the tab opens, but clicking **Follow**, **Unfollow** or
+**Change** shows the plans. Each plan has a daily follow allowance and a
+daily unfollow allowance, counted separately. See [pricing](/pricing) for
+current numbers.
 
 Only accounts actually followed or unfollowed count; skips
 don&rsquo;t. The allowances reset at midnight UTC. If you start a run

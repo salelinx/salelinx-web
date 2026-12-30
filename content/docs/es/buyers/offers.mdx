@@ -1,53 +1,52 @@
 export const metadata = {
   title: 'Ofertas',
   description:
-    'Ofertas pendientes de Depop y Vinted en una sola bandeja. Acepta, rechaza o contraoferta desde el panel sin abrir la marketplace.',
+    'Ofertas pendientes de Depop, Vinted y eBay en una sola bandeja. Acepta, rechaza o contraoferta desde el panel.',
   category: 'buyers',
   slug: 'offers',
-  order: 1,
-  updated: '2026-10-13',
-  tags: ['ofertas', 'depop', 'vinted', 'ajustes guardados'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['ofertas', 'depop', 'vinted', 'ajustes guardados', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
 # Ofertas
 
-La pestaña **Ofertas** reúne tus ofertas pendientes de Depop y Vinted
-en un solo sitio, en dos columnas una al lado de la otra. La columna de
-la marketplace en la que estás aparece a la izquierda. Cada tarjeta
-muestra el artículo, el usuario del comprador, cuándo llegó la oferta,
-el importe ofrecido, tu precio y el descuento que pide el comprador,
-con tres botones: **Aceptar**, **Rechazar** y **Contraoferta**.
+La pestaña **Ofertas** reúne tus ofertas pendientes de Depop, Vinted y
+eBay, en una columna por marketplace, para responderlas sin salir del
+panel. La columna de la marketplace en la que estás aparece a la
+izquierda. Cada tarjeta muestra el artículo, el comprador, el importe
+ofrecido y tu precio, con tres botones: **Aceptar**, **Rechazar** y
+**Contraoferta**.
 
-La pestaña también aloja en la parte superior el bloque
-[Aceptar ofertas automáticamente](/docs/automate/auto-offers), para
-aceptar sin intervenir las ofertas que superan un umbral.
+El botón **Auto-aceptar** de la barra de herramientas abre
+[Aceptar ofertas automáticamente](/docs/automate/auto-offers). La pestaña
+está incluida en **Starter, Pro y Business** y en la prueba gratuita.
+Con Basic puedes ver tus ofertas, pero responderlas requiere mejorar el
+plan. La aceptación automática es solo para **Pro y Business**.
 
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/buyers/offers) para qué se muestra, el
-filtro de antigüedad de Vinted, las acciones (incluidos los botones de
-contraoferta rápida), la actualización, la caché de Vinted compartida
-con Mensajes, la ausencia de rechazo masivo y los planes que lo
-incluyen.
+[versión en inglés](/en/docs/buyers/offers) para qué se muestra, el
+periodo, la ordenación, las acciones, la actualización y los planes que
+lo incluyen.
 </Callout>
 
 ## Ajustes guardados de la aceptación automática
 
 Los ajustes de
 [Aceptar ofertas automáticamente](/docs/automate/auto-offers) tienen
-un selector de ajustes guardados en la parte superior. Un ajuste
+un selector de ajustes guardados. Un ajuste
 guardado almacena el porcentaje mínimo del precio pedido, el precio
-mínimo, qué plataformas revisar (Depop, Vinted) y cada cuánto
+mínimo, qué plataformas revisar (Depop, Vinted, eBay) y cada cuánto
 comprobar. Elegir uno rellena todos los ajustes de golpe, y en la
 aceptación automática el ajuste elegido pasa a ser la regla activa de
 inmediato. Hay dos incorporados:
 
 - **Predeterminado** - 90 % del precio pedido, sin precio mínimo,
-  ambas plataformas, comprobación cada 15 minutos.
-- **Prudente** - 95 % del precio pedido, sin precio mínimo, ambas
-  plataformas, comprobación cada 30 minutos.
+  ninguna plataforma marcada, comprobación cada 10 minutos.
+- **Prudente** - 95 % del precio pedido, sin precio mínimo, ninguna
+  plataforma marcada, comprobación cada 30 minutos.
 
 Un ajuste guardado no incluye, a propósito, el interruptor de
 encendido de la aceptación automática. Activarla es siempre un paso
@@ -68,3 +67,9 @@ Consulta
 [Cuenta y suscripción](/docs/getting-started/account-and-subscription)
 para saber cómo funcionan la sincronización, el cierre de sesión y
 la selección por dispositivo.
+
+## Consejos
+
+- Ordena por **Mejores ofertas** para despachar primero los síes fáciles.
+- Haz una contraoferta en lugar de rechazar cuando la cifra se acerque.
+- Amplía el **Periodo** si falta una oferta antigua de Vinted.

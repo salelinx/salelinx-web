@@ -4,10 +4,9 @@ export const metadata = {
     'Plane prozentuale Preissenkungen für veraltete Anzeigen, damit sie in der Suche sichtbar bleiben und langsamer Bestand sich bewegt.',
   category: 'automate',
   slug: 'price-drops',
-  order: 5,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['markdown', 'preis', 'automatisierung'],
-  marketplaces: ['depop', 'vinted'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
@@ -22,7 +21,15 @@ Die Senkungen sind kumulativ, nicht zusammengesetzt: Jede Stufe zieht
 denselben Prozentsatz vom ursprünglichen Preis ab. Bei 10 % pro
 Zyklus fällt ein Artikel für 30 £ also auf 27 £, dann auf 24 £, dann
 auf 21 £. Die Funktion arbeitet mit aktiven Anzeigen, die du in der
-Cloud gespeichert hast.
+Cloud gespeichert hast, auf Depop, Vinted und eBay.
+
+## Tipps
+
+- Setz die Untergrenze auf einen Preis, zu dem du noch gern verkaufst.
+- Wähl bei alten Anzeigen **Jetzt**, wenn sie nicht schon bei der ersten
+  Prüfung günstiger werden sollen.
+- Prüf nicht seltener als dein kürzester Abstand zwischen zwei
+  Senkungen.
 
 <Callout>
 Vollständige deutsche Übersetzung folgt. Details zur Berechnung,
@@ -31,5 +38,5 @@ Anzeige, Sammelbearbeitung, **Preissenkungen ausführen**), zum
 Zeitplan der Senkungen, dazu, wann Senkungen laufen und was
 übersprungen wird, zum **Verlauf**, zum Beenden und zu den Abostufen
 findest du in der
-[englischen Version](/docs/automate/price-drops).
+[englischen Version](/en/docs/automate/price-drops).
 </Callout>

@@ -4,8 +4,7 @@ export const metadata = {
     'Pending offers from Depop, Vinted and eBay in one inbox. Accept, decline or counter from the panel without opening the marketplace.',
   category: 'buyers',
   slug: 'offers',
-  order: 1,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['offers', 'depop', 'vinted', 'ebay', 'presets'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -37,15 +36,16 @@ offer options on each listing in its editor in
   your answer.
 - **Vinted** - offers buyers have made in your inbox conversations
   that you haven&rsquo;t answered yet. Offers you made as a buyer are
-  not shown.
+  not shown. SaleLinx checks up to your 200 latest conversations in
+  the time window.
 - **eBay** - Best Offers waiting for your answer. eBay gives each
   one a 48 hour window. Its cards take the title and photo from the
   listing in My Listings.
 
 Bundle offers (several items in one Vinted offer) list each item in
 the bundle inside the card. An eBay offer for more than one of an item
-says how many (**for 2**, for example). If the buyer has made offers
-before, **Earlier** on the card lists them, with your counters and
+says how many (**for 2**, for example). On Depop and Vinted, if the buyer has made offers before, **Earlier**
+on the card lists them, with your counters and
 whether each was accepted, declined or countered.
 
 A column with nothing waiting says **No new offers**. When you open
@@ -82,7 +82,8 @@ After you act, the card shows the result for two seconds
 then leaves the list. A short line at the bottom of the column keeps a
 record, and a column you&rsquo;ve cleared says **All caught up**. If
 the offer had already expired or been answered, the card says
-**Expired or already answered** instead.
+**Expired or already answered** instead. If an action fails for another
+reason, the card stays with an error so you can try again.
 
 Offer actions go ahead of other SaleLinx jobs waiting on the same
 marketplace, so they go through promptly even while a bot is running.
@@ -141,10 +142,20 @@ survive a reinstall and follow you to another computer. See
 [Account and subscription](/docs/getting-started/account-and-subscription)
 for how syncing, sign-out and per-device selection work.
 
+## Tips
+
+- Sort by **Best offers** to clear the easy yeses first.
+- Counter instead of declining when the offer is close, so the buyer
+  has a price to say yes to.
+- Widen the **Time window** if an older Vinted offer is missing.
+- Use [Auto-Accept Offers](/docs/automate/auto-offers) for offers you
+  would always accept.
+
 ## Plan and access
 
 The Offers tab is available on **Starter, Pro and Business**, and on
-the free trial. [Auto-Accept Offers](/docs/automate/auto-offers) (the
+the free trial. On Basic you can see your offers, but answering one asks
+you to upgrade. [Auto-Accept Offers](/docs/automate/auto-offers) (the
 **Auto-Accept** button in the toolbar) is **Pro and Business** only.
 
 ## Next steps

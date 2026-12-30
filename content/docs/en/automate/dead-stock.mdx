@@ -4,8 +4,7 @@ export const metadata = {
     'Find listings that have been live too long with too little engagement, and choose what to do about each one from a single board.',
   category: 'automate',
   slug: 'dead-stock',
-  order: 1,
-  updated: '2026-12-09',
+  updated: '2026-12-30',
   tags: ['dead stock', 'analytics', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -112,7 +111,8 @@ Below it, the board has four columns:
   dropped below.
 
 Each column shows how many listings it holds and what they add up to,
-with the oldest first. A card shows the listing&rsquo;s photo, title,
+with the oldest first. It shows eight cards to begin with; a button such as **Show 4
+more** opens the rest. A card shows the listing&rsquo;s photo, title,
 price, age, views and likes (watchers on eBay). Healthy listings
 aren&rsquo;t on the board.
 
@@ -163,7 +163,7 @@ them. Both run in the background through the
 ### Several listings
 
 Click a card to select it, drag across several, or Shift-click to
-select every one between. Then press **Relist Selected** in the bar
+select every one between. Then press **Relist selected** in the bar
 that appears to open the Relist window with all of them. **Clear**
 empties the selection.
 
@@ -208,8 +208,9 @@ If SaleLinx has not recorded view or like counts for a listing yet,
 it counts them as zero, so an older listing can show as flagged until
 the next sync fills them in.
 
-The **Reload listings** button above the board fetches fresh data from
-your marketplaces and re-classifies everything, rather than waiting
+The reload button above the board (**Reload listing data from your
+marketplaces** when you hover) fetches fresh data from your
+marketplaces and re-classifies everything, rather than waiting
 for the background sync. Use it after a burst of sales or price
 changes, when the counts are behind what your shop actually looks
 like.
@@ -232,6 +233,15 @@ A weekly triage that uses Dead Stock to drive other tools:
    [Refresh](/docs/inventory/refresh).
 4. Leave **Slow** items alone until the next pass; they&rsquo;re too
    young to act on.
+
+## Tips
+
+- A column&rsquo;s **Relist all**, **-10% all** and **Delete all** also
+  act on the cards it is not showing yet, so open them before you click.
+- Use the marketplace buttons to clear one shop at a time.
+- After a **-10%**, give the listing its 7 days before cutting again.
+- **Delete** can&rsquo;t be undone. **Relist** first if you still want
+  to sell the item.
 
 ## Plan and access
 

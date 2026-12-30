@@ -1,36 +1,35 @@
 export const metadata = {
   title: 'Offres',
   description:
-    'Offres en attente de Depop et Vinted dans une seule boîte. Acceptez, refusez ou contrez depuis le panneau sans ouvrir la marketplace.',
+    'Offres Depop, Vinted et eBay en attente dans une seule boîte. Acceptez, refusez ou faites une contre-offre depuis le panneau.',
   category: 'buyers',
   slug: 'offers',
-  order: 1,
-  updated: '2026-10-13',
-  tags: ['offres', 'depop', 'vinted', 'préréglages'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['offres', 'depop', 'vinted', 'préréglages', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
 # Offres
 
-L'onglet **Offres** rassemble vos offres en attente de Depop et Vinted
-en un seul endroit, en deux colonnes côte à côte. La colonne de la
-marketplace sur laquelle vous naviguez est à gauche. Chaque carte
-affiche l'article, le pseudo de l'acheteur, le moment où l'offre est
-arrivée, le montant de l'offre, votre prix affiché et la remise
-demandée, avec trois boutons&nbsp;: **Accepter**, **Refuser** et
+L'onglet **Offres** rassemble vos offres Depop, Vinted et eBay en
+attente, une colonne par marketplace, pour y répondre sans quitter le
+panneau. La colonne de la marketplace sur laquelle vous êtes est à
+gauche. Chaque carte montre l'article, l'acheteur, le montant proposé et
+votre prix, avec trois boutons&nbsp;: **Accepter**, **Refuser** et
 **Contre-offre**.
 
-L'onglet héberge aussi le bloc
-[Acceptation automatique](/docs/automate/auto-offers) en haut, pour
-accepter les offres au-dessus d'un seuil sans avoir à cliquer.
+Le bouton **Acceptation auto** de la barre d'outils ouvre
+l'[acceptation automatique](/docs/automate/auto-offers). L'onglet demande
+**Starter, Pro ou Business**, ou l'essai gratuit. Avec Basic vous voyez
+vos offres, mais y répondre demande de changer d'abonnement.
+L'acceptation automatique est réservée à **Pro et Business**.
 
 <Callout>
 Traduction française complète à venir. Voir la
-[version anglaise](/docs/buyers/offers) pour ce qui s'affiche,
-le filtre d'âge des offres (Vinted), les actions et la contre-offre
-rapide, l'actualisation, le cache Vinted partagé avec Messages et les
-paliers d'abonnement.
+[version anglaise](/en/docs/buyers/offers) pour ce qui s'affiche, la
+période, le tri, les actions, l'actualisation et les paliers
+d'abonnement.
 </Callout>
 
 ## Préréglages d'acceptation automatique
@@ -38,15 +37,15 @@ paliers d'abonnement.
 Les réglages de l'[acceptation automatique](/docs/automate/auto-offers)
 ont un sélecteur de préréglages en haut. Un préréglage enregistre le
 pourcentage minimum du prix demandé, le prix plancher, les plateformes
-à vérifier (Depop, Vinted) et la fréquence de vérification. Choisir un
+à vérifier (Depop, Vinted, eBay) et la fréquence de vérification. Choisir un
 préréglage remplit tous les réglages d'un coup, et pour l'acceptation
 automatique le préréglage choisi devient la règle active immédiatement.
 Deux sont intégrés&nbsp;:
 
-- **Par défaut** - 90&nbsp;% du prix demandé, pas de plancher, les
-  deux plateformes, vérification toutes les 15&nbsp;minutes.
-- **Prudent** - 95&nbsp;% du prix demandé, pas de plancher, les deux
-  plateformes, vérification toutes les 30&nbsp;minutes.
+- **Par défaut** - 90&nbsp;% du prix demandé, pas de plancher, aucune plateforme cochée,
+  vérification toutes les 10&nbsp;minutes.
+- **Prudent** - 95&nbsp;% du prix demandé, pas de plancher, aucune plateforme cochée,
+  vérification toutes les 30&nbsp;minutes.
 
 Un préréglage n'inclut volontairement pas l'interrupteur
 marche/arrêt de l'acceptation automatique. L'activer reste toujours
@@ -68,3 +67,10 @@ ils survivent à une réinstallation et vous suivent sur un autre
 ordinateur. Voir
 [Compte et abonnement](/docs/getting-started/account-and-subscription)
 pour la synchronisation, la déconnexion et la sélection par appareil.
+
+## Conseils
+
+- Triez par **Meilleures offres** pour traiter d'abord les oui faciles.
+- Faites une contre-offre plutôt que de refuser quand le montant est
+  proche.
+- Élargissez la **Période** si une ancienne offre Vinted manque.

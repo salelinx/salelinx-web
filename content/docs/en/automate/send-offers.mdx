@@ -4,8 +4,7 @@ export const metadata = {
     'Send a discounted offer to people who liked your Vinted items or are watching your eBay listings, with a price floor so no offer goes lower than you accept.',
   category: 'automate',
   slug: 'send-offers',
-  order: 6,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['offers', 'auto-offers', 'likers', 'watchers', 'vinted', 'ebay', 'automation'],
   marketplaces: ['vinted', 'ebay'],
   status: 'published',
@@ -38,7 +37,7 @@ offers buyers send *you*. Send Offers is outgoing: you make the offer.
    **Vinted** or **eBay** at the top, then press the scan button
    (**Scan Likers** for Vinted, **Scan Watchers** for eBay, **Scan**
    for both). The choice is remembered.
-   - On Vinted, SaleLinx reads your recent notifications and groups
+   - On Vinted, SaleLinx reads up to your 200 latest notifications and groups
      the likes by item, so you see each item with the number of new
      likers. Items whose likers have all had an offer already are left
      out, and the items with the most new likers come first.
@@ -54,10 +53,11 @@ offers buyers send *you*. Send Offers is outgoing: you make the offer.
    those two settings and updates as you change them. Type your own
    price into any item&rsquo;s **Offer** box to override it for that
    item.
-4. **Add a message (optional).** Turn on **Message** and type a note
-   to send with every offer. On Vinted it goes in the chat, and on
-   eBay it goes to the watchers with the offer. The box starts empty,
-   so nothing is sent until you type something.
+4. **Add a message (optional).** Type a note in the **Message** box, up
+   to 2000 characters, to send with every offer. On Vinted it goes in
+   the chat, and on eBay it goes to the watchers with the offer. The box
+   starts empty, so nothing is sent until you type something. Turn
+   **Message** off to send offers without your note.
 5. **Send.** The button shows how many offers will go out, for example
    **Send 12 offers**, and a summary shows what they are worth. On
    Vinted that is one offer per new liker. On eBay it is one offer per
@@ -75,8 +75,8 @@ longer be a discount, that buyer is skipped.
 out, a progress bar shows how many were sent, skipped and failed, and
 **Stop** ends the run.
 
-Your discount, Min price and message are remembered in this browser
-the next time you open the tab. There are no presets for this tab.
+Your discount, Min price and message are saved in this browser when
+you press send. There are no presets for this tab.
 
 ## Built-in safeguards
 
@@ -86,10 +86,15 @@ the next time you open the tab. There are no presets for this tab.
 - **eBay&rsquo;s own limits.** eBay allows one offer per listing every
   48 hours. Its offers last 2 days, and buyers can&rsquo;t counter
   them.
-- **Human pacing.** Offers go out one at a time with natural gaps,
-  through the same queue as every other SaleLinx job, with regular
-  breaks. If Vinted asks SaleLinx to slow down, the job pauses and
-  picks up again once the wait is over.
+- **One at a time.** Vinted offers go out with a gap between each,
+  through the same queue as your other Vinted jobs. If Vinted asks
+  SaleLinx to slow down, the job pauses and picks up again once the
+  wait is over. eBay offers are sent about a second and a half apart.
+  With **All** picked, eBay goes first, then Vinted.
+- **When eBay says no.** A listing eBay says already has an offer, or
+  has nobody to send to, counts as skipped. If you reach eBay&rsquo;s
+  offer limit, need to reconnect, or your eBay site doesn&rsquo;t allow
+  offers this way, the eBay part of the run stops.
 - **Runs in the background.** The job keeps going if you close the
   panel, and you can pause or cancel it from the queue. Keep a Vinted
   tab open while it runs, because Vinted offers are sent through it.
@@ -107,12 +112,23 @@ The top of the tab shows how the offers are doing:
 **Recently sent** lists your latest 30 offers with the buyer (on eBay,
 how many buyers it reached), the item&rsquo;s price and your offer.
 
+## Tips
+
+- Set **Min price** to the lowest you would really take before you
+  press send.
+- Scan every few days: only your 200 latest Vinted notifications are
+  read.
+- Check the **Offer** boxes on your dearer items and type your own price
+  where the percentage is too generous.
+- Keep a Vinted tab open until the run finishes.
+
 ## Plan and access
 
 Send Offers works on Vinted and eBay, and needs your account on that
 marketplace linked in SaleLinx. If it isn&rsquo;t, the tab shows a
-**Link account** button. It is included on **Pro and Business**; on
-Starter and the free trial the tab is locked.
+**Link account** button. You can open the tab and scan on any plan. Sending needs **Pro or
+Business**: on Basic, Starter and the free trial the send button asks
+you to upgrade.
 
 ## Next steps
 

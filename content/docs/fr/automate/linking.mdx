@@ -1,13 +1,12 @@
 export const metadata = {
   title: 'Liaison',
   description:
-    'Associez une annonce Depop à son équivalent Vinted. Un score suggère le partenaire ; un clic les lie pour que le Restockeur sache que c\'est le même article.',
+    'Liez un même article sur Depop, Vinted et eBay. Un score suggère le partenaire, et SaleLinx retire les autres annonces quand l\'une se vend.',
   category: 'automate',
   slug: 'linking',
-  order: 3,
-  updated: '2026-12-26',
+  updated: '2026-12-30',
   tags: ['liaison', 'restockeur', 'depop', 'vinted'],
-  marketplaces: ['depop', 'vinted'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
@@ -15,7 +14,8 @@ export const metadata = {
 
 L'onglet **Liaison** associe les annonces d'un même article sur Depop,
 Vinted et eBay pour que le reste de SaleLinx sache qu'il s'agit du même
-article physique. Quand l'une se vend, SaleLinx retire les autres. Il
+article physique. Quand l'une se vend, SaleLinx retire les autres,
+sauf s'il reste plusieurs exemplaires en stock. Il
 vérifie toutes les 5&nbsp;minutes environ pour Depop et Vinted, et toutes
 les 15 pour eBay, tant que Chrome est ouvert&nbsp;: ce n'est pas
 instantané. Le [Restockeur](/docs/automate/restocker) garde aussi le
@@ -29,9 +29,17 @@ articles que vous avez publiés vous-même sur plusieurs marketplaces et
 pour les annonces dont le lien a été supprimé. La liaison et le retrait
 des annonces sont inclus dans les forfaits Pro et Business.
 
+## Conseils
+
+- Vérifiez chaque ligne avant **Tout lier**&nbsp;: deux tailles d'un même
+  article peuvent obtenir un score très élevé.
+- Gardez un onglet Depop et un onglet Vinted ouverts.
+- Si une carte indique **Toujours en ligne**, occupez-vous-en tout de
+  suite.
+
 <Callout>
 Traduction française complète à venir. Voir la
-[version anglaise](/docs/automate/linking) pour les prérequis
+[version anglaise](/en/docs/automate/linking) pour les prérequis
 (sauvegarde cloud, onglets Depop et Vinted ouverts), la lecture de
 l'onglet, l'association manuelle, le score de correspondance (badges
 vert, orange et gris), les **Liens recommandés**, la liaison depuis

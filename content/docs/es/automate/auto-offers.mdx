@@ -1,34 +1,33 @@
 export const metadata = {
   title: 'Aceptar ofertas automáticamente',
   description:
-    'Acepta automáticamente las ofertas entrantes que superen un umbral en porcentaje, según el calendario que tú controlas.',
+    'Acepta automáticamente las ofertas de Depop, Vinted y eBay que superen un umbral en porcentaje, según el calendario que tú controlas.',
   category: 'automate',
   slug: 'auto-offers',
-  order: 2,
-  updated: '2026-10-13',
-  tags: ['ofertas', 'aceptación automática', 'automatización', 'depop', 'vinted', 'ajustes guardados'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['ofertas', 'aceptación automática', 'automatización', 'depop', 'vinted', 'ajustes guardados', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
 # Aceptar ofertas automáticamente
 
 **Aceptar ofertas automáticamente** revisa tus ofertas pendientes de
-Depop y Vinted según un calendario y acepta las que cumplen el umbral
-que tú fijas. Elimina el paso manual para las ofertas a las que
-siempre dirías que sí, y te deja gestionar a mano las ofertas mayores
-o más interesantes.
+Depop, Vinted y eBay según un calendario y acepta las que cumplen el
+umbral que tú fijas. Úsalo para las ofertas a las que siempre dirías que
+sí y gestiona a mano las demás.
 
-Es el bloque **Aceptar ofertas automáticamente** de la parte superior
-de la pestaña **Ofertas**, encima de la lista de ofertas pendientes.
-No es la pestaña **Auto-Ofertas**, que envía ofertas a quienes dieron
-me gusta a tus artículos de Vinted (consulta
+Abre la pestaña **Ofertas** y pulsa **Auto-aceptar** en la barra de
+herramientas para abrir la ventana **Aceptar ofertas automáticamente**.
+Al principio no hay ninguna plataforma marcada. No es la pestaña
+**Enviar ofertas**, que envía ofertas a quienes dieron me gusta a tus
+artículos de Vinted o siguen tus anuncios de eBay (consulta
 [Enviar ofertas](/docs/automate/send-offers)). Está incluido en los
 planes **Pro y Business**.
 
 <Callout>
 Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/automate/auto-offers) para la lógica
+[versión en inglés](/en/docs/automate/auto-offers) para la lógica
 de decisión, la configuración (umbral &#37;, precio mínimo,
 plataformas, intervalo), por qué mantener abiertas las pestañas de
 las marketplaces, el estado y las últimas aceptaciones, los
@@ -39,8 +38,17 @@ compromisos, lo que no hace y los planes que lo incluyen.
 
 El umbral, el precio mínimo, las plataformas y el intervalo se pueden
 rellenar de golpe desde un ajuste guardado (**Predeterminado**: 90 %,
-sin precio mínimo, ambas plataformas, cada 15 minutos;
+sin precio mínimo, ninguna plataforma marcada, cada 10 minutos;
 **Prudente**: 95 %, cada 30 minutos), y puedes guardar los tuyos. El
 interruptor de encendido nunca forma parte de un ajuste guardado.
 Consulta [Ofertas](/docs/buyers/offers) para saber cómo funcionan y
 se sincronizan.
+
+## Consejos
+
+- Empieza con el ajuste **Prudente** y baja el porcentaje después de
+  revisar **Aceptadas recientemente** durante unos días.
+- Pon un precio mínimo si vendes artículos baratos junto a otros caros.
+- Mantén abierta y con la sesión iniciada una pestaña de Depop y otra de
+  Vinted mientras Chrome esté en marcha, o esas comprobaciones no
+  encuentran nada.

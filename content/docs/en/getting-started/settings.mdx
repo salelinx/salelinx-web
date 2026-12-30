@@ -4,8 +4,7 @@ export const metadata = {
     'A tour of the Settings tab: your SaleLinx account, linked Depop, Vinted and eBay accounts, plan and usage, the marketplaces you sell on, and display options.',
   category: 'getting-started',
   slug: 'settings',
-  order: 5,
-  updated: '2026-12-09',
+  updated: '2026-12-30',
   tags: ['settings', 'account', 'membership', 'usage', 'language', 'shortcut', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -16,8 +15,9 @@ export const metadata = {
 **Settings** is pinned to the bottom of the panel&rsquo;s sidebar, below
 **Support** and **Refer &amp; Earn**, so you can always reach it. It holds
 your SaleLinx account, the Depop, Vinted and eBay accounts you&rsquo;ve
-linked, your plan and how much of it you&rsquo;ve used, which marketplaces
-you sell on, display options, and the advanced settings for each feature.
+linked, your plan and how much of it you&rsquo;ve used, which
+marketplaces you sell on, the language, display options, and the advanced
+settings for each feature.
 
 A few quick controls (language, theme, Pop out) live in the panel header
 instead. They&rsquo;re covered at the end of this page.
@@ -136,47 +136,6 @@ Once eBay is linked, the row also has:
   didn&rsquo;t let SaleLinx run on eBay&rsquo;s sites when you linked.
   eBay drafts and the panel on eBay pages need it.
 
-## Membership
-
-The **Membership** card shows:
-
-- **Your plan**: **Free trial**, **Starter**, **Pro** or **Business**.
-- **Its status**: **Trial**, **Active**, **Past due** or **Canceled**.
-- **A date**: when the trial ends, when the plan renews, or, if
-  you&rsquo;ve cancelled, when it ends.
-- **Manage**, which opens your account page on salelinx.com to change plan,
-  update your card or cancel.
-
-While you&rsquo;re on the free trial, the date reads **Trial ends** and the
-day it ends. Once the trial has ended, a **Trial ended** pill appears in
-the panel header. Click it to open the pricing page.
-
-### Usage meters
-
-Under the plan, one row for each allowance on your plan shows how much
-you&rsquo;ve used, your limit and how many are left:
-
-- **Crosslists this month**
-- **Relists this month**
-- **Refreshes today**
-- **Follows today**
-- **Unfollows today**
-- **Cloud storage** (on plans that include cloud backups)
-
-A row reads **Unlimited** when your plan has no cap on it. The bar changes
-colour as you get close to the limit.
-
-The &ldquo;today&rdquo; allowances reset at midnight UTC. In the UK
-that&rsquo;s midnight in winter and 1am during British Summer Time. The
-&ldquo;this month&rdquo; allowances reset on the first of each calendar
-month (UTC), not on your billing date.
-
-When you run out, SaleLinx shows an upgrade prompt, and tasks already
-waiting in the [queue](/docs/getting-started/queue) are put on hold until
-the allowance resets. The limits for each plan are on the
-[pricing page](/pricing). Billing, upgrades and cancelling are covered in
-[Account and subscription](/docs/getting-started/account-and-subscription).
-
 ## Marketplaces
 
 **Marketplaces** sets where you sell: &ldquo;Choose where you sell. We hide
@@ -213,6 +172,55 @@ Settings** button opens this tab.
 If you open the panel on a Depop or Vinted page you&rsquo;ve turned off, a
 banner offers **Turn on Depop** (or **Turn on Vinted**) and **Dismiss**.
 
+## Language
+
+The **Language** menu sets the language SaleLinx is shown in: English, French,
+Spanish or German. The flag in the panel header does the same.
+
+## Membership
+
+The **Membership** card shows:
+
+- **Your plan**: **Basic**, **Free trial**, **Starter**, **Pro** or **Business**.
+- **Its status**: **Trial**, **Active**, **Past due** or **Canceled**.
+- **A date**: when the trial ends, when the plan renews, or, if
+  you&rsquo;ve cancelled, when it ends.
+- **See plans**, which opens the plans so you can start a trial or upgrade.
+  It is hidden on Business.
+
+To update your card or cancel, use **Manage account on salelinx.com** at the
+top of this tab.
+
+While you&rsquo;re on the free trial, the date reads **Trial ends** and the
+day it ends. Once the trial has ended, a **Trial ended** pill appears in
+the panel header. Click it to open the pricing page.
+
+### Usage meters
+
+Under the plan, one row for each allowance on your plan shows how much
+you&rsquo;ve used, your limit and how many are left:
+
+- **Crosslists this month**
+- **Relists this month**
+- **Refreshes today**
+- **Follows today**
+- **Unfollows today**
+- **Cloud storage** (on plans that include cloud backups)
+
+A row reads **Unlimited** when your plan has no cap on it. The bar changes
+colour as you get close to the limit.
+
+The &ldquo;today&rdquo; allowances reset at midnight UTC. In the UK
+that&rsquo;s midnight in winter and 1am during British Summer Time. The
+&ldquo;this month&rdquo; allowances reset on the first of each calendar
+month (UTC), not on your billing date.
+
+When you run out, SaleLinx shows an upgrade prompt, and tasks already
+waiting in the [queue](/docs/getting-started/queue) are put on hold until
+the allowance resets. The limits for each plan are on the
+[pricing page](/pricing). Billing, upgrades and cancelling are covered in
+[Account and subscription](/docs/getting-started/account-and-subscription).
+
 ## Display
 
 - **Dark mode** switches the panel between dark and light. Light is the
@@ -221,10 +229,11 @@ banner offers **Turn on Depop** (or **Turn on Vinted**) and **Dismiss**.
 - **Page animations** switches the moving scenes at the top of each tab on
   or off. Turn them off if the panel feels slow. This setting is saved in
   this browser only.
-- **Tutorial popups** switches the tips that pop up while you work, such
-  as how to drag to select. They&rsquo;re on to start with. The info cards
-  at the top of each tab are a separate control, Tutorial mode in the
-  panel header.
+- **Tip popups** switches the tips that pop up while you work, such as how
+  to drag to select. They&rsquo;re on to start with.
+- **Info cards** shows or hides the short guide at the top of each page.
+  Turning them back on also brings back any you closed.
+- **Tutorial** has a **Start** button that replays the tour of the panel.
 - **Panel shortcut** shows the keyboard shortcut that opens and closes the
   panel (**Alt+S** unless you&rsquo;ve changed it, or **Not set**). Chrome
   controls extension shortcuts, so **Change** opens Chrome&rsquo;s shortcuts
@@ -247,13 +256,11 @@ include is hidden. Each feature&rsquo;s own page covers its settings.
 
 These sit in the top-right corner of the panel on every tab:
 
-- Language (the flag): the panel is available in English, French,
-  Spanish and German. You can also switch language from the menu that
-  appears when you hover over the SaleLinx launcher while the panel is
-  closed.
-- Tutorial mode (the &ldquo;i&rdquo; icon): hides or shows the info
-  cards at the top of each tab. Turning it back on also brings back any
-  cards you closed one by one.
+- **Alerts** (the bell): messages from SaleLinx and
+  [tasks that failed](/docs/getting-started/queue).
+- Language (the flag): English, French, Spanish or German. You can also
+  switch from the menu that appears when you hover over the SaleLinx launcher
+  while the panel is closed.
 - Theme (moon or sun): switches between light and dark, the same as
   **Dark mode** in Display. Light is the default.
 - Log out: the same as **Log Out** in Settings.
@@ -263,6 +270,8 @@ These sit in the top-right corner of the panel on every tab:
   you used last, and the window&rsquo;s size and position.
 - Close (&times;): closes the panel. Anything in the queue keeps
   running.
+
+Tabs with a short demo also have **See how it works** beside the page title.
 
 ## The other bottom tabs
 

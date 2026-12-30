@@ -1,33 +1,33 @@
 export const metadata = {
   title: 'Acceptation automatique des offres',
   description:
-    'Acceptez automatiquement les offres entrantes des acheteurs au-dessus d\'un seuil en pourcentage, selon un calendrier que vous contrôlez.',
+    'Acceptez automatiquement les offres entrantes Depop, Vinted et eBay au-dessus d\'un seuil en pourcentage, selon un calendrier que vous contrôlez.',
   category: 'automate',
   slug: 'auto-offers',
-  order: 2,
-  updated: '2026-10-13',
-  tags: ['offres', 'acceptation automatique', 'automatisation', 'depop', 'vinted', 'préréglages'],
-  marketplaces: ['depop', 'vinted'],
+  updated: '2026-12-30',
+  tags: ['offres', 'acceptation automatique', 'automatisation', 'depop', 'vinted', 'préréglages', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'stub',
 };
 
 # Acceptation automatique des offres
 
-L'acceptation automatique vérifie vos offres Depop et Vinted en
-attente selon un calendrier et accepte celles qui atteignent un seuil
-que vous fixez. Elle supprime l'étape manuelle pour les offres
-auxquelles vous diriez toujours oui, tout en vous laissant gérer à la
-main les offres plus importantes ou plus intéressantes.
+L'acceptation automatique vérifie vos offres Depop, Vinted et eBay en
+attente selon un calendrier et accepte celles qui atteignent le seuil
+que vous fixez. Utilisez-la pour les offres auxquelles vous diriez
+toujours oui, et gérez les autres à la main.
 
-Il s'agit du bloc **Acceptation automatique** en haut de l'onglet
-**Offres**, au-dessus de la liste des offres en attente. Ce n'est pas
-l'onglet **Offres auto**&nbsp;: celui-ci envoie des offres *aux*
-personnes qui ont liké vos articles Vinted, voir
-[Envoi d'offres](/docs/automate/send-offers).
+Ouvrez l'onglet **Offres** et cliquez sur **Acceptation auto** dans la
+barre d'outils pour ouvrir la fenêtre **Acceptation automatique**. Aucune
+plateforme n'est cochée au départ. Ce n'est pas l'onglet **Offres
+auto**, qui envoie des offres *aux* personnes qui ont liké vos articles
+Vinted ou qui suivent vos annonces eBay, voir
+[Envoi d'offres](/docs/automate/send-offers). La fonction demande un
+abonnement **Pro ou Business**.
 
 <Callout>
 Traduction française complète à venir. Voir la
-[version anglaise](/docs/automate/auto-offers) pour la logique
+[version anglaise](/en/docs/automate/auto-offers) pour la logique
 de décision, la configuration (pourcentage, prix plancher, plateformes,
 fréquence), les onglets de marketplace à garder ouverts, le statut,
 les compromis et les paliers d'abonnement.
@@ -37,9 +37,18 @@ les compromis et les paliers d'abonnement.
 
 Le pourcentage, le prix plancher, les plateformes et la fréquence de
 vérification peuvent être remplis d'un coup depuis un préréglage
-(**Par défaut**&nbsp;: 90&nbsp;%, pas de plancher, les deux
-plateformes, toutes les 15&nbsp;minutes&nbsp;; **Prudent**&nbsp;:
-95&nbsp;%, toutes les 30&nbsp;minutes), et vous pouvez enregistrer les
-vôtres. L'interrupteur marche/arrêt ne fait jamais partie d'un
-préréglage. Voir [Offres](/docs/buyers/offers) pour le fonctionnement
-et la synchronisation des préréglages.
+(**Par défaut**&nbsp;: 90&nbsp;%, pas de plancher, aucune plateforme
+cochée, toutes les 10&nbsp;minutes&nbsp;; **Prudent**&nbsp;: 95&nbsp;%,
+toutes les 30&nbsp;minutes), et vous pouvez enregistrer les vôtres.
+L'interrupteur marche/arrêt ne fait jamais partie d'un préréglage. Voir
+[Offres](/docs/buyers/offers) pour le fonctionnement et la
+synchronisation des préréglages.
+
+## Conseils
+
+- Commencez avec le préréglage **Prudent**, puis baissez le pourcentage
+  après avoir consulté **Acceptées récemment** pendant quelques jours.
+- Fixez un prix plancher si vous vendez des articles bon marché à côté
+  d'articles chers.
+- Gardez un onglet Depop et un onglet Vinted ouverts et connectés tant
+  que Chrome fonctionne, sinon ces vérifications ne trouvent rien.

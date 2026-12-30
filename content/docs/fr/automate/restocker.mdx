@@ -4,8 +4,7 @@ export const metadata = {
     'Republie les annonces Vinted vendues tant qu\'il reste du stock, unifie le stock des annonces Depop et Vinted liées et retire l\'autre côté en cas de rupture.',
   category: 'automate',
   slug: 'restocker',
-  order: 4,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['restockeur', 'stock', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -31,9 +30,18 @@ l'annonce en ligne jusqu'à épuisement. Le Restockeur est réservé au
 forfait **Business** et ne fonctionne qu'avec des annonces
 sauvegardées dans le cloud.
 
+## Conseils
+
+- Saisissez une remise en vente de moins que le nombre d'exemplaires.
+- Une annonce Vinted suivie qui disparaît est considérée comme vendue et
+  republiée s'il reste du stock. Retirez-la du suivi avant de la
+  supprimer.
+- Connectez-vous à vos comptes Vinted et Depop liés avant de démarrer.
+- Utilisez **Exporter le stock** avant un gros changement.
+
 <Callout>
 Traduction française complète à venir. Voir la
-[version anglaise](/docs/automate/restocker) pour l'onglet
+[version anglaise](/en/docs/automate/restocker) pour l'onglet
 Restockeur, l'ajout d'un article, l'export et l'import du stock, le
 lancement du Restockeur, le détail des deux flux (republications
 Vinted, paires liées), les réglages, ce que le Restockeur ne fait pas

@@ -4,8 +4,7 @@ export const metadata = {
     'Connectez-vous avec Google ou par e-mail, suivez votre consommation, changez de forfait, gérez la facturation et annulez depuis un seul endroit.',
   category: 'getting-started',
   slug: 'account-and-subscription',
-  order: 3,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['facturation', 'compte', 'abonnement', 'préréglages', 'synchronisation'],
   marketplaces: [],
   status: 'stub',
@@ -23,7 +22,7 @@ et vous évite un mot de passe SaleLinx de plus à retenir.
 
 <Callout>
 Traduction française complète à venir. Voir la
-[version anglaise](/docs/getting-started/account-and-subscription) pour
+[version anglaise](/en/docs/getting-started/account-and-subscription) pour
 le guide complet. Vous y trouverez l'utilisation sur plusieurs ordinateurs,
 le suivi de votre consommation, l'essai gratuit de 14&nbsp;jours, l'achat,
 le changement de forfait, la facturation Stripe, les paiements échoués, la
@@ -34,14 +33,16 @@ sécurité du compte, l'annulation et la suppression du compte.
 
 Plusieurs onglets du panneau permettent d'enregistrer leurs réglages
 sous forme de préréglages nommés&nbsp;: [Croissance](/docs/inventory/bots),
-[Rafraîchir](/docs/inventory/refresh), [Republier](/docs/inventory/relist)
-et le bloc **Acceptation automatique** dans [Offres](/docs/buyers/offers).
-Chacun est livré avec deux préréglages intégrés, **Par défaut** et
-**Prudent**, et ceux que vous enregistrez vous-même sont stockés avec
+[Rafraîchir](/docs/inventory/refresh), [Republier](/docs/inventory/relist),
+[Crosslist](/docs/inventory/crosslist),
+[Stock mort](/docs/automate/dead-stock) et le bloc **Acceptation automatique** dans [Offres](/docs/buyers/offers).
+Chacun est livré avec un préréglage intégré **Par défaut** (et, sauf Stock
+mort, **Prudent**), et ceux que vous enregistrez vous-même sont stockés avec
 votre compte SaleLinx, pas seulement dans le navigateur. La synchronisation
-fait partie de tous les forfaits, essai compris&nbsp;; sans forfait actif,
-vos préréglages restent sur l'appareil où vous les avez enregistrés et sont
-envoyés dès qu'un forfait est de nouveau actif. Avec un forfait actif&nbsp;:
+est incluse dans tous les forfaits payants et l'essai&nbsp;; en Basique, vos
+préréglages restent sur l'appareil où vous les avez enregistrés et sont
+envoyés dès que vous avez de nouveau un forfait payant ou un essai. Quand
+la synchronisation est active&nbsp;:
 
 - **Ils survivent à une réinstallation** et apparaissent sur un
   second ordinateur dès que vous vous y connectez.

@@ -4,8 +4,7 @@ export const metadata = {
     'Bestandsabgleich. Stellt verkaufte Vinted-Anzeigen neu ein, solange Bestand da ist, führt verknüpfte Anzeigen auf einem Bestand, nimmt die andere offline.',
   category: 'automate',
   slug: 'restocker',
-  order: 4,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['restocker', 'bestand', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
   status: 'stub',
@@ -32,6 +31,16 @@ Depop hält die Anzeige online, bis sie ausverkauft ist. Ein Artikel
 muss [in der Cloud gespeichert](/docs/inventory/cloud-sync) sein,
 bevor der Restocker ihn verfolgen kann.
 
+## Tipps
+
+- Trag einen Restock weniger ein, als du Stück hast.
+- Verschwindet eine verfolgte Vinted-Anzeige, gilt sie als verkauft und
+  wird bei Restbestand neu eingestellt. Entfern sie aus der Verfolgung,
+  bevor du sie löschst.
+- Melde dich vor dem Start bei deinen verknüpften Vinted- und
+  Depop-Konten an.
+- Nutze **Bestand exportieren** vor größeren Änderungen.
+
 <Callout>
 Vollständige deutsche Übersetzung folgt. Details zum Restocker-Tab,
 zum Hinzufügen von Artikeln (aus Meine Anzeigen oder dem
@@ -40,5 +49,5 @@ Restocker-Tab), zu Entwürfen, zu **Bestand exportieren** und
 den Abläufen (Vinted-Neueinstellung, verknüpfte Paare), zu den
 Einstellungen, zu dem, was er nicht tut, und zu den Abostufen findest
 du in der
-[englischen Version](/docs/automate/restocker).
+[englischen Version](/en/docs/automate/restocker).
 </Callout>
