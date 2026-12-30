@@ -150,7 +150,7 @@ See migration `002_billing_tiers.sql` (creates `subscriptions`, `tier_limits`, `
 | Follows / day               | `follows_per_day`        | 0    | 200     | 500       | Unlimited |
 | Unfollows / day             | `unfollows_per_day`      | 0    | 200     | 500       | Unlimited |
 | Cloud storage               | `cloud_storage_bytes`    | -    | -       | 500 MB    | 1 GB      |
-| Support response (days)     | `support_response_days`  | 7    | 5       | -         | -         |
+| Support response (days)     | `support_response_days`  | 7    | 4       | -         | -         |
 | Support response (hours)    | `support_response_hours` | -    | -       | 48        | 24        |
 | Auto-refresh                | `auto_refresh`           | ✗    | ✗       | ✓         | ✓         |
 | Cloud sync                  | `cloud_sync`             | ✗    | ✗       | ✓         | ✓         |
@@ -167,13 +167,13 @@ See migration `002_billing_tiers.sql` (creates `subscriptions`, `tier_limits`, `
 | Restocker                   | `restocker`              | ✗    | ✗       | ✗         | ✓         |
 | Price Drops (auto-markdown) | `auto_markdown`          | ✗    | ✗       | ✗         | ✓         |
 
-The trial row has Starter's features with lower caps: 50 crosslists, 100 relists, 100 refreshes, follows and unfollows a day, 5-day support. The table shows the live values in `tier_limits` as of 6 Nov 2026.
+The trial row has Starter's features with lower caps: 50 crosslists, 100 relists, 100 refreshes, follows and unfollows a day, 4-day support. The table shows the live values in `tier_limits` as of 6 Nov 2026.
 
 **Note:** the JSON feature key for auto-offers is `auto_offer` (singular), not `auto_offers`. Match the key exactly when reading - typos silently fail as "feature absent" = disabled.
 
-Live caps have moved on from this seed: read `tier_limits`. Migration 066 gives the `trial` row Starter's features and limits, and 067 caps Business at 2,000 crosslists and relists a month and 1,000 follows and unfollows a day.
+Live caps have moved on from this seed: read `tier_limits`. Migration 066 gives the `trial` row Starter's features and limits, 067 caps Business at 2,000 crosslists and relists a month and 1,000 follows and unfollows a day, and 089 sets Starter and trial support to 4 days.
 
-**Basic, the free plan, has no tier row.** Since extension 1.3.0 a signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - is on Basic: My Listings and Analytics, plus 5 crosslists and 5 relists a month. The paid route is still a 14-day trial of Starter (card required) followed by a paid plan. The extension builds Basic's blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features, and the two caps. `_shared/crosslist-gate.ts` grants the same 5 crosslists server-side (`BASIC_CROSSLISTS_PER_MONTH`), and the website shows the caps (pricing page, FAQ, account page) from `lib/basic-plan.ts`. Change all three together; `tests/crosslist-gate.test.ts` fails if the website's crosslist figure and the gate disagree. The docs and blog posts that mention Basic state the numbers in prose, so search them for "Basic" too.
+**Basic, the free plan, has no tier row.** Since extension 1.3.0 a signed-in user with no entitled `subscriptions` row - never trialed, cancelled, or a trial that expired - is on Basic: My Listings and Analytics, plus 5 crosslists and 5 relists a month and 50 refreshes, follows and unfollows a day. The paid route is still a 14-day trial of Starter (card required) followed by a paid plan. The extension builds Basic's blob in code (`LOCKED_OUT` in `utils/cloud/subscription.ts`) carrying `entitled: false`, no features, and those caps. `_shared/crosslist-gate.ts` grants the same 5 crosslists server-side (`BASIC_CROSSLISTS_PER_MONTH`), and the website shows the caps (pricing page, FAQ, account page) from `lib/basic-plan.ts`. Change all three together; `tests/crosslist-gate.test.ts` fails if the website's crosslist figure and the gate disagree. The docs and blog posts that mention Basic state the numbers in prose, so search them for "Basic" too.
 
 This used to be a zero-limit `free` row in `tier_limits`, and the indirection was a trap. An absent limit key reads as **unlimited** in `preflightMetered`, so if that row had ever gone missing or been renamed, every metered cap would have silently un-gated for exactly the users who had stopped paying. A constant cannot go missing. `entitled: false` is checked before the limits map is trusted, in both `checkFeature` and `preflightMetered`.
 
