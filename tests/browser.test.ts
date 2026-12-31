@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browserName } from '@/lib/admin/browser';
+import { browserName, browserNames } from '@/lib/admin/browser';
 
 const chrome = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36';
 
@@ -21,6 +21,12 @@ describe('browserName', () => {
         'Mozilla/5.0 (Linux; Android 17; Pixel 9a Build/CP4A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36',
       ),
     ).toBe('Google Play');
+  });
+
+  it('lists each one once, latest first', () => {
+    const edge = `${chrome} Edg/141.0.0.0`;
+    expect(browserNames([edge, chrome, edge])).toEqual(['Edge', 'Chrome']);
+    expect(browserNames([])).toEqual(['Unknown']);
   });
 
   it('handles missing and unrecognised agents', () => {

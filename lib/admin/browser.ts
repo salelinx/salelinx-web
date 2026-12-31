@@ -15,3 +15,7 @@ export function browserName(userAgent: string | null): string | null {
   if (!userAgent) return null;
   return BROWSERS.find(([re]) => re.test(userAgent))?.[1] ?? 'Other';
 }
+
+export function browserNames(userAgents: string[]): string[] {
+  return userAgents.length ? [...new Set(userAgents.map((ua) => browserName(ua) ?? 'Other'))] : ['Unknown'];
+}

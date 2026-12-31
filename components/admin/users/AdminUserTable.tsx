@@ -34,7 +34,7 @@ import {
   planLabel,
   planRank,
 } from "@/lib/admin/account-plan";
-import { browserName } from "@/lib/admin/browser";
+import { browserNames } from "@/lib/admin/browser";
 import { platformLabel } from "@/lib/admin/platform-links";
 import dynamic from "next/dynamic";
 import { canonicalSource, SOURCE_ICONS, SourceCell, sourceLabel } from "@/components/admin/SignupSource";
@@ -139,15 +139,28 @@ function DeviceCell({ device }: { device: string | null }) {
   );
 }
 
-function BrowserCell({ userAgent }: { userAgent: string | null }) {
-  const name = browserName(userAgent);
-  if (!name) return <span className="text-zinc-400">-</span>;
-  const icon = BROWSER_ICONS[name];
-  if (!icon) return <>{name}</>;
+// Latest on top. The mask cuts the logo behind back, so the gap works on any row colour.
+const BEHIND = "-ml-1.5 [mask-image:radial-gradient(circle_at_-2px_50%,transparent_9px,black_9.5px)]";
+
+function BrowserCell({ names }: { names: string[] }) {
+  if (names[0] === "Unknown") return <span className="text-zinc-400">-</span>;
   return (
-    <svg viewBox="0 0 24 24" className={`h-4 w-4 fill-current ${icon.color}`} aria-label={name}>
-      <path d={icon.path} />
-    </svg>
+    <span className="flex items-center">
+      {names.map((name, i) => {
+        const icon = BROWSER_ICONS[name];
+        if (!icon) return <span key={name}>{name}</span>;
+        return (
+          <svg
+            key={name}
+            viewBox="0 0 24 24"
+            className={`h-4 w-4 shrink-0 fill-current ${icon.color} ${i ? BEHIND : ""}`}
+            aria-label={name}
+          >
+            <path d={icon.path} />
+          </svg>
+        );
+      })}
+    </span>
   );
 }
 
@@ -348,8 +361,7 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
   const browserOptions = useMemo(() => {
     const counts = new Map<string, number>();
     for (const u of users) {
-      const b = browserName(u.user_agent) ?? "Unknown";
-      counts.set(b, (counts.get(b) ?? 0) + 1);
+      for (const b of browserNames(u.user_agents)) counts.set(b, (counts.get(b) ?? 0) + 1);
     }
     return [
       ["all", "All"],
@@ -424,7 +436,7 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
       }
       if (source !== "all" && canonicalSource(u.signup_source ?? "unknown") !== source) return false;
       if (country !== "all" && (u.country ?? "unknown") !== country) return false;
-      if (browser !== "all" && (browserName(u.user_agent) ?? "Unknown") !== browser) return false;
+      if (browser !== "all" && !browserNames(u.user_agents).includes(browser)) return false;
       if (device !== "all" && (u.signup_device ?? "unknown") !== device) return false;
       if (version !== "all") {
         const v = u.extension_version;
@@ -842,9 +854,9 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
                     </td>
                     <td
                       className="whitespace-nowrap px-3 py-2 text-zinc-700"
-                      title={u.user_agent ?? undefined}
+                      title={browserNames(u.user_agents).join(", ")}
                     >
-                      <BrowserCell userAgent={u.user_agent} />
+                      <BrowserCell names={browserNames(u.user_agents)} />
                     </td>
                     <td className="whitespace-nowrap px-3 py-2 text-zinc-500">
                       {formatDate(u.created_at)}
