@@ -72,7 +72,7 @@ export async function generateMetadata({
     locale,
     path: '/affiliates',
     title: 'Affiliate program for reselling creators',
-    description: `Earn ${AFFILIATE_DEFAULT_PERCENT}% of every payment from sellers you send us. They get ${AFFILIATE_DISCOUNT_PERCENT}% off their first month.`,
+    description: `Earn ${AFFILIATE_DEFAULT_PERCENT}% of every payment from the sellers you send to SaleLinx. They get ${AFFILIATE_DISCOUNT_PERCENT}% off their first month, and we pay you monthly by bank transfer or Stripe.`,
     contentLocales: ['en'],
   });
 }
