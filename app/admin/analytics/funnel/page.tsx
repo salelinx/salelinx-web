@@ -1,4 +1,5 @@
 import { createServerClient } from "@/lib/supabase/server";
+import { rpcAll } from "@/lib/admin/rpc-all";
 import { inPeriod, parseFunnelPeriod } from "@/lib/admin/funnel";
 import { loadBeforeSignup } from "@/lib/admin/before-signup";
 import { FunnelDashboard } from "@/components/admin/analytics/FunnelDashboard";
@@ -28,13 +29,16 @@ export default async function AdminFunnelPage({
   const { data: admin } = await supabase.rpc("is_admin");
   const now = new Date();
   const [{ data, error }, before] = await Promise.all([
-    supabase.rpc("admin_funnel_accounts"),
+    rpcAll<AdminFunnelAccount>(supabase, "admin_funnel_accounts", {}, [
+      "signed_up_at",
+      "user_id",
+    ]),
     admin === true ? loadBeforeSignup(supabase, period.days, now) : null,
   ]);
 
   return (
     <FunnelDashboard
-      accounts={inPeriod((data as AdminFunnelAccount[] | null) ?? [], period, now)}
+      accounts={inPeriod(data ?? [], period, now)}
       period={period}
       source={params.source ?? null}
       error={error ? error.message : null}

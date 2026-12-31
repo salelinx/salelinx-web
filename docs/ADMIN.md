@@ -28,7 +28,7 @@ The internal staff console at `/admin`. It is a dedicated, English-only tool, de
 | Configuration: Announcements | `/admin/announcements` | Live, read/write | Messages shown in users' SaleLinx extension (`announcements`, migrations `064_announcements.sql` and `065_announcement_login_place.sql`), about anything. Each picks its look (colour, icon or emoji, image), where it shows (any of banner, popup, launcher card and the login screen, the only place people signed out see), how often, a priority, up to two allowlisted buttons, an audience (plan, marketplace, version range, language, panel tab, or specific users by email) and a start and end, with a live preview. Create, edit, end now, delete. English copy required, French, Spanish and German optional. See "Announcements" below. |
 | Extension usage | `/admin/usage` | Live, read-only | Extension feature usage for a selectable period (current period by default; last 5 / 15 / 30 minutes, last 1 / 2 / 12 / 24 / 48 / 72 hours, last 7 / 30 days, all time, or a custom from/to range of UTC hours via `?range=` / `?from=&to=` URL params; the resolver also still accepts day-shaped `?from=YYYY-MM-DD&to=YYYY-MM-DD` for old links, but the picker only offers hours), grouped by user: one collapsible card per user whose body lists the FULL feature roster (`lib/admin/extension-features.ts`) with counts, zero included. On the current-period view the five tier-metered verbs (crosslist, relist, refresh, follow, unfollow) also show their `tier_limits` cap and percent (near-limit badge on the collapsed header); range views drop caps/percent because caps are per-period. Day ranges sum day buckets plus every month bucket touched, and monthly counters only exist as month buckets, so a range partially covering a month includes that whole month's count for them. Trailing presets (`?range=` with one of `5m`, `15m`, `30m`, `1h`, `2h`, `12h`, `24h`, `48h`, `72h`) are exact windows ending now, answered from `usage_events` (migration 017; see "Usage events" below), so "last hour" at 15:42 is 14:42 to 15:42. Custom hour ranges (`?from=YYYY-MM-DDTHH&to=YYYY-MM-DDTHH`, UTC) sum the server-derived hour buckets only, which are exact for every counter but exist only from `HOUR_EPOCH` and for `HOUR_RETENTION_DAYS` (60 days) in `lib/admin/period.ts`; a request outside that window is clamped and the header shows a "(clamped)" marker with the reason. See "Hour buckets" below. The rest are uncapped activity counters recorded by the extension (salelinx-app `src/entitlements/usage-tracking.ts`). Users sorted by total actions. |
 | Analytics dashboard | `/admin/analytics` | Live, read-only | Landing page for the Analytics sidebar group: a grid of one-glance boxes fixed to the current month (last month as comparison), each linking to the module with the detail. Boxes: Top features (three most used by distinct users, with share of active users, actions, change vs last month), Top users (three most active accounts by total actions, with tier, features touched and top feature; emails resolved for just those ids), Active users (six-month column chart of distinct active users, `components/admin/analytics/ColumnChart.tsx`, with delta vs last month and the prior three-month average), Movers (largest gains and drops in users per feature vs last month, `featureMovers` in `lib/admin/adoption.ts`), Churn watch (paying users with `cancel_at_period_end` set, and paying users with no extension activity for 30+ days judged by `usage_counters.updated_at`; `lib/admin/retention.ts`, tested in `tests/retention.test.ts`), Signup funnel (accounts, linked a shop, ran an action, paying, each as a share of all accounts; links to Funnel), Marketplace health (broken / degraded feature counts from the same `loadHealthRows(24)` the health module uses). The page reads usage rows once via `loadAnalyticsSource` and folds them for every usage-derived box; it is `force-dynamic`. Add a box by loading its data in the page's `Promise.all` and dropping a component into the grid (`components/admin/analytics/AdminAnalyticsDashboard.tsx`). |
-| Funnel | `/admin/analytics/funnel` | Live, read-only | How far accounts get from signup to paying: created an account, confirmed their email, installed the extension (any `device_sessions` row or extension counter, `extension_installed()`, 080), linked a shop (now or ever, via `link_history`), used a feature (any extension counter), started a plan (first Stripe subscription, trial or paid; comps left out), paid (`first_paid_at`, real money only) and still paying. Counted the way standard funnel tools count (Mixpanel's default order, PostHog's sequential funnels, GA4's closed funnels): an account counts at a step only if it did every step before it, and drops out at the first step it skipped. Most steps are yes/no facts without a time, so order within them is not checked (Amplitude's "any order"). Some customers paid without a record of an earlier step (no install or extension use on record), so the Paid tile and an All paid column count every payer, and the Steps box says how many paid outside the steps. Signup window via `?days=30|90|365|all` (90 by default); tiles for signups, paid, running trials not billed yet and the median days from signup to first payment; tables by first-touch source (`?source=` filters the rest of the page), device, signup month and utm campaign. A Before signup box shows totals for the same dates from before anyone has an account, read by `lib/admin/before-signup.ts`: Google search clicks and impressions (Search Console, `GOOGLE_SERVICE_ACCOUNT_JSON`), social video views and followers gained (our own snapshots, as Social > Stats > Totals), website visitors and page views (Vercel Web Analytics query API, `VERCEL_ANALYTICS_*`) and Chrome Web Store installs, uninstalls, listing views and impressions (the store's v2 `queryMetrics` with the same service account, `CWS_PUBLISHER_ID`). Each source without its settings says what to set, and one that fails shows its error without stopping the page. They count views and visits, not people, so they ignore the source filter. One read of `admin_funnel_accounts()` (migration `069_admin_funnel.sql`), folded by `lib/admin/funnel.ts` (tested in `tests/funnel.test.ts`). Admin and deleted accounts are not counted; no emails reach the page. |
+| Funnel | `/admin/analytics/funnel` | Live, read-only | How far accounts get from signup to paying: created an account, confirmed their email, installed the extension (any `device_sessions` row or extension counter, `extension_installed()`, 080), linked a shop (now or ever, via `link_history`), used a feature (any extension counter except opens, tabs and prompts, see "Three kinds of usage counter"), started a plan (first Stripe subscription, trial or paid; comps left out), paid (`first_paid_at`, real money only) and still paying. Counted the way standard funnel tools count (Mixpanel's default order, PostHog's sequential funnels, GA4's closed funnels): an account counts at a step only if it did every step before it, and drops out at the first step it skipped. Most steps are yes/no facts without a time, so order within them is not checked (Amplitude's "any order"). Some customers paid without a record of an earlier step (no install or extension use on record), so the Paid tile and an All paid column count every payer, and the Steps box says how many paid outside the steps. Signup window via `?days=30|90|365|all` (90 by default); tiles for signups, paid, running trials not billed yet and the median days from signup to first payment; tables by first-touch source (`?source=` filters the rest of the page), device, signup month and utm campaign. A Before signup box shows totals for the same dates from before anyone has an account, read by `lib/admin/before-signup.ts`: Google search clicks and impressions (Search Console, `GOOGLE_SERVICE_ACCOUNT_JSON`), social video views and followers gained (our own snapshots, as Social > Stats > Totals), website visitors and page views (Vercel Web Analytics query API, `VERCEL_ANALYTICS_*`) and Chrome Web Store installs, uninstalls, listing views and impressions (the store's v2 `queryMetrics` with the same service account, `CWS_PUBLISHER_ID`). Each source without its settings says what to set, and one that fails shows its error without stopping the page. They count views and visits, not people, so they ignore the source filter. One read of `admin_funnel_accounts()` (migration `069_admin_funnel.sql`), folded by `lib/admin/funnel.ts` (tested in `tests/funnel.test.ts`). Admin and deleted accounts are not counted; no emails reach the page. |
 | Feature adoption | `/admin/usage/features` | Live, read-only | The per-feature cut of the same extension counters. Three kinds of window: a run of whole months (one / 3 / 6 / all time via `?months=`, anchored by `?to=YYYY-MM`), the same exact trailing presets as the usage pages (`?range=5m` to `72h`, read from `usage_events`), or a custom UTC hour range (`?from=YYYY-MM-DDTHH&to=YYYY-MM-DDTHH`, read from the hour buckets). In every kind each of the 28 roster features shows distinct users, share of a selectable base (`?base=active` users with any extension activity, `paid`, or `all` accounts), change in users against the preceding window of equal length, actions, median actions per user, and a 6-month sparkline of users. A second table splits adoption by plan, greying out cells the plan cannot use (via the counter-to-gate map in `lib/admin/adoption.ts`). The sparkline is per month for month windows and per hour for hour ranges; trailing presets have no per-bucket breakdown, so it is hidden for them. Months before 26 Aug 2026 are flagged as unmeasured for the activity counters. Windows reaching before the hour or event epochs are clamped with a "(clamped)" marker. See "Feature adoption" below. |
 | Web usage | `/admin/usage/web` | Live, read-only | Web abuse rate limits for a selectable period (same `?range=` / `?from=&to=` params as Extension usage, including hour resolution) covering checkout / portal sessions, deletion requests, label emails, email changes. On the current-period view counts are measured against the hardcoded per-day cap in the calling code; range views show plain totals (the limits are per-day, so a multi-day sum has no meaningful percent). |
 | Endpoint health | `/admin/health` | Live, read-only | Marketplace endpoint health from passive extension telemetry (migration `010_endpoint_health.sql`). One row per Vinted / Depop endpoint the extension calls, with the failure rate over the last 24h against the endpoint's own 7-day baseline. See "Endpoint health telemetry" below. |
@@ -163,6 +163,17 @@ The Users / Usage modules need data ACROSS users, but the billing tables are own
 - `admin_system_usage()` - one JSONB of totals for the System page: database and file bytes, connections, active users, jobs whose last run failed, and failed `pg_net` calls (migration `085_admin_system_usage.sql`). No user data.
 
 All are READ-only and `GRANT EXECUTE ... TO authenticated` (safe because of the in-function `is_admin()` check). The audit module needs no RPC: `admin_audit_log` already has an `is_admin()` SELECT policy, so it reads directly. Tier caps for the usage views come from the public-read `tier_limits` table via `getTierConfigs()`.
+
+### Lists longer than 1,000 rows
+
+The API returns at most 1,000 rows per request and does not say when it stopped
+there. A read that grows with the number of users (`admin_list_users`,
+`admin_list_usage`, `admin_list_usage_events`, `admin_list_subscriptions`,
+`admin_list_storage`, `admin_list_deleted_accounts`, `admin_funnel_accounts`,
+`admin_user_emails`, `admin_announcement_recipients`) therefore goes through
+`rpcAll()` in `lib/admin/rpc-all.ts`, never a bare `supabase.rpc()`. It reads page
+by page in an order you give it, which must be unique per row, and returns either
+every row or an error (`tests/rpc-all.test.ts`).
 
 ### Hour buckets
 
@@ -1037,9 +1048,10 @@ Design decisions worth knowing before changing it:
   `EVENTS_EPOCH` / event retention for trailing presets): a shorter baseline
   would make every delta look like growth. Events are kept 7 days, so the
   72-hour preset plus its comparison (6 days) is the longest events window.
-- **The denominator is a choice** (`?base=`). `active` (default) is users with
-  any extension counter in the window, so it measures adoption among people who
-  actually ran the extension; `paid` is non-free tiers with an active or trialing
+- **The denominator is a choice** (`?base=`). `active` (default) is users who used
+  any feature in the window, so it measures adoption among people who actually
+  use the extension (opening a tab is not use, see "Three kinds of usage
+  counter"); `paid` is non-free tiers with an active or trialing
   subscription; `all` is every account. The numerator is always restricted to
   the same set, so a share can never exceed 100%. `activeUsers` on the report is
   the honest count regardless of base.
@@ -1050,6 +1062,10 @@ Design decisions worth knowing before changing it:
   the table shows the lowest standard tier that can use each feature. It reads
   the highest active version per tier, so a grandfathered user may differ. Keep
   the map in step when the extension gates something new.
+- **Opens and prompts sit in their own table.** "Opened or seen", at the bottom,
+  counts tabs opened, prompts seen and days active for every account whatever the
+  base. Change is blank while the previous window has none of them, since they
+  only started in December 2026.
 - **The measurement floor.** Activity counters only started recording on
   26 Aug 2026 (extension 1.1.5, `ACTIVITY_COUNTERS_SINCE`). The page flags trend
   months up to and including that one so a flat zero reads as "not measured".
@@ -1066,12 +1082,22 @@ The `/admin` overview carries a one-glance card (active users this month, top
 three features, unused feature count) fed by the same loader with the default
 window.
 
-## Two kinds of usage counter
+## Three kinds of usage counter
 
-`usage_counters` holds two things that look alike and are not. Both are written
+`usage_counters` holds three things that look alike and are not. All are written
 through the same `increment_usage_counter` RPC, so they land in one table, but
-they are capped by different mechanisms and answer different questions. They are
-split across two modules for that reason.
+they answer different questions. `usageSource()` in `lib/admin/usage-sources.ts`
+tells them apart, and every count of feature use goes through it.
+
+**Engagement** is looking, not using: `panel_open`, `tab_*`, `paywall_*`,
+`upgrade_*`, `onboard_*` and `active_day`, sent by the extension since December
+2026. It never counts as using a feature: not in the funnel, active users, top
+features, Extension usage or the churn watch. It is shown on Feature adoption
+under "Opened or seen", and raw in the user drawer. It does count as having the
+extension installed (`extension_installed()`, 080). A new prefix in the extension
+needs adding to `ENGAGEMENT_RE`, or it will read as a feature.
+
+The other two are capped by different mechanisms and split across two modules:
 
 | | Extension usage (`/admin/usage`) | Web usage (`/admin/usage/web`) |
 | --- | --- | --- |

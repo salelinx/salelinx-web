@@ -1,3 +1,4 @@
+import { RECIPIENTS_ORDER, rpcAll } from '@/lib/admin/rpc-all';
 import { createServerClient } from '@/lib/supabase/server';
 import type { AnnouncementText } from '@/lib/announcements/types';
 import { REVIEW_REQUESTS_SHOWN, type ReviewAnswer, type ReviewRequestRow } from './types';
@@ -49,7 +50,12 @@ export async function getReviewRequestsForAdmin(): Promise<{
   const ids = rows.map((r) => r.id);
 
   const [recipientsRes, answersRes] = await Promise.all([
-    supabase.rpc('admin_announcement_recipients'),
+    rpcAll<{ announcement_id: string; email: string | null }>(
+      supabase,
+      'admin_announcement_recipients',
+      {},
+      RECIPIENTS_ORDER,
+    ),
     supabase
       .from('review_responses')
       .select('announcement_id, user_id, rating, comment, version, locale, created_at')
@@ -63,16 +69,21 @@ export async function getReviewRequestsForAdmin(): Promise<{
   const userIds = [...new Set(answers.map((a) => a.user_id))];
   const emails = new Map<string, string>();
   if (userIds.length > 0) {
-    const { data, error } = await supabase.rpc('admin_user_emails', { p_user_ids: userIds });
+    const { data, error } = await rpcAll<{ user_id: string; email: string | null }>(
+      supabase,
+      'admin_user_emails',
+      { p_user_ids: userIds },
+      ['user_id'],
+    );
     if (error) return { requests: [], now, error: error.message };
-    for (const row of (data ?? []) as { user_id: string; email: string | null }[]) {
+    for (const row of data ?? []) {
       if (row.email) emails.set(row.user_id, row.email);
     }
   }
 
   const wanted = new Set(ids);
   const recipients = new Map<string, string[]>();
-  const pairs = (recipientsRes.data ?? []) as { announcement_id: string; email: string | null }[];
+  const pairs = recipientsRes.data ?? [];
   for (const { announcement_id: id, email } of pairs) {
     if (!email || !wanted.has(id)) continue;
     const list = recipients.get(id);

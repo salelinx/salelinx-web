@@ -33,6 +33,7 @@ import {
   useState,
 } from "react";
 import dynamic from "next/dynamic";
+import { USERS_ORDER, rpcAll } from "@/lib/admin/rpc-all";
 import { createBrowserClient } from "@/lib/supabase/client";
 import type { AdminUserRow } from "@/lib/types/admin";
 import type { TierConfig } from "@/lib/types/tiers";
@@ -98,7 +99,7 @@ export function UserDrawerProvider({
       // small (one row per account) and this only runs on an explicit click.
       // tier_limits is public-read, so it needs no admin RPC.
       const [rosterRes, tierRes] = await Promise.all([
-        supabase.rpc("admin_list_users"),
+        rpcAll<AdminUserRow>(supabase, "admin_list_users", {}, USERS_ORDER),
         supabase
           .from("tier_limits")
           .select("tier_id, version, limits, features, active")
@@ -106,7 +107,7 @@ export function UserDrawerProvider({
       ]);
       if (cancelled) return;
 
-      const roster = (rosterRes.data as AdminUserRow[] | null) ?? [];
+      const roster = rosterRes.data ?? [];
       const found = roster.find((u) => u.user_id === id) ?? null;
       if (!found) {
         // Either the RPC failed (not an admin, AAL1, network) or the account

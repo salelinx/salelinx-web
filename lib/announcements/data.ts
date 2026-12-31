@@ -1,3 +1,4 @@
+import { RECIPIENTS_ORDER, rpcAll } from '@/lib/admin/rpc-all';
 import { createServerClient } from '@/lib/supabase/server';
 import { ANNOUNCEMENTS_ENDED_SHOWN, type Announcement, type AnnouncementRow } from './types';
 
@@ -38,7 +39,12 @@ export async function getAnnouncementsForAdmin(): Promise<{
       .lte('ends_at', now)
       .order('ends_at', { ascending: false })
       .limit(ANNOUNCEMENTS_ENDED_SHOWN),
-    supabase.rpc('admin_announcement_recipients'),
+    rpcAll<{ announcement_id: string; email: string | null }>(
+      supabase,
+      'admin_announcement_recipients',
+      {},
+      RECIPIENTS_ORDER,
+    ),
   ]);
   const error = current.error ?? ended.error ?? recipients.error;
   if (error || !current.data || !ended.data) {
@@ -47,7 +53,7 @@ export async function getAnnouncementsForAdmin(): Promise<{
 
   // Rows come ordered by announcement, then email.
   const emails = new Map<string, string[]>();
-  const pairs = (recipients.data ?? []) as { announcement_id: string; email: string | null }[];
+  const pairs = recipients.data ?? [];
   for (const { announcement_id: id, email } of pairs) {
     if (!email) continue;
     const list = emails.get(id);

@@ -37,6 +37,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { EVENTS_ORDER, rpcAll } from "@/lib/admin/rpc-all";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { browserName } from "@/lib/admin/browser";
 import { requireReauth } from "@/lib/admin/reauth";
@@ -227,10 +228,12 @@ export function AdminUserDetail({
         p_period_keys: period.keys,
       }),
       trailing
-        ? supabase.rpc("admin_list_usage_events", {
-            p_since: trailing.since,
-            p_until: trailing.until,
-          })
+        ? rpcAll<AdminUsageEventRow>(
+            supabase,
+            "admin_list_usage_events",
+            { p_since: trailing.since, p_until: trailing.until },
+            EVENTS_ORDER,
+          )
         : null,
     ]).then(([bundle, events]) => {
       if (cancelled) return;
@@ -241,7 +244,7 @@ export function AdminUserDetail({
       }
       const data = (bundle.data as Detail | null) ?? null;
       const windowUsage = events?.data
-        ? (events.data as AdminUsageEventRow[])
+        ? events.data
             .filter((e) => e.user_id === user.user_id)
             .map(
               (e): AdminUserUsageEntry => ({

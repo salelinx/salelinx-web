@@ -279,6 +279,35 @@ describe("foldAdoption", () => {
     expect(r.features.filter((f) => f.users === 0)).toHaveLength(EXTENSION_FEATURES.length);
   });
 
+  it("keeps opened tabs out of feature use and reports them apart", () => {
+    const window = resolveAdoptionWindow({}, NOW);
+    const rows = [
+      row("a", "crosslist", "2026-09", 5),
+      row("a", "tab_relist", "2026-09", 3),
+      row("b", "tab_relist", "2026-09", 4),
+      row("b", "panel_open", "2026-09", 2),
+      row("b", "checkout_sessions", "2026-09-01", 1),
+    ];
+    const r = foldAdoption({ rows, users, tiers: TIERS, window });
+    expect(r.activeUsers).toBe(1);
+    expect(r.totalActions).toBe(5);
+    expect(r.featuresTotal).toBe(EXTENSION_FEATURES.length);
+    expect(r.users.map((u) => u.user_id)).toEqual(["a"]);
+    expect(r.engagedUsers).toBe(2);
+    expect(r.engagement).toEqual([
+      { counter: "tab_relist", users: 2, times: 7, compareUsers: null },
+      { counter: "panel_open", users: 1, times: 2, compareUsers: null },
+    ]);
+
+    const before = foldAdoption({
+      rows: [...rows, row("c", "tab_relist", "2026-08", 1)],
+      users,
+      tiers: TIERS,
+      window,
+    });
+    expect(before.engagement.map((e) => e.compareUsers)).toEqual([1, 0]);
+  });
+
   it("restricts both numerator and denominator to the paid base", () => {
     const window = resolveAdoptionWindow({ base: "paid" }, NOW);
     const rows = [

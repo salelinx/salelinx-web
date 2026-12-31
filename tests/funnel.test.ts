@@ -58,6 +58,9 @@ describe("lastStep", () => {
   it("counts only extension features as use", () => {
     const base = { confirmed: true, installed: true, linked: true };
     expect(lastStep(account({ ...base, features: ["checkout_sessions"] }))).toBe(step("linked"));
+    expect(
+      lastStep(account({ ...base, features: ["panel_open", "tab_relist", "active_day"] })),
+    ).toBe(step("linked"));
     expect(lastStep(account({ ...base, features: ["crosslist"] }))).toBe(step("used"));
   });
 
