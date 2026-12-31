@@ -27,7 +27,7 @@ const sources = [
 for (const file of sources) {
   const matches = [...read(file).matchAll(/\b(?:metaD|d)escription:\s*(['"`])(.*)\1,\n/g)];
   if (matches.length === 0) throw new Error(`${file}: no description found`);
-  for (const match of matches) found.push([file, match[2].replaceAll('\\', '')]);
+  for (const match of matches) found.push([file, match[2].replaceAll('\\', '').replace(/\$\{\w+\}/g, '00')]);
 }
 
 describe('meta descriptions', () => {

@@ -173,7 +173,7 @@ export const PLATFORM_META: Record<
     short: 'eBay private',
     color: '#0064D2',
     guide: '/blog/ebay-fees-uk',
-    feePage: 'https://www.ebay.co.uk/help/selling/fees-credits-invoices/selling-fees?id=4364',
+    feePage: 'https://www.ebay.co.uk/help/selling/fees-credits-invoices/selling-fees?id=4822',
   },
   'ebay-business': {
     name: 'eBay, business seller',

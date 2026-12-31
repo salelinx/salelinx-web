@@ -148,6 +148,8 @@ export default async function Home({
           // Read from the price table rather than repeated here: a hardcoded
           // copy silently goes stale the first time pricing changes, and stale
           // price markup is worse than none.
+          // Google requires price even next to lowPrice.
+          price: TIER_PRICES.starter.gbp.replace(/[^0-9.]/g, ''),
           lowPrice: TIER_PRICES.starter.gbp.replace(/[^0-9.]/g, ''),
           highPrice: TIER_PRICES.business.gbp.replace(/[^0-9.]/g, ''),
           offerCount: 3,
