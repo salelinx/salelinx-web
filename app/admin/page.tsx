@@ -1,4 +1,5 @@
 import { createServerClient } from "@/lib/supabase/server";
+import { SUBSCRIPTIONS_ORDER, USERS_ORDER, rpcAll } from "@/lib/admin/rpc-all";
 import type { AdminSubscriptionRow, AdminAuditRow, AdminUserRow } from "@/lib/types/admin";
 import { countAccountsByPlan } from "@/lib/admin/account-plan";
 import { loadOpenTicketCounts } from "@/lib/admin/needs-reply";
@@ -20,8 +21,8 @@ export default async function AdminHomePage() {
   const now = new Date();
   const [ticketCounts, subsRes, usersRes, auditRes, health, adoption] = await Promise.all([
     loadOpenTicketCounts(supabase),
-    supabase.rpc("admin_list_subscriptions"),
-    supabase.rpc("admin_list_users"),
+    rpcAll<AdminSubscriptionRow>(supabase, "admin_list_subscriptions", {}, SUBSCRIPTIONS_ORDER),
+    rpcAll<AdminUserRow>(supabase, "admin_list_users", {}, USERS_ORDER),
     supabase
       .from("admin_audit_log")
       .select("*")
@@ -41,14 +42,14 @@ export default async function AdminHomePage() {
 
   // Subscriptions: total + a per-tier breakdown, via the is_admin()-gated RPC
   // (the subscriptions table is own-row-only under RLS).
-  const subs = (subsRes.data as AdminSubscriptionRow[] | null) ?? [];
+  const subs = subsRes.data ?? [];
   const activeSubs = subs.filter((s) => s.status === "active").length;
 
   // Accounts by the plan they are on now, one per account: a tier, Free (no
   // plan but using the extension) or None. Counting subscription rows instead
   // left out every account without a plan: one that never trialed has no
   // row, and an ended trial or plan kept counting under its old tier.
-  const users = (usersRes.data as AdminUserRow[] | null) ?? [];
+  const users = usersRes.data ?? [];
   const planCounts = countAccountsByPlan(users);
 
   // Recent audit entries (admin_audit_log has an is_admin() SELECT policy).

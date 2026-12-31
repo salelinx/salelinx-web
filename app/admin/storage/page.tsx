@@ -1,4 +1,5 @@
 import { createServerClient } from "@/lib/supabase/server";
+import { SUBSCRIPTIONS_ORDER, USERS_ORDER, rpcAll } from "@/lib/admin/rpc-all";
 import { getTierConfigs } from "@/lib/supabase/tier-config";
 import { percentOfCap } from "@/lib/admin/usage-caps";
 import { formatBytes } from "@/lib/admin/format-bytes";
@@ -30,21 +31,24 @@ export default async function AdminStoragePage() {
   // These four reads are independent of each other, so they resolve together
   // rather than in series. Each RPC still re-checks is_admin() server-side.
   const [storageRes, usersRes, subsRes, tiers] = await Promise.all([
-    supabase.rpc("admin_list_storage"),
-    supabase.rpc("admin_list_users"),
-    supabase.rpc("admin_list_subscriptions"),
+    rpcAll<AdminStorageRow>(supabase, "admin_list_storage", {}, [
+      "-bytes_used",
+      "user_id",
+    ]),
+    rpcAll<AdminUserRow>(supabase, "admin_list_users", {}, USERS_ORDER),
+    rpcAll<AdminSubscriptionRow>(supabase, "admin_list_subscriptions", {}, SUBSCRIPTIONS_ORDER),
     getTierConfigs(),
   ]);
 
-  const storage = (storageRes.data as AdminStorageRow[] | null) ?? [];
+  const storage = storageRes.data ?? [];
 
   // Map each user to their tier so we can resolve caps. Same approach as the
   // Usage module: roster for tier_id, subscriptions for the exact version.
-  const users = (usersRes.data as AdminUserRow[] | null) ?? [];
+  const users = usersRes.data ?? [];
   const tierByUser: Record<string, string> = {};
   for (const u of users) tierByUser[u.user_id] = u.tier_id ?? "none";
 
-  const subs = (subsRes.data as AdminSubscriptionRow[] | null) ?? [];
+  const subs = subsRes.data ?? [];
   const versionByUser: Record<string, number> = {};
   for (const s of subs) versionByUser[s.user_id] = s.tier_version;
 
@@ -52,12 +56,13 @@ export default async function AdminStoragePage() {
   const emails: Record<string, string> = {};
   const userIds = storage.map((s) => s.user_id);
   if (userIds.length > 0) {
-    const { data: emailRows } = await supabase.rpc("admin_user_emails", {
-      p_user_ids: userIds,
-    });
-    for (const row of (emailRows as
-      | { user_id: string; email: string }[]
-      | null) ?? []) {
+    const { data: emailRows } = await rpcAll<{ user_id: string; email: string }>(
+      supabase,
+      "admin_user_emails",
+      { p_user_ids: userIds },
+      ["user_id"],
+    );
+    for (const row of emailRows ?? []) {
       emails[row.user_id] = row.email;
     }
   }

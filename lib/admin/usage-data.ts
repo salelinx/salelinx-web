@@ -1,4 +1,11 @@
 import { createServerClient } from "@/lib/supabase/server";
+import {
+  EVENTS_ORDER,
+  SUBSCRIPTIONS_ORDER,
+  USAGE_ORDER,
+  USERS_ORDER,
+  rpcAll,
+} from "@/lib/admin/rpc-all";
 import { getTierConfigs } from "@/lib/supabase/tier-config";
 import { currentUsagePeriod } from "@/lib/admin/period";
 import type { UsagePeriod } from "@/lib/admin/period";
@@ -40,13 +47,13 @@ export async function loadUsageRows(
   // (migration 017). The event totals are reshaped into the counter row type
   // here so everything below is source-agnostic.
   const usageQuery = period.window
-    ? supabase
-        .rpc("admin_list_usage_events", {
-          p_since: period.window.since,
-          p_until: period.window.until,
-        })
-        .then((res) => ({
-          data: ((res.data as AdminUsageEventRow[] | null) ?? []).map(
+    ? rpcAll<AdminUsageEventRow>(
+        supabase,
+        "admin_list_usage_events",
+        { p_since: period.window.since, p_until: period.window.until },
+        EVENTS_ORDER,
+      ).then((res) => ({
+          data: (res.data ?? []).map(
             (e): AdminUsageRow => ({
               user_id: e.user_id,
               feature: e.feature,
@@ -56,17 +63,22 @@ export async function loadUsageRows(
             }),
           ),
         }))
-    : supabase.rpc("admin_list_usage", { p_period_keys: period.keys });
+    : rpcAll<AdminUsageRow>(
+        supabase,
+        "admin_list_usage",
+        { p_period_keys: period.keys },
+        USAGE_ORDER,
+      );
 
   // These four reads are independent of each other, so they resolve together.
   const [usageRes, usersRes, subsRes, tiers] = await Promise.all([
     usageQuery,
-    supabase.rpc("admin_list_users"),
-    supabase.rpc("admin_list_subscriptions"),
+    rpcAll<AdminUserRow>(supabase, "admin_list_users", {}, USERS_ORDER),
+    rpcAll<AdminSubscriptionRow>(supabase, "admin_list_subscriptions", {}, SUBSCRIPTIONS_ORDER),
     getTierConfigs(),
   ]);
 
-  const all = (usageRes.data as AdminUsageRow[] | null) ?? [];
+  const all = usageRes.data ?? [];
   const filtered = all.filter((u) => usageSource(u.feature) === source);
 
   // A range spans many period keys (and even the current period is a month key
@@ -83,13 +95,15 @@ export async function loadUsageRows(
       mergedByKey.set(k, { ...u });
     }
   }
-  const usage = Array.from(mergedByKey.values());
+  const usage = Array.from(mergedByKey.values()).sort(
+    (a, b) => b.count - a.count,
+  );
 
-  const users = (usersRes.data as AdminUserRow[] | null) ?? [];
+  const users = usersRes.data ?? [];
   const tierByUser: Record<string, string> = {};
   for (const u of users) tierByUser[u.user_id] = u.tier_id ?? "none";
 
-  const subs = (subsRes.data as AdminSubscriptionRow[] | null) ?? [];
+  const subs = subsRes.data ?? [];
   const versionByUser: Record<string, number> = {};
   for (const s of subs) versionByUser[s.user_id] = s.tier_version;
 
@@ -97,11 +111,13 @@ export async function loadUsageRows(
   const emails: Record<string, string> = {};
   const userIds = Array.from(new Set(usage.map((u) => u.user_id)));
   if (userIds.length > 0) {
-    const { data: emailRows } = await supabase.rpc("admin_user_emails", {
-      p_user_ids: userIds,
-    });
-    for (const row of (emailRows as
-      { user_id: string; email: string }[] | null) ?? []) {
+    const { data: emailRows } = await rpcAll<{ user_id: string; email: string }>(
+      supabase,
+      "admin_user_emails",
+      { p_user_ids: userIds },
+      ["user_id"],
+    );
+    for (const row of emailRows ?? []) {
       emails[row.user_id] = row.email;
     }
   }

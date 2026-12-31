@@ -15,6 +15,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { USERS_ORDER, rpcAll } from "@/lib/admin/rpc-all";
 import type { TierConfig } from "@/lib/types/tiers";
 import type { AdminDeletedAccount, AdminUserRow, LinkedPlatform } from "@/lib/types/admin";
 import {
@@ -275,10 +276,15 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
   // server re-render alone would leave this list stale, so Refresh re-runs the
   // same is_admin()-gated RPC the page used and replaces the snapshot.
   async function refreshUsers() {
-    const { data } = await supabase.rpc("admin_list_users");
+    const { data } = await rpcAll<AdminUserRow>(
+      supabase,
+      "admin_list_users",
+      {},
+      USERS_ORDER,
+    );
     // Leave the current roster in place on a failed call rather than blanking
     // the table; the admin can hit Refresh again.
-    if (data) setUsers(data as AdminUserRow[]);
+    if (data) setUsers(data);
   }
 
   const [selectedId, setSelectedId] = useState<string | null>(null);

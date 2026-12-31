@@ -51,7 +51,7 @@ function tierLabel(id: string): string {
 }
 
 const BASE_DESCRIPTION: Record<AdoptionReport["window"]["base"], string> = {
-  active: "users who recorded any extension activity in the window",
+  active: "users who used any feature in the window",
   paid: "users on a paid tier with an active or trialing subscription",
   all: "every account",
 };
@@ -133,7 +133,7 @@ export function AdminFeatureAdoption({ report, toolbar }: Props) {
                   : report.activeUsers - report.compareActiveUsers
               }
               deltaLabel={compareText}
-              hint="recorded any extension activity"
+              hint="used at least one feature"
               trend={report.monthlyActiveUsers}
               trendLabels={trendLabels}
               trendName="Active users"
@@ -355,6 +355,48 @@ export function AdminFeatureAdoption({ report, toolbar }: Props) {
               </table>
             </div>
           </section>
+
+          {report.engagement.length > 0 && (
+            <section className="mt-6 rounded-lg border border-[var(--admin-border)] bg-[var(--admin-surface)]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--admin-border)] px-4 py-2.5">
+                <h2 className="text-sm font-semibold">Opened or seen</h2>
+                <p className="text-xs text-zinc-500">
+                  Tabs opened, prompts seen and days active, by{" "}
+                  {num(report.engagedUsers)}{" "}
+                  {report.engagedUsers === 1 ? "account" : "accounts"} on any plan.
+                  Not counted as using a feature above.
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-sm">
+                  <thead className="text-left text-xs text-zinc-500">
+                    <tr>
+                      <th className="py-2 pl-4 pr-3 font-medium">Counter</th>
+                      <th className="px-3 py-2 font-medium">Users</th>
+                      <th className="px-3 py-2 font-medium" title={compareText ?? "No previous window to compare"}>
+                        Change
+                      </th>
+                      <th className="px-3 py-2 pr-4 font-medium">Times</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {report.engagement.map((e) => (
+                      <tr key={e.counter} className="border-t border-[var(--admin-border)]">
+                        <td className="whitespace-nowrap py-2 pl-4 pr-3 font-mono text-xs text-zinc-900">
+                          {e.counter}
+                        </td>
+                        <td className="px-3 py-2 font-mono tabular-nums">{num(e.users)}</td>
+                        <td className="px-3 py-2 font-mono tabular-nums">
+                          <Delta value={e.compareUsers === null ? null : e.users - e.compareUsers} />
+                        </td>
+                        <td className="px-3 py-2 pr-4 font-mono tabular-nums">{num(e.times)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           <p className="mt-4 text-xs text-zinc-400">
             {win.kind === "window"

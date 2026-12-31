@@ -1,4 +1,11 @@
 import { createServerClient } from "@/lib/supabase/server";
+import {
+  EVENTS_ORDER,
+  SUBSCRIPTIONS_ORDER,
+  USAGE_ORDER,
+  USERS_ORDER,
+  rpcAll,
+} from "@/lib/admin/rpc-all";
 import { getTierConfigs } from "@/lib/supabase/tier-config";
 import { foldAdoption } from "@/lib/admin/adoption";
 import type { AdoptionReport, AdoptionWindow } from "@/lib/admin/adoption";
@@ -42,22 +49,27 @@ export async function loadAnalyticsSource(
   // fold expects; everything else reads the bucketed counters by key.
   const usageQuery = window.events
     ? loadEventRows(supabase, window.events)
-    : supabase.rpc("admin_list_usage", { p_period_keys: window.keys });
+    : rpcAll<AdminUsageRow>(
+        supabase,
+        "admin_list_usage",
+        { p_period_keys: window.keys },
+        USAGE_ORDER,
+      );
 
   const [usageRes, usersRes, tiers, subsRes] = await Promise.all([
     usageQuery,
-    supabase.rpc("admin_list_users"),
+    rpcAll<AdminUserRow>(supabase, "admin_list_users", {}, USERS_ORDER),
     getTierConfigs(),
     opts.withSubscriptions
-      ? supabase.rpc("admin_list_subscriptions")
+      ? rpcAll<AdminSubscriptionRow>(supabase, "admin_list_subscriptions", {}, SUBSCRIPTIONS_ORDER)
       : Promise.resolve({ data: null }),
   ]);
 
   return {
     window,
-    rows: (usageRes.data as AdminUsageRow[] | null) ?? [],
-    users: (usersRes.data as AdminUserRow[] | null) ?? [],
-    subscriptions: (subsRes.data as AdminSubscriptionRow[] | null) ?? [],
+    rows: usageRes.data ?? [],
+    users: usersRes.data ?? [],
+    subscriptions: subsRes.data ?? [],
     tiers,
   };
 }
@@ -78,11 +90,13 @@ export async function loadUserEmails(
   const ids = Array.from(new Set(userIds));
   if (ids.length === 0) return emails;
   const supabase = await createServerClient();
-  const { data } = await supabase.rpc("admin_user_emails", {
-    p_user_ids: ids,
-  });
-  for (const row of (data as { user_id: string; email: string }[] | null) ??
-    []) {
+  const { data } = await rpcAll<{ user_id: string; email: string }>(
+    supabase,
+    "admin_user_emails",
+    { p_user_ids: ids },
+    ["user_id"],
+  );
+  for (const row of data ?? []) {
     emails[row.user_id] = row.email;
   }
   return emails;
@@ -99,11 +113,13 @@ async function loadEventRows(
     until: string,
     bucket: string,
   ): Promise<AdminUsageRow[]> => {
-    const { data } = await supabase.rpc("admin_list_usage_events", {
-      p_since: since,
-      p_until: until,
-    });
-    return ((data as AdminUsageEventRow[] | null) ?? []).map((e) => ({
+    const { data } = await rpcAll<AdminUsageEventRow>(
+      supabase,
+      "admin_list_usage_events",
+      { p_since: since, p_until: until },
+      EVENTS_ORDER,
+    );
+    return (data ?? []).map((e) => ({
       user_id: e.user_id,
       feature: e.feature,
       period_key: bucket,

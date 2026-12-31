@@ -134,8 +134,8 @@ export type AdoptionPreset =
 export type AdoptionKind = "months" | "hours" | "window";
 
 // Who counts as the denominator for "% adoption":
-//   active - users with ANY extension counter in the window (default: measures
-//            adoption among people who actually ran the extension)
+//   active - users who used ANY feature in the window (default: measures
+//            adoption among people who actually use the extension)
 //   paid   - users on a non-free tier with an active or trialing subscription
 //   all    - every account
 // The numerator is always restricted to the same set, so a percentage can
@@ -494,8 +494,8 @@ export type AdoptionReport = {
   // filtered by base: this is "who is using the extension most", and a
   // free-tier power user is exactly the kind of thing worth noticing.
   users: UserActivity[];
-  // Distinct users with any extension counter in the window, regardless of
-  // base. This is the honest "people who ran the extension" number.
+  // Distinct users who used a feature in the window, regardless of base.
+  // Opening the panel or a tab does not count (see usage-sources.ts).
   activeUsers: number;
   compareActiveUsers: number | null;
   // Active users in the window who were also active in the comparison window.
@@ -514,6 +514,18 @@ export type AdoptionReport = {
   // Trend months that predate the activity counters (see
   // ACTIVITY_COUNTERS_SINCE): partially or wholly unmeasured.
   unmeasuredMonths: string[];
+  // Opens, tabs and prompts, most people first. Every account, whatever the
+  // base: these people may not have used a feature at all.
+  engagement: EngagementCount[];
+  // Distinct users behind those counters.
+  engagedUsers: number;
+};
+
+export type EngagementCount = {
+  counter: string;
+  users: number;
+  times: number;
+  compareUsers: number | null;
 };
 
 const PAID_STATUSES = new Set(["active", "trialing"]);
@@ -555,10 +567,18 @@ export function foldAdoption(input: {
   // into their month; for hours and window the period_key IS the bucket
   // (an hour key, or the synthetic "window" / "compare").
   const byMonth = new Map<string, Map<string, Map<string, number>>>();
+  const looked: { counter: string; user: string; month: string; count: number }[] = [];
   for (const r of rows) {
-    if (usageSource(r.feature) !== "extension") continue;
+    const source = usageSource(r.feature);
+    if (source === "web") continue;
     const month =
       window.kind === "months" ? r.period_key.slice(0, 7) : r.period_key;
+    if (source === "engagement") {
+      if (r.count > 0) {
+        looked.push({ counter: r.feature, user: r.user_id, month, count: r.count });
+      }
+      continue;
+    }
     const features =
       byMonth.get(month) ?? new Map<string, Map<string, number>>();
     const perUser = features.get(r.feature) ?? new Map<string, number>();
@@ -778,6 +798,31 @@ export function foldAdoption(input: {
       ? window.trendMonths.filter((m) => m <= sinceMonth)
       : [];
 
+  const inWindow = looked.filter((l) => window.months.includes(l.month));
+  const inCompare = looked.filter((l) => window.compareMonths.includes(l.month));
+  const people = (list: typeof looked) => new Set(list.map((l) => l.user)).size;
+  const engagement: EngagementCount[] = Array.from(
+    new Set(inWindow.map((l) => l.counter)),
+    (counter) => {
+      const now = inWindow.filter((l) => l.counter === counter);
+      return {
+        counter,
+        users: people(now),
+        times: now.reduce((sum, l) => sum + l.count, 0),
+        compareUsers:
+          // No data at all means not measured yet, not zero.
+          inCompare.length === 0
+            ? null
+            : people(inCompare.filter((l) => l.counter === counter)),
+      };
+    },
+  ).sort(
+    (a, b) =>
+      b.users - a.users ||
+      b.times - a.times ||
+      a.counter.localeCompare(b.counter),
+  );
+
   return {
     window,
     users: usersOut,
@@ -795,6 +840,8 @@ export function foldAdoption(input: {
     features,
     tiers: tiersOut,
     unmeasuredMonths,
+    engagement,
+    engagedUsers: people(inWindow),
   };
 }
 
