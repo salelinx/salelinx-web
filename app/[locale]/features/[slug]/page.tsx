@@ -53,6 +53,7 @@ export async function generateMetadata({
 const TOOLS: Record<string, ScreenTool | undefined> = {
   crosslist: 'crosslist',
   'vinted-to-ebay': 'crosslist',
+  'vinted-to-depop': 'crosslist',
   'create-listing': 'createListing',
   'ai-auto-fill': 'autoFill',
   'csv-import': 'csvImport',

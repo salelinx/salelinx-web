@@ -108,8 +108,9 @@ components/features/         ToolScreen (the animated screens on /features and /
 
 content/docs/                MDX article source, filed by <category>/<slug>.mdx
 content/changelog/           MDX release notes, filed by <date>-<slug>.mdx
-content/blog/<en|fr|de>/     MDX blog posts, filed by <slug>.mdx. en is UK guides served under every
-                             locale; fr and de are their own guides, served only under /fr and /de
+content/blog/<en|fr|de>/     MDX blog posts, filed by <slug>.mdx. en is UK guides (plus one for US
+                             sellers, best-crosslisting-apps-us) served under every locale;
+                             fr and de are their own guides, served only under /fr and /de
 
 assets/fonts/                Geist TTF instances for the generated Open Graph images
                              (next/og needs raw font data; see the README there)
