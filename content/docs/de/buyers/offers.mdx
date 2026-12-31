@@ -1,71 +1,179 @@
 export const metadata = {
   title: 'Angebote',
   description:
-    'Offene Angebote von Depop und Vinted in einem Postfach. Annehmen, Ablehnen oder Gegenangebot direkt im Panel, ohne den Marktplatz zu öffnen.',
+    'Offene Angebote von Depop, Vinted und eBay in einem Postfach. Annehmen, Ablehnen oder Gegenangebot direkt im Panel.',
   category: 'buyers',
   slug: 'offers',
-  order: 1,
-  updated: '2026-10-13',
-  tags: ['angebote', 'depop', 'vinted', 'voreinstellungen'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['angebote', 'depop', 'vinted', 'voreinstellungen', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Angebote
 
-Der Tab **Angebote** sammelt deine offenen Angebote von Depop und
-Vinted an einem Ort, in zwei Spalten nebeneinander. Die Spalte des
-Marktplatzes, auf dem du gerade bist, steht links. Jede Karte zeigt
-den Artikel, den Benutzernamen des Käufers, wann das Angebot kam, den
-Angebotsbetrag, deinen Preis und den Rabatt, den der Käufer möchte,
-dazu drei Buttons: **Annehmen**, **Ablehnen** und **Gegenangebot**.
+Der Tab **Angebote** sammelt deine offenen Angebote von Depop, Vinted und
+eBay an einem Ort, in je einer Spalte nebeneinander. Die Spalte des
+Marktplatzes, auf dem du gerade bist, steht links. Jede Karte zeigt den
+Artikel, den Benutzernamen des Käufers, wann das Angebot kam, den
+Angebotsbetrag, deinen Listenpreis und den Rabatt, den der Käufer will, dazu
+drei Buttons: **Annehmen**, **Ablehnen** und **Gegenangebot**.
 
-Oben im Tab sitzt außerdem der Block
-[Angebote automatisch annehmen](/docs/automate/auto-offers), mit dem
-Angebote oberhalb einer Schwelle angenommen werden, ohne dass du
-klicken musst.
+Die Symbolleiste zeigt, wie viele Angebote offen sind, und dieselbe Zahl
+steht neben **Angebote** in der Seitenleiste. Ihr Button **Auto-Annahme**
+öffnet [Angebote automatisch annehmen](/docs/automate/auto-offers), um
+Angebote oberhalb einer Schwelle anzunehmen, ohne dass du klicken musst. Ein
+grüner Punkt auf dem Button heißt, es ist an.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details dazu, was angezeigt
-wird, zum Altersfilter (Vinted), zu den Aktionen (auch zu den
-Schnell-Gegenangeboten), zum Aktualisieren, zum geteilten
-Vinted-Zwischenspeicher mit Nachrichten, zum fehlenden
-Massen-Ablehnen und zu den Abostufen findest du in der
-[englischen Version](/docs/buyers/offers).
-</Callout>
+Angebote deckt Depop, Vinted und eBay ab. Bei eBay zeigt es Preisvorschläge,
+die du hier annehmen, ablehnen oder mit Gegenangebot beantworten kannst.
+eBays Optionen für Preisvorschläge stellst du weiterhin bei jeder Anzeige in
+ihrem Editor unter [Meine Anzeigen](/docs/inventory/listings) ein.
+
+## Was angezeigt wird
+
+- **Depop** - Angebote zu Artikeln, die du verkaufst, die auf deine Antwort
+  warten.
+- **Vinted** - Angebote, die Käufer in deinen Postfach-Unterhaltungen gemacht
+  haben und die du noch nicht beantwortet hast. Angebote, die du als Käufer
+  gemacht hast, werden nicht gezeigt. SaleLinx prüft bis zu 200 deiner
+  neuesten Unterhaltungen im Zeitraum.
+- **eBay** - Preisvorschläge, die auf deine Antwort warten. eBay gibt jedem
+  ein Fenster von 48 Stunden. Die Karten übernehmen Titel und Foto aus der
+  Anzeige in Meine Anzeigen.
+
+Bundle-Angebote (mehrere Artikel in einem Vinted-Angebot) führen jeden
+Artikel des Bundles in der Karte auf. Ein eBay-Angebot über mehr als ein
+Stück eines Artikels sagt, wie viele (zum Beispiel **für 2**). Hat der
+Käufer auf Depop und Vinted schon früher Angebote gemacht, listet **Vorher**
+auf der Karte sie auf, mit deinen Gegenangeboten und ob jedes angenommen,
+abgelehnt oder mit Gegenangebot beantwortet wurde.
+
+Eine Spalte, in der nichts wartet, zeigt **Keine neuen Angebote**. Beim
+Öffnen des Tabs prüft SaleLinx, ob Depop und Vinted in einem Tab offen sind,
+und ein Popup bittet dich, fehlende zu öffnen. eBay braucht keinen Tab. Ist
+ein Marktplatz trotzdem nicht erreichbar, sagt seine Spalte das, statt eine
+leere Liste zu zeigen. Die Spalte eines nicht verknüpften Marktplatzes ist
+verschwommen, mit dem Hinweis, das Konto in den Einstellungen zu verknüpfen.
+Ein in den Einstellungen ausgeschalteter Marktplatz hat keine Spalte.
+
+## Zeitraum und Sortierung
+
+Das Menü **Zeitraum** legt fest, wie weit SaleLinx zurückschaut: 1, 3, 5, 7,
+14 oder 30 Tage (Standard 3). Es gilt für jede Spalte, zählt aber vor allem
+bei Vinted, wo sich alte Unterhaltungen stapeln. Angebote auf Depop und eBay
+laufen ohnehin in ein bis zwei Tagen ab.
+
+**Angebote sortieren** ordnet jede Spalte nach **Neueste zuerst**
+(Standard), **Älteste zuerst** oder **Beste Angebote**, womit der kleinste
+Rabatt oben steht. Beides springt beim Neuladen des Panels auf die
+Standardwerte zurück.
+
+## Auf ein Angebot reagieren
+
+Jede Karte hat drei Buttons:
+
+- **Annehmen** - nimmt das Angebot des Käufers auf dem Marktplatz an.
+- **Ablehnen** - lehnt das Angebot ab.
+- **Gegenangebot** - öffnet ein Preisfeld. Gib einen Preis über dem Angebot
+  des Käufers und höchstens deinem Listenpreis ein und drücke **Senden**
+  (oder die Eingabetaste). **Abbrechen** schließt das Feld, ohne zu senden.
+
+Nach deiner Aktion zeigt die Karte zwei Sekunden lang das Ergebnis
+(**Angenommen**, **Abgelehnt** oder **Gegenangebot bei** mit deinem Preis)
+und verschwindet dann aus der Liste. Eine kurze Zeile unten in der Spalte
+hält es fest, und eine leergeräumte Spalte zeigt **Alles erledigt**. War das
+Angebot schon abgelaufen oder beantwortet, zeigt die Karte stattdessen
+**Abgelaufen oder schon beantwortet**. Scheitert eine Aktion aus einem
+anderen Grund, bleibt die Karte mit einem Fehler stehen, damit du es erneut
+versuchen kannst.
+
+Angebotsaktionen gehen anderen SaleLinx-Aufträgen vor, die auf denselben
+Marktplatz warten, sie gehen also auch bei laufendem Bot zügig durch.
+
+## Aktualisieren
+
+Angebote laden, wenn du den Tab öffnest. Der Button **Aktualisieren** (der
+Kreispfeil in der Symbolleiste) lädt jeden Marktplatz neu. Während du den
+Tab ansiehst, lädt er nicht nach Zeitplan neu, wohl aber nachdem die
+automatische Annahme ein Angebot angenommen hat. Bist du in einem anderen
+Tab, prüft SaleLinx alle 5 Minuten, damit die Zahl neben **Angebote** aktuell
+bleibt. Eine ganz neue Vinted-Unterhaltung oder ein neues eBay-Angebot kann
+ein paar Minuten brauchen, bis es erscheint, weil SaleLinx diese zwei Minuten
+lang wiederverwendet, um wiederholte Anfragen zu vermeiden.
+
+## Gemeinsam mit Nachrichten
+
+Auf Vinted teilen sich Angebote und [Nachrichten](/docs/buyers/messages) das
+Postfach und die Unterhaltungen, die SaleLinx schon geladen hat, beide Tabs
+zu öffnen lädt also nicht dieselben Chats zweimal. Annehmen, Ablehnen oder
+ein Gegenangebot leert diese gespeicherte Kopie, du siehst also nie einen
+veralteten Stand.
+
+## Kein Sammel-Ablehnen
+
+Es gibt keinen Button, um viele Angebote auf einmal abzulehnen. Beantworte
+die Angebote Karte für Karte oder lass die, die du nicht willst, auslaufen.
 
 ## Voreinstellungen für das automatische Annehmen
 
-Die Einstellungen von
-[Angebote automatisch annehmen](/docs/automate/auto-offers) haben oben
-eine Auswahl für Voreinstellungen. Eine Voreinstellung speichert den
-Mindestprozentsatz vom Listenpreis, die Preisuntergrenze, welche
-Plattformen (Depop, Vinted) geprüft werden und wie oft geprüft wird.
-Eine Voreinstellung auszuwählen füllt alle Einstellungen auf einmal
-aus, und beim automatischen Annehmen ist die gewählte Voreinstellung
-sofort die aktive Regel. Zwei sind eingebaut:
+Das Fenster
+[Angebote automatisch annehmen](/docs/automate/auto-offers) hat unter seinen
+Einstellungen eine Auswahl für Voreinstellungen. Eine Voreinstellung
+speichert den Mindestprozentsatz vom Listenpreis, die Preisuntergrenze,
+welche Plattformen (Depop, Vinted, eBay) geprüft werden und wie oft geprüft
+wird. Eine auszuwählen füllt alle Einstellungen auf einmal aus, und beim
+automatischen Annehmen ist die gewählte Voreinstellung sofort die aktive
+Regel. Zwei sind eingebaut:
 
-- **Standard** - 90 % vom Listenpreis, keine Preisuntergrenze, beide
-  Plattformen, Prüfung alle 15 Minuten.
-- **Vorsichtig** - 95 % vom Listenpreis, keine Preisuntergrenze, beide
-  Plattformen, Prüfung alle 30 Minuten.
+- **Standard** - 90 % vom Listenpreis, keine Preisuntergrenze, kein
+  Marktplatz angehakt, Prüfung alle 10 Minuten.
+- **Vorsichtig** - 95 % vom Listenpreis, keine Preisuntergrenze, kein
+  Marktplatz angehakt, Prüfung alle 30 Minuten.
 
 Eine Voreinstellung enthält bewusst nicht den Ein/Aus-Schalter des
 automatischen Annehmens. Es einzuschalten bleibt immer ein eigener,
 ausdrücklicher Schritt, egal welche Voreinstellung gewählt ist.
 
 Änderst du eine Einstellung von Hand, behält die Auswahl den Namen der
-Voreinstellung und zeigt einen Punkt daneben, als Zeichen, dass sich
-die Werte geändert haben. Ihr Menü bietet dann **Als neue
-Voreinstellung speichern&hellip;**, **Zurücksetzen** und, bei einer
-deiner eigenen Voreinstellungen, **Änderungen speichern**. Speichern
-unter dem Namen einer deiner vorhandenen Voreinstellungen fragt nach,
-bevor sie überschrieben wird, und die eingebauten Namen lassen sich
-nicht wiederverwenden. Eigene Voreinstellungen kannst du nach einer
-Rückfrage über das Menü löschen; die eingebauten nicht.
+Voreinstellung und zeigt einen Punkt daneben, als Zeichen, dass sich die
+Werte geändert haben. Ihr Menü bietet dann **Als neue Voreinstellung
+speichern&hellip;**, **Zurücksetzen** und, bei einer deiner eigenen
+Voreinstellungen, **Änderungen speichern**. Speichern unter dem Namen einer
+deiner vorhandenen Voreinstellungen fragt nach, bevor sie überschrieben
+wird, und die eingebauten Namen lassen sich nicht wiederverwenden. Eigene
+Voreinstellungen kannst du nach einer Rückfrage über das Menü löschen; die
+eingebauten nicht.
 
-Deine gespeicherten Voreinstellungen liegen bei deinem
-SaleLinx-Konto, überstehen also eine Neuinstallation und folgen dir
-auf einen anderen Computer. Wie Synchronisation, Abmelden und die
-Auswahl pro Gerät funktionieren, steht unter
+Deine gespeicherten Voreinstellungen liegen bei deinem SaleLinx-Konto,
+überstehen also eine Neuinstallation und folgen dir auf einen anderen
+Computer. Wie Synchronisation, Abmelden und die Auswahl pro Gerät
+funktionieren, steht unter
 [Konto und Abonnement](/docs/getting-started/account-and-subscription).
+
+## Tipps
+
+- Sortiere nach **Beste Angebote**, um die leichten Zusagen zuerst
+  abzuarbeiten.
+- Mach ein Gegenangebot statt abzulehnen, wenn der Betrag nah dran ist, damit
+  der Käufer einen Preis hat, zu dem er Ja sagen kann.
+- Vergrößere den **Zeitraum**, wenn ein älteres Vinted-Angebot fehlt.
+- Nutze [Angebote automatisch annehmen](/docs/automate/auto-offers) für
+  Angebote, die du immer annehmen würdest.
+
+## Tarif und Zugriff
+
+Der Tab Angebote ist in **Starter, Pro und Business** und in der kostenlosen
+Testphase verfügbar. In Basis siehst du deine Angebote, zum Antworten wirst
+du zum Upgrade aufgefordert.
+[Angebote automatisch annehmen](/docs/automate/auto-offers) (der Button
+**Auto-Annahme** in der Symbolleiste) gibt es **nur in Pro und Business**.
+
+## Nächste Schritte
+
+- [Angebote automatisch annehmen](/docs/automate/auto-offers) - nimm
+  Angebote oberhalb einer Schwelle automatisch an.
+- [Nachrichten](/docs/buyers/messages) - beantworte Käuferunterhaltungen im
+  selben gemeinsamen Postfach.
+- [Preissenkungen](/docs/automate/price-drops) - kommen zu viele
+  Lockangebote, kann eine Preissenkung den Ausgangspunkt verschieben.

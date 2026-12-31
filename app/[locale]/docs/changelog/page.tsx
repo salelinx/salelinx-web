@@ -58,7 +58,8 @@ export default async function ChangelogPage({
         {entries.map(({ metadata, default: Body }) => (
           <section
             key={metadata.date}
-            className="border-t border-ink/10 pt-10"
+            id={metadata.date}
+            className="scroll-mt-16 border-t border-ink/10 pt-10"
           >
             <span className={`${LABEL} text-muted`}>
               {formatChangelogDate(metadata.date, locale as Locale)}

@@ -4,32 +4,303 @@ export const metadata = {
     'Un recorrido por la pestaña Ajustes: tu cuenta de SaleLinx, las cuentas de Depop, Vinted y eBay vinculadas, tu plan y consumo, tus marketplaces y la vista.',
   category: 'getting-started',
   slug: 'settings',
-  order: 5,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['ajustes', 'cuenta', 'membresía', 'consumo', 'idioma', 'atajo', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Ajustes
 
-**Ajustes** está fijada en la parte inferior de la barra lateral del
-panel, debajo de **Soporte** y **Recomienda y gana**, para que siempre
-puedas llegar a ella. Reúne tu cuenta de SaleLinx, las cuentas de
-Depop, Vinted y eBay que has vinculado, tu plan y cuánto has usado de él,
-las marketplaces en las que vendes y un par de opciones de
-visualización, en las secciones **Cuenta de SaleLinx**, **Cuentas de
-plataformas**, **Información de la cuenta**, **Membresía**,
-**Plataformas** y **Pantalla**.
+**Ajustes** está fijada en la parte inferior de la barra lateral del panel,
+debajo de **Soporte** y **Recomienda y gana**, para que siempre puedas llegar
+a ella. Reúne tu cuenta de SaleLinx, las cuentas de Depop, Vinted y eBay que
+has vinculado, tu plan y cuánto has usado de él, las marketplaces en las que
+vendes, el idioma, las opciones de visualización y los ajustes avanzados de
+cada función.
 
-Algunos controles rápidos (idioma, tema, **Ventana flotante**) están en
-la cabecera del panel, no en esta pestaña.
+Algunos controles rápidos (idioma, tema, Ventana flotante) están en la
+cabecera del panel. Se explican al final de esta página.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/getting-started/settings) para cada
-sección (cuenta de SaleLinx, cuentas de marketplace y cómo vincularlas
-o desvincularlas, información de la cuenta, membresía y medidores de
-consumo, marketplaces y pantalla), los controles de la cabecera del
-panel y las otras pestañas de la parte inferior.
-</Callout>
+## Cuenta de SaleLinx
+
+La primera sección, **Cuenta de SaleLinx**, muestra el correo con el que has
+iniciado sesión y dos botones:
+
+- **Administrar cuenta en salelinx.com** abre la página de tu cuenta en la
+  web, donde cambias la contraseña o el correo y gestionas la facturación.
+- **Cerrar sesión** cierra tu sesión en la extensión tras una confirmación.
+
+Debajo está tu **ID de usuario** con un botón **Copiar**, por si el soporte
+te lo pide.
+
+Cerrar sesión también cancela todo lo que hay en la
+[cola](/docs/getting-started/queue) y borra su historial, y elimina los
+anuncios y preajustes guardados que SaleLinx conservaba en este navegador,
+para que la siguiente persona que inicie sesión aquí no pueda verlos. Tus
+preajustes y copias en la nube se quedan en tu cuenta y vuelven cuando
+inicias sesión de nuevo.
+
+## Cuentas de plataformas
+
+**Cuentas de plataformas** tiene una fila para Depop, otra para Vinted y otra
+para eBay. Lo que muestran las filas de Depop y Vinted depende de dónde
+tengas la sesión iniciada:
+
+- **@yourname** con la etiqueta **Vinculado** y **Desvincular**: la tienda
+  está vinculada a tu cuenta de SaleLinx.
+- **@yourname** con **Vincular**: tienes la sesión iniciada en una pestaña de
+  esa marketplace, pero aún no has vinculado la tienda.
+- **No vinculado** con **Iniciar sesión**: no hay ninguna pestaña abierta de
+  esa marketplace. **Iniciar sesión** abre el sitio; inicia sesión allí y la
+  fila se actualiza.
+- **Sin sesión** con **Iniciar sesión**: hay una pestaña abierta pero sin
+  sesión. **Iniciar sesión** te lleva a esa pestaña.
+
+Mientras no tengas la sesión iniciada en SaleLinx, las filas ponen **No
+conectado**.
+
+La fila de eBay funciona de otra manera (consulta La fila de eBay más
+abajo). Las filas de las marketplaces que has desactivado (consulta
+Plataformas más abajo) están ocultas.
+
+### Vincular una cuenta
+
+Vincular le dice a SaleLinx qué tienda pertenece a tu cuenta de SaleLinx.
+Para vincular una:
+
+1. Inicia sesión en [depop.com](https://www.depop.com) o
+   [vinted.com](https://www.vinted.com) en una pestaña normal.
+2. Abre el panel de SaleLinx y ve a **Ajustes**. La fila de la marketplace
+   muestra tu @username con un botón **Vincular**.
+3. Haz clic en **Vincular**.
+
+Para vincular Depop o Vinted hace falta una pestaña de esa marketplace con la
+sesión iniciada, en cualquier ventana. Sin ella, la fila muestra **Iniciar
+sesión**. La guía completa de la primera vez está en
+[Conecta tu primera marketplace](/docs/getting-started/connect-your-first-marketplace).
+
+Si la vinculación falla, la fila dice por qué. Los motivos habituales:
+
+- **No se encuentra ninguna sesión.** Inicia sesión en la marketplace y
+  vuelve a intentarlo.
+- **La tienda ya está vinculada a otra cuenta de SaleLinx.** Inicia sesión en
+  esa cuenta de SaleLinx, desvincúlala allí y vuelve.
+- **La tienda ya ha usado una prueba gratuita en otra cuenta de SaleLinx.**
+  Empieza un plan de pago para vincularla aquí.
+
+### Sesión iniciada con otra cuenta
+
+Si la pestaña de la marketplace tiene la sesión iniciada en una tienda
+distinta de la que vinculaste, un aviso en la parte superior de Ajustes lo
+indica. Las funciones de esa marketplace no estarán disponibles hasta que
+cambies de cuenta en la marketplace, o desvincules y vincules la tienda que
+estás usando ahora.
+
+### Desvincular
+
+Haz clic en **Desvincular** en la fila y confirma. Desvincular quita de
+SaleLinx, en este navegador, los anuncios de esa marketplace. En la
+marketplace no cambia nada.
+
+Si tienes anuncios de esa tienda guardados en tu copia en la nube, la
+confirmación te da a elegir:
+
+- **Desvincular y conservar la copia en la nube**: desvincula, pero deja las
+  copias en tu cuenta, listas por si vuelves a vincular.
+- **Desvincular y borrar la copia**: desvincula y además borra las copias en
+  la nube de esa tienda, fotos incluidas.
+
+### La fila de eBay
+
+eBay no tiene ninguna sesión del navegador que SaleLinx pueda comprobar, así
+que su fila muestra tu nombre de usuario de eBay con **Vinculado**, o un
+botón **Vincular**. Al vincular se abre una ventana pequeña donde inicias
+sesión en la propia página de eBay, y funciona desde cualquier página en la
+que esté abierto el panel. Consulta
+[Conecta tu primera marketplace](/docs/getting-started/connect-your-first-marketplace).
+
+Una vez vinculado eBay, la fila también tiene:
+
+- **Tipo de vendedor**: **Particular** o **Empresa**. SaleLinx lo lee de
+  eBay; elige el otro si está mal. Decide lo que ofrece el editor de anuncios
+  de eBay en [Mis anuncios](/docs/inventory/listings): los vendedores de
+  empresa pueden fijar un precio para aceptar ofertas automáticamente, y los
+  particulares de eBay UK ven lo que pagará el comprador con la tarifa de
+  protección al comprador de eBay.
+- **Sitio de eBay**: el sitio de eBay en el que publica SaleLinx. Empieza en
+  **Automático**, que sigue dónde están tus anuncios e indica el sitio que
+  está usando, por ejemplo **Automático (ebay.co.uk)**. Para elegirlo tú,
+  escoge ebay.co.uk, ebay.com, ebay.de, ebay.fr, ebay.it, ebay.es, ebay.ie,
+  ebay.nl, ebay.at, ebay.com.au o ebay.ca.
+- **Envío**: el envío, las devoluciones y el código postal del artículo que
+  SaleLinx añade a cada anuncio que [publica con
+  Crosslist](/docs/inventory/crosslist) en eBay. La fila muestra lo que está
+  guardado, **Según tus políticas de eBay** o **Aún sin elegir. Elígelo aquí
+  o en tu primer crosslist**. **Editar** abre el formulario. Lo que guardas
+  queda almacenado en tu cuenta de SaleLinx.
+- **Mostrar SaleLinx en eBay**, con un botón **Permitir**, aparece si no
+  dejaste que SaleLinx funcionara en los sitios de eBay al vincular. Los
+  borradores de eBay y el panel en las páginas de eBay lo necesitan.
+
+## Plataformas
+
+**Plataformas** define dónde vendes: «Elige dónde vendes. Ocultamos todo lo
+relacionado con las plataformas que omitas.». Hay un botón para Depop, otro
+para Vinted y otro para eBay, cada uno con su logotipo (pasa el ratón por
+encima para ver el nombre). Haz clic en un botón para activar o desactivar
+esa marketplace y luego haz clic en **Aplicar**. Vale cualquier combinación,
+siempre que quede al menos una activada.
+
+Desactivar una marketplace:
+
+- Oculta sus pestañas, filtros y fila de cuenta. **Refrescar** y **Diseñador**
+  son pestañas solo de Depop, y **Enviar ofertas** necesita Vinted o eBay.
+- Detiene su trabajo en segundo plano y desactiva sus programaciones: el
+  refresco automático cuando Depop está desactivada, y la aceptación
+  automática de ofertas de esa marketplace.
+- Puede dejar **Crosslist** y **Vincular** en la barra lateral, pero
+  bloqueadas. Crosslist y Vincular necesitan dos marketplaces cada una (dos
+  cualesquiera de las tres). Cada una explica por qué y ofrece un botón
+  **Cambiar plataformas** que te devuelve aquí.
+
+Con solo eBay activado, la barra lateral muestra **Mis anuncios**,
+**Crosslist** y **Vincular** (ambas bloqueadas hasta que actives una segunda
+marketplace), **Republicar**, **Estadísticas**, **Rebajas**, **Ofertas**,
+**Enviar ofertas**, **Mensajes**, **Etiquetas**, **Ajustes**, **Soporte** y
+**Recomienda y gana**, con el Restocker en **Próximamente**, porque todavía no
+funciona con eBay.
+
+Tu elección se guarda en tu cuenta de SaleLinx. SaleLinx hace la misma
+pregunta (**Vendo en**) la primera vez que inicias sesión. Si elegiste tus
+marketplaces antes de que SaleLinx fuera compatible con eBay, eBay empieza
+desactivado, y una ventana emergente que sale una sola vez te avisa de que
+eBay ya está disponible. Su botón abre esta pestaña.
+
+Si abres el panel en una página de Depop o Vinted que has desactivado, un
+aviso ofrece **Activar Depop** (o **Activar Vinted**) y **Descartar**.
+
+## Idioma
+
+El menú **Idioma** define el idioma en el que se muestra SaleLinx: inglés,
+francés, español o alemán. La bandera de la cabecera del panel hace lo mismo.
+
+## Membresía
+
+La tarjeta **Membresía** muestra:
+
+- **Tu plan**: **Básico**, **Prueba gratuita**, **Starter**, **Pro** o
+  **Business**.
+- **Su estado**: **Prueba**, **Activa**, **Pago pendiente** o **Cancelada**.
+- **Una fecha**: cuándo termina la prueba, cuándo se renueva el plan o, si has
+  cancelado, cuándo termina.
+- **Ver planes**, que abre los planes para que puedas empezar una prueba o
+  mejorar de plan. Se oculta en Business.
+
+Para actualizar tu tarjeta o cancelar, usa **Administrar cuenta en
+salelinx.com** en la parte superior de esta pestaña.
+
+Mientras estás en la prueba gratuita, la fecha pone **La prueba termina el** y
+el día en que termina. Cuando la prueba ha terminado, aparece una etiqueta
+**Prueba finalizada** en la cabecera del panel. Haz clic en ella para abrir la
+página de precios.
+
+### Medidores de consumo
+
+Debajo del plan, una fila por cada cupo de tu plan muestra cuánto has usado,
+tu límite y cuánto te queda:
+
+- **Crosslists este mes**
+- **Republicaciones este mes**
+- **Refrescos hoy**
+- **Seguimientos hoy**
+- **Dejar de seguir hoy**
+- **Almacenamiento en la nube** (en los planes que incluyen copias en la nube)
+
+Una fila pone **Ilimitado** cuando tu plan no tiene tope en ella. La barra
+cambia de color cuando te acercas al límite.
+
+Los cupos de «hoy» se renuevan a medianoche UTC. En el Reino Unido eso es
+medianoche en invierno y la 1 de la madrugada durante el horario de verano británico. Los
+cupos de «este mes» se renuevan el primer día de cada mes natural (UTC), no en tu
+fecha de facturación.
+
+Cuando se te agota un cupo, SaleLinx muestra un aviso para mejorar de plan, y
+las tareas que ya esperan en la [cola](/docs/getting-started/queue) quedan en
+espera hasta que el cupo se renueva. Los límites de cada plan están en la
+[página de precios](/pricing). La facturación, las mejoras de plan y la
+cancelación se explican en
+[Cuenta y suscripción](/docs/getting-started/account-and-subscription).
+
+## Pantalla
+
+- **Modo oscuro** cambia el panel entre oscuro y claro. El claro es el
+  predeterminado. El botón del sol y la luna en la parte superior del panel
+  también lo cambia.
+- **Animaciones de página** activa o desactiva las escenas en movimiento de la
+  parte superior de cada pestaña. Desactívalas si el panel va lento. Este
+  ajuste se guarda solo en este navegador.
+- **Consejos emergentes** activa o desactiva los consejos que aparecen
+  mientras trabajas, como el de arrastrar para seleccionar. Vienen activados.
+- **Tarjetas de información** muestra u oculta la guía breve de la parte
+  superior de cada página. Volver a activarlas también recupera las que
+  cerraste.
+- **Tutorial** tiene un botón **Empezar** que repite el recorrido por el
+  panel.
+- **Atajo del panel** muestra el atajo de teclado que abre y cierra el panel
+  (**Alt+S** salvo que lo hayas cambiado, o **Sin asignar**). Chrome controla
+  los atajos de las extensiones, así que **Cambiar** abre la página de atajos
+  de Chrome, donde puedes elegir otra tecla. El atajo funciona en una pestaña
+  de Depop, Vinted o eBay.
+
+## Ajustes avanzados
+
+**Ajustes avanzados** reúne cómo funciona cada función: «Cómo funciona cada
+función. Los valores predeterminados sirven para la mayoría de los
+vendedores.». Tiene una tarjeta para **Ajustes de Crecer**, **Ajustes de
+refresco**, **Ajustes de republicación**, **Ajustes de Crosslist**, **Ajustes
+de stock muerto**, **Ajustes de vinculación** y **Ajustes de Estadísticas**
+(ayudas para impuestos y tu objetivo mensual; consulta
+[Estadísticas](/docs/inventory/analytics)). La aceptación automática tiene su
+propia ventana emergente en la pestaña Ofertas. Haz clic en una tarjeta para
+abrirla. La mayoría muestran junto al título el preajuste en uso, y la tarjeta
+de una función que tu plan no incluye está oculta. La página de cada función
+explica sus ajustes.
+
+## Controles de la cabecera del panel
+
+Están en la esquina superior derecha del panel en todas las pestañas:
+
+- **Alertas** (la campana): mensajes de SaleLinx y
+  [tareas que han fallado](/docs/getting-started/queue).
+- Idioma (la bandera): inglés, francés, español o alemán. También puedes
+  cambiarlo desde el menú que aparece al pasar el ratón sobre el lanzador de
+  SaleLinx con el panel cerrado.
+- Tema (luna o sol): cambia entre claro y oscuro, igual que **Modo oscuro** en
+  Pantalla. El claro es el predeterminado.
+- Cerrar sesión: igual que **Cerrar sesión** en Ajustes.
+- **Ventana flotante**: reduce el panel a una ventana que puedes arrastrar por
+  su cabecera y redimensionar desde cualquier borde o esquina, para que la
+  página de debajo siga siendo utilizable. Haz clic en **Pantalla completa**
+  para volver al tamaño completo. SaleLinx recuerda cuál usaste la última vez,
+  y el tamaño y la posición de la ventana.
+- Cerrar (&times;): cierra el panel. Todo lo que haya en la cola sigue
+  ejecutándose.
+
+Las pestañas con una demostración corta también tienen **Ver cómo funciona**
+junto al título de la página.
+
+## Las otras pestañas de abajo
+
+- **Recomienda y gana** te da un enlace para compartir. Tu amigo recibe un
+  descuento, y tú ganas tiempo gratis en tu plan cuando se suscribe.
+- **Soporte** es donde informas de un error o envías comentarios al equipo de
+  SaleLinx.
+
+## Siguientes pasos
+
+- [La cola](/docs/getting-started/queue): cómo SaleLinx espacia su trabajo y
+  qué indica la línea de estado.
+- [Cuenta y suscripción](/docs/getting-started/account-and-subscription):
+  planes, facturación y cancelación.
+- [Conecta tu primera marketplace](/docs/getting-started/connect-your-first-marketplace)

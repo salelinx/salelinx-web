@@ -4,8 +4,7 @@ export const metadata = {
     'Link the same item across Depop, Vinted and eBay. Fuzzy-match suggests the partner; one click links them so SaleLinx takes the others down when one sells.',
   category: 'automate',
   slug: 'linking',
-  order: 3,
-  updated: '2026-11-17',
+  updated: '2026-12-30',
   tags: ['linking', 'restocker', 'take down', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -55,19 +54,24 @@ Along the top:
 
 - **All**, **Active** and **Drafts** - which listings the columns show.
   It starts on **All**.
+- **All**, **Linked** and **Unlinked** - show only listings already
+  linked to another marketplace, or only those with no link.
 - **Recommended links** - suggests matches to link in one go.
-- **Refresh** - re-reads your marketplaces.
+- **Refresh** - re-reads Depop and Vinted.
 
-Below that is one column for each marketplace you have linked. Each lists
-the listings that aren&rsquo;t linked yet, cloud-saved ones first, with
+Below that is one column for each marketplace you have linked to
+SaleLinx and switched on in **Settings**. Each lists the listings that
+aren&rsquo;t linked yet, cloud-saved ones first, with
 a search box and a count. A card shows the photo, title and price, plus
 a **Draft** badge where that applies. A listing linked on one other
 marketplace stays in its column while a third is missing, marked with
 its partners&rsquo; logos (&ldquo;Linked on&rdquo; when you hover).
 
 At the bottom, **Already linked** is a collapsed section listing your
-existing links, each with an **Unlink** button, and buttons to sort
-them by title, A to Z or Z to A. Click the arrow to open it.
+existing links, with buttons to sort them by title, A to Z or Z to A.
+Click the arrow to open it. A link that is missing a marketplace has a
+**+** button with its name, which takes you back to the columns to find
+the match.
 
 A dismissible **What is linking?** card sits at the top on your first
 visit.
@@ -122,10 +126,10 @@ with **Active** picked, drafts are left out.
 
 ## Refresh
 
-**Refresh** re-reads your listings on your marketplaces at the same
-time, then reloads the columns. Use it after you&rsquo;ve added new
-listings on either side. The button shows **Refreshing&hellip;** while
-it runs.
+**Refresh** re-reads your Depop and Vinted listings at the same time,
+then reloads the columns. Use it after you&rsquo;ve added new listings.
+The button spins while it runs. eBay is read on its own schedule, about
+every 15 minutes.
 
 ## Linking from My Listings
 
@@ -142,11 +146,11 @@ to use.
 
 ## Unlinking
 
-In **Already linked**, click **Unlink** on the link. The link is
-removed on every side without touching the listings themselves, and
-the listings go back into the columns. For an item linked on all three
-marketplaces, the &times; beside one listing (&ldquo;Unlink this listing
-only&rdquo;) takes just that one out. If any of them was tracked by the
+In **Already linked**, click **Unlink** on a link between two
+listings. The link is removed without touching the listings themselves,
+and they go back into the columns. An item linked on all three
+marketplaces has a &times; beside each listing instead (&ldquo;Unlink
+this listing only&rdquo;), which takes just that one out. If any of them was tracked by the
 Restocker, they stay tracked, each with the higher restock count.
 
 Removing either listing from the cloud also removes its link.
@@ -163,7 +167,7 @@ doesn&rsquo;t sell twice:
 - **eBay**: the listing is ended. It stays in My Listings, so you can
   relist it.
 
-It is on once you have linked listings. The **Take linked listings down
+It is on by default. The **Take linked listings down
 when one sells** switch in **Linking settings** (in **Settings**, under
 **Advanced settings**) turns it off. If you turn it back on, it does not
 act on sales from while it was off.
@@ -176,18 +180,36 @@ It has limits:
 - **It only runs while Chrome is open with SaleLinx running.** Checking
   Depop and Vinted needs a Depop or Vinted tab open. eBay does not.
 - **It needs Pro or Business.** On other plans, nothing is taken down.
-- **It leaves a listing up when it shows more than one in stock.**
+- **It leaves listings up while there is stock.** That means a listing
+  showing more than one in stock on its marketplace, or a linked item
+  the Restocker tracks with at least one restock left. The Restocker
+  takes no stock off for an eBay sale, so change the count yourself.
+- **It needs you signed in.** Taking a Depop or Vinted listing down
+  needs a tab signed in to the account linked to SaleLinx.
+- **It handles a few sales at a time.** Up to 5 new sales per
+  marketplace on each check; the rest follow on the next.
 - **It gives up after repeated failures.** SaleLinx retries a failed
   take-down up to 12 times, then tells you to end the listing
   yourself. A cancelled sale does not put the other listings back up.
 - **It ignores sales from before it was switched on.**
 
-If the [Restocker](/docs/automate/restocker) is running for an item,
-the Restocker handles the Depop and Vinted copies (it counts stock down
-and reposts), and SaleLinx still takes down the eBay copy.
+If the [Restocker](/docs/automate/restocker) is running and tracks the
+item, a Depop or Vinted sale is handled by the Restocker (it counts
+stock down and reposts), and SaleLinx still takes down the eBay copy.
 
 When it acts, a card tells you what was taken down, what was left up and
-what failed.
+what failed. Where a listing is still live, the card has a button to
+help, for example when a tab is closed or you are logged out.
+
+## Tips
+
+- Check each row before **Link all**. Two sizes or colours of the same
+  item can score very high.
+- Keep a Depop and a Vinted tab open, so sales are noticed and the other
+  listings come down.
+- If you have several of an item, set the right quantity on the
+  marketplace or in the Restocker before it sells.
+- When a card says **Still live**, deal with it straight away.
 
 ## Plan and access
 

@@ -1,11 +1,10 @@
 export const metadata = {
   title: 'The queue',
   description:
-    'How SaleLinx lines up and paces its work on Depop and Vinted to keep your accounts safe, and how to pause, reorder, cancel and review it.',
+    'How SaleLinx lines up and paces its work on Depop and Vinted, and how to pause, reorder, cancel and review it.',
   category: 'getting-started',
   slug: 'queue',
-  order: 4,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['queue', 'pacing', 'rate-limits', 'breaks', 'pause'],
   marketplaces: ['depop', 'vinted'],
   status: 'published',
@@ -14,15 +13,17 @@ export const metadata = {
 # The queue
 
 Most of the work SaleLinx does for you on Depop and Vinted goes through the
-queue: Grow runs, Refresh, Relist, Crosslist, Create listing (listed in
+queue: one run at a time, with gaps between actions. Look at it to see what
+is running, what is waiting and why something has stopped.
+
+That covers Grow runs, Refresh, Relist, Crosslist, Create listing (listed in
 the queue as **Create Listing**), Shop Designer, Price Drops (listed in the
 queue as **Auto Markdown**), Send Offers, CSV import, and bulk actions from
 **My Listings** such as editing (**Edit**), deleting or posting drafts.
 
-Each run waits its turn, and the requests it sends are spaced out like a
-person using the site. Marketplaces limit how fast an account can act, and
-an account that goes faster than that can get slowed down or blocked. The
-queue is how SaleLinx stays under those limits.
+Marketplaces limit how fast an account can act, and an account that goes
+faster than that can get slowed down or blocked. The queue spaces the work
+out to make that less likely.
 
 ## How it works
 
@@ -31,6 +32,12 @@ queue is how SaleLinx stays under those limits.
 - **Spaced-out actions.** There are a few seconds between actions, a little
   slower at the start of a run and as a long run goes on, with the odd
   short pause at random.
+- **Longer gaps for new listings.** Live posts and relists are 30 to 60
+  seconds apart, or 90 to 120 on Vinted. Other Vinted listing changes go one
+  at a time, at least 20 seconds apart. When you post a lot of drafts at
+  once, SaleLinx stops for 5 minutes after every 10.
+- **Your computer stays awake.** While a run is working, SaleLinx stops the
+  computer going to sleep. The screen can still switch off.
 - **Planned breaks.** After a stretch of work, SaleLinx stops for a while.
   See Breaks below.
 - **Depop and Vinted are paced separately.** A break or slowdown on one
@@ -96,9 +103,10 @@ asks first. SaleLinx keeps the most recent 100 finished tasks.
 
 ## Pause, resume and cancel
 
-**Pause** stops the queue once the item in progress finishes. The button
-reads **Pausing...** until then. Nothing is lost: **Resume** carries on
-from where the run stopped.
+**Pause** stops the queue. A Crosslist or bulk action finishes the item it
+is on first, and the button reads **Pausing...** until then. If that takes
+more than 30 seconds, the button becomes **Stop now**. Other runs stop
+straight away. Nothing is lost: **Resume** carries on with what is left.
 
 To take a single task out, click the &times; on its row:
 
@@ -121,8 +129,8 @@ Tasks run in the order you started them. To change that:
 - **In the Queue window**, the arrows are always there.
 
 If you move a waiting task above the one that&rsquo;s running, the running
-task pauses after its current item, the task you moved runs, and the paused
-one then carries on by itself.
+task pauses (a Crosslist or bulk action finishes its current item first),
+the task you moved runs, and the paused one then carries on by itself.
 
 Quick one-off actions don&rsquo;t join the task list at all. Answering an
 offer, sending a message or loading your shipping labels goes out next,
@@ -138,8 +146,7 @@ shows **On break** with &ldquo;Taking a planned break&rdquo; and when it
 resumes.
 
 You don&rsquo;t need to do anything. The run continues on its own when the
-break ends, and the next stretch starts slowly again. Breaks are part of
-what keeps your account safe, so there&rsquo;s no button to skip one.
+break ends, and the next stretch starts slowly again. There&rsquo;s no button to skip a break.
 
 While a marketplace is on a break, nothing else is sent to it either,
 including one-off actions such as an offer reply. They go out as soon as
@@ -155,11 +162,12 @@ handles it in steps:
    gap each time.
 2. **It waits.** If the marketplace still refuses, SaleLinx stops sending
    to it for a while. The status line shows **Limited** with a countdown,
-   and the running task shows **Rate limited** with &ldquo;Depop is
-   limiting requests&rdquo; and when it resumes. Work picks up by itself
-   afterwards.
+   and the running task shows **Rate limited** with &ldquo;Depop asked us to
+   slow down (429), so nothing is sent&rdquo; (or Vinted) and when it
+   resumes. Work picks up by itself afterwards. On Vinted, one of these
+   answers holds every Vinted request for 2 to 5 minutes.
 3. **It stops the run.** If the marketplace refuses three times in a row,
-   SaleLinx ends the current run early to protect your account. What it
+   SaleLinx ends the current run early. What it
    finished stays done, and history shows how far it got (for example
    `12/50`).
 
@@ -175,6 +183,25 @@ If a marketplace refuses access outright, rather than asking SaleLinx to slow
 down, the run stops at once. Open the marketplace in a normal tab, check
 you&rsquo;re still signed in and can browse your shop, and complete any
 check the site shows you. Then start the run again.
+
+If Vinted shows a page saying the account is banned or restricted, or asks
+you to accept new terms, fill in taxpayer details or verify your email,
+SaleLinx pauses the Vinted run and shows **Vinted jobs stopped**. After a ban
+or restriction it makes no Vinted listing changes for 24 hours, unless you
+click **Resume anyway**. For the others, do what Vinted asks, then resume.
+
+## When a task fails
+
+If a task fails, or finishes with some items failed, a card appears with what
+went wrong and up to three of the failed items. If the panel is closed, the
+card shows by the SaleLinx launcher, and the toolbar icon gets a red badge.
+
+- Past failures are kept under the **Alerts** bell in the panel header, where
+  you can **Open** the marketplace, **View in queue**, **Remove** one or
+  **Clear** them.
+- A failed task in the Queue window opens to list its items.
+- **Report** sends us the task, the reason and how far it got. It never sends
+  your item titles.
 
 ## Plan limits and tasks on hold
 
@@ -232,7 +259,9 @@ shipping labels.
   Nothing restarts without you, and any rate-limit wait is forgotten.
 - **Updating SaleLinx** can clear tasks that were waiting rather than carry
   them over to the new version, so check the queue after an update.
-- **Logging out** cancels everything in the queue and clears its history.
+- **Logging out** cancels everything in the queue and clears its history. So
+  does being signed out because you
+  [took over on another device](/docs/getting-started/account-and-subscription).
 
 ## Other entries in the queue
 
@@ -261,6 +290,19 @@ or your own range if you turn on **Choose my own wait time**, and they
 don&rsquo;t take planned breaks. Use **Stop after this many actions** and
 **Stop after this many minutes** to keep these runs short. Grow runs on
 Vinted use the normal queue pacing. See [Grow](/docs/inventory/bots).
+
+## Tips
+
+- You can close the panel during a long run, but leave Chrome running and a
+  tab open for each marketplace in the run.
+- To get a short job done first, move it above the running one with the
+  arrows. The long run carries on afterwards.
+- **Break** and **Limited** in the status line are not faults. The run
+  resumes by itself.
+- Resume a paused queue as soon as you can, so syncing and offer replies are
+  not held back.
+- If a run stops because the marketplace kept refusing, wait, then try a
+  smaller run or the **Careful** preset.
 
 ## Next steps
 

@@ -1,34 +1,150 @@
 export const metadata = {
   title: 'Envoi d\'offres',
   description:
-    'Envoyez une offre remisée à chaque personne qui a liké vos articles Vinted, avec un prix plancher que vous contrôlez.',
+    'Envoyez une offre remisée aux personnes qui ont liké vos articles Vinted ou qui suivent vos annonces eBay, avec un prix minimum que vous fixez.',
   category: 'automate',
   slug: 'send-offers',
-  order: 6,
-  updated: '2026-10-13',
-  tags: ['offres', 'offres auto', 'likers', 'vinted', 'automatisation'],
-  marketplaces: ['vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['offres', 'offres auto', 'likers', 'vinted', 'automatisation', 'ebay'],
+  marketplaces: ['vinted', 'ebay'],
+  status: 'published',
 };
 
 # Envoi d'offres
 
-Une personne qui a liké un article est l'acheteur le plus chaud que
-vous ayez, et c'est souvent le prix qui la retient. L'onglet
-**Offres auto** du panneau repère les personnes qui ont liké vos
-articles Vinted et envoie une offre à chacune, avec la remise de votre
-choix et jamais sous votre prix plancher. Une personne qui a déjà reçu
-une offre sur un article n'en reçoit pas d'autre pendant 30&nbsp;jours.
+Une personne qui a liké un article est la plus prête à acheter que vous
+ayez&nbsp;: elle l'a vu, elle le veut, et quelque chose la retient. En général,
+c'est le prix. L'onglet **Offres auto** du panneau trouve les personnes qui
+ont liké vos articles Vinted, ou qui suivent vos annonces eBay, et envoie
+une offre à chacune. Vous transformez ainsi l'intérêt en ventes sans écrire
+à personne à la main.
 
-C'est une fonctionnalité différente de
-[l'acceptation automatique des offres](/docs/automate/auto-offers),
-qui accepte les offres que les acheteurs *vous* envoient. Ici, c'est
-vous qui faites l'offre.
+C'est une fonctionnalité distincte de
+l'[acceptation automatique des offres](/docs/automate/auto-offers), qui
+accepte les offres que les acheteurs *vous* envoient. L'envoi d'offres va
+dans l'autre sens&nbsp;: c'est vous qui faites l'offre.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/docs/automate/send-offers) pour le
-fonctionnement (scan des likers, remise, prix plancher, prix
-personnalisé), les garde-fous, les statistiques et les paliers
-d'abonnement.
-</Callout>
+## Quand l'utiliser
+
+- Un article a beaucoup de likes ou de personnes qui le suivent, mais ne se
+  vend pas.
+- Vous voulez écouler du stock avant un réassort ou un changement de saison.
+- Vous préférez proposer une petite remise aux acheteurs intéressés plutôt
+  que de baisser le prix pour tout le monde avec une
+  [baisse de prix](/docs/automate/price-drops).
+
+## Comment ça marche
+
+1. **Scanner.** Si vous vendez sur Vinted et sur eBay, choisissez **Tous**,
+   **Vinted** ou **eBay** en haut, puis appuyez sur le bouton de scan
+   (**Scanner les likes** pour Vinted, **Scanner les intéressés** pour eBay,
+   **Scanner** pour les deux). Le choix est mémorisé.
+   - Sur Vinted, SaleLinx lit jusqu'à vos 200 dernières notifications et
+     regroupe les likes par article&nbsp;: vous voyez chaque article avec son
+     nombre de nouveaux likes. Les articles dont tous les likers ont déjà
+     reçu une offre sont écartés, et ceux qui ont le plus de nouveaux likes
+     viennent en premier.
+   - Sur eBay, SaleLinx demande à eBay quelles annonces sont suivies ou
+     mises dans un panier, et affiche combien de personnes suivent chacune.
+     Une annonce pour laquelle vous avez envoyé une offre dans les
+     48 dernières heures est écartée.
+2. **Choisir les articles.** Tous les articles sont cochés au départ.
+   Décochez ceux que vous voulez écarter, ou utilisez **Tout sélectionner**
+   pour tout cocher ou tout décocher.
+3. **Fixer le prix.** Choisissez une **Remise** (de 5 à 50&nbsp;%, 10&nbsp;% par
+   défaut) et un **Prix minimum** (1,00 par défaut, et jamais moins de 1).
+   Quand SaleLinx connaît le prix d'un article, sa case **Offre** est
+   remplie à partir de ces deux réglages et se met à jour quand vous les
+   changez. Saisissez votre propre prix dans la case **Offre** d'un article
+   pour le remplacer sur cet article.
+4. **Ajouter un message (facultatif).** Tapez un mot dans la case
+   **Message**, jusqu'à 2000 caractères, pour l'envoyer avec chaque offre.
+   Sur Vinted il part dans la conversation, et sur eBay il est transmis aux
+   personnes qui suivent l'annonce, avec l'offre. La case est vide au
+   départ, donc rien n'est envoyé tant que vous n'écrivez rien. Désactivez
+   **Message** pour envoyer les offres sans votre mot.
+5. **Envoyer.** Le bouton indique combien d'offres vont partir, par exemple
+   **Envoyer 12 offres**, et un récapitulatif montre ce qu'elles valent. Sur
+   Vinted, c'est une offre par nouveau like. Sur eBay, c'est une offre par
+   annonce, qui atteint toutes les personnes qui la suivent.
+
+L'offre correspond au prix de l'article moins votre remise, mais jamais
+moins que votre prix minimum. Un prix que vous saisissez vous-même doit être
+au moins égal à votre prix minimum et inférieur au prix de l'article&nbsp;; sinon,
+une note apparaît sous la case et cet article n'est pas envoyé. Si votre
+prix minimum atteint ou dépasse le prix d'un article, cet article est aussi
+écarté. Si le prix a changé au moment où l'offre part et que l'offre n'est
+plus une remise, cette personne est ignorée.
+
+**Rescanner** relit et actualise la liste. Pendant l'envoi, une barre de
+progression indique combien d'offres ont été envoyées, ignorées et échouées,
+et **Arrêter** met fin à l'envoi.
+
+Votre remise, votre prix minimum et votre message sont enregistrés dans ce
+navigateur quand vous appuyez sur envoyer. Il n'y a pas de préréglages pour
+cet onglet.
+
+## Les garde-fous
+
+- **Une offre par personne et par article.** Une personne qui a déjà reçu
+  une offre sur un article n'en reçoit pas d'autre pendant 30 jours, quel
+  que soit le nombre de scans. SaleLinx garde cette trace dans votre
+  navigateur.
+- **Les limites d'eBay.** eBay autorise une offre par annonce toutes les
+  48 heures. Ses offres durent 2 jours, et les acheteurs ne peuvent pas
+  faire de contre-offre.
+- **Une à la fois.** Les offres Vinted partent avec une pause entre chacune,
+  dans la même file d'attente que vos autres tâches Vinted. Si Vinted
+  demande à SaleLinx de ralentir, la tâche se met en pause et reprend une
+  fois l'attente terminée. Les offres eBay sont envoyées à environ une
+  seconde et demie d'intervalle. Avec **Tous**, eBay passe en premier, puis
+  Vinted.
+- **Quand eBay dit non.** Une annonce pour laquelle eBay dit qu'une offre
+  existe déjà, ou qu'il n'y a personne à qui l'envoyer, compte comme
+  ignorée. Si vous atteignez la limite d'offres d'eBay, devez vous
+  reconnecter, ou si votre site eBay n'autorise pas les offres de cette
+  façon, la partie eBay de l'envoi s'arrête.
+- **Tourne en arrière-plan.** La tâche continue si vous fermez le panneau,
+  et vous pouvez la mettre en pause ou l'annuler depuis la file d'attente.
+  Gardez un onglet Vinted ouvert pendant qu'elle tourne, car les offres
+  Vinted passent par lui. Les offres eBay n'ont besoin d'aucun onglet eBay.
+
+## Les statistiques
+
+Le haut de l'onglet montre les résultats des offres&nbsp;:
+
+- **Offres envoyées** sur les 30 derniers jours. Sur eBay, chaque annonce
+  pour laquelle vous avez envoyé une offre compte une fois.
+- **Articles vendus** parmi ceux pour lesquels vous avez envoyé des offres.
+- **Taux de vente**, les articles vendus rapportés aux offres envoyées.
+
+**Envoyés récemment** liste vos 30 dernières offres avec l'acheteur (sur
+eBay, le nombre d'acheteurs atteints), le prix de l'article et votre offre.
+
+## Conseils
+
+- Réglez **Prix minimum** sur le plus bas que vous accepteriez vraiment
+  avant d'envoyer.
+- Scannez tous les quelques jours&nbsp;: seules vos 200 dernières notifications
+  Vinted sont lues.
+- Vérifiez les cases **Offre** de vos articles les plus chers et saisissez
+  votre propre prix si le pourcentage est trop généreux.
+- Gardez un onglet Vinted ouvert jusqu'à la fin de l'envoi.
+
+## Formule et accès
+
+L'envoi d'offres fonctionne sur Vinted et eBay, et demande que votre compte
+sur cette marketplace soit lié dans SaleLinx. S'il ne l'est pas, l'onglet
+affiche un bouton **Lier le compte**. Vous pouvez ouvrir l'onglet et scanner
+avec n'importe quelle formule. L'envoi demande **Pro ou Business**&nbsp;: avec
+Basique, Starter et l'essai gratuit, le bouton d'envoi vous propose de
+changer de formule.
+
+## Étapes suivantes
+
+- [Acceptation automatique des offres](/docs/automate/auto-offers)&nbsp;:
+  acceptez automatiquement les offres reçues au-dessus de votre seuil.
+- [Offres](/docs/buyers/offers)&nbsp;: acceptez, refusez les offres ou faites une
+  contre-offre à la main.
+- [Stock mort](/docs/automate/dead-stock)&nbsp;: trouvez les articles qui ont le
+  plus besoin d'un coup de pouce.

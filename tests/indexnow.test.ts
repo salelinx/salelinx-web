@@ -15,7 +15,6 @@ const SITEMAP = [
   'https://salelinx.com/blog',
   'https://salelinx.com/blog/vinted-fees-uk',
   'https://salelinx.com/blog/depop-fees-uk',
-  'https://salelinx.com/docs/inventory',
   'https://salelinx.com/docs/inventory/crosslist',
   'https://salelinx.com/de/docs/inventory/crosslist',
   'https://salelinx.com/features',
@@ -40,9 +39,8 @@ describe('IndexNow changed pages', () => {
     ]);
   });
 
-  it('sends a docs article in every locale plus its category', () => {
+  it('sends a docs article in every locale', () => {
     expect(send(['content/docs/de/inventory/crosslist.mdx'])).toEqual([
-      'https://salelinx.com/docs/inventory',
       'https://salelinx.com/docs/inventory/crosslist',
       'https://salelinx.com/de/docs/inventory/crosslist',
     ]);

@@ -4,31 +4,311 @@ export const metadata = {
     'Ein Rundgang durch den Tab Einstellungen: dein SaleLinx-Konto, die verknüpften Depop-, Vinted- und eBay-Konten, Tarif, Verbrauch, Marktplätze und Anzeige.',
   category: 'getting-started',
   slug: 'settings',
-  order: 5,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['einstellungen', 'konto', 'mitgliedschaft', 'verbrauch', 'sprache', 'tastenkürzel', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Einstellungen
 
-**Einstellungen** ist unten in der Seitenleiste des Panels angeheftet,
-unter **Support** und **Werben &amp; Verdienen**, damit du es immer
-erreichst. Hier findest du dein SaleLinx-Konto, die Depop-, Vinted- und
-eBay-Konten, die du verknüpft hast, deinen Tarif und wie viel du
-davon verbraucht hast, die Marktplätze, auf denen du verkaufst, und
-ein paar Anzeigeoptionen.
+**Einstellungen** ist unten in der Seitenleiste des Panels angeheftet, unter
+**Support** und **Empfehlen**, damit du es immer erreichst. Hier findest du
+dein SaleLinx-Konto, die Depop-, Vinted- und eBay-Konten, die du verknüpft
+hast, deinen Tarif und wie viel du davon verbraucht hast, die Marktplätze,
+auf denen du verkaufst, die Sprache, Anzeigeoptionen und die erweiterten
+Einstellungen jeder Funktion.
 
-Einige schnelle Einstellungen (Sprache, Farbschema, **Abdocken**)
-sitzen stattdessen in der Kopfzeile des Panels.
+Ein paar schnelle Bedienelemente (Sprache, Farbschema, Abdocken) sitzen
+stattdessen in der Kopfzeile des Panels. Sie werden am Ende dieser Seite
+erklärt.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zu den Bereichen
-**SaleLinx-Konto**, **Marktplatz-Konten** (verknüpfen, trennen, mit
-einem anderen Konto angemeldet), **Kontoinformationen**,
-**Mitgliedschaft** mit den Verbrauchsanzeigen, **Marktplätze** und
-**Anzeige**, zu den Steuerelementen in der Kopfzeile des Panels und zu
-den anderen Tabs unten in der Seitenleiste findest du in der
-[englischen Version](/docs/getting-started/settings).
-</Callout>
+## SaleLinx-Konto
+
+Der erste Abschnitt, **SaleLinx-Konto**, zeigt die E-Mail-Adresse, mit der du
+angemeldet bist, und zwei Buttons:
+
+- **Konto auf salelinx.com verwalten** öffnet deine Kontoseite auf der
+  Website, wo du Passwort oder E-Mail änderst und die Abrechnung verwaltest.
+- **Abmelden** meldet dich nach einer Bestätigung von der Erweiterung ab.
+
+Darunter steht deine **Benutzer-ID** mit dem Button **Kopieren**, falls der
+Support danach fragt.
+
+Beim Abmelden wird auch alles in der
+[Warteschlange](/docs/getting-started/queue) abgebrochen und ihr Verlauf
+gelöscht, und die Anzeigen und gespeicherten Voreinstellungen, die SaleLinx
+in diesem Browser aufbewahrt hat, werden entfernt, damit die nächste Person,
+die sich hier anmeldet, sie nicht sehen kann. Deine Voreinstellungen und
+Cloud-Sicherungen bleiben bei deinem Konto und kommen zurück, wenn du dich
+wieder anmeldest.
+
+## Marktplatz-Konten
+
+**Marktplatz-Konten** hat je eine Zeile für Depop, Vinted und eBay. Was die
+Zeilen für Depop und Vinted zeigen, hängt davon ab, wo du angemeldet bist:
+
+- **@deinname** mit dem Abzeichen **Verknüpft** und **Trennen** - der Shop
+  ist mit deinem SaleLinx-Konto verknüpft.
+- **@deinname** mit **Verknüpfen** - du bist in einem Tab dieses
+  Marktplatzes angemeldet, hast den Shop aber noch nicht verknüpft.
+- **Nicht verknüpft** mit **Anmelden** - für diesen Marktplatz ist kein Tab
+  offen. **Anmelden** öffnet die Seite. Melde dich dort an, und die Zeile
+  aktualisiert sich.
+- **Nicht angemeldet** mit **Anmelden** - ein Tab ist offen, aber nicht
+  angemeldet. **Anmelden** bringt dich zu diesem Tab.
+
+Solange du bei SaleLinx abgemeldet bist, steht in den Zeilen **Nicht
+verbunden**.
+
+Die eBay-Zeile funktioniert anders (siehe unten Die eBay-Zeile). Zeilen für
+Marktplätze, die du ausgeschaltet hast (siehe unten Marktplätze), sind
+ausgeblendet.
+
+### Ein Konto verknüpfen
+
+Durch das Verknüpfen weiß SaleLinx, welcher Shop zu deinem SaleLinx-Konto
+gehört. So verknüpfst du einen:
+
+1. Melde dich auf [depop.com](https://www.depop.com) oder
+   [vinted.com](https://www.vinted.com) in einem normalen Tab an.
+2. Öffne das SaleLinx-Panel und geh zu **Einstellungen**. Die Zeile des
+   Marktplatzes zeigt deinen @Benutzernamen mit dem Button **Verknüpfen**.
+3. Klicke auf **Verknüpfen**.
+
+Zum Verknüpfen von Depop oder Vinted braucht es einen angemeldeten Tab
+dieses Marktplatzes, in irgendeinem Fenster. Ohne ihn zeigt die Zeile
+stattdessen **Anmelden**. Die ausführliche Anleitung für das erste Mal steht
+unter
+[Deinen ersten Marktplatz verbinden](/docs/getting-started/connect-your-first-marketplace).
+
+Schlägt das Verknüpfen fehl, sagt die Zeile warum. Die häufigsten Gründe:
+
+- **Keine Anmeldung gefunden.** Melde dich auf dem Marktplatz an und versuch
+  es erneut.
+- **Der Shop ist schon mit einem anderen SaleLinx-Konto verknüpft.** Melde
+  dich bei diesem SaleLinx-Konto an, trenne ihn dort und komm dann zurück.
+- **Der Shop hat schon auf einem anderen SaleLinx-Konto eine kostenlose
+  Testphase genutzt.** Starte ein kostenpflichtiges Abo, um ihn hier zu
+  verknüpfen.
+
+### Als jemand anderes angemeldet
+
+Ist der Marktplatz-Tab bei einem anderen Shop angemeldet als dem, den du
+verknüpft hast, sagt das ein Hinweis oben in den Einstellungen. Die
+Funktionen dieses Marktplatzes bleiben nicht verfügbar, bis du auf dem
+Marktplatz das Konto wechselst oder trennst und den Shop verknüpfst, den du
+jetzt nutzt.
+
+### Trennen
+
+Klicke in der Zeile auf **Trennen** und bestätige. Beim Trennen werden die
+Anzeigen dieses Marktplatzes aus SaleLinx in diesem Browser entfernt. Auf dem
+Marktplatz selbst ändert sich nichts.
+
+Hast du Anzeigen aus diesem Shop in deiner Cloud-Sicherung gespeichert,
+bietet die Bestätigung eine Wahl:
+
+- **Trennen, Cloud-Sicherung behalten** - trennen, aber die Sicherungen in
+  deinem Konto lassen, bereit, falls du wieder verknüpfst.
+- **Trennen und Sicherung löschen** - trennen und zusätzlich die
+  Cloud-Sicherungen dieses Shops löschen, samt Fotos.
+
+### Die eBay-Zeile
+
+Für eBay gibt es keine Browser-Sitzung, die SaleLinx prüfen könnte, deshalb
+zeigt die Zeile deinen eBay-Benutzernamen mit **Verknüpft** oder den Button
+**Verknüpfen**. Das Verknüpfen öffnet ein kleines Fenster, in dem du dich auf
+eBays eigener Seite anmeldest, und funktioniert von jeder Seite aus, auf der
+das Panel offen ist. Siehe
+[Deinen ersten Marktplatz verbinden](/docs/getting-started/connect-your-first-marketplace).
+
+Ist eBay verknüpft, hat die Zeile außerdem:
+
+- **Verkäufertyp** - **Privat** oder **Gewerblich**. SaleLinx liest ihn von
+  eBay. Wähle den anderen, falls er falsch ist. Er entscheidet, was der
+  eBay-Anzeigeneditor in [Meine Anzeigen](/docs/inventory/listings) anbietet:
+  Gewerbliche Verkäufer können einen Preis für automatisches Annehmen von
+  Angeboten festlegen, und private Verkäufer auf eBay UK sehen, was der
+  Käufer mit eBays Käuferschutzgebühr zahlt.
+- **eBay-Seite** - die eBay-Seite, auf der SaleLinx einstellt. Sie steht
+  anfangs auf **Automatisch**, was sich danach richtet, wo deine Anzeigen
+  sind, und die genutzte Seite nennt, zum Beispiel **Automatisch
+  (ebay.co.uk)**. Willst du selbst wählen, nimm ebay.co.uk, ebay.com,
+  ebay.de, ebay.fr, ebay.it, ebay.es, ebay.ie, ebay.nl, ebay.at, ebay.com.au
+  oder ebay.ca.
+- **Versand** - der Versand, die Rückgaben und die Artikel-Postleitzahl, die
+  SaleLinx jeder Anzeige hinzufügt, die es zu eBay
+  [crosslistet](/docs/inventory/crosslist). Die Zeile zeigt, was gespeichert
+  ist, **Aus deinen eBay-Richtlinien** oder **Noch offen. Hier oder beim
+  ersten Crosslisting wählen**. **Bearbeiten** öffnet das Formular. Was du
+  speicherst, wird bei deinem SaleLinx-Konto abgelegt.
+- **SaleLinx auf eBay anzeigen** mit dem Button **Erlauben** erscheint, wenn
+  du SaleLinx beim Verknüpfen nicht auf den eBay-Seiten hast laufen lassen.
+  eBay-Entwürfe und das Panel auf eBay-Seiten brauchen das.
+
+## Marktplätze
+
+**Marktplätze** legt fest, wo du verkaufst: „Wähle, wo du verkaufst. Wir
+blenden alles zu den übersprungenen Marktplätzen aus.“ Es gibt je einen
+Button für Depop, Vinted und eBay mit dem Logo (fahr mit der Maus darüber, um
+den Namen zu sehen). Klicke auf einen Button, um den Marktplatz ein- oder
+auszuschalten, und dann auf **Übernehmen**. Jede Kombination geht, solange
+mindestens einer eingeschaltet bleibt.
+
+Wenn du einen Marktplatz ausschaltest:
+
+- Werden seine Tabs, Filter und Kontozeile ausgeblendet. **Aktualisieren**
+  und **Shop-Designer** sind reine Depop-Tabs, und **Angebote senden**
+  braucht Vinted oder eBay.
+- Stoppt seine Hintergrundarbeit, und seine Zeitpläne werden ausgeschaltet:
+  die Auto-Aktualisierung, wenn Depop aus ist, und das automatische Annehmen
+  von Angeboten für diesen Marktplatz.
+- Können **Crosslist** und **Verknüpfung** in der Seitenleiste bleiben, aber
+  gesperrt. Crosslist und Verknüpfung brauchen je zwei Marktplätze (zwei
+  beliebige der drei). Beide erklären warum und bieten den Button
+  **Marktplätze ändern**, der dich hierher zurückbringt.
+
+Ist nur eBay eingeschaltet, zeigt die Seitenleiste **Meine Anzeigen**,
+**Crosslist** und **Verknüpfung** (beide gesperrt, bis du einen zweiten
+Marktplatz einschaltest), **Neu einstellen**, **Statistiken**,
+**Preissenkungen**, **Angebote**, **Angebote senden**, **Nachrichten**,
+**Etiketten**, **Einstellungen**, **Support** und **Empfehlen**, dazu den
+Restocker unter **Demnächst**, da er noch nicht mit eBay funktioniert.
+
+Deine Wahl wird bei deinem SaleLinx-Konto gespeichert. Dieselbe Frage
+(**Ich verkaufe auf**) stellt SaleLinx beim ersten Anmelden. Hast du deine
+Marktplätze gewählt, bevor SaleLinx eBay unterstützt hat, ist eBay zunächst
+ausgeschaltet, und ein einmaliges Popup sagt, dass eBay da ist. Sein Button
+öffnet diesen Tab.
+
+Öffnest du das Panel auf einer Depop- oder Vinted-Seite, die du
+ausgeschaltet hast, bietet ein Hinweis **Depop aktivieren** (oder **Vinted
+aktivieren**) und **Ausblenden** an.
+
+## Sprache
+
+Das Menü **Sprache** legt fest, in welcher Sprache SaleLinx angezeigt wird:
+Englisch, Französisch, Spanisch oder Deutsch. Die Flagge in der Kopfzeile des
+Panels macht dasselbe.
+
+## Mitgliedschaft
+
+Die Karte **Mitgliedschaft** zeigt:
+
+- **Deinen Tarif**: **Basis**, **Kostenlose Testphase**, **Starter**,
+  **Pro** oder **Business**.
+- **Seinen Status**: **Test**, **Aktiv**, **Überfällig** oder **Gekündigt**.
+- **Ein Datum**: wann die Testphase endet, wann sich das Abo verlängert oder,
+  falls du gekündigt hast, wann es endet.
+- **Abos ansehen**, das die Abos öffnet, damit du eine Testphase starten oder
+  upgraden kannst. Bei Business ist es ausgeblendet.
+
+Um deine Karte zu aktualisieren oder zu kündigen, nutze **Konto auf
+salelinx.com verwalten** oben in diesem Tab.
+
+Während der kostenlosen Testphase steht beim Datum **Testphase endet am** und
+der Tag, an dem sie endet. Ist die Testphase vorbei, erscheint in der
+Kopfzeile des Panels die Markierung **Testphase beendet**. Klicke darauf, um
+die Preisseite zu öffnen.
+
+### Verbrauchsanzeigen
+
+Unter dem Tarif zeigt je eine Zeile pro Kontingent deines Tarifs, wie viel du
+verbraucht hast, deine Grenze und wie viel übrig ist:
+
+- **Crosslists diesen Monat**
+- **Neueinstellungen diesen Monat**
+- **Aktualisierungen heute**
+- **Folgen heute**
+- **Entfolgen heute**
+- **Cloud-Speicher** (bei Tarifen mit Cloud-Sicherungen)
+
+Eine Zeile zeigt **Unbegrenzt**, wenn dein Tarif dafür keine Grenze hat. Der
+Balken wechselt die Farbe, wenn du dich der Grenze näherst.
+
+Die Kontingente für „heute“ werden um Mitternacht UTC zurückgesetzt. In
+Großbritannien ist das im Winter Mitternacht und während der britischen
+Sommerzeit 1 Uhr. Die Kontingente für „diesen Monat“ werden am Ersten jedes
+Kalendermonats (UTC) zurückgesetzt, nicht an deinem Abrechnungsdatum.
+
+Ist ein Kontingent aufgebraucht, zeigt SaleLinx eine Aufforderung zum
+Upgrade, und Aufgaben, die schon in der
+[Warteschlange](/docs/getting-started/queue) warten, werden zurückgestellt,
+bis das Kontingent zurückgesetzt wird. Die Grenzen jedes Tarifs stehen auf
+der [Preisseite](/pricing). Abrechnung, Upgrades und Kündigung werden unter
+[Konto und Abo](/docs/getting-started/account-and-subscription) erklärt.
+
+## Anzeige
+
+- **Dunkelmodus** schaltet das Panel zwischen dunkel und hell um. Hell ist
+  der Standard. Der Sonne-Mond-Button oben im Panel schaltet ihn auch um.
+- **Seitenanimationen** schaltet die bewegten Szenen oben in jedem Tab ein
+  oder aus. Schalte sie aus, wenn das Panel langsam wirkt. Diese Einstellung
+  wird nur in diesem Browser gespeichert.
+- **Tipp-Hinweise** schaltet die Tipps um, die beim Arbeiten aufpoppen, etwa
+  zum Auswählen durch Ziehen. Anfangs sind sie an.
+- **Infokarten** blendet die kurze Anleitung oben auf jeder Seite ein oder
+  aus. Schaltest du sie wieder ein, kommen auch die zurück, die du
+  geschlossen hast.
+- **Tutorial** hat den Button **Starten**, der die Tour durch das Panel
+  erneut abspielt.
+- **Panel-Tastenkürzel** zeigt das Tastenkürzel, das das Panel öffnet und
+  schließt (**Alt+S**, sofern du es nicht geändert hast, oder **Nicht
+  belegt**). Chrome verwaltet die Kürzel von Erweiterungen, deshalb öffnet
+  **Ändern** die Kürzelseite von Chrome, wo du eine andere Taste wählen
+  kannst. Das Kürzel funktioniert auf einem Depop-, Vinted- oder eBay-Tab.
+
+## Erweiterte Einstellungen
+
+**Erweiterte Einstellungen** legt fest, wie jede Funktion läuft: „Wie jede
+Funktion arbeitet. Die Standardwerte passen für die meisten Verkäufer.“ Es
+gibt je eine Karte für **Wachstums-Einstellungen**,
+**Aktualisierungs-Einstellungen**, **Einstellungen zum Neueinstellen**,
+**Crosslist-Einstellungen**, **Lagerhüter-Einstellungen**,
+**Verknüpfungs-Einstellungen** und **Analyse-Einstellungen** (Steuerhilfen
+und dein Monatsziel, siehe [Statistiken](/docs/inventory/analytics)). Das
+automatische Annehmen hat stattdessen ein eigenes Popup im Tab Angebote.
+Klicke auf eine Karte, um sie zu öffnen. Die meisten Karten zeigen die
+verwendete Voreinstellung neben dem Titel, und eine Karte für eine Funktion,
+die dein Tarif nicht enthält, ist ausgeblendet. Die Seite jeder Funktion
+erklärt ihre Einstellungen.
+
+## Bedienelemente in der Kopfzeile
+
+Diese sitzen auf jedem Tab oben rechts im Panel:
+
+- **Meldungen** (die Glocke): Nachrichten von SaleLinx und
+  [fehlgeschlagene Aufgaben](/docs/getting-started/queue).
+- Sprache (die Flagge): Englisch, Französisch, Spanisch oder Deutsch. Du
+  kannst auch in dem Menü wechseln, das erscheint, wenn du bei geschlossenem
+  Panel mit der Maus über den SaleLinx-Button fährst.
+- Farbschema (Mond oder Sonne): wechselt zwischen hell und dunkel, wie
+  **Dunkelmodus** unter Anzeige. Hell ist der Standard.
+- Abmelden: wie **Abmelden** in den Einstellungen.
+- **Abdocken**: verkleinert das Panel zu einem Fenster, das du an seiner
+  Kopfzeile verschieben und an jeder Kante oder Ecke in der Größe ändern
+  kannst, damit die Seite darunter nutzbar bleibt. Klicke auf **Vollbild**,
+  um zur vollen Größe zurückzukehren. SaleLinx merkt sich, was du zuletzt
+  genutzt hast, und Größe und Position des Fensters.
+- Schließen (&times;): schließt das Panel. Alles in der Warteschlange läuft
+  weiter.
+
+Tabs mit einer kurzen Demo haben außerdem **So funktioniert es** neben dem
+Seitentitel.
+
+## Die anderen Tabs unten
+
+- **Empfehlen** gibt dir einen Link zum Teilen. Wer ihn nutzt, bekommt einen
+  Rabatt, und du verdienst kostenlose Zeit auf deinem Abo, wenn diese Person
+  abonniert.
+- **Support** ist die Stelle, an der du einen Fehler meldest oder dem
+  SaleLinx-Team Feedback schickst.
+
+## Nächste Schritte
+
+- [Die Warteschlange](/docs/getting-started/queue): wie SaleLinx seine Arbeit
+  taktet und was die Statuszeile bedeutet.
+- [Konto und Abo](/docs/getting-started/account-and-subscription): Tarife,
+  Abrechnung und Kündigung.
+- [Deinen ersten Marktplatz verbinden](/docs/getting-started/connect-your-first-marketplace)

@@ -1,43 +1,340 @@
 export const metadata = {
   title: 'La cola',
   description:
-    'Cómo SaleLinx pone en fila y espacia su trabajo en Depop y Vinted para proteger tus cuentas, y cómo pausar, reordenar, cancelar y revisar la cola.',
+    'Cómo SaleLinx pone en fila y espacia su trabajo en Depop y Vinted, y cómo pausar, reordenar, cancelar y revisar la cola.',
   category: 'getting-started',
   slug: 'queue',
-  order: 4,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['cola', 'ritmo', 'límites de solicitudes', 'descansos', 'pausa'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # La cola
 
-La mayor parte del trabajo que SaleLinx hace por ti en Depop y Vinted
-pasa por la cola: las ejecuciones de Crecer, Refrescar, Republicar,
-Crosslist, el Diseñador de tienda, las Bajadas de precio, Auto-Ofertas,
-la importación CSV y las acciones en lote de **Mis anuncios**, como
-editar, eliminar o publicar borradores.
+La mayor parte del trabajo que SaleLinx hace por ti en Depop y Vinted pasa
+por la cola: una ejecución cada vez, con pausas entre acciones. Mírala para
+ver qué se está ejecutando, qué está esperando y por qué algo se ha parado.
 
-Cada ejecución espera su turno, y las solicitudes que envía se espacian
-como lo haría una persona usando el sitio. Las marketplaces limitan la
-velocidad a la que puede actuar una cuenta, y una cuenta que va más
-rápido puede ser frenada o bloqueada. La cola es la forma en que
-SaleLinx se mantiene dentro de esos límites.
+Eso incluye las ejecuciones de Crecer, Refrescar, Republicar, Crosslist,
+Crear anuncio (en la cola aparece como **Crear anuncio**), el Diseñador de
+tienda, las Bajadas de precio (en la cola aparecen como **Bajadas de precio
+auto**), Enviar ofertas, la importación CSV y las acciones en lote de **Mis
+anuncios**, como editar (**Editar**), eliminar o publicar borradores.
 
-La cola está en la parte inferior de la barra lateral izquierda del
-panel, debajo de **Ajustes**. Sigue funcionando en segundo plano aunque
-cierres el panel, pero necesita al menos una pestaña abierta de Depop o
-Vinted si hay trabajo pendiente para esa marketplace. eBay nunca
-necesita pestaña.
+Las marketplaces limitan la velocidad a la que puede actuar una cuenta, y
+una cuenta que va más rápido puede ser frenada o bloqueada. La cola espacia
+el trabajo para reducir ese riesgo.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/getting-started/queue) para cómo
-funciona, dónde encontrarla y qué indica la línea de estado, la
-ventana de la cola, cómo pausar, reanudar y cancelar, cómo cambiar el
-orden, los descansos programados, qué pasa cuando una marketplace
-frena las solicitudes, los límites del plan y las tareas en espera,
-qué pasa al cerrar el panel, la pestaña o el navegador y las otras
-entradas de la cola.
-</Callout>
+## Cómo funciona
+
+- **Una ejecución cada vez.** Si inicias tres cosas, la segunda y la tercera
+  esperan a que termine la primera.
+- **Acciones espaciadas.** Hay unos segundos entre acciones, algo más lento
+  al principio de una ejecución y a medida que una ejecución larga avanza,
+  con alguna pausa corta al azar.
+- **Más espera para anuncios nuevos.** Las publicaciones en vivo y las
+  republicaciones van separadas de 30 a 60 segundos, o de 90 a 120 en
+  Vinted. Los demás cambios de anuncios en Vinted van de uno en uno, con al
+  menos 20 segundos entre ellos. Cuando publicas muchos borradores a la vez,
+  SaleLinx para 5 minutos después de cada 10.
+- **Tu ordenador sigue despierto.** Mientras una ejecución está trabajando,
+  SaleLinx impide que el ordenador entre en reposo. La pantalla puede
+  apagarse igualmente.
+- **Descansos programados.** Después de un rato de trabajo, SaleLinx para un
+  tiempo. Consulta Descansos más abajo.
+- **Depop y Vinted se regulan por separado.** Un descanso o una ralentización
+  en una no detiene la sincronización, las respuestas a ofertas ni los
+  mensajes en la otra. Las ejecuciones en cola siguen turnándose, sea cual
+  sea la marketplace a la que vayan.
+- **Sin duplicados.** Iniciar dos veces exactamente la misma ejecución no
+  añade una segunda copia.
+
+## Dónde encontrarla
+
+La cola está en la parte inferior de la barra lateral izquierda del panel,
+debajo de **Ajustes**. El encabezado **Cola** muestra cuántas tareas hay, y
+cada fila muestra el nombre de la tarea y su progreso (por ejemplo
+`12/50`). Pone **No hay tareas** cuando no hay nada que hacer.
+
+Debajo de la lista hay dos botones: **Pausar** (o **Reanudar**) y **Ver
+más**, que abre la ventana completa de la cola. Si has contraído la barra
+lateral, los mismos controles aparecen como iconos de reproducir, pausar y
+«más».
+
+Abajo del todo, la línea de estado te dice qué está pasando ahora mismo:
+
+- **Inactivo**: no se está ejecutando nada.
+- La tarea en curso y su progreso, por ejemplo **Refrescar 12/50**.
+- **Pausado**: has pausado la cola.
+- **Pausa 12m**: un descanso programado, con los minutos que quedan.
+- **Limitado 2m**: una marketplace está limitando las solicitudes, con el
+  tiempo que queda.
+
+Los anuncios que esperan en una tarea en cola llevan una etiqueta como
+**En cola &middot; Eliminar** en las cuadrículas, y quedan bloqueados para
+que no puedas poner en cola una segunda acción sobre el mismo artículo.
+
+## La ventana de la cola
+
+**Ver más** abre una vista más grande de la cola. Arriba:
+
+- **Pausar** o **Reanudar** para toda la cola.
+- **Borrar todo**, que pregunta si quieres borrar solo el historial
+  (**Borrar historial**) o también cancelar todo lo que está en curso y
+  esperando (**Borrar todo**).
+- Un resumen de cuántas tareas están **En curso**, **En cola** y **En
+  espera**, cuántas se han **Completado**, han **Fallido** o se han
+  **Cancelado**, y cualquier descanso o límite de solicitudes con el tiempo
+  que queda.
+
+Debajo, las tareas se agrupan en **Actuales**, **Cancelado**, **Fallido** y
+**Completado**. Cada tarea muestra su marketplace, un estado, una barra de
+progreso y una línea de detalle, por ejemplo:
+
+- **En curso**: «En curso desde hace 3m &middot; ~2m restante».
+- **En cola**: «Posición n.º 2 &middot; Añadido hace 5m».
+- **En pausa**: «Esperando para reanudar».
+- **En espera**: por qué la tarea está esperando y cuándo volverá a
+  intentarlo.
+- **En descanso** o **Limitado**: cuándo continuará la ejecución.
+- **Programado**: el próximo refresco automático programado, con una cuenta
+  atrás.
+
+Las tareas terminadas muestran cuándo acabaron y cuánto tardaron, además de
+cuántos artículos se omitieron o fallaron. Una tarea fallida muestra el
+motivo.
+
+Cada grupo muestra al principio cinco tareas, con un botón para ver el
+resto, y tiene su propio botón **Borrar**. La &times; de una tarea terminada
+borra solo esa. Borrar **Actuales** cancela todo lo que está en curso y
+esperando, así que primero pide confirmación. SaleLinx guarda las 100 tareas
+terminadas más recientes.
+
+## Pausar, reanudar y cancelar
+
+**Pausar** detiene la cola. Un Crosslist o una acción en lote termina antes
+el artículo en el que está, y hasta entonces el botón pone **Pausando...**.
+Si eso tarda más de 30 segundos, el botón pasa a ser **Detener ya**. Las
+demás ejecuciones paran al momento. No se pierde nada: **Reanudar** continúa
+con lo que queda.
+
+Para quitar una sola tarea, haz clic en la &times; de su fila:
+
+- **En una tarea que espera**, SaleLinx pregunta si quieres quitarla de la
+  cola.
+- **En la tarea en curso**, te pide que confirmes la cancelación y muestra
+  el progreso de la tarea y cuántos artículos faltan. Lo que ya está hecho
+  se queda así. El resto no se toca, y empieza la siguiente tarea.
+
+Pausar también puede frenar otras actividades de SaleLinx en esa
+marketplace, como la sincronización y las respuestas a ofertas, hasta que
+pulses **Reanudar**. No dejes la cola en pausa más tiempo del necesario.
+
+## Cambiar el orden
+
+Las tareas se ejecutan en el orden en que las iniciaste. Para cambiarlo:
+
+- **En la barra lateral**, pausa primero la cola. Entonces aparecen flechas
+  arriba y abajo en las tareas que esperan.
+- **En la ventana de la cola**, las flechas están siempre.
+
+Si mueves una tarea que espera por encima de la que está en curso, la tarea
+en curso se pausa (un Crosslist o una acción en lote termina antes su
+artículo actual), se ejecuta la tarea que has movido y después la pausada
+continúa sola.
+
+Las acciones rápidas y puntuales no entran en la lista de tareas. Responder
+a una oferta, enviar un mensaje o cargar tus etiquetas de envío sale a
+continuación, entre los pasos de lo que se esté ejecutando y por delante de
+la sincronización en segundo plano. Estas acciones puntuales nunca cuentan
+para un descanso.
+
+## Descansos
+
+Después de unas decenas de acciones en una marketplace, SaleLinx hace un
+descanso programado. La mayoría duran unos minutos, y alguno que otro llega
+a media hora. La línea de estado muestra **Pausa** con los minutos que
+quedan, y la tarea en curso muestra **En descanso** con «Pausa programada» y
+cuándo se reanuda.
+
+No tienes que hacer nada. La ejecución continúa sola cuando termina el
+descanso, y el siguiente tramo vuelve a empezar despacio. No hay ningún
+botón para saltarse un descanso.
+
+Mientras una marketplace está en descanso, tampoco se le envía nada más,
+incluidas las acciones puntuales, como responder a una oferta. Salen en
+cuanto termina el descanso. A la otra marketplace no le afecta, salvo a las
+ejecuciones que esperan su turno detrás de esta.
+
+## Cuando una marketplace frena
+
+A veces Depop o Vinted responden «demasiadas solicitudes». SaleLinx lo
+gestiona por pasos:
+
+1. **Reintenta.** La solicitud se vuelve a probar unas cuantas veces, con
+   una espera cada vez más larga.
+2. **Espera.** Si la marketplace sigue negándose, SaleLinx deja de enviarle
+   solicitudes durante un rato. La línea de estado muestra **Limitado** con
+   una cuenta atrás, y la tarea en curso muestra **Limitado** con «Depop
+   pide ir más despacio (429), no se envía nada» (o Vinted) y cuándo se
+   reanuda. El trabajo continúa solo después. En Vinted, una de estas
+   respuestas retiene todas las solicitudes a Vinted entre 2 y 5 minutos.
+3. **Detiene la ejecución.** Si la marketplace se niega tres veces seguidas,
+   SaleLinx termina antes la ejecución actual. Lo que terminó se queda
+   hecho, y el historial muestra hasta dónde llegó (por ejemplo `12/50`).
+
+Si una ejecución se detuvo antes de tiempo, espera un rato antes de volver a
+iniciarla, y plantéate una ejecución más pequeña o el preajuste **Prudente**
+que ofrecen Crecer, Refrescar, Republicar y Crosslist. Volver a empezar
+enseguida probablemente te haga chocar otra vez con el límite.
+
+**Enviar ofertas** funciona de forma un poco distinta. Cuando Vinted limita
+la velocidad a la que se pueden enviar ofertas, la tarea de Enviar ofertas
+pasa a **En espera** y continúa sola cuando la marketplace vuelve a dejar
+pasar ofertas.
+
+Si una marketplace rechaza el acceso directamente, en lugar de pedir a
+SaleLinx que vaya más despacio, la ejecución se detiene al momento. Abre la
+marketplace en una pestaña normal, comprueba que sigues con la sesión
+iniciada y puedes navegar por tu tienda, y completa cualquier comprobación
+que te muestre el sitio. Después vuelve a iniciar la ejecución.
+
+Si Vinted muestra una página que dice que la cuenta está suspendida o
+restringida, o te pide que aceptes nuevas condiciones, rellenes tus datos
+fiscales o verifiques tu correo, SaleLinx pausa la ejecución de Vinted y
+muestra **Tareas de Vinted detenidas**. Tras una suspensión o restricción no
+hace ningún cambio en anuncios de Vinted durante 24 horas, salvo que hagas
+clic en **Reanudar de todos modos**. En los demás casos, haz lo que Vinted
+pide y luego reanuda.
+
+## Cuando falla una tarea
+
+Si una tarea falla, o termina con algunos artículos fallidos, aparece una
+tarjeta con lo que salió mal y hasta tres de los artículos fallidos. Si el
+panel está cerrado, la tarjeta se muestra junto al lanzador de SaleLinx, y
+el icono de la barra de herramientas recibe una marca roja.
+
+- Los fallos anteriores se guardan en la campana de **Alertas** de la
+  cabecera del panel, donde puedes **Abrir** la marketplace, **Ver en la
+  cola**, **Quitar** uno o **Borrar** todos.
+- Una tarea fallida en la ventana de la cola se despliega para mostrar sus
+  artículos.
+- **Informar** nos envía la tarea, el motivo y hasta dónde llegó. Nunca
+  envía los títulos de tus artículos.
+
+## Límites del plan y tareas en espera
+
+Algunas acciones cuentan para un cupo diario o mensual (consulta los
+medidores de consumo en [Ajustes](/docs/getting-started/settings)):
+
+- **Si pides más de lo que te queda**, SaleLinx pone en cola solo lo que
+  cabe y te lo dice, por ejemplo «20 de 50 en cola».
+- **Si el cupo se agota antes de que empiece una tarea en cola**, la tarea
+  pasa a **En espera** con una nota como «Límite de Crosslist alcanzado». El
+  resto de la cola sigue avanzando. La tarea retenida vuelve a intentarlo
+  más o menos una vez por hora, así que se ejecuta sola cuando se renueva tu
+  cupo. Los cupos diarios se renuevan a medianoche UTC y los mensuales el
+  primer día de cada mes. Quítala con &times; si no quieres esperar.
+- **Si la función ya no está en tu plan** cuando le llega el turno a la
+  tarea, la tarea falla y lo indica.
+
+Los límites de cada plan están en la [página de precios](/pricing).
+
+## Mantén abierta una pestaña de la marketplace
+
+SaleLinx hace su trabajo a través de tus pestañas abiertas de Depop y
+Vinted, usando la sesión que tienes iniciada. Mientras haya trabajo en cola
+para una marketplace, mantén abierta al menos una pestaña suya. Puede estar
+en cualquier ventana y no hace falta que sea la pestaña que estás mirando, y
+el panel puede estar cerrado.
+
+Cuando una pestaña del panel necesita una marketplace que no tiene ninguna
+pestaña del navegador abierta, un aviso emergente lo dice, por ejemplo «Abre
+Depop para publicar entre tus tiendas aquí.». Haz clic en **Abrir** y la
+pestaña del panel continúa en cuanto carga la página. Crosslist necesita una
+pestaña de Depop y otra de Vinted si estás publicando entre ellas.
+
+## eBay funciona de otra manera
+
+SaleLinx accede a la mayor parte de eBay a través de su propio servidor y la
+conexión oficial de eBay, no a través de una pestaña del navegador, y los
+descansos programados y las esperas por límite de solicitudes de esta página
+no se aplican a las solicitudes a eBay. Una ejecución que incluya anuncios
+de eBay, como un crosslist o una edición desde **Mis anuncios**, sigue
+apareciendo en la cola y espera su turno como cualquier otra.
+
+Unas pocas cosas se hacen en tu cuenta de eBay en el navegador, y necesitan
+una pestaña abierta en tu sitio de eBay con la sesión iniciada: guardar
+borradores de eBay (desde Crosslist, Crear anuncio o una republicación
+guardada como borrador) y obtener o comprar etiquetas de envío de eBay.
+
+## Cerrar el panel, la pestaña o el navegador
+
+- **Cerrar el panel** no cambia nada. La cola sigue en segundo plano.
+- **Cerrar tu última pestaña de Depop o Vinted** deja a SaleLinx sin acceso
+  a esa marketplace, así que sus tareas no pueden avanzar. Mantén una
+  abierta.
+- **Cerrar Chrome** lo detiene todo. La próxima vez que lo abras, la cola
+  vuelve **En pausa** con tus tareas todavía en la lista. Una tarea que
+  estaba en curso continúa desde donde se paró cuando pulses **Reanudar**.
+  Nada se reinicia sin ti, y cualquier espera por límite de solicitudes se
+  olvida.
+- **Actualizar SaleLinx** puede borrar las tareas que estaban esperando en
+  lugar de pasarlas a la versión nueva, así que revisa la cola después de una
+  actualización.
+- **Cerrar sesión** cancela todo lo que hay en la cola y borra su historial.
+  Lo mismo pasa si se cierra tu sesión porque
+  [has continuado en otro dispositivo](/docs/getting-started/account-and-subscription).
+
+## Otras entradas de la cola
+
+Hay tres tipos de entrada que no son ejecuciones que hayas puesto en cola tú:
+
+- **Guardando en la nube** aparece mientras SaleLinx copia los datos de tus
+  anuncios en tu [copia de seguridad en la nube](/docs/inventory/cloud-sync).
+  Se aparta mientras se ejecuta una tarea en cola, y tiene sus propios
+  botones de pausar, reanudar y cancelar.
+- **Actualizando anuncios** aparece mientras **Actualizar** en Mis anuncios
+  vuelve a leer tus anuncios. Empieza enseguida en lugar de esperar su turno,
+  y no tiene botones.
+- **Refresco automático**, que aparece como **Programado** con una cuenta
+  atrás, es tu próximo [refresco automático](/docs/inventory/refresh)
+  programado. Su &times; desactiva la programación.
+
+La sincronización en segundo plano de tus anuncios, ofertas y mensajes no
+aparece en la lista, pero pasa por la misma fila hacia cada marketplace que
+tus ejecuciones.
+
+### Seguir y dejar de seguir en Depop
+
+Las ejecuciones de Crecer en Depop (seguir y dejar de seguir) aparecen en la
+cola y esperan su turno como todo lo demás, pero marcan su propio ritmo en
+lugar de usar el espaciado de la cola. Esperan entre 5 y 8 segundos al azar
+entre una persona y otra, o tu propio intervalo si activas **Elegir mi
+propio tiempo de espera**, y no hacen descansos programados. Usa **Parar
+tras este número de acciones** y **Detener tras estos minutos** para que
+estas ejecuciones sean cortas. Las ejecuciones de Crecer en Vinted usan el
+ritmo normal de la cola. Consulta [Crecer](/docs/inventory/bots).
+
+## Consejos
+
+- Puedes cerrar el panel durante una ejecución larga, pero deja Chrome en
+  marcha y una pestaña abierta por cada marketplace de la ejecución.
+- Para terminar antes un trabajo corto, súbelo por encima del que está en
+  curso con las flechas. La ejecución larga continúa después.
+- **Pausa** y **Limitado** en la línea de estado no son errores. La
+  ejecución se reanuda sola.
+- Reanuda una cola pausada en cuanto puedas, para no retener la
+  sincronización ni las respuestas a ofertas.
+- Si una ejecución se detiene porque la marketplace seguía negándose, espera
+  y luego prueba una ejecución más pequeña o el preajuste **Prudente**.
+
+## Siguientes pasos
+
+- [Ajustes](/docs/getting-started/settings): tu plan y los medidores de
+  consumo.
+- [Crecer](/docs/inventory/bots), [Refrescar](/docs/inventory/refresh) y
+  [Republicar](/docs/inventory/relist): las ejecuciones que más verás en la
+  cola.
+- [Preguntas frecuentes sobre problemas](/help/faq#troubleshooting)

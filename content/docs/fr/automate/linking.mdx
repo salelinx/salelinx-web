@@ -1,39 +1,241 @@
 export const metadata = {
   title: 'Liaison',
   description:
-    'Associez une annonce Depop à son équivalent Vinted. Un score suggère le partenaire ; un clic les lie pour que le Restockeur sache que c\'est le même article.',
+    'Liez un même article sur Depop, Vinted et eBay. Un score suggère le partenaire, et SaleLinx retire les autres annonces quand l\'une se vend.',
   category: 'automate',
   slug: 'linking',
-  order: 3,
-  updated: '2026-12-26',
+  updated: '2026-12-30',
   tags: ['liaison', 'restockeur', 'depop', 'vinted'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Liaison
 
 L'onglet **Liaison** associe les annonces d'un même article sur Depop,
 Vinted et eBay pour que le reste de SaleLinx sache qu'il s'agit du même
-article physique. Quand l'une se vend, SaleLinx retire les autres. Il
-vérifie toutes les 5&nbsp;minutes environ pour Depop et Vinted, et toutes
-les 15 pour eBay, tant que Chrome est ouvert&nbsp;: ce n'est pas
-instantané. Le [Restockeur](/docs/automate/restocker) garde aussi le
-stock Depop et Vinted synchronisé, et
-[Mes annonces](/docs/inventory/listings) affiche les annonces liées sur
-une seule ligne.
+article physique. Un article peut être lié sur deux d'entre elles ou sur les
+trois. Une fois les annonces liées&nbsp;:
 
-Un [Crosslist](/docs/inventory/crosslist) lie l'annonce d'origine et sa
-copie à votre place. Utilisez cet onglet (ou Mes annonces) pour les
-articles que vous avez publiés vous-même sur plusieurs marketplaces et
-pour les annonces dont le lien a été supprimé. La liaison et le retrait
-des annonces sont inclus dans les forfaits Pro et Business.
+- Quand l'une se vend, SaleLinx retire les autres (voir «&nbsp;Retirer les autres
+  quand l'une se vend&nbsp;» ci-dessous).
+- Le [Restockeur](/docs/automate/restocker) garde le stock des annonces Depop
+  et Vinted synchronisé.
+- [Mes annonces](/docs/inventory/listings) les affiche sur une seule ligne,
+  avec une sous-ligne par marketplace, et le filtre **Liés** les retrouve.
+- Le filtre **Liés** / **Non liés** de l'onglet Restockeur les reconnaît
+  comme liées.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/docs/automate/linking) pour les prérequis
-(sauvegarde cloud, onglets Depop et Vinted ouverts), la lecture de
-l'onglet, l'association manuelle, le score de correspondance (badges
-vert, orange et gris), les **Liens recommandés**, la liaison depuis
-Mes annonces, la suppression d'un lien et les paliers d'abonnement.
-</Callout>
+Un [Crosslist](/docs/inventory/crosslist) lie pour vous l'annonce d'origine
+et la nouvelle copie tant que **Lier à l'original** est activé, ce qui est le
+cas au départ, et [Créer une annonce](/docs/inventory/listings) peut lier les
+annonces qu'il crée. Utilisez cet onglet (ou Mes annonces) pour les articles
+que vous avez publiés vous-même sur plusieurs marketplaces, les copies faites
+avec la liaison désactivée et les annonces dont le lien a été supprimé.
+
+## Ce qu'il vous faut
+
+- **La sauvegarde cloud dans votre formule.** Le lien est enregistré sur les
+  copies cloud. Lier ici sauvegarde les annonces dans le cloud à votre place,
+  et une carte pas encore sauvegardée porte l'étiquette **Enregistrée dans le
+  cloud**. [Synchronisation cloud](/docs/inventory/cloud-sync) explique le
+  reste.
+- **Un onglet ouvert pour Depop et Vinted.** Chaque colonne se remplit à
+  partir d'une lecture fraîche de la marketplace. Si l'onglet n'est pas
+  ouvert, ou si sa session a expiré, la colonne affiche une courte note avec
+  un lien pour l'ouvrir à la place des annonces. eBay n'a besoin d'aucun
+  onglet ouvert, mais si sa connexion a expiré, la colonne vous demande de le
+  reconnecter dans les Paramètres.
+- Les annonces actives et les brouillons peuvent être liés ici. Les annonces
+  vendues n'apparaissent pas dans les colonnes, mais un lien reste en place
+  après une vente, car le Restockeur en a encore besoin.
+
+## Lire l'onglet
+
+En haut&nbsp;:
+
+- **Toutes**, **Actives** et **Brouillons**&nbsp;: quelles annonces les colonnes
+  affichent. L'onglet démarre sur **Toutes**.
+- **Toutes**, **Liées** et **Non liées**&nbsp;: n'afficher que les annonces déjà
+  liées à une autre marketplace, ou seulement celles sans lien.
+- **Liens recommandés**&nbsp;: propose des correspondances à lier d'un coup.
+- **Actualiser**&nbsp;: relit Depop et Vinted.
+
+En dessous, il y a une colonne pour chaque marketplace que vous avez liée à
+SaleLinx et activée dans **Paramètres**. Chacune liste les annonces pas
+encore liées, celles sauvegardées dans le cloud en premier, avec une
+recherche et un compteur. Une carte montre la photo, le titre et le prix,
+plus un badge **Brouillon** le cas échéant. Une annonce liée sur une seule
+autre marketplace reste dans sa colonne tant qu'il en manque une troisième,
+marquée des logos de ses partenaires («&nbsp;Liée sur&nbsp;» au survol).
+
+En bas, **Déjà liées** est une section repliée qui liste vos liens existants,
+avec des boutons pour les trier par titre, de A à Z ou de Z à A. Cliquez sur
+la flèche pour l'ouvrir. Un lien auquel il manque une marketplace a un bouton
+**+** avec son nom, qui vous ramène aux colonnes pour trouver la
+correspondance.
+
+Une carte **Qu’est-ce que la liaison&nbsp;?**, que vous pouvez fermer, s'affiche
+en haut à votre première visite.
+
+## Lier à la main
+
+1. **Cliquez sur une carte dans n'importe quelle colonne.** Les autres
+   colonnes se reclassent par score de correspondance et affichent un badge de
+   pourcentage sur chaque carte&nbsp;: vert pour les correspondances probables,
+   orange pour les possibles, gris pour les faibles. Si rien ne lui ressemble
+   sur une marketplace, la colonne le dit et propose un bouton **Publier sur**
+   cette marketplace.
+2. **Cliquez sur l'annonce correspondante dans une autre colonne.** La fenêtre
+   **Lier ces annonces&nbsp;?** montre les photos, les titres et les prix, avec le
+   score de correspondance entre les deux.
+3. **Cliquez sur Lier.** Les annonces sont sauvegardées dans le cloud si ce
+   n'est pas déjà fait, puis liées.
+
+Cliquez de nouveau sur une carte sélectionnée pour la désélectionner.
+
+## Le score de correspondance
+
+Le score va de 0 à 100 et repose sur la ressemblance des deux titres, avec un
+petit bonus quand les prix sont proches. Avant de comparer, SaleLinx met les
+deux titres en minuscules, retire la ponctuation et les accents, et ignore
+les mots de remplissage courants comme «&nbsp;the&nbsp;», «&nbsp;size&nbsp;», «&nbsp;vintage&nbsp;»,
+«&nbsp;new&nbsp;» et «&nbsp;y2k&nbsp;», pour que les différences de forme ne le trompent pas.
+
+- **De 80 à 100**&nbsp;: badge vert, correspondance sûre.
+- **De 50 à 79**&nbsp;: badge orange, à vérifier.
+- **Moins de 50**&nbsp;: badge gris, probablement sans rapport.
+
+La correspondance n'est pas parfaite. Prenez un badge vert comme une forte
+suggestion à vérifier quand même, pas comme une preuve.
+
+## Les liens recommandés
+
+Cliquez sur **Liens recommandés** pour voir côte à côte les correspondances
+très proches, avec un score de 90 ou plus, chaque annonce n'étant utilisée
+qu'une fois. Chaque ligne montre les photos, les titres, les prix et les
+marketplaces, et a son propre bouton **Lier**.
+
+**Tout lier**, avec le nombre de correspondances, lie toutes les lignes d'un
+coup. Il demande d'abord confirmation (**Lier toutes ces correspondances&nbsp;?**)&nbsp;:
+chacune est d'abord sauvegardée dans le cloud, puis liée, vérifiez donc que
+les correspondances sont bonnes. Cliquez sur **Terminé** pour revenir aux
+colonnes. Si aucun score n'est assez élevé, vous verrez **Aucune
+correspondance recommandée.**
+
+Les recommandations ne portent que sur les annonces affichées dans les
+colonnes&nbsp;: avec **Actives** sélectionné, les brouillons sont donc laissés de
+côté.
+
+## Actualiser
+
+**Actualiser** relit vos annonces Depop et Vinted en même temps, puis
+recharge les colonnes. Utilisez-le après avoir ajouté de nouvelles annonces.
+Le bouton tourne pendant la lecture. eBay est lu à son propre rythme, environ
+toutes les 15 minutes.
+
+## Lier depuis Mes annonces
+
+Vous pouvez aussi lier sans ouvrir cet onglet. Dans **Mes annonces**,
+sélectionnez deux ou trois annonces, une par marketplace, et cliquez sur
+**Lier** dans la barre d'outils. Avec une ligne liée sélectionnée, le même
+bouton affiche **Délier**. Voir
+[Modification en masse](/docs/inventory/bulk-editor) pour le reste de la
+barre d'outils.
+
+Depuis Mes annonces, chaque annonce doit être sauvegardée dans le cloud (et
+avoir fini de l'être), et être active, vendue ou en brouillon. Si le
+Restockeur les suit avec des nombres de restocks différents, SaleLinx demande
+lequel utiliser.
+
+## Délier
+
+Dans **Déjà liées**, cliquez sur **Délier** sur un lien entre deux annonces.
+Le lien est supprimé sans toucher aux annonces, qui reviennent dans les
+colonnes. Un article lié sur les trois marketplaces a plutôt un &times; à
+côté de chaque annonce («&nbsp;Délier cette annonce seulement&nbsp;»), qui n'en retire
+qu'une. Si l'une d'elles était suivie par le Restockeur, elles le restent,
+chacune avec le nombre de restocks le plus élevé.
+
+Retirer l'une des annonces du cloud supprime aussi son lien.
+
+## Retirer les autres quand l'une se vend
+
+Ajouté dans la version 1.2.2. Quand une annonce liée se vend sur Depop,
+Vinted ou eBay, SaleLinx retire les autres annonces du groupe pour que
+l'article ne se vende pas deux fois&nbsp;:
+
+- **Depop**&nbsp;: la quantité passe à 0, l'annonce apparaît donc comme épuisée.
+- **Vinted**&nbsp;: l'annonce est masquée par défaut, ou supprimée si vous l'avez
+  choisi dans le réglage **Quand un article lié est épuisé** du Restockeur.
+- **eBay**&nbsp;: l'annonce est terminée. Elle reste dans Mes annonces, vous
+  pouvez donc la remettre en vente.
+
+C'est activé par défaut. L'interrupteur **Retirer les annonces liées quand
+l’une se vend**, dans **Réglages de la liaison** (dans **Paramètres**, sous
+**Réglages avancés**), permet de le désactiver. Si vous le réactivez, il
+n'agit pas sur les ventes faites pendant qu'il était désactivé.
+
+Il a des limites&nbsp;:
+
+- **Ce n'est pas instantané.** SaleLinx repère une vente à sa vérification
+  suivante, environ toutes les 5 minutes pour Depop et Vinted et environ
+  toutes les 15 pour eBay. Un autre acheteur pourrait encore acheter
+  l'article entre-temps.
+- **Il ne tourne que tant que Chrome est ouvert avec SaleLinx en marche.**
+  Vérifier Depop et Vinted demande un onglet Depop ou Vinted ouvert. Pas
+  eBay.
+- **Il demande Pro ou Business.** Avec les autres formules, rien n'est retiré.
+- **Il laisse les annonces en ligne tant qu'il y a du stock.** C'est le cas
+  d'une annonce qui affiche plus d'un exemplaire en stock sur sa marketplace,
+  ou d'un article lié que le Restockeur suit avec au moins un restock
+  restant. Le Restockeur ne retire pas de stock pour une vente eBay, changez
+  donc le nombre vous-même.
+- **Il a besoin que vous soyez connecté.** Retirer une annonce Depop ou
+  Vinted demande un onglet connecté au compte lié à SaleLinx.
+- **Il traite quelques ventes à la fois.** Jusqu'à 5 nouvelles ventes par
+  marketplace à chaque vérification&nbsp;; les autres suivent à la suivante.
+- **Il abandonne après des échecs répétés.** SaleLinx réessaie un retrait
+  raté jusqu'à 12 fois, puis vous dit de terminer l'annonce vous-même. Une
+  vente annulée ne remet pas les autres annonces en ligne.
+- **Il ignore les ventes d'avant son activation.**
+
+Si le [Restockeur](/docs/automate/restocker) est en marche et suit l'article,
+une vente Depop ou Vinted est traitée par le Restockeur (il décompte le stock
+et republie), et SaleLinx retire quand même la copie eBay.
+
+Quand il agit, une carte vous indique ce qui a été retiré, ce qui est resté
+en ligne et ce qui a échoué. Quand une annonce est toujours en ligne, la
+carte a un bouton pour vous aider, par exemple si un onglet est fermé ou si
+vous êtes déconnecté.
+
+## Conseils
+
+- Vérifiez chaque ligne avant **Tout lier**. Deux tailles ou deux couleurs du
+  même article peuvent obtenir un score très élevé.
+- Gardez un onglet Depop et un onglet Vinted ouverts, pour que les ventes
+  soient repérées et que les autres annonces soient retirées.
+- Si vous avez plusieurs exemplaires d'un article, réglez la bonne quantité
+  sur la marketplace ou dans le Restockeur avant qu'il se vende.
+- Quand une carte indique **Toujours en ligne**, occupez-vous-en tout de
+  suite.
+
+## Formule et accès
+
+La liaison est incluse dans les formules **Pro et Business**. Avec l'essai
+gratuit et Starter, l'onglet est verrouillé et vous propose de changer de
+formule.
+
+La sauvegarde cloud, nécessaire à la liaison, est aussi en Pro et Business,
+les conditions sont donc les mêmes. Le
+[Restockeur](/docs/automate/restocker), principal utilisateur des annonces
+liées, est réservé à Business.
+
+## Étapes suivantes
+
+- [Synchronisation cloud](/docs/inventory/cloud-sync)&nbsp;: le prérequis de toute
+  liaison.
+- [Crosslist](/docs/inventory/crosslist)&nbsp;: créez la copie sur l'autre
+  marketplace, liée à l'original.
+- [Restockeur](/docs/automate/restocker)&nbsp;: décompte le stock des annonces
+  Depop et Vinted liées.

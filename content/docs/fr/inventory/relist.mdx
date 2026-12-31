@@ -4,67 +4,305 @@ export const metadata = {
     'Recréez une annonce de zéro avec retouches photo optionnelles, puis supprimez l\'originale pour qu\'elle réapparaisse comme nouveauté dans la recherche.',
   category: 'inventory',
   slug: 'relist',
-  order: 3,
-  updated: '2026-10-13',
-  tags: ['republier', 'depop', 'vinted', 'préréglages'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['republier', 'depop', 'vinted', 'ebay', 'préréglages'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Republier
 
-L'onglet **Republier** est un rafraîchissement avec du mordant. Il
-publie une copie toute neuve d'une annonce dormante, puis supprime
-l'originale. Les photos sont réenregistrées avec de petites
-modifications (et, si vous le souhaitez, le titre, la description et
-le prix) pour que la copie soit publiée comme une nouvelle annonce
-plutôt que comme un doublon de l'ancienne.
+Republier publie une copie toute neuve d'une annonce dormante, puis supprime
+l'originale. Les photos sont réenregistrées avec de petites modifications, et vous
+pouvez aussi changer le titre, la description et le prix.
 
-Résultat&nbsp;: votre article reçoit une nouvelle date de publication
-et repart vers les acheteurs comme du stock neuf. La copie est une
-annonce distincte avec son propre lien, donc les likes et les vues de
-l'ancienne ne sont pas conservés.
+Résultat&nbsp;: votre article reçoit une nouvelle date de publication et repart vers
+les acheteurs comme du stock neuf, au lieu de descendre toujours plus bas comme du
+vieux stock.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/docs/inventory/relist) pour le fonctionnement
-détaillé (publication d'abord, suppression ensuite), le lancement
-d'une republication, les articles cloud et vendus, la fenêtre
-**Confirmation de republication** (photos, titre, description, prix,
-brouillon), les remises Depop, la cadence et le quota mensuel.
-</Callout>
+La republication fonctionne sur Depop, Vinted et eBay. Sur eBay, elle termine
+l'annonce et la remet en vente, sans retouche des photos. Une enchère est remise
+en vente en tant qu'enchère, et republier une enchère qui a des offres la termine
+plus tôt et annule toutes les enchères. Vous pouvez aussi remettre en vente une
+annonce eBay terminée depuis [Mes annonces](/docs/inventory/listings)&nbsp;:
+sélectionnez-la, cliquez sur **Modifier** et choisissez **Remettre en vente** dans
+son statut.
+
+## Quand l'utiliser
+
+- Une annonce est en ligne depuis des semaines sans succès.
+- Un [rafraîchissement](/docs/inventory/refresh) ne l'a pas fait bouger.
+- Vous voulez changer le prix en même temps que la republication.
+
+La nouvelle copie est une annonce distincte avec son propre lien, donc les likes
+et les vues de l'ancienne ne sont pas conservés. Pour seulement faire remonter une
+annonce Depop sans la recréer, utilisez plutôt
+[l'onglet Rafraîchir](/docs/inventory/refresh).
+
+## Comment ça marche
+
+Pour chaque annonce Depop ou Vinted republiée, SaleLinx&nbsp;:
+
+1. Lit l'annonce en direct sur Depop ou Vinted (titre, description, prix,
+   catégorie, taille, marque, état, livraison et photos) et en garde une copie de
+   secours dans votre navigateur.
+2. Télécharge chaque photo, applique les modifications, et envoie les nouvelles
+   versions une par une.
+3. Publie la nouvelle annonce avec les changements de titre, de description et de
+   prix choisis, ou l'enregistre en brouillon si vous l'avez demandé.
+4. Si l'annonce est sauvegardée dans le cloud, transfère sa copie cloud (et tout
+   lien avec ses équivalents sur vos autres marketplaces) vers la nouvelle
+   annonce.
+5. Supprime l'originale.
+
+La publication vient d'abord et la suppression ensuite. Si la nouvelle annonce ne
+peut pas être créée, l'originale reste telle quelle et rien n'est perdu. Si la
+nouvelle annonce est en ligne mais que l'originale ne peut pas être supprimée,
+vous aurez les deux en ligne&nbsp;: vérifiez votre boutique et supprimez l'ancienne à
+la main. Sur Vinted, la copie est créée en brouillon puis publiée&nbsp;; si la
+publication échoue, vous pouvez trouver un brouillon restant dans vos brouillons
+Vinted.
+
+Sur eBay, c'est l'inverse&nbsp;: l'annonce est d'abord terminée puis remise en vente.
+Si la remise en vente échoue, l'annonce reste terminée, et le journal d'activité
+le signale. Remettez-la en vente depuis
+[Mes annonces](/docs/inventory/listings).
+
+Une photo dont le téléchargement ou l'envoi échoue est laissée hors de la nouvelle
+annonce. La republication n'échoue que si aucune photo ne passe.
+
+## Lancer une republication
+
+Ouvrez l'onglet **Republier**. Il montre vos annonces Depop, Vinted et eBay en
+ligne dans une seule liste, les plus anciennes d'abord, avec leur ancienneté&nbsp;: en
+rouge sous 3 jours, en orange de 3 à 7 jours et en vert ensuite. Les marketplaces
+désactivées dans les Paramètres sont laissées de côté. Si une marketplace sur
+laquelle vous vendez n'est pas ouverte dans un onglet (eBay compris), une fenêtre
+vous demande de l'ouvrir.
+
+1. Réduisez la liste si besoin&nbsp;: **Tous**, Depop, Vinted ou eBay, le champ de
+   recherche (il cherche dans les titres et les marques), et le filtre d'âge&nbsp;:
+   **Tout âge**, **Plus de**, **Moins de** ou **Entre**, en heures, jours ou
+   semaines.
+2. Cochez les annonces à republier. La case à gauche de la ligne de recherche
+   coche tout ce qui est sur la page en cours.
+3. Cliquez sur **Republier**. La fenêtre **Confirmation de republication**
+   s'ouvre.
+4. Vérifiez les options sous **Pour chaque article** (ci-dessous), puis la ligne
+   de chaque annonce en dessous, où vous pouvez écarter une annonce ou changer ses
+   options.
+5. Cliquez sur **Republier**. Le bouton affiche **Republier en brouillons** avec
+   votre nombre quand chaque article est réglé sur brouillon, et **Annuler les
+   enchères et republier** quand une enchère eBay cochée a des offres. Il reste
+   grisé tant que rien n'est coché ou qu'un prix n'est pas valable.
+
+Si vous cochez plus d'annonces qu'il ne vous reste de republications ce mois-ci,
+la fenêtre le dit, et seul ce nombre est republié.
+
+Pendant l'exécution, une barre de progression montre où elle en est et le temps
+restant approximatif, et chaque annonce affiche **En attente**,
+**Republication…**, **Republié**, **Échec** ou **Ignoré**. Si une autre tâche
+SaleLinx est en cours, la barre affiche **En attente dans la file** jusqu'à ce
+qu'elle finisse. À la fin, un résumé compte ce qui a été republié, ignoré, échoué
+ou pas fait. Il reste affiché jusqu'à ce que vous le fermiez ou cochiez une autre
+annonce. **Arrêter** termine l'exécution plus tôt et retire aussi les
+republications encore en file&nbsp;; SaleLinx demande d'abord.
+
+La liste est lue en direct sur vos marketplaces, elle ne montre donc que les
+annonces présentes dans votre boutique à cet instant. Le bouton de rechargement à
+côté du champ de recherche la relit.
+
+Vous pouvez aussi lancer une republication depuis
+[Stock mort](/docs/automate/dead-stock), une vue dans les Statistiques. Elle
+ouvre la même fenêtre de confirmation.
+
+### Articles du cloud et articles vendus
+
+**Afficher les articles du cloud** remplace la liste par les annonces
+sauvegardées dans le cloud qui ne sont plus en ligne sur la marketplace (**Dans le
+cloud (hors ligne)**). Cette vue sert seulement de référence&nbsp;; vous ne pouvez pas
+republier depuis elle.
+
+Les articles vendus, et les annonces que vous avez supprimées, ne sont pas dans
+l'onglet Republier. Si vous en avez sauvegardé une dans le cloud, republiez-la
+depuis **Mes annonces**&nbsp;: sélectionnez-la et utilisez **Republier** dans la barre
+de sélection. Voir [Édition en masse](/docs/inventory/bulk-editor).
+
+## La fenêtre Confirmation de republication
+
+Les options se trouvent sous **Pour chaque article** et s'appliquent à toutes les
+annonces cochées. En dessous, chaque annonce a sa propre ligne. Décochez une ligne
+pour écarter cette annonce, ou utilisez ses icônes pour activer ou désactiver les
+photos, le titre, la description, le prix ou le brouillon pour elle seule. Changer
+un interrupteur de **Pour chaque article** modifie toutes les lignes que vous
+n'avez pas changées vous-même.
+
+Les lignes eBay n'ont pas d'icône photo, et quand toutes les annonces sont sur
+eBay, les options de photos sont masquées. La ligne d'une enchère eBay indique
+qu'elle est remise en vente en tant qu'enchère, avec le même prix de départ, la
+même durée et le même prix d'achat immédiat s'il y en a un. Si elle a des offres,
+la ligne prévient que la republication termine l'enchère plus tôt et les annule
+toutes. eBay ne permet pas de terminer une enchère avec des offres dans ses
+12 dernières heures, celle-là reste donc en ligne.
+
+### Modifications des photos
+
+Activées par défaut, et recommandées. Chaque photo est pivotée, redimensionnée et
+éclaircie (ou assombrie) d'une petite valeur aléatoire, dans les limites que vous
+fixez&nbsp;:
+
+- **Rotation**&nbsp;: jusqu'à &plusmn;2&deg; par défaut (vous pouvez aller jusqu'à
+  10&deg;).
+- **Échelle**&nbsp;: jusqu'à &plusmn;2% par défaut (jusqu'à 15%).
+- **Luminosité**&nbsp;: jusqu'à &plusmn;1,8% par défaut (jusqu'à 25%).
+
+Chaque photo reçoit aussi un très léger décalage de couleur et est réenregistrée
+comme nouveau fichier JPEG. Un zoom minuscule couvre les coins qu'une rotation
+laisserait apparaître, un mince liseré sur les bords est donc rogné. L'ordre des
+photos, et celle qui est en premier, restent comme avant. L'aperçu **Avant** et
+**Après** montre votre première photo avec la moitié de chaque limite appliquée,
+et se met à jour quand vous changez les chiffres.
+
+Désactiver les **Modifications des photos** grise ses options et supprime la
+rotation, l'échelle et la luminosité. Chaque photo reçoit quand même le léger
+décalage de couleur, le petit zoom et un nouvel enregistrement, les nouveaux
+fichiers ne sont donc jamais des copies exactes des originaux.
+
+### Modifications du titre et de la description
+
+Toutes deux activées par défaut. Chacune inverse la casse de la première lettre
+d'un mot au hasard (par exemple, `vintage` devient `Vintage`), pour que le texte
+ne soit pas identique à l'original. Les deux fonctionnent aussi sur eBay, où seul
+le texte de la description change, jamais sa mise en forme. Sur eBay, les
+changements de texte et de prix sont faits après la remise en vente&nbsp;; si cette
+étape échoue, la republication compte quand même mais garde l'ancien texte et
+l'ancien prix.
+
+Depop n'a pas de champ titre séparé. Sur Depop, **Modifications du titre** change
+la première ligne de la description et **Modifications de la description** change
+le reste.
+
+### Modifications du prix
+
+Désactivées par défaut. Activez-les pour changer les prix en republiant, puis
+choisissez un changement pour toutes les annonces, et le montant&nbsp;:
+
+- **Pas de changement global**
+- **Réduire de&nbsp;%** ou **Augmenter de&nbsp;%**
+- **Réduire (fixe)** ou **Augmenter (fixe)** (un montant dans la devise de votre
+  boutique)
+
+La ligne de chaque annonce montre alors son nouveau prix dans une case. Saisissez
+par-dessus pour fixer le prix de cette annonce à la main. Votre prix reste si vous
+changez ensuite le changement global, et le bouton &#8634; à côté remet le prix
+global. Une case vide ou à zéro devient rouge (**Saisissez un prix supérieur à
+0**), et **Republier** reste grisé jusqu'à ce que vous la corrigiez. La case d'une
+enchère eBay part de son prix de départ. Depop n'accepte pas les prix inférieurs à
+1,00, un changement qui tombe plus bas est donc remonté à 1,00 sur Depop.
+
+### Enregistrer en brouillon
+
+**Enregistrer en brouillon** fait de la nouvelle copie un brouillon au lieu d'une
+annonce en ligne, sur Depop, Vinted ou eBay. L'originale est quand même supprimée
+(terminée sur eBay), l'article n'est donc plus en vente tant que vous n'avez pas
+publié le brouillon. Un brouillon eBay est enregistré via un onglet eBay&nbsp;: gardez-en
+un ouvert et connecté, sinon l'exécution ne démarre pas.
+
+## Les remises en solde sur Depop
+
+Si une annonce Depop est en solde (la grille montre son prix d'origine barré),
+SaleLinx réapplique le même pourcentage de remise à la nouvelle annonce une fois
+publiée. La remise est calculée sur le prix de la nouvelle annonce, y compris tout
+changement de prix que vous avez fait. Elle n'est pas réappliquée quand&nbsp;:
+
+- vous enregistrez en brouillon (remettez la remise après la publication), ou
+- le prix remisé tomberait sous 1,00.
+
+Si la réapplication de la remise échoue, la republication aboutit quand même et la
+nouvelle annonce reste à plein tarif.
+
+## La cadence
+
+**Réglages de republication** est une carte dans l'onglet **Paramètres**, sous
+**Réglages avancés**. Elle contient **Secondes entre les annonces**&nbsp;: le temps
+minimum que SaleLinx attend après chaque annonce, avec jusqu'à 30 secondes
+ajoutées au hasard. Il commence à 30 secondes et ne peut pas descendre plus bas,
+et il s'applique sur Depop, Vinted et eBay. Vinted attend toujours au moins 90
+secondes, quoi que vous saisissiez. Les longues exécutions Depop et Vinted font
+aussi parfois une pause plus longue (la file d'attente affiche **En repos**), une
+grosse exécution peut donc rester inactive plusieurs minutes en cours de route.
+C'est normal.
+
+Chaque republication prend aussi un certain temps en elle-même, plus long pour les
+annonces avec beaucoup de photos, car les photos sont envoyées une par une avec de
+courtes pauses. Vous pouvez fermer le panneau pendant l'exécution, mais gardez un
+onglet ouvert sur chaque marketplace où vous republiez. Les autres tâches SaleLinx
+attendent dans la file jusqu'à la fin de l'exécution.
 
 ## Préréglages
 
-Le sélecteur de préréglages en haut de **Réglages de republication**
-enregistre les réglages de republication sous un nom&nbsp;: les
-secondes entre deux annonces, plus chaque option de la fenêtre
-**Confirmation de republication** (modifications des photos, du titre
-et de la description, changement de prix, enregistrement en
-brouillon). Choisir un préréglage remplit tout d'un coup. Deux sont
-intégrés&nbsp;:
+Le sélecteur de préréglages en haut des **Réglages de republication** enregistre
+les réglages de republication sous un nom&nbsp;: les secondes entre les annonces, plus
+les options **Pour chaque article** de la fenêtre Confirmation de republication
+(modifications des photos, du titre et de la description, changement de prix, et
+enregistrement en brouillon). Les choix faits sur une seule ligne ne sont pas
+enregistrés. Choisir un préréglage remplit tout d'un coup. Deux sont intégrés&nbsp;:
 
-- **Par défaut** - 10 secondes entre deux annonces&nbsp;;
-  modifications de photos activées, à &plusmn;2&deg; de rotation,
-  &plusmn;2&nbsp;% d'échelle et &plusmn;1,8&nbsp;% de
-  luminosité&nbsp;; changements de titre et de description
-  activés&nbsp;; changement de prix désactivé&nbsp;; brouillon
-  désactivé.
-- **Prudent** - 20 secondes entre deux annonces, et chaque
-  republication est enregistrée en brouillon. Plus lent, et rien n'est
-  mis en ligne tant que vous ne l'avez pas publié (les originales sont
-  tout de même supprimées).
+- **Par défaut**&nbsp;: 30 secondes entre les annonces&nbsp;; modifications de photos
+  activées, à &plusmn;2&deg; de rotation, &plusmn;2% d'échelle et &plusmn;1,8% de
+  luminosité&nbsp;; changements de titre et de description activés&nbsp;; changement de prix
+  désactivé&nbsp;; brouillon désactivé.
+- **Prudent**&nbsp;: 60 secondes entre les annonces, et chaque republication arrive en
+  brouillon. Plus lent, et rien n'est mis en ligne tant que vous ne l'avez pas
+  publié (les originales sont quand même supprimées).
 
-Modifiez un réglage à la main et le sélecteur signale les valeurs
-comme non enregistrées&nbsp;; vous pouvez alors les enregistrer
-comme préréglage à vous. Enregistrer sous le nom d'un de vos
-préréglages existants demande confirmation avant de l'écraser, et
-les noms intégrés ne peuvent pas être réutilisés. Vos propres
-préréglages peuvent être supprimés après confirmation&nbsp;; les
-intégrés, non.
+Modifiez un réglage à la main et le sélecteur garde le nom du préréglage avec un
+point à côté, pour montrer que les valeurs ont changé. Son menu propose alors
+**Enregistrer comme nouveau…**, **Annuler les modifications** et, pour un de vos
+préréglages, **Enregistrer les modifications**. Enregistrer sous le nom d'un de
+vos préréglages existants demande confirmation avant de l'écraser, et les noms
+intégrés ne peuvent pas être réutilisés. Vos propres préréglages peuvent être
+supprimés après confirmation&nbsp;; les intégrés, non.
 
-Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;:
-ils survivent à une réinstallation et vous suivent sur un autre
-ordinateur. Voir
-[Compte et abonnement](/docs/getting-started/account-and-subscription)
-pour la synchronisation, la déconnexion et la sélection par appareil.
+Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;: ils survivent à une
+réinstallation et vous suivent sur un autre ordinateur. Voir
+[Compte et abonnement](/docs/getting-started/account-and-subscription) pour la
+synchronisation, la déconnexion et la sélection par appareil.
+
+## Conseils
+
+- Republiez d'abord quelques vieilles annonces et vérifiez qu'elles sont bien
+  avant de lancer un gros lot.
+- Essayez **Enregistrer en brouillon** pour contrôler chaque copie avant sa mise
+  en ligne. L'article n'est plus en vente tant que vous ne l'avez pas publié.
+- Utilisez le filtre d'âge pour ne garder que les annonces en ligne depuis un
+  moment.
+- Ne republiez pas pour un simple petit changement de prix. Modifiez-le plutôt
+  dans [Mes annonces](/docs/inventory/listings).
+
+## Formule et quota
+
+La republication est dans toutes les formules, Basique comprise, avec un quota
+mensuel de republications plus élevé sur les formules supérieures. Voir
+[les tarifs](/pricing) pour les chiffres actuels.
+
+- Chaque republication qui aboutit compte une fois, sur n'importe quelle
+  marketplace. Les échecs ne comptent pas.
+- Le quota se remet à zéro au début de chaque mois civil (UTC).
+- Si vous sélectionnez plus d'annonces qu'il ne vous en reste, l'exécution est
+  réduite à ce qui reste et le panneau vous le dit.
+- La carte **Abonnement** dans l'onglet Paramètres montre ce qu'il vous reste.
+  Voir [Paramètres](/docs/getting-started/settings).
+
+Si vous voulez seulement un coup de pouce plus léger en visibilité (sans supprimer
+ni republier), [l'onglet Rafraîchir](/docs/inventory/refresh) est l'option plus
+douce sur Depop.
+
+## Étapes suivantes
+
+- [Rafraîchir](/docs/inventory/refresh)&nbsp;: l'option plus douce.
+- [Édition en masse](/docs/inventory/bulk-editor)&nbsp;: republiez les articles vendus
+  sauvegardés dans le cloud, et d'autres actions sur les annonces sélectionnées.
+- [Stock mort](/docs/automate/dead-stock)&nbsp;: trouvez les annonces à republier.
+- [Restockeur](/docs/automate/restocker)&nbsp;: republiez les articles que vous avez en
+  plusieurs exemplaires quand l'un se vend.

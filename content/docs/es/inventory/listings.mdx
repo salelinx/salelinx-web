@@ -4,34 +4,345 @@ export const metadata = {
     'La pestaña Mis anuncios reúne tus anuncios de Depop, Vinted y eBay en una sola cuadrícula que puedes buscar, filtrar, ordenar y gestionar en lote.',
   category: 'inventory',
   slug: 'listings',
-  order: 1,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['anuncios', 'inventario', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Mis anuncios
 
-**Mis anuncios** es la primera pestaña del panel de SaleLinx. Reúne tus
-anuncios de Depop, Vinted y eBay en una sola cuadrícula, con el logo de
-la marketplace en cada fila para que siempre sepas dónde está cada
-artículo. Desde aquí puedes buscar, filtrar y ordenar todo tu
-catálogo, y luego seleccionar anuncios y actuar sobre ellos en lote
-con el [editor masivo](/docs/inventory/bulk-editor).
+**Mis anuncios** es la primera pestaña del panel de SaleLinx. Reúne tus anuncios
+de Depop, Vinted y eBay en una sola cuadrícula, con el logotipo de la marketplace
+en cada fila para que siempre sepas dónde está cada artículo. Desde aquí puedes
+buscar, filtrar y ordenar todo tu catálogo, seleccionar anuncios y actuar sobre
+ellos en lote, o crear un anuncio nuevo en varias marketplaces a la vez con
+**Crear anuncio**.
 
-SaleLinx lee tus anuncios a través de tus pestañas abiertas de Depop y
-Vinted. Si la cuadrícula está vacía la primera vez que la abres,
-navega por tu tienda o abre uno de tus anuncios en Depop o Vinted y se
-irá llenando. Los anuncios de eBay llegan directamente desde eBay en
-cuanto vinculas tu cuenta, y los editas desde el panel: selecciónalos y
-haz clic en **Editar**.
+## De dónde salen los anuncios
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/inventory/listings) para de dónde salen
-los anuncios y el indicador de sincronización, las columnas de la
-cuadrícula, la búsqueda, los filtros, **Filtrar y ordenar**, los
-**Preajustes**, la selección, la sincronización en la nube, los
-anuncios de eBay, las columnas del Restocker, el idioma y el tema.
-</Callout>
+SaleLinx lee tus anuncios de Depop y Vinted a través de tus pestañas abiertas de
+las marketplaces. Si la cuadrícula está vacía la primera vez que la abres, navega
+por tu tienda o abre uno de tus anuncios en Depop o Vinted y se rellenará. Los
+anuncios de eBay llegan directamente de eBay una vez vinculada tu cuenta
+(consulta *Anuncios de eBay* más abajo).
+
+Encima de la cuadrícula hay un estado de sincronización para cada marketplace.
+Dice hace cuánto se leyó esa marketplace, como **Ahora** o **12min**, y su
+color indica lo reciente que es:
+
+- **Verde**: leída en los últimos cinco minutos. Mientras haya una pestaña de la
+  marketplace abierta, SaleLinx vuelve a leer tus anuncios en segundo plano para
+  mantenerse dentro de ese margen.
+- **Ámbar**: hace entre 5 minutos y dos horas, o la última lectura llegó
+  incompleta.
+- **Rojo**: hace más de dos horas, nunca leída (**Sin sincronizar**), sin ninguna
+  pestaña de la marketplace abierta, sin sesión iniciada, o con la sesión
+  iniciada en una cuenta distinta de la que vinculaste.
+- **Gris**: esa cuenta de la marketplace aún no está vinculada a SaleLinx.
+
+Cuando hay algo que arreglar, el estado te ofrece en su lugar una solución con un
+clic: **Abrir**, **Recargar**, **Entrar**, **Vincular**, **Reconectar**,
+**Reintentar** o **Cuenta incorrecta**.
+
+Haz clic en el estado de una marketplace para volver a leer solo esa, y el botón
+de actualizar («Actualizar anuncios de todas las plataformas») vuelve a leer todas
+las marketplaces en las que vendes. Esto solo actualiza lo que SaleLinx sabe de
+tus anuncios. No sube nada en los resultados de búsqueda de la marketplace; para
+eso, usa la [pestaña Refrescar](/docs/inventory/refresh).
+
+## Qué muestra la cuadrícula
+
+Cada fila es un anuncio, con estas columnas:
+
+- **Artículo**: el título, con la marca y la talla debajo. Un icono de cadena
+  marca los anuncios vinculados, y aparece una etiqueta **En cola** mientras el
+  anuncio está esperando otra tarea.
+- **Sitio**: el logotipo de Depop, Vinted o eBay. Los anuncios vinculados
+  comparten una fila, con una línea por cada marketplace en la que están (dos o
+  las tres), y las demás columnas muestran un valor para cada una.
+- **Estado**: activo, vendido, borrador, oculto o retrasado (Vinted todavía lo
+  está revisando). Un anuncio que eliminaste en la marketplace aparece como
+  **Eliminado**, y su copia en la nube se conserva para que puedas republicarlo.
+  Un anuncio de eBay que ha finalizado aparece como **Retirado**, y una subasta
+  terminada como **Subasta finalizada**. Un botón **Sincronizar** significa que
+  SaleLinx aún no lo ha leído; haz clic para sincronizar esa marketplace ahora.
+- **Precio**: un anuncio de Depop rebajado muestra el precio original tachado
+  encima del precio de oferta. Una subasta de eBay en curso muestra una etiqueta
+  **Subasta** junto al precio, con el número de pujas debajo. Pasa el ratón por
+  la etiqueta para ver las pujas, la fecha de fin, el precio inicial y el precio
+  de Cómpralo ya, si lo hay.
+- **Descuento**: el porcentaje de oferta de Depop, si lo hay.
+- **Vistas** y **Likes**.
+- **Destacado**: un icono de cohete cuando el anuncio está destacado.
+- **Restock** y **Cant**: el interruptor del Restocker y cuántas reposiciones
+  quedan (ver más abajo).
+- **Publicado**: la fecha y hora en que se publicó el anuncio. Vinted no comparte
+  esto en todos los anuncios, así que algunas filas de Vinted muestran una fecha
+  estimada sin hora. Pasa el ratón por encima para ver los detalles.
+- **Cloud**: el interruptor de la copia en la nube, uno por marketplace en una
+  fila vinculada.
+
+Haz clic en la cabecera de una columna para ordenar por ella. Usa los controles de
+página encima de la cuadrícula para moverte entre páginas y para mostrar entre 10
+y 200 filas a la vez.
+
+Haz doble clic en una fila para abrir el anuncio en la marketplace en una pestaña
+nueva. Un borrador de Vinted se abre en el formulario de edición de Vinted, un
+anuncio activo de eBay se abre en el formulario de edición de eBay, y una pareja
+vinculada pregunta qué marketplace abrir.
+
+## Buscar
+
+El cuadro de búsqueda va filtrando la cuadrícula mientras escribes. Busca en el
+título y la marca de los anuncios que ya están en SaleLinx. No busca en las
+propias marketplaces.
+
+## Filtrar
+
+La barra encima de la cuadrícula tiene filtros rápidos:
+
+- **Plataforma**: **Todos**, o cualquiera de Depop, Vinted y eBay. Elige más de una
+  para verlas juntas.
+- **Vinculados** y **Sin vincular**: los botones de cadena de al lado muestran solo
+  los anuncios que están, o no están, vinculados entre marketplaces. Con
+  **Vinculados** activado, **Solo estos** conserva los anuncios vinculados
+  exactamente en las marketplaces que elegiste.
+- **Estado**: **Todos**, **Activos**, **Vendidos** o **Borrador**. La flecha que
+  hay después («Más estados») abre **Ocultos** y **Retrasados**.
+- **Nube**: el botón de la nube va pasando por todos los anuncios, solo los
+  guardados en la nube y los que no están guardados en la nube.
+
+Los filtros se combinan entre sí y con el cuadro de búsqueda. Vinted +
+**Activos** + «jeans» reduce la cuadrícula a los anuncios activos de Vinted con
+«jeans» en el título o la marca.
+
+### Filtros avanzados y ordenación
+
+**Avanzado** abre dos filas más para vistas más precisas:
+
+1. En la fila **Filtrar:**, haz clic en **+ Añadir** y crea una regla con un campo,
+   una comparación y un valor. Los campos numéricos (**Precio**, **Descuento**,
+   **Vistas**, **Likes**, **Cantidad**, **Antigüedad (días)**) admiten **al
+   menos**, **como máximo**, **exactamente**, **más de** o **menos de**.
+   **Título** admite **contiene** o **excluye**. **Restock** y **Destacado**
+   admiten **Sí** o **No**. Un anuncio tiene que cumplir todas las reglas para
+   quedarse en la cuadrícula. **Borrar filtros** las quita.
+2. En la fila **Ordenar:**, haz clic en **+ Añadir** para añadir niveles de
+   ordenación, por ejemplo precio y luego fecha de publicación. **Restablecer
+   orden** devuelve el orden a los publicados más recientes primero.
+
+Por ejemplo, «Antigüedad (días) más de 30» junto con «Likes como máximo 2»
+encuentra anuncios antiguos que no interesan a nadie.
+
+### Preajustes
+
+**Preajustes** guarda una vista que usas a menudo para recuperarla con un clic.
+
+1. Configura los filtros y el orden que quieras.
+2. Abre **Preajustes** y haz clic en **+ Guardar vista actual**.
+3. Ponle un nombre y pulsa Intro.
+
+Un preajuste recuerda la plataforma, los filtros de **Vinculados**, estado y nube,
+tus reglas de filtro y tu orden. No conserva el texto de búsqueda. Elige un
+preajuste en el menú para aplicarlo. Mientras hay uno aplicado, el botón muestra
+su nombre, y la &times; de al lado te devuelve a la vista predeterminada. Puedes
+guardar hasta 20.
+
+Estos preajustes se guardan en el navegador de este ordenador. No siguen a tu
+cuenta a otro navegador u ordenador.
+
+## Seleccionar anuncios
+
+- **Haz clic en una fila** para seleccionarla, y vuelve a hacer clic para
+  deseleccionarla.
+- **Mayús+clic**: haz clic en una fila y luego Mayús+clic en otra para seleccionar
+  todas las filas intermedias.
+- **La casilla de la cabecera** selecciona todas las filas de la página actual.
+  Para coger todos los anuncios que coinciden con tus filtros, haz clic en
+  **Seleccionar todo** con el número de anuncios, que aparece entonces.
+- **Arrastrar**: mantén pulsada una fila y arrastra arriba o abajo para
+  seleccionar una serie de filas. Empieza a arrastrar en una fila ya seleccionada
+  para deseleccionar.
+
+Tu selección se conserva al cambiar de página. Las filas que están en cola para
+otra tarea, o que todavía se están guardando en la nube, no se pueden seleccionar
+hasta que terminan.
+
+En cuanto hay algo seleccionado, aparece una barra de herramientas con el número
+de seleccionados y todas las acciones que les corresponden: editar, descuento,
+duplicar, crosslist, nube, vincular, exportar, eliminar y más. Cada una se explica
+paso a paso en el [Editor masivo](/docs/inventory/bulk-editor).
+
+## Crear anuncio
+
+**Crear anuncio**, en la parte superior de la pestaña, crea de una vez un anuncio
+nuevo en Depop, Vinted y eBay, los que quieras. Úsalo para un artículo nuevo que
+todavía no está publicado en ningún sitio. Para copiar algo ya publicado, usa
+[Crosslist](/docs/inventory/crosslist).
+
+Al abrirse el formulario, SaleLinx comprueba que cada marketplace vinculada tenga
+una pestaña abierta con la sesión en la cuenta correcta, y ofrece una solución
+para la que no la tenga.
+
+1. En **Dónde publicarlo**, elige las marketplaces. Solo aparecen las marketplaces
+   en las que vendes, y la que aún no has vinculado sale en gris.
+2. Añade **Fotos**: arrástralas o haz clic para elegirlas. La primera es la
+   portada. Depop admite hasta 8 fotos, Vinted 20 y eBay 24, y una marketplace que
+   admite menos de las que añadiste recibe las primeras.
+3. Rellena los **Detalles**: **Título**, **Descripción**, **Categoría**,
+   **Precio** (en la moneda de tu tienda), **Estado**, **Marca**, **Color** (hasta
+   dos) y **Talla**. Los títulos de eBay tienen un límite de 80 caracteres y los de
+   Vinted de 100. Con Vinted elegido hay además **Tamaño del paquete**, y con eBay
+   elegido, las características del artículo que eBay pide para la categoría.
+4. Revisa la fila de cada marketplace y haz clic en **Crear anuncio** (o **Crear
+   anuncios** para más de una marketplace).
+
+Una vez has añadido una foto, **Autorrellenar**, junto al título del formulario,
+lee tu primera foto y rellena lo que puede: el título, la descripción, la marca,
+los colores y la categoría, y con eBay elegido y una categoría puesta, las
+características del artículo de eBay. Solo rellena campos vacíos, así que lo que
+hayas escrito se queda igual. Necesita una pestaña de Depop abierta (o eBay
+elegido con una categoría). Revisa lo que ha rellenado antes de crear.
+
+Eliges la categoría y la talla de las listas de una marketplace (las de Vinted si
+Vinted está elegido; si no, las de Depop; si no, las de eBay), y SaleLinx ajusta
+las demás a ella. La fila de cada marketplace muestra la categoría que ha
+encontrado. Haz clic en **Editar** en una fila para corregir su categoría y talla
+(en eBay, su estado y características), y luego en **Listo**. Si no ha coincidido
+nada, la fila dice **No hay coincidencia. Elige una con Editar.**
+
+El botón sigue en gris hasta que el anuncio está listo, y el formulario muestra lo
+primero que hay que arreglar: **Elige al menos un marketplace.**, **Añade al menos
+una foto.**, **Añade un título.**, **Añade una descripción.**, **Añade un
+precio.**, después cualquier límite de una marketplace, como **Vinted pide un
+título y una descripción de al menos 5 caracteres.**, y luego **Elige una
+categoría.** Pasa el ratón por el botón para verlo todo a la vez. Si a una
+marketplace solo le faltan algunos datos, el primer clic los anota debajo de cada
+uno, y el botón pasa a ser **Crear de todos modos**.
+
+Debajo de las marketplaces hay tres interruptores, todos activados cada vez que
+abres el formulario:
+
+- **Guardar como borradores**: los anuncios se crean como borradores para que los
+  revises. Desactivado los publica: eBay se publica al momento, y Depop y Vinted
+  se publican una vez creados. Con eBay elegido y esto desactivado, antes se
+  muestra en su fila la tarifa de eBay.
+- **Guardar en la nube**: conserva todas las copias en tu copia en la nube, para
+  que puedas republicarlas o reponerlas más adelante.
+- **Vincularlos entre sí**: vincula los anuncios nuevos, de modo que una venta en
+  uno actualiza los demás. Necesita la copia en la nube activada y dos o más
+  marketplaces.
+
+Los dos últimos necesitan un plan con sincronización en la nube, y sin él no
+aparecen.
+
+Después de pulsar el botón, SaleLinx revisa tus pestañas una vez más (está
+**Cancelar** por si cambias de idea), luego el formulario se cierra y los anuncios
+se crean en segundo plano. Aparecen en la [cola](/docs/getting-started/queue) como
+**Crear anuncio**, y un mensaje te dice qué se ha creado y qué no. Depop y Vinted
+necesitan una pestaña abierta, y los borradores de eBay necesitan una pestaña de
+eBay con la sesión iniciada. Con **Guardar como borradores** desactivado, eBay
+necesita además tu envío configurado, y los borradores de Depop y Vinted se
+publican de uno en uno después de crearlos todos.
+
+El formulario conserva lo que has escrito si lo cierras antes de crear;
+**Restablecer** lo borra. Si una marketplace falla, vuelve a abrir **Crear
+anuncio**: muestra **No creado en** con el motivo, un botón **Reintentar** que
+crea solo lo que falta y **Descartar** para olvidarlo (lo que ya se ha creado se
+queda). Si dice que se detuvo mientras creaba un anuncio, revisa antes tus
+borradores en esa marketplace para no crearlo dos veces.
+
+Para partir de un borrador que ya tienes, selecciona solo su fila y haz clic en
+**Crear anuncio** en la barra de selección. El formulario se abre relleno con el
+borrador. Un borrador de Depop o Vinted se actualiza en el mismo sitio, y un
+borrador de eBay se sustituye por el nuevo. Si el borrador ya está vinculado, las
+marketplaces en las que está dicen «Ya publicado aquí y vinculado. Las copias
+nuevas se unen al vínculo.».
+
+La primera marketplace en la que se crea un anuncio es gratis. Cada una más cuenta
+como un crosslist, que se comprueba contra tu cupo mensual antes de crear nada. Si
+no te quedan suficientes, el formulario lo dice, por ejemplo **Solo te quedan 2
+crosslists este mes**, con un botón **Mejorar plan**.
+
+## Sincronización en la nube
+
+El interruptor **Cloud** de cada fila guarda los datos y fotos de ese anuncio en
+tu cuenta de SaleLinx. Forma parte de los planes Pro y Business. Se pueden activar
+anuncios activos y borradores. Los vendidos y eliminados que ya están guardados se
+pueden desactivar para limpiar. Desactivar un anuncio vinculado también lo
+desvincula, así que SaleLinx pregunta antes (**Desactivar y desvincular**).
+
+Los borradores creados por [Crosslist](/docs/inventory/crosslist) o por Crear
+anuncio con **Guardar en la nube** activado se guardan solos.
+
+Los anuncios guardados en la nube son los que hacen posible vincular, republicar
+artículos vendidos y el Restocker. Consulta
+[Sincronización en la nube](/docs/inventory/cloud-sync) para verlo todo.
+
+## Anuncios de eBay
+
+Una vez conectado eBay (consulta
+[Conecta tu primera marketplace](/docs/getting-started/connect-your-first-marketplace)),
+tus anuncios activos de eBay aparecen en la cuadrícula, junto con tus borradores
+de eBay y los que se vendieron o finalizaron en los últimos 60 días. El estado de
+sincronización de eBay y el botón de filtro de eBay solo aparecen cuando eBay está
+vinculado. SaleLinx consulta eBay como mucho cada 15 minutos, así que su estado
+suele estar en ámbar entre consultas; el botón de actualizar o el estado de eBay
+traen tus anuncios al momento. Si el estado dice **Reconectar**, haz clic y vuelve
+a vincular eBay en Ajustes.
+
+Para editar anuncios de eBay, selecciónalos y haz clic en **Editar** (consulta
+[Editor masivo](/docs/inventory/bulk-editor)). Una tarjeta de eBay tiene el título,
+la descripción, el precio, la cantidad, las fotos, la categoría, el estado y las
+características del artículo, y **Guardar cambios** los envía directamente a eBay.
+Cada tarjeta tiene además **Permitir ofertas** con una **Oferta mínima**; los
+vendedores de empresa pueden añadir un precio de aceptación automática, y los
+particulares de eBay UK ven un cuadro **El comprador paga** con la tarifa de
+protección al comprador de eBay incluida.
+
+- **Finalizar**, en el estado de la tarjeta, termina el anuncio.
+- Una subasta no se puede editar en SaleLinx. Su tarjeta te enlaza a eBay, y los
+  cambios en lote la omiten.
+- Un anuncio **Retirado** solo se puede volver a publicar: elige **Republicar** en
+  su estado y guarda, y edítalo cuando vuelva a estar en venta.
+- eBay no permite eliminar, así que **Eliminar** termina el anuncio y lo quita de
+  la cuadrícula.
+- Si eBay ha retirado un anuncio, su tarjeta lo dice y explica por qué. No se puede
+  editar ni republicar; elimínalo para quitarlo de la cuadrícula.
+
+## Columnas del Restocker
+
+El interruptor **Restock** y el contador **Cant** inician y gestionan la reposición
+de una fila. Necesitan el plan Business y un anuncio guardado en la nube y todavía
+activo (o que ya se está reponiendo). No funcionan en filas de eBay. Consulta
+[Restocker](/docs/automate/restocker) para el proceso completo.
+
+## Consejos
+
+- Deja **Guardar como borradores** activado hasta que hayas revisado algunos
+  resultados en cada marketplace, sobre todo las categorías asignadas.
+- Añade primero tu mejor foto y pulsa **Autorrellenar** antes de escribir, ya que
+  solo rellena campos vacíos.
+- Si vendes en Vinted, déjalo elegido mientras rellenas: eliges de su lista de
+  categorías, que es la más detallada para ropa.
+- Si un estado de sincronización no está en verde, haz clic en él y usa la solución
+  que ofrece antes de una acción en lote.
+
+## Idioma y tema
+
+El panel está disponible en inglés, francés, español y alemán, con temas claro y
+oscuro. Tus anuncios se quedan en el idioma en que los escribiste. SaleLinx nunca
+traduce el texto de tus anuncios.
+
+## Siguientes pasos
+
+- [Editor masivo](/docs/inventory/bulk-editor): todo lo que puedes hacer con los
+  anuncios seleccionados.
+- [Crosslist](/docs/inventory/crosslist): copia anuncios entre marketplaces.
+- [Refrescar](/docs/inventory/refresh): sube anuncios a la parte superior de tu
+  tienda.
+- [Sincronización en la nube](/docs/inventory/cloud-sync): guarda tus anuncios en
+  tu cuenta de SaleLinx.
+- [Restocker](/docs/automate/restocker): vuelve a publicar automáticamente cuando
+  se vende un artículo reponible.

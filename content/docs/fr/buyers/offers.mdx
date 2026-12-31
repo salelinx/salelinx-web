@@ -1,70 +1,177 @@
 export const metadata = {
   title: 'Offres',
   description:
-    'Offres en attente de Depop et Vinted dans une seule boîte. Acceptez, refusez ou contrez depuis le panneau sans ouvrir la marketplace.',
+    'Offres Depop, Vinted et eBay en attente dans une seule boîte. Acceptez, refusez ou faites une contre-offre depuis le panneau.',
   category: 'buyers',
   slug: 'offers',
-  order: 1,
-  updated: '2026-10-13',
-  tags: ['offres', 'depop', 'vinted', 'préréglages'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['offres', 'depop', 'vinted', 'préréglages', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Offres
 
-L'onglet **Offres** rassemble vos offres en attente de Depop et Vinted
-en un seul endroit, en deux colonnes côte à côte. La colonne de la
-marketplace sur laquelle vous naviguez est à gauche. Chaque carte
-affiche l'article, le pseudo de l'acheteur, le moment où l'offre est
-arrivée, le montant de l'offre, votre prix affiché et la remise
-demandée, avec trois boutons&nbsp;: **Accepter**, **Refuser** et
-**Contre-offre**.
+L'onglet **Offres** rassemble vos offres Depop, Vinted et eBay en attente au
+même endroit, une colonne par marketplace, côte à côte. La colonne de la
+marketplace sur laquelle vous naviguez est à gauche. Chaque carte montre
+l'article, le nom d'utilisateur de l'acheteur, la date de l'offre, son
+montant, votre prix affiché et la remise demandée, avec trois boutons&nbsp;:
+**Accepter**, **Refuser** et **Contre-offre**.
 
-L'onglet héberge aussi le bloc
-[Acceptation automatique](/docs/automate/auto-offers) en haut, pour
-accepter les offres au-dessus d'un seuil sans avoir à cliquer.
+La barre d'outils indique combien d'offres sont en attente, et le même nombre
+s'affiche à côté de **Offres** dans la barre latérale. Son bouton
+**Acceptation auto** ouvre
+l'[acceptation automatique des offres](/docs/automate/auto-offers), pour
+accepter les offres au-dessus d'un seuil sans cliquer vous-même. Un point vert
+sur le bouton indique qu'elle est activée.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/docs/buyers/offers) pour ce qui s'affiche,
-le filtre d'âge des offres (Vinted), les actions et la contre-offre
-rapide, l'actualisation, le cache Vinted partagé avec Messages et les
-paliers d'abonnement.
-</Callout>
+Offres couvre Depop, Vinted et eBay. Sur eBay, il affiche les offres directes
+(Best Offer), que vous pouvez accepter, refuser ou contrer ici. Les options
+d'offres d'eBay se règlent toujours sur chaque annonce, dans son éditeur, dans
+[Mes annonces](/docs/inventory/listings).
+
+## Ce qui s'affiche
+
+- **Depop**&nbsp;: les offres sur vos annonces en vente qui attendent votre
+  réponse.
+- **Vinted**&nbsp;: les offres que des acheteurs ont faites dans vos conversations
+  et auxquelles vous n'avez pas encore répondu. Les offres que vous avez
+  faites en tant qu'acheteur ne sont pas affichées. SaleLinx vérifie jusqu'à
+  vos 200 dernières conversations de la période.
+- **eBay**&nbsp;: les offres directes qui attendent votre réponse. eBay laisse
+  48 heures pour chacune. Ses cartes reprennent le titre et la photo de
+  l'annonce dans Mes annonces.
+
+Les offres sur un lot (plusieurs articles dans une même offre Vinted) listent
+chaque article du lot dans la carte. Une offre eBay portant sur plusieurs
+exemplaires d'un article indique combien (**pour 2**, par exemple). Sur Depop
+et Vinted, si l'acheteur a déjà fait des offres, **Avant** sur la carte les
+liste, avec vos contre-offres et si chacune a été acceptée, refusée ou
+contrée.
+
+Une colonne sans rien en attente affiche **Aucune nouvelle offre**. Quand vous
+ouvrez l'onglet, SaleLinx vérifie que Depop et Vinted sont ouverts dans un
+onglet, et une fenêtre vous demande d'ouvrir celui qui manque. eBay n'a besoin
+d'aucun onglet. Si une marketplace reste injoignable, sa colonne le dit au
+lieu d'afficher une liste vide. La colonne d'une marketplace que vous n'avez
+pas liée est floutée, avec une invitation à lier le compte dans les
+Paramètres. Une marketplace désactivée dans les Paramètres n'a pas de colonne.
+
+## La période et le tri
+
+La liste **Période** fixe jusqu'où SaleLinx remonte&nbsp;: 1, 3, 5, 7, 14 ou
+30 jours (3 par défaut). Elle s'applique à toutes les colonnes, mais compte
+surtout sur Vinted, où les vieilles conversations s'accumulent. Les offres
+Depop et eBay expirent de toute façon en un jour ou deux.
+
+**Trier les offres** classe chaque colonne par **Plus récentes** (par défaut),
+**Plus anciennes** ou **Meilleures offres**, qui place la plus petite remise
+en premier. Les deux reviennent à leur valeur par défaut au rechargement du
+panneau.
+
+## Répondre à une offre
+
+Chaque carte a trois boutons&nbsp;:
+
+- **Accepter**&nbsp;: accepte l'offre de l'acheteur sur la marketplace.
+- **Refuser**&nbsp;: refuse l'offre.
+- **Contre-offre**&nbsp;: ouvre une case de prix. Saisissez un prix supérieur à
+  l'offre de l'acheteur et pas plus élevé que votre prix affiché, puis appuyez
+  sur **Envoyer** (ou Entrée). **Annuler** ferme la case sans envoyer.
+
+Après votre action, la carte affiche le résultat pendant deux secondes
+(**Acceptée**, **Refusée**, ou **Contre-offre à** avec votre prix), puis
+quitte la liste. Une courte ligne en bas de la colonne en garde la trace, et
+une colonne que vous avez vidée affiche **Tout est traité**. Si l'offre avait
+déjà expiré ou reçu une réponse, la carte affiche plutôt **Expirée ou déjà
+traitée**. Si une action échoue pour une autre raison, la carte reste avec une
+erreur pour que vous puissiez réessayer.
+
+Les actions sur les offres passent devant les autres tâches SaleLinx en
+attente sur la même marketplace, elles partent donc vite même quand un bot
+tourne.
+
+## Actualiser
+
+Les offres se chargent à l'ouverture de l'onglet. Le bouton **Actualiser** (la
+flèche circulaire de la barre d'outils) recharge toutes les marketplaces.
+L'onglet ne se recharge pas à intervalles réguliers pendant que vous le
+regardez, mais il le fait après que l'acceptation automatique a accepté une
+offre. Quand vous êtes sur un autre onglet, SaleLinx vérifie toutes les
+5 minutes pour que le compteur à côté de **Offres** reste à jour. Une toute
+nouvelle conversation Vinted ou offre eBay peut mettre quelques minutes à
+apparaître, car SaleLinx les réutilise pendant deux minutes pour éviter les
+requêtes répétées.
+
+## En commun avec Messages
+
+Sur Vinted, Offres et [Messages](/docs/buyers/messages) partagent la boîte et
+les conversations déjà chargées par SaleLinx&nbsp;: ouvrir les deux onglets ne
+charge pas deux fois les mêmes échanges. Accepter, refuser ou faire une
+contre-offre efface cette copie enregistrée, vous ne voyez donc jamais une vue
+périmée.
+
+## Pas de refus groupé
+
+Il n'y a pas de bouton pour refuser plusieurs offres à la fois. Répondez carte
+par carte, ou laissez expirer celles dont vous ne voulez pas.
 
 ## Préréglages d'acceptation automatique
 
-Les réglages de l'[acceptation automatique](/docs/automate/auto-offers)
-ont un sélecteur de préréglages en haut. Un préréglage enregistre le
-pourcentage minimum du prix demandé, le prix plancher, les plateformes
-à vérifier (Depop, Vinted) et la fréquence de vérification. Choisir un
+La fenêtre d'[acceptation automatique](/docs/automate/auto-offers) a un
+sélecteur de préréglages sous ses réglages. Un préréglage enregistre le
+pourcentage minimum du prix demandé, le prix plancher, les plateformes à
+vérifier (Depop, Vinted, eBay) et la fréquence de vérification. Choisir un
 préréglage remplit tous les réglages d'un coup, et pour l'acceptation
-automatique le préréglage choisi devient la règle active immédiatement.
-Deux sont intégrés&nbsp;:
+automatique le préréglage choisi devient la règle active immédiatement. Deux
+sont intégrés&nbsp;:
 
-- **Par défaut** - 90&nbsp;% du prix demandé, pas de plancher, les
-  deux plateformes, vérification toutes les 15&nbsp;minutes.
-- **Prudent** - 95&nbsp;% du prix demandé, pas de plancher, les deux
-  plateformes, vérification toutes les 30&nbsp;minutes.
+- **Par défaut**&nbsp;: 90&nbsp;% du prix demandé, pas de plancher, aucune plateforme
+  cochée, vérification toutes les 10 minutes.
+- **Prudent**&nbsp;: 95&nbsp;% du prix demandé, pas de plancher, aucune plateforme
+  cochée, vérification toutes les 30 minutes.
 
-Un préréglage n'inclut volontairement pas l'interrupteur
-marche/arrêt de l'acceptation automatique. L'activer reste toujours
-une décision séparée et explicite, quel que soit le préréglage
-choisi.
+Un préréglage n'inclut volontairement pas l'interrupteur marche/arrêt de
+l'acceptation automatique. L'activer reste toujours une décision séparée et
+explicite, quel que soit le préréglage choisi.
 
-Modifiez un réglage à la main et le sélecteur garde le nom du
-préréglage avec un point à côté, pour signaler que les valeurs ont
-changé. Son menu propose alors **Enregistrer comme nouveau&hellip;**,
-**Annuler les modifications** et, pour un de vos propres préréglages,
-**Enregistrer les modifications**. Enregistrer sous le nom d'un de vos
-préréglages existants demande confirmation avant de l'écraser, et les
-noms intégrés ne peuvent pas être réutilisés. Vos propres préréglages
-peuvent être supprimés depuis le menu après confirmation&nbsp;; les
-intégrés, non.
+Modifiez un réglage à la main et le sélecteur garde le nom du préréglage avec
+un point à côté, pour signaler que les valeurs ont changé. Son menu propose
+alors **Enregistrer comme nouveau&hellip;**, **Annuler les modifications** et,
+pour un de vos propres préréglages, **Enregistrer les modifications**.
+Enregistrer sous le nom d'un de vos préréglages existants demande confirmation
+avant de l'écraser, et les noms intégrés ne peuvent pas être réutilisés. Vos
+propres préréglages peuvent être supprimés depuis le menu après
+confirmation&nbsp;; les intégrés, non.
 
-Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;:
-ils survivent à une réinstallation et vous suivent sur un autre
-ordinateur. Voir
-[Compte et abonnement](/docs/getting-started/account-and-subscription)
-pour la synchronisation, la déconnexion et la sélection par appareil.
+Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;: ils survivent à
+une réinstallation et vous suivent sur un autre ordinateur. Voir
+[Compte et abonnement](/docs/getting-started/account-and-subscription) pour la
+synchronisation, la déconnexion et la sélection par appareil.
+
+## Conseils
+
+- Triez par **Meilleures offres** pour traiter d'abord les oui faciles.
+- Faites une contre-offre plutôt que de refuser quand le montant est proche,
+  pour que l'acheteur ait un prix auquel dire oui.
+- Élargissez la **Période** si une ancienne offre Vinted manque.
+- Utilisez l'[acceptation automatique des offres](/docs/automate/auto-offers)
+  pour les offres que vous accepteriez toujours.
+
+## Formule et accès
+
+L'onglet Offres est disponible avec **Starter, Pro et Business**, et pendant
+l'essai gratuit. Avec Basique, vous voyez vos offres, mais y répondre vous
+propose de changer de formule.
+L'[acceptation automatique des offres](/docs/automate/auto-offers) (le bouton
+**Acceptation auto** de la barre d'outils) est réservée à **Pro et Business**.
+
+## Étapes suivantes
+
+- [Acceptation automatique des offres](/docs/automate/auto-offers)&nbsp;: acceptez
+  automatiquement les offres au-dessus d'un seuil.
+- [Messages](/docs/buyers/messages)&nbsp;: répondez aux conversations des acheteurs
+  dans la même boîte partagée.
+- [Baisses de prix](/docs/automate/price-drops)&nbsp;: si vous recevez trop
+  d'offres très basses, baisser le prix peut déplacer le point de départ.

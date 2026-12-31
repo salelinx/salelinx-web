@@ -123,7 +123,12 @@ const nextConfig: NextConfig = {
       destination: "https://www.trustpilot.com/evaluate/salelinx.com",
       permanent: false,
     };
-    return [...shortLinks, trustpilot, ...movedLandingPages];
+    const docsCategoryPages = ["", "/:locale"].map((locale) => ({
+      source: `${locale}/docs/:category(getting-started|inventory|automate|buyers)`,
+      destination: `${locale}/docs`,
+      permanent: true,
+    }));
+    return [...shortLinks, trustpilot, ...movedLandingPages, ...docsCategoryPages];
   },
   poweredByHeader: false,
   images: {

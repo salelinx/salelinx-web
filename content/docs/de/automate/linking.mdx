@@ -1,40 +1,253 @@
 export const metadata = {
   title: 'Verknüpfung',
   description:
-    'Verknüpfe Depop-Anzeigen mit ihrem Vinted-Gegenstück. Ein Fuzzy-Abgleich schlägt den Partner vor, ein Klick verknüpft beide, damit der Restocker sie erkennt.',
+    'Verknüpfe denselben Artikel auf Depop, Vinted und eBay. Ein Score schlägt den Partner vor, und SaleLinx nimmt die anderen Anzeigen nach einem Verkauf herunter.',
   category: 'automate',
   slug: 'linking',
-  order: 3,
-  updated: '2026-12-26',
+  updated: '2026-12-30',
   tags: ['verknüpfung', 'restocker', 'depop', 'vinted'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Verknüpfung
 
-Der Tab **Verknüpfung** verbindet die Anzeigen desselben Artikels auf
-Depop, Vinted und eBay, damit der Rest von SaleLinx weiß, dass es
-derselbe physische Artikel ist. Wird eine verkauft, nimmt SaleLinx die
-anderen herunter. Es prüft Depop und Vinted etwa alle 5&nbsp;Minuten und
-eBay etwa alle 15, solange Chrome offen ist, also nicht sofort. Der
-[Restocker](/docs/automate/restocker) hält außerdem den Bestand auf Depop
-und Vinted im Gleichschritt, und
-[Meine Anzeigen](/docs/inventory/listings) zeigt verknüpfte Anzeigen als
-eine Zeile.
+Der Tab Verknüpfung verbindet Anzeigen desselben Artikels auf Depop,
+Vinted und eBay, damit der Rest von SaleLinx weiß, dass es derselbe
+physische Artikel ist. Ein Artikel kann auf zweien oder auf allen drei
+verknüpft sein. Sobald Anzeigen verknüpft sind:
+
+- Wird eine verkauft, entfernt SaleLinx die anderen (siehe unten unter
+  „Die anderen entfernen, wenn eine verkauft wird“).
+- Der [Restocker](/docs/automate/restocker) hält den Bestand von Anzeigen
+  auf Depop und Vinted im Gleichschritt.
+- [Meine Anzeigen](/docs/inventory/listings) zeigt sie als eine Zeile mit
+  je einer Zeile pro Marktplatz, und der Filter **Verknüpft** findet sie.
+- Der Filter **Verknüpft** / **Nicht verknüpft** im Tab Restocker erkennt
+  sie als verknüpft.
 
 Ein [Crosslist](/docs/inventory/crosslist) verknüpft das Original und die
-Kopie für dich. Nutze diesen Tab (oder Meine Anzeigen) für Artikel, die
-du selbst auf mehreren Marktplätzen eingestellt hast, und für Anzeigen,
-deren Verknüpfung entfernt wurde. Verknüpfen und Herunternehmen gehören
-zu Pro und Business.
+neue Kopie für dich, solange **Mit dem Original verknüpfen** an ist, was
+anfangs der Fall ist, und [Anzeige erstellen](/docs/inventory/listings)
+kann die Anzeigen verknüpfen, die es anlegt. Nutze diesen Tab (oder Meine
+Anzeigen) für Artikel, die du selbst auf mehreren Marktplätzen
+eingestellt hast, für Kopien, die bei ausgeschalteter Verknüpfung
+entstanden sind, und für Anzeigen, deren Verknüpfung entfernt wurde.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zu den
-Voraussetzungen (Cloud-Speicherung, offene Depop- und Vinted-Tabs),
-zum Aufbau des Tabs, zum Speichern in der Cloud direkt von hier, zum
-manuellen Verknüpfen, zum Match-Score und seinen Farbstufen, zu
-**Empfohlene Links**, zum Verknüpfen aus Meine Anzeigen, zum Trennen
-und zu den Abostufen findest du in der
-[englischen Version](/docs/automate/linking).
-</Callout>
+## Was du brauchst
+
+- **Cloud-Synchronisation in deinem Tarif.** Die Verknüpfung wird in den
+  Cloud-Kopien gespeichert. Wenn du hier verknüpfst, werden die Anzeigen
+  für dich in der Cloud gespeichert, und eine noch nicht gespeicherte
+  Karte trägt das Schild **Wird in der Cloud gespeichert**.
+  [Cloud-Synchronisation](/docs/inventory/cloud-sync) erklärt den Rest.
+- **Ein offener Tab für Depop und Vinted.** Jede Spalte füllt sich aus
+  einem frischen Abruf dieses Marktplatzes. Ist keiner offen oder ist die
+  Sitzung abgelaufen, zeigt die Spalte statt der Anzeigen einen kurzen
+  Hinweis mit einem Link zum Öffnen. eBay braucht keinen offenen Tab, aber
+  wenn die Verbindung abgelaufen ist, bittet die Spalte dich, sie in den
+  Einstellungen neu zu verbinden.
+- Aktive Anzeigen und Entwürfe lassen sich hier verknüpfen. Verkaufte
+  Anzeigen erscheinen nicht in den Spalten, aber eine Verknüpfung bleibt
+  nach einem Verkauf bestehen, weil der Restocker sie noch braucht.
+
+## Den Tab lesen
+
+Oben:
+
+- **Alle**, **Aktiv** und **Entwürfe** - welche Anzeigen die Spalten
+  zeigen. Anfangs steht es auf **Alle**.
+- **Alle**, **Verknüpft** und **Nicht verknüpft** - zeigt nur Anzeigen,
+  die schon mit einem anderen Marktplatz verknüpft sind, oder nur die ohne
+  Verknüpfung.
+- **Empfohlene Links** - schlägt Treffer vor, die du auf einmal
+  verknüpfen kannst.
+- **Aktualisieren** - liest Depop und Vinted neu ein.
+
+Darunter steht je eine Spalte für jeden Marktplatz, den du mit SaleLinx
+verknüpft und in den **Einstellungen** eingeschaltet hast. Jede listet die
+noch nicht verknüpften Anzeigen auf, in der Cloud gespeicherte zuerst, mit
+einem Suchfeld und einer Anzahl. Eine Karte zeigt Foto, Titel und Preis
+und gegebenenfalls das Badge **Entwurf**. Eine Anzeige, die mit einem
+anderen Marktplatz verknüpft ist, bleibt in ihrer Spalte, solange ein
+dritter fehlt, und trägt die Logos ihrer Partner (beim Überfahren
+„Verknüpft auf“).
+
+Unten ist **Bereits verknüpft** ein eingeklappter Bereich mit deinen
+bestehenden Verknüpfungen, mit Buttons zum Sortieren nach Titel, A bis Z
+oder Z bis A. Klicke auf den Pfeil, um ihn zu öffnen. Eine Verknüpfung,
+der ein Marktplatz fehlt, hat einen Button **+** mit dessen Namen, der
+dich zurück zu den Spalten bringt, um den Treffer zu finden.
+
+Beim ersten Besuch steht oben eine Karte **Was ist Verknüpfen?**, die du
+schließen kannst.
+
+## Manuell verknüpfen
+
+1. **Klicke auf eine Karte in einer beliebigen Spalte.** Die anderen
+   Spalten werden nach Trefferwert neu sortiert, und jede Karte bekommt
+   ein Prozent-Badge: grün für wahrscheinliche Treffer, gelb für mögliche,
+   grau für schwache. Ähnelt ihr auf einem Marktplatz nichts, sagt die
+   Spalte das und bietet den Button **Nach diesem Marktplatz
+   crosslisten** an.
+2. **Klicke in einer anderen Spalte auf die passende Anzeige.** Der Dialog
+   **Diese Anzeigen verknüpfen?** zeigt Fotos, Titel und Preise mit dem
+   Trefferwert dazwischen.
+3. **Klicke auf Verknüpfen.** Die Anzeigen werden in der Cloud
+   gespeichert, falls das noch nicht geschehen ist, und verknüpft.
+
+Klicke erneut auf eine ausgewählte Karte, um die Auswahl aufzuheben.
+
+## Der Trefferwert
+
+Der Trefferwert reicht von 0 bis 100 und beruht darauf, wie ähnlich sich
+die beiden Titel sind, mit einem kleinen Bonus, wenn die Preise nah
+beieinander liegen. SaleLinx wandelt beide Titel in Kleinbuchstaben um,
+entfernt Satzzeichen und Akzente und ignoriert häufige Füllwörter wie
+„the“, „size“, „vintage“, „new“ und „y2k“, bevor verglichen wird, damit
+kleine Unterschiede nicht stören.
+
+- **80 bis 100**: grünes Badge, ein sicherer Treffer.
+- **50 bis 79**: gelbes Badge, einen Blick wert.
+- **Unter 50**: graues Badge, wahrscheinlich nicht zusammengehörig.
+
+Die Zuordnung ist nicht perfekt. Sieh ein grünes Badge als starken
+Vorschlag, den du trotzdem prüfen solltest, nicht als Beweis.
+
+## Empfohlene Links
+
+Klicke auf **Empfohlene Links**, um sehr ähnliche Treffer mit 90 Punkten
+oder mehr nebeneinander zu sehen, wobei jede Anzeige nur einmal vorkommt.
+Jede Zeile zeigt Fotos, Titel, Preise und Marktplätze und hat ihren
+eigenen Button **Verknüpfen**.
+
+**Alle verknüpfen** mit der Anzahl der Treffer verknüpft alle Zeilen auf
+einmal. Vorher wird nachgefragt (**Alle diese Treffer verknüpfen?**): Jede
+Anzeige wird zuerst in der Cloud gespeichert und dann verknüpft, prüfe
+also, ob die Treffer stimmen. Klicke auf **Fertig**, um zu den Spalten
+zurückzukehren. Erreicht nichts den nötigen Wert, siehst du **Keine
+empfohlenen Treffer gefunden.**
+
+Empfehlungen berücksichtigen nur Anzeigen, die in den Spalten zu sehen
+sind. Ist also **Aktiv** gewählt, bleiben Entwürfe außen vor.
+
+## Aktualisieren
+
+**Aktualisieren** liest deine Anzeigen auf Depop und Vinted gleichzeitig
+neu ein und lädt dann die Spalten neu. Nutze es, nachdem du neue Anzeigen
+eingestellt hast. Der Button dreht sich, solange es läuft. eBay wird nach
+eigenem Zeitplan gelesen, etwa alle 15 Minuten.
+
+## Aus Meine Anzeigen verknüpfen
+
+Du kannst auch verknüpfen, ohne diesen Tab zu öffnen. Wähle in **Meine
+Anzeigen** zwei oder drei Anzeigen aus, eine je Marktplatz, und klicke in
+der Werkzeugleiste auf **Verknüpfen**. Ist eine verknüpfte Zeile
+ausgewählt, heißt derselbe Button **Trennen**. Mehr zur Werkzeugleiste
+steht unter [Massenbearbeitung](/docs/inventory/bulk-editor).
+
+Aus Meine Anzeigen muss jede Anzeige in der Cloud gespeichert (und damit
+fertig) sein und aktiv, verkauft oder ein Entwurf sein. Werden sie vom
+Restocker mit unterschiedlichen Nachfüllzahlen verfolgt, fragt SaleLinx,
+welche gelten soll.
+
+## Verknüpfung trennen
+
+Klicke unter **Bereits verknüpft** bei einer Verknüpfung zwischen zwei
+Anzeigen auf **Trennen**. Die Verknüpfung wird entfernt, ohne die
+Anzeigen selbst zu verändern, und sie kehren in die Spalten zurück. Ein
+auf allen drei Marktplätzen verknüpfter Artikel hat stattdessen ein
+&times; neben jeder Anzeige („Nur diese Anzeige trennen“), das nur diese
+eine herausnimmt. Wurde eine davon vom Restocker verfolgt, werden alle
+weiter verfolgt, jeweils mit der höheren Nachfüllzahl.
+
+Entfernst du eine der Anzeigen aus der Cloud, wird auch ihre Verknüpfung
+entfernt.
+
+## Die anderen entfernen, wenn eine verkauft wird
+
+Seit Version 1.2.2. Wird eine verknüpfte Anzeige auf Depop, Vinted oder
+eBay verkauft, entfernt SaleLinx die anderen Anzeigen der Gruppe, damit
+der Artikel nicht zweimal verkauft wird:
+
+- **Depop**: Die Menge wird auf 0 gesetzt, sodass er als ausverkauft
+  erscheint.
+- **Vinted**: Die Anzeige wird standardmäßig ausgeblendet oder gelöscht,
+  wenn du das beim Restocker in der Einstellung **Wenn ein verknüpfter
+  Artikel ausverkauft ist** gewählt hast.
+- **eBay**: Die Anzeige wird beendet. Sie bleibt in Meine Anzeigen, sodass
+  du sie neu einstellen kannst.
+
+Das ist standardmäßig eingeschaltet. Der Schalter **Verknüpfte Anzeigen
+entfernen, wenn eine verkauft wird** in den
+**Verknüpfungs-Einstellungen** (in den **Einstellungen** unter
+**Erweiterte Einstellungen**) schaltet es aus. Schaltest du es wieder ein,
+reagiert es nicht auf Verkäufe aus der Zeit, in der es aus war.
+
+Es gibt Grenzen:
+
+- **Es geschieht nicht sofort.** SaleLinx bemerkt einen Verkauf bei der
+  nächsten Prüfung, bei Depop und Vinted etwa alle 5 Minuten, bei eBay
+  etwa alle 15. Ein anderer Käufer könnte den Artikel in der Zwischenzeit
+  noch kaufen.
+- **Es läuft nur, solange Chrome geöffnet ist und SaleLinx läuft.** Für
+  die Prüfung von Depop und Vinted muss ein Depop- oder Vinted-Tab offen
+  sein. Bei eBay nicht.
+- **Es braucht Pro oder Business.** In anderen Tarifen wird nichts
+  entfernt.
+- **Anzeigen bleiben online, solange Bestand da ist.** Das gilt für eine
+  Anzeige, die auf ihrem Marktplatz mehr als eins auf Lager zeigt, oder
+  einen verknüpften Artikel, den der Restocker mit mindestens einer
+  verbleibenden Nachfüllung verfolgt. Der Restocker zieht für einen
+  eBay-Verkauf keinen Bestand ab, ändere die Zahl also selbst.
+- **Du musst angemeldet sein.** Um eine Anzeige auf Depop oder Vinted zu
+  entfernen, braucht es einen Tab, der in dem mit SaleLinx verknüpften
+  Konto angemeldet ist.
+- **Es werden nur wenige Verkäufe auf einmal verarbeitet.** Bis zu 5 neue
+  Verkäufe je Marktplatz bei jeder Prüfung; der Rest folgt bei der
+  nächsten.
+- **Nach wiederholten Fehlern gibt es auf.** SaleLinx versucht ein
+  fehlgeschlagenes Entfernen bis zu 12 Mal erneut und bittet dich dann,
+  die Anzeige selbst zu beenden. Ein stornierter Verkauf stellt die
+  anderen Anzeigen nicht wieder online.
+- **Verkäufe von vor dem Einschalten werden ignoriert.**
+
+Läuft der [Restocker](/docs/automate/restocker) und verfolgt den Artikel,
+übernimmt er einen Verkauf auf Depop oder Vinted (er zählt den Bestand
+herunter und stellt neu ein), und SaleLinx entfernt trotzdem die
+eBay-Kopie.
+
+Wenn SaleLinx handelt, zeigt eine Karte, was entfernt wurde, was online
+geblieben ist und was fehlgeschlagen ist. Ist eine Anzeige noch online,
+hat die Karte einen Button zur Hilfe, etwa wenn ein Tab geschlossen ist
+oder du abgemeldet bist.
+
+## Tipps
+
+- Prüfe jede Zeile vor **Alle verknüpfen**. Zwei Größen oder Farben
+  desselben Artikels können sehr hohe Werte erreichen.
+- Lass einen Depop- und einen Vinted-Tab offen, damit Verkäufe bemerkt
+  und die anderen Anzeigen entfernt werden.
+- Hast du mehrere Stücke eines Artikels, stelle vor dem Verkauf die
+  richtige Menge auf dem Marktplatz oder im Restocker ein.
+- Steht auf einer Karte **Noch aktiv**, kümmere dich sofort darum.
+
+## Tarif und Zugang
+
+Die Verknüpfung ist in **Pro und Business** enthalten. In der kostenlosen
+Testphase und bei Starter ist der Tab gesperrt, mit einem Hinweis zum
+Upgrade.
+
+Die Cloud-Synchronisation, die die Verknüpfung braucht, gibt es ebenfalls
+in Pro und Business, die Sperren passen also zusammen. Der
+[Restocker](/docs/automate/restocker), der Hauptnutzer verknüpfter
+Anzeigen, ist nur in Business enthalten.
+
+## Nächste Schritte
+
+- [Cloud-Synchronisation](/docs/inventory/cloud-sync) - die Voraussetzung
+  für jede Verknüpfung.
+- [Crosslist](/docs/inventory/crosslist) - die Kopie auf dem anderen
+  Marktplatz erstellen, mit dem Original verknüpft.
+- [Restocker](/docs/automate/restocker) - zählt den Bestand verknüpfter
+  Anzeigen auf Depop und Vinted herunter.

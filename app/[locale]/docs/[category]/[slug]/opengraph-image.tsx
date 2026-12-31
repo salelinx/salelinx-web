@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { groupOf } from '@/lib/docs/categories';
 import { getArticle } from '@/lib/docs/getArticle';
 import { docsCanonicalLocale } from '@/lib/docs/jsonld';
 import type { CategorySlug } from '@/lib/docs/types';
@@ -21,11 +22,11 @@ export default async function Image({
 }) {
   const { locale, category, slug } = await params;
   const article = getArticle(locale as Locale, category as CategorySlug, slug);
-  const t = await getTranslations({ locale: docsCanonicalLocale(locale), namespace: 'Docs' });
+  const t = await getTranslations({ locale: docsCanonicalLocale(locale) });
 
   return articleOgImage({
     section: 'Docs',
-    eyebrow: article ? t(`category.${article.metadata.category}.title`) : undefined,
+    eyebrow: article ? t(groupOf(slug).title) : undefined,
     title: article?.metadata.title ?? 'SaleLinx Docs',
     description: article?.metadata.description,
     marketplaces: article?.metadata.marketplaces,

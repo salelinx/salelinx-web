@@ -4,37 +4,357 @@ export const metadata = {
     'Der Tab Meine Anzeigen zeigt deine Depop-, Vinted- und eBay-Anzeigen in einem Raster zum Durchsuchen, Filtern und Sortieren, sowie für Massenaktionen.',
   category: 'inventory',
   slug: 'listings',
-  order: 1,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['anzeigen', 'bestand', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Meine Anzeigen
 
 **Meine Anzeigen** ist der erste Tab im SaleLinx-Panel. Er bringt deine
-Depop-, Vinted- und eBay-Anzeigen in ein Raster, mit einem Marktplatz-Logo
-in jeder Zeile, damit du immer weißt, wo ein Artikel liegt. Hier kannst du
-deinen ganzen Katalog durchsuchen, filtern und sortieren und dann
-Anzeigen auswählen und gesammelt bearbeiten.
+Anzeigen von Depop, Vinted und eBay in ein Raster, mit dem Marktplatz-Logo in
+jeder Zeile, damit du immer weißt, wo ein Artikel liegt. Von hier aus kannst
+du deinen ganzen Katalog durchsuchen, filtern und sortieren, Anzeigen
+auswählen und gesammelt bearbeiten oder mit **Anzeige erstellen** eine neue
+Anzeige auf mehreren Marktplätzen auf einmal anlegen.
 
-SaleLinx liest deine Depop- und Vinted-Anzeigen über deine offenen
-Marktplatz-Tabs. Ist das Raster beim ersten Öffnen leer, stöbere in
-deinem Shop oder öffne eine deiner Anzeigen auf Depop oder Vinted, dann
-füllt es sich. eBay-Anzeigen kommen direkt von eBay, sobald dein Konto
-verknüpft ist, und du bearbeitest sie im Panel: Wähle sie aus und klicke
-auf **Bearbeiten**. Sobald
-du etwas auswählst, erscheint eine Toolbar mit allen passenden
-Aktionen; jede davon wird unter
-[Massenbearbeitung](/docs/inventory/bulk-editor) Schritt für Schritt
-erklärt.
+## Woher die Anzeigen kommen
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details dazu, woher die
-Anzeigen kommen (Sync-Anzeige je Marktplatz), zu den Spalten, zum
-Suchen, zu den Filtern (**Filtern &amp; Sortieren**,
-**Voreinstellungen**), zum Auswählen, zur Cloud-Synchronisation, zu
-eBay-Anzeigen, zu den Restocker-Spalten und zu Sprache und Farbschema findest du in der
-[englischen Version](/docs/inventory/listings).
-</Callout>
+SaleLinx liest deine Anzeigen von Depop und Vinted über deine offenen
+Marktplatz-Tabs. Ist das Raster beim ersten Öffnen leer, sieh dir auf Depop
+oder Vinted deinen Shop an oder öffne eine deiner Anzeigen, dann füllt es
+sich. eBay-Anzeigen kommen direkt von eBay, sobald dein Konto verknüpft ist
+(siehe unten *eBay-Anzeigen*).
+
+Über dem Raster gibt es für jeden Marktplatz einen Synchronisationsstatus. Er
+sagt, wann der Marktplatz zuletzt gelesen wurde, etwa **Jetzt** oder
+**12Min.**, und seine Farbe zeigt, wie frisch das ist:
+
+- **Grün** - in den letzten fünf Minuten gelesen. Solange ein Marktplatz-Tab
+  offen ist, liest SaleLinx deine Anzeigen im Hintergrund neu, um in diesem
+  Fenster zu bleiben.
+- **Gelb** - zwischen 5 Minuten und zwei Stunden alt, oder das letzte Lesen
+  kam unvollständig zurück.
+- **Rot** - mehr als zwei Stunden alt, nie gelesen (**Nicht synchron**), kein
+  Marktplatz-Tab offen, abgemeldet oder in einem anderen Konto angemeldet als
+  dem verknüpften.
+- **Grau** - dieses Marktplatz-Konto ist noch nicht mit SaleLinx verknüpft.
+
+Muss etwas repariert werden, bietet der Status stattdessen eine Lösung mit
+einem Klick: **Öffnen**, **Neu laden**, **Anmelden**, **Verknüpfen**, **Neu
+verbinden**, **Wiederholen** oder **Falsches Konto**.
+
+Klicke auf den Status eines Marktplatzes, um nur diesen neu zu lesen, und der
+Abgleichen-Button („Anzeigen aller Plattformen abgleichen“) liest jeden
+Marktplatz neu, auf dem du verkaufst. Beides aktualisiert nur, was SaleLinx
+über deine Anzeigen weiß. Es schiebt nichts im Suchfeed des Marktplatzes nach
+oben. Dafür nutze den [Tab Aktualisieren](/docs/inventory/refresh).
+
+## Was das Raster zeigt
+
+Jede Zeile ist eine Anzeige, mit diesen Spalten:
+
+- **Artikel** - der Titel, darunter Marke und Größe. Ein Kettensymbol markiert
+  verknüpfte Anzeigen, und das Abzeichen **In Warteschlange** erscheint,
+  solange die Anzeige auf eine andere Aufgabe wartet.
+- **Seite** - das Logo von Depop, Vinted oder eBay. Verknüpfte Anzeigen teilen
+  sich eine Zeile mit einer Zeile je Marktplatz, auf dem sie sind (zwei oder
+  alle drei), und die anderen Spalten zeigen für jeden einen Wert.
+- **Status** - aktiv, verkauft, Entwurf, ausgeblendet oder verzögert (Vinted
+  prüft noch). Eine Anzeige, die du auf dem Marktplatz gelöscht hast, zeigt
+  **Gelöscht**, und ihre Cloud-Sicherung bleibt, damit du sie neu einstellen
+  kannst. Eine beendete eBay-Anzeige zeigt **Beendet** und eine beendete
+  Auktion **Auktion beendet**. Der Button **Sync** heißt, dass SaleLinx sie
+  noch nicht gelesen hat. Klicke darauf, um den Marktplatz jetzt zu
+  synchronisieren.
+- **Preis** - eine reduzierte Depop-Anzeige zeigt den ursprünglichen Preis
+  durchgestrichen über dem Aktionspreis. Eine laufende eBay-Auktion zeigt
+  neben dem Preis die Markierung **Auktion**, darunter die Zahl der Gebote.
+  Fahr mit der Maus über die Markierung für die Gebote, das Enddatum, den
+  Startpreis und einen Sofort-Kaufen-Preis.
+- **Rabatt** - der Depop-Rabatt in Prozent, falls es einen gibt.
+- **Aufrufe** und **Likes**.
+- **Gepusht** - ein Raketensymbol, wenn die Anzeige hervorgehoben ist.
+- **Restock** und **Menge** - der Schalter für den Restocker und wie viele
+  Nachfüllungen übrig sind (siehe unten).
+- **Eingestellt** - Datum und Uhrzeit, wann die Anzeige online ging. Vinted
+  gibt das nicht für jede Anzeige weiter, deshalb zeigen manche Vinted-Zeilen
+  ein geschätztes Datum ohne Uhrzeit. Fahr mit der Maus darüber für Details.
+- **Cloud** - der Schalter für die Cloud-Sicherung, in einer verknüpften Zeile
+  einer pro Marktplatz.
+
+Klicke auf eine Spaltenüberschrift, um danach zu sortieren. Mit den
+Seitenelementen über dem Raster wechselst du zwischen Seiten und zeigst 10 bis
+200 Zeilen auf einmal.
+
+Doppelklicke auf eine Zeile, um die Anzeige auf dem Marktplatz in einem neuen
+Tab zu öffnen. Ein Vinted-Entwurf öffnet sich im Bearbeitungsformular von
+Vinted, eine aktive eBay-Anzeige im eigenen Formular von eBay, und ein
+verknüpftes Paar fragt, welchen Marktplatz du öffnen willst.
+
+## Suchen
+
+Das Suchfeld grenzt das Raster beim Tippen ein. Es durchsucht Titel und Marke
+der Anzeigen, die schon in SaleLinx sind. Die Marktplätze selbst durchsucht es
+nicht.
+
+## Filtern
+
+Die Leiste über dem Raster hat Schnellfilter:
+
+- **Plattform** - **Alle** oder eine von Depop, Vinted und eBay. Wähle mehr
+  als eine, um sie zusammen zu sehen.
+- **Verknüpft** und **Nicht verknüpft** - die Kettenbuttons daneben zeigen nur
+  Anzeigen, die über Marktplätze verknüpft sind oder nicht. Bei
+  eingeschaltetem **Verknüpft** behält **Nur diese** die Anzeigen, die genau
+  auf den gewählten Marktplätzen verknüpft sind.
+- **Status** - **Alle**, **Aktiv**, **Verkauft** oder **Entwurf**. Der Pfeil
+  dahinter („Weitere Status“) öffnet **Ausgeblendet** und **Verzögert**.
+- **Cloud** - der Cloud-Button wechselt zwischen allen Anzeigen, nur in der
+  Cloud gespeicherten und nicht in der Cloud gespeicherten.
+
+Filter wirken zusammen und mit dem Suchfeld. Vinted + **Aktiv** + „jeans“
+grenzt das Raster auf aktive Vinted-Anzeigen mit „jeans“ in Titel oder Marke
+ein.
+
+### Erweiterte Filter und Sortierung
+
+**Erweitert** öffnet zwei zusätzliche Zeilen für genauere Ansichten:
+
+1. Klicke in der Zeile **Filter:** auf **+ Hinzufügen** und bau eine Regel aus
+   Feld, Vergleich und Wert. Zahlenfelder (**Preis**, **Rabatt**, **Aufrufe**,
+   **Likes**, **Menge**, **Alter (Tage)**) nehmen **mindestens**,
+   **höchstens**, **genau**, **mehr als** oder **weniger als**. **Titel** nimmt
+   **enthält** oder **ohne**. **Restock** und **Gepusht** nehmen **Ja** oder
+   **Nein**. Eine Anzeige muss jede Regel erfüllen, um im Raster zu bleiben.
+   **Filter zurücksetzen** entfernt sie.
+2. Klicke in der Zeile **Sortieren:** auf **+ Hinzufügen**, um
+   Sortierebenen hinzuzufügen, zum Beispiel Preis, dann Einstelldatum.
+   **Sortierung zurücksetzen** stellt wieder auf neueste zuerst.
+
+Zum Beispiel findet „Alter (Tage) mehr als 30“ plus „Likes höchstens 2“ alte
+Anzeigen, für die sich niemand interessiert.
+
+### Voreinstellungen
+
+**Voreinstellungen** speichert eine oft genutzte Ansicht, damit du sie mit
+einem Klick zurückholst.
+
+1. Stell die gewünschten Filter und die Sortierung ein.
+2. Öffne **Voreinstellungen** und klicke auf **+ Aktuelle Ansicht
+   speichern**.
+3. Gib ihr einen Namen und drück die Eingabetaste.
+
+Eine Voreinstellung merkt sich die Filter für Plattform, **Verknüpft**, Status
+und Cloud, deine Filterregeln und deine Sortierung. Suchtext behält sie nicht.
+Wähle eine im Menü, um sie anzuwenden. Solange eine aktiv ist, zeigt der Button
+ihren Namen, und das &times; daneben bringt dich zur Standardansicht zurück.
+Du kannst bis zu 20 behalten.
+
+Diese Voreinstellungen werden in deinem Browser auf diesem Computer
+gespeichert. Sie folgen deinem Konto nicht in einen anderen Browser oder auf
+einen anderen Computer.
+
+## Anzeigen auswählen
+
+- **Klick auf eine Zeile** wählt sie aus, ein weiterer Klick hebt die Auswahl
+  auf.
+- **Umschalt-Klick** - klicke auf eine Zeile und dann mit gedrückter
+  Umschalttaste auf eine andere, um alle dazwischen auszuwählen.
+- **Das Kästchen in der Kopfzeile** wählt alle Zeilen der aktuellen Seite. Um
+  alle Anzeigen zu nehmen, die zu deinen Filtern passen, klicke auf **Alle
+  auswählen** mit der Anzahl der Anzeigen, das dann erscheint.
+- **Ziehen** - drück auf eine Zeile und zieh nach oben oder unten, um eine
+  Reihe auszuwählen. Beginne das Ziehen auf einer schon ausgewählten Zeile, um
+  stattdessen abzuwählen.
+
+Deine Auswahl bleibt beim Seitenwechsel erhalten. Zeilen, die für eine andere
+Aufgabe eingereiht sind oder noch in der Cloud speichern, können erst
+ausgewählt werden, wenn sie fertig sind.
+
+Sobald etwas ausgewählt ist, erscheint eine Leiste mit der Anzahl und allen
+passenden Aktionen: bearbeiten, Rabatt, duplizieren, crosslisten, Cloud,
+verknüpfen, exportieren, löschen und mehr. Jede wird Schritt für Schritt unter
+[Massenbearbeitung](/docs/inventory/bulk-editor) erklärt.
+
+## Anzeige erstellen
+
+**Anzeige erstellen** oben im Tab legt in einem Zug eine neue Anzeige auf
+beliebigen von Depop, Vinted und eBay an. Nutze es für einen neuen Artikel, der
+noch nirgends eingestellt ist. Um etwas schon Eingestelltes zu kopieren, nutze
+[Crosslist](/docs/inventory/crosslist).
+
+Beim Öffnen des Formulars prüft SaleLinx, ob jeder verknüpfte Marktplatz einen
+offenen Tab mit dem richtigen Konto hat, und bietet für jeden, bei dem das
+nicht so ist, eine Lösung an.
+
+1. Wähle unter **Wo einstellen** die Marktplätze. Nur Marktplätze, auf denen
+   du verkaufst, erscheinen, und ein noch nicht verknüpfter ist ausgegraut.
+2. Füg **Fotos** hinzu: Zieh sie hinein oder klicke zum Auswählen. Das erste
+   ist das Titelbild. Depop nimmt bis zu 8 Fotos, Vinted 20 und eBay 24, und
+   ein Marktplatz, der weniger nimmt, bekommt die ersten.
+3. Fülle die **Details** aus: **Titel**, **Beschreibung**, **Kategorie**,
+   **Preis** (in der Währung deines Shops), **Zustand**, **Marke**, **Farbe**
+   (bis zu zwei) und **Größe**. eBay-Titel sind auf 80 Zeichen begrenzt und
+   Vinted-Titel auf 100. Ist Vinted gewählt, gibt es auch **Paketgröße**, und
+   bei eBay alle Artikelmerkmale, die eBay für die Kategorie braucht.
+4. Prüf die Zeile jedes Marktplatzes und klicke dann auf **Anzeige erstellen**
+   (oder **Anzeigen erstellen** bei mehr als einem Marktplatz).
+
+Hast du ein Foto hinzugefügt, liest **Automatisch ausfüllen** neben dem Titel
+des Formulars dein erstes Foto und füllt aus, was es kann: Titel,
+Beschreibung, Marke, Farben und Kategorie, und bei gewähltem eBay mit gesetzter
+Kategorie die Artikelmerkmale von eBay. Es füllt nur leere Felder, was du
+getippt hast, bleibt also. Es braucht einen offenen Depop-Tab (oder eBay mit
+Kategorie). Prüf vor dem Erstellen, was ausgefüllt wurde.
+
+Du wählst Kategorie und Größe aus den Listen eines Marktplatzes (Vinteds, wenn
+Vinted gewählt ist, sonst Depops, sonst eBays), und SaleLinx passt die anderen
+daran an. Jede Marktplatzzeile zeigt die gefundene Kategorie. Klicke in einer
+Zeile auf **Bearbeiten**, um Kategorie und Größe zu korrigieren (bei eBay
+Zustand und Artikelmerkmale), dann auf **Fertig**. Wurde nichts gefunden, steht
+in der Zeile **Nichts Passendes gefunden. Wähle eine mit Bearbeiten.**
+
+Der Button bleibt ausgegraut, bis die Anzeige bereit ist, und das Formular
+zeigt das Erste, was zu korrigieren ist: **Wähle mindestens einen
+Marktplatz.**, **Füge mindestens ein Foto hinzu.**, **Füge einen Titel
+hinzu.**, **Füge eine Beschreibung hinzu.**, **Füge einen Preis hinzu.**, dann
+eine Grenze eines Marktplatzes, etwa **Vinted braucht einen Titel und eine
+Beschreibung mit mindestens 5 Zeichen.**, dann **Wähle eine Kategorie.** Fahr
+mit der Maus über den Button, um alles auf einmal zu sehen. Fehlen einem
+Marktplatz nur ein paar Angaben, notiert der erste Klick sie unter jedem, und
+aus dem Button wird **Trotzdem erstellen**.
+
+Unter den Marktplätzen sind drei Schalter, die bei jedem Öffnen des Formulars
+alle an sind:
+
+- **Als Entwürfe speichern** - die Anzeigen werden als Entwürfe zum Prüfen
+  angelegt. Aus postet sie: eBay geht sofort online, und Depop und Vinted
+  werden gepostet, sobald sie angelegt sind. Ist eBay gewählt und das aus, wird
+  zuerst eBays Gebühr in der Zeile angezeigt.
+- **In der Cloud sichern** - behält jede Kopie in deiner Cloud-Sicherung, damit
+  du sie später neu einstellen oder nachfüllen kannst.
+- **Miteinander verknüpfen** - verknüpft die neuen Anzeigen, sodass ein Verkauf
+  auf einer die anderen aktualisiert. Braucht die Sicherung und zwei oder mehr
+  Marktplätze.
+
+Die letzten beiden brauchen einen Tarif mit Cloud-Synchronisation und
+erscheinen ohne ihn nicht.
+
+Nach dem Drücken des Buttons prüft SaleLinx deine Tabs noch einmal
+(**Abbrechen** ist da, falls du es dir anders überlegst), dann schließt sich
+das Formular, und die Anzeigen werden im Hintergrund angelegt. Sie erscheinen
+in der [Warteschlange](/docs/getting-started/queue) als **Anzeige erstellen**,
+und eine Meldung sagt dir, was erstellt wurde und was nicht. Depop und Vinted
+brauchen einen offenen Tab, und eBay-Entwürfe einen angemeldeten eBay-Tab. Ist
+**Als Entwürfe speichern** aus, braucht eBay außerdem deinen eingerichteten
+Versand, und Depop- und Vinted-Entwürfe werden nacheinander gepostet, nachdem
+alle angelegt sind.
+
+Das Formular behält deine Eingaben, wenn du es vor dem Erstellen schließt.
+**Zurücksetzen** leert es. Schlägt ein Marktplatz fehl, öffne **Anzeige
+erstellen** erneut: Dort steht **Nicht erstellt auf** mit dem Grund, ein Button
+**Erneut versuchen**, der nur das Fehlende anlegt, und **Verwerfen**, um es zu
+vergessen (schon Erstelltes bleibt). Steht dort, dass beim Erstellen einer
+Anzeige abgebrochen wurde, prüf zuerst deine Entwürfe auf diesem Marktplatz,
+damit du sie nicht doppelt anlegst.
+
+Um von einem vorhandenen Entwurf aus zu starten, wähle seine Zeile allein aus
+und klicke in der Auswahlleiste auf **Anzeige erstellen**. Das Formular öffnet
+sich mit den Daten des Entwurfs. Ein Depop- oder Vinted-Entwurf wird direkt
+aktualisiert, ein eBay-Entwurf durch den neuen ersetzt. Ist der Entwurf schon
+verknüpft, steht bei den Marktplätzen, auf denen er ist, „Hier schon
+eingestellt und verknüpft. Neue Kopien kommen zur Verknüpfung dazu.“
+
+Der erste Marktplatz, auf dem eine Anzeige angelegt wird, ist kostenlos. Jeder
+weitere zählt als Crosslist und wird vor dem Anlegen gegen dein
+Monatskontingent geprüft. Reicht es nicht, sagt das Formular das, zum Beispiel
+**Diesen Monat nur noch 2 Crosslists**, mit dem Button **Upgrade**.
+
+## Cloud-Synchronisation
+
+Der Schalter **Cloud** in jeder Zeile speichert Details und Fotos der Anzeige
+in deinem SaleLinx-Konto. Er gehört zu den Tarifen Pro und Business. Aktive
+Anzeigen und Entwürfe lassen sich einschalten. Verkaufte und gelöschte
+Anzeigen, die schon gespeichert sind, lassen sich zum Aufräumen ausschalten.
+Das Ausschalten einer verknüpften Anzeige hebt auch die Verknüpfung auf,
+deshalb fragt SaleLinx zuerst (**Ausschalten und trennen**).
+
+Entwürfe, die [Crosslist](/docs/inventory/crosslist) oder Anzeige erstellen mit
+eingeschaltetem **In der Cloud sichern** anlegen, werden für dich gespeichert.
+
+Erst in der Cloud gespeicherte Anzeigen machen Verknüpfen, das Neueinstellen
+verkaufter Artikel und den Restocker möglich. Das ganze Bild steht unter
+[Cloud-Synchronisation](/docs/inventory/cloud-sync).
+
+## eBay-Anzeigen
+
+Ist eBay verbunden (siehe
+[Deinen ersten Marktplatz verbinden](/docs/getting-started/connect-your-first-marketplace)),
+erscheinen deine aktiven eBay-Anzeigen im Raster, zusammen mit deinen
+eBay-Entwürfen und denen, die in den letzten 60 Tagen verkauft wurden oder
+endeten. Der eBay-Synchronisationsstatus und der eBay-Filterbutton erscheinen
+erst, wenn eBay verknüpft ist. SaleLinx prüft eBay höchstens alle 15 Minuten,
+der Status ist zwischen den Prüfungen also oft gelb. Der Abgleichen-Button oder
+der eBay-Status holt deine Anzeigen sofort. Steht im Status **Neu verbinden**,
+klicke darauf und verknüpfe eBay in den Einstellungen erneut.
+
+Um eBay-Anzeigen zu bearbeiten, wähle sie aus und klicke auf **Bearbeiten**
+(siehe [Massenbearbeitung](/docs/inventory/bulk-editor)). Eine eBay-Karte hat
+Titel, Beschreibung, Preis, Menge, Fotos, Kategorie, Zustand und
+Artikelmerkmale, und **Änderungen speichern** schickt sie direkt an eBay. Jede
+Karte hat außerdem **Preisvorschläge erlauben** mit einem
+**Mindestpreisvorschlag**. Gewerbliche Verkäufer können einen Preis für
+automatisches Annehmen festlegen, und private Verkäufer auf eBay UK sehen ein
+Feld **Käufer zahlt** mit eBays Käuferschutzgebühr.
+
+- **Beenden** im Status der Karte beendet die Anzeige.
+- Eine Auktion kann in SaleLinx nicht bearbeitet werden. Ihre Karte verlinkt
+  dich zu eBay, und Massenänderungen überspringen sie.
+- Eine Anzeige mit **Beendet** kann nur neu eingestellt werden: Wähle in ihrem
+  Status **Neu einstellen**, speichere und bearbeite sie, sobald sie wieder zum
+  Verkauf steht.
+- eBay kennt kein Löschen, deshalb beendet **Löschen** die Anzeige und entfernt
+  sie aus dem Raster.
+- Hat eBay eine Anzeige entfernt, sagt ihre Karte das und warum. Sie kann nicht
+  bearbeitet oder neu eingestellt werden. Lösche sie, um sie aus dem Raster zu
+  räumen.
+
+## Restocker-Spalten
+
+Der Schalter **Restock** und das Stellfeld **Menge** starten und verwalten das
+Nachfüllen für eine Zeile. Sie brauchen den Tarif Business und eine Anzeige,
+die in der Cloud gespeichert und noch aktiv ist (oder schon nachgefüllt wird).
+In eBay-Zeilen funktionieren sie nicht. Den ganzen Ablauf erklärt
+[Restocker](/docs/automate/restocker).
+
+## Tipps
+
+- Lass **Als Entwürfe speichern** an, bis du auf jedem Marktplatz ein paar
+  Ergebnisse geprüft hast, besonders die zugeordneten Kategorien.
+- Füg zuerst dein bestes Foto hinzu und drück dann **Automatisch ausfüllen**,
+  bevor du tippst, da es nur leere Felder füllt.
+- Verkaufst du auf Vinted, lass es beim Ausfüllen gewählt: Du wählst aus seiner
+  Kategorieliste, die für Kleidung die genaueste ist.
+- Ist ein Synchronisationsstatus nicht grün, klicke darauf und nutze die
+  angebotene Lösung, bevor du eine Massenaktion startest.
+
+## Sprache und Farbschema
+
+Das Panel gibt es auf Englisch, Französisch, Spanisch und Deutsch, mit hellem
+und dunklem Farbschema. Deine Anzeigen bleiben in der Sprache, in der du sie
+geschrieben hast. SaleLinx übersetzt deinen Anzeigentext nie.
+
+## Nächste Schritte
+
+- [Massenbearbeitung](/docs/inventory/bulk-editor) - alles, was du mit
+  ausgewählten Anzeigen machen kannst.
+- [Crosslist](/docs/inventory/crosslist) - Anzeigen zwischen Marktplätzen
+  kopieren.
+- [Aktualisieren](/docs/inventory/refresh) - Anzeigen an die Spitze deines
+  Shops bringen.
+- [Cloud-Synchronisation](/docs/inventory/cloud-sync) - sichere deine Anzeigen
+  in deinem SaleLinx-Konto.
+- [Restocker](/docs/automate/restocker) - automatisch neu einstellen, wenn ein
+  nachfüllbarer Artikel verkauft wird.

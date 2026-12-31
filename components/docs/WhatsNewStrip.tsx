@@ -26,7 +26,7 @@ export async function WhatsNewStrip() {
         </div>
         <Link
           href="/docs/changelog"
-          className="hidden items-center gap-1.5 text-sm text-ink/80 hover:text-ink sm:inline-flex"
+          className="inline-flex shrink-0 items-center gap-1.5 text-sm text-ink/80 hover:text-ink"
         >
           {t('fullChangelog')}
           <Icon name="arrow-right" className="h-4 w-4" />
@@ -36,7 +36,7 @@ export async function WhatsNewStrip() {
         {entries.map((entry) => (
           <li key={entry.date}>
             <Link
-              href="/docs/changelog"
+              href={`/docs/changelog#${entry.date}`}
               className="group flex items-start justify-between gap-6 py-5"
             >
               <div className="min-w-0">

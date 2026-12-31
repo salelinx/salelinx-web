@@ -1,34 +1,155 @@
 export const metadata = {
   title: 'Nachrichten',
   description:
-    'Lies und beantworte Käufernachrichten von Depop und Vinted in einem Panel, ohne die Seite zu verlassen, auf der du gerade bist.',
+    'Lies und beantworte Nachrichten von Depop, Vinted und eBay in einem Panel, ohne die Seite zu verlassen, auf der du gerade bist.',
   category: 'buyers',
   slug: 'messages',
-  order: 2,
-  updated: '2026-10-13',
-  tags: ['nachrichten', 'unterhaltungen', 'depop', 'vinted'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['nachrichten', 'unterhaltungen', 'depop', 'vinted', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Nachrichten
 
-Der Tab **Nachrichten** zeigt deine Depop- und Vinted-Chats
-nebeneinander in zwei Spalten, damit du lesen und antworten kannst,
-ohne das Postfach jedes Marktplatzes zu öffnen. Die Spalte der Seite,
-auf der du gerade bist, steht links.
+Der Tab **Nachrichten** bündelt deine Chats von Depop, Vinted und eBay in
+einem Postfach, damit du lesen und antworten kannst, ohne das Postfach jedes
+Marktplatzes zu öffnen. Links steht die Liste der Unterhaltungen, rechts die,
+die du gerade liest. Nachrichten deckt Depop, Vinted und eBay ab.
 
-Jede Karte zeigt Avatar und Benutzernamen der anderen Person, wie
-lange die letzte Nachricht her ist, eine Vorschau dieser Nachricht und
-den Artikel, um den es geht. Unterhaltungen mit ungelesenen
-Nachrichten tragen ein Ungelesen-Abzeichen. Die Spalten zeigen aber
-jede Unterhaltung im gewählten Zeitraum, gelesen oder ungelesen, ob du
-schon geantwortet hast oder nicht.
+Jede Zeile zeigt das Foto des Artikels mit dem Logo des Marktplatzes,
+Profilbild und Benutzernamen der anderen Person, wie lange die letzte
+Nachricht her ist, eine Vorschau davon und den Artikel, um den es geht.
+Unterhaltungen mit ungelesenen Nachrichten tragen ein Ungelesen-Abzeichen,
+und ein **Unbeantwortet**-Hinweis markiert die, bei denen die andere Person
+zuletzt geschrieben hat und auf dich wartet.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details dazu, was die Spalten
-zeigen (Zeitraum, Höchstzahl je Marktplatz, Unterhaltungen, in denen
-du der Käufer bist), zum Öffnen von Threads, zum Antworten, zum
-Aktualisieren, zu leeren Spalten und zu den Abostufen findest du in
-der [englischen Version](/docs/buyers/messages).
-</Callout>
+## Was das Postfach zeigt
+
+Das Postfach listet jede Unterhaltung mit einer Nachricht im gewählten
+Zeitraum, gelesen oder ungelesen, ob du schon geantwortet hast oder nicht.
+Die, die auf dich warten, stehen zuerst unter **Warten auf Antwort**, dann
+der Rest unter **Alles andere**, jeweils mit der neuesten oben. Die erste
+wartende Unterhaltung öffnet sich von selbst.
+
+- **Offen**, **Angebote** und **Verkauft.** Diese Tabs über der Liste teilen
+  deine Unterhaltungen auf. **Offen** enthält deine normalen Chats und ist
+  der Startpunkt. **Angebote** enthält Unterhaltungen, die nur ein Angebot
+  sind, ohne Worte der anderen Person. **Verkauft** enthält Unterhaltungen zu
+  einer deiner Anzeigen, die verkauft ist.
+- **Marktplatzfilter.** **Alle**, dann ein Button für jeden Marktplatz, auf
+  dem du verkaufst. Klicke auf einen, um nur diesen zu sehen, oder auf
+  mehrere, um sie zusammen zu sehen. **Alle** zeigt wieder jeden Marktplatz.
+  Die Reihe erscheint nur, wenn du auf zwei oder mehr verkaufst.
+- **Zeitraum.** Die Buttons in der Symbolleiste legen fest, wie weit zurück
+  gesucht wird: **1d**, **3d**, **5d**, **7d**, **14d** oder **30d**. Es
+  beginnt bei **7d**.
+- **Vinted.** SaleLinx liest die 20 neuesten Vinted-Unterhaltungen im
+  Zeitraum einzeln nacheinander, weil viele auf einmal zu lesen dich
+  vorübergehend sperren lassen kann. Vinted füllt sich deshalb langsamer als
+  Depop. Ältere Vinted-Unterhaltungen im Zeitraum sind trotzdem aufgelistet
+  und laden, wenn du sie öffnest.
+- **Depop** zeigt bis zu die 72 neuesten Unterhaltungen im Zeitraum.
+- **eBay** zeigt seine Unterhaltungen mit bereits geladenen Nachrichten und
+  braucht keinen offenen eBay-Tab.
+
+Die Zeile über der Liste sagt, wie viele Käufer auf dich warten, zum
+Beispiel **3 Käufer warten auf Antwort**, und die Zahl daneben, wie viele
+Unterhaltungen aufgelistet sind. Keine der beiden zählt Angebots- oder
+Verkauft-Unterhaltungen, und keine ist eine Zahl der ungelesenen.
+
+Auf Depop und Vinted erscheinen auch Unterhaltungen, in denen du der Käufer
+bist, mit dem Chip **Kauf**, und der Benutzername auf der Karte ist der des
+Verkäufers.
+
+Das **&times;** an einer Zeile blendet sie bis zum nächsten Aktualisieren
+aus.
+
+## Eine Unterhaltung öffnen
+
+Klicke auf eine Zeile, um die Unterhaltung rechts zu öffnen.
+Vinted-Unterhaltungen sind meist schon geladen und öffnen sich sofort.
+Depop-Unterhaltungen laden beim Öffnen, das erste Mal dauert also einen
+Moment.
+
+Das Öffnen entfernt das Ungelesen-Abzeichen nur in SaleLinx. Dem Marktplatz
+wird nicht mitgeteilt, dass du gelesen hast.
+
+Fotos der anderen Person werden im Verlauf angezeigt. Ein Angebot erscheint
+als **Angebot** mit seinem Preis, nach der Antwort gefolgt von **Angenommen**
+oder **Abgelehnt**. Auf Vinted hat das Menü an deinen eigenen Nachrichten den
+Punkt **Löschen**, der die Nachricht aus dem Chat entfernt.
+
+## Antworten
+
+Das Antwortfeld sitzt unter der geöffneten Unterhaltung. Tipp deine
+Nachricht und drücke die Eingabetaste oder klicke auf den Senden-Button.
+Umschalt+Eingabe fügt eine neue Zeile ein. Was du noch nicht gesendet hast,
+bleibt im Feld, während du andere Unterhaltungen ansiehst.
+
+Auf Vinted und eBay fügt der Anhängen-Button einer Antwort Fotos hinzu, bis
+zu 5 pro Nachricht (JPEG, PNG oder GIF). Bei eBay braucht ein Foto eine
+Nachricht dazu. Depop-Antworten sind nur Text. Antworten an eBay dürfen bis
+zu 2000 Zeichen lang sein.
+
+Antworten haben Vorrang vor allen Hintergrundarbeiten, die SaleLinx auf
+diesem Marktplatz macht. Lässt sich eine Antwort nicht senden, sagt die
+Unterhaltung das, zum Beispiel **Vinted hat deine Antwort nicht angenommen.
+Prüfe, ob du dort angemeldet bist, und versuche es erneut.**, und dein Text
+bleibt im Feld, damit du es noch einmal versuchen kannst.
+
+**Öffnen in Depop** (oder **Öffnen in Vinted**, **Öffnen in eBay**) oben in
+der Unterhaltung öffnet den Chat auf dem Marktplatz für alles, was das Panel
+nicht kann, etwa Blockieren oder Melden.
+
+## Aktualisieren
+
+Der Tab lädt, wenn du ihn öffnest. Während du ihn ansiehst, lädt er nicht
+nach Zeitplan neu. Bist du in einem anderen Tab, prüft SaleLinx alle 5
+Minuten, damit die Zahl neben **Nachrichten** aktuell bleibt. Kommst du
+innerhalb von zwei Minuten (fünf bei eBay) zurück, werden die letzten
+Ergebnisse wiederverwendet, statt die Marktplätze erneut zu fragen.
+
+Für frische Ergebnisse klicke in der Symbolleiste auf den
+Aktualisieren-Button oder ändere den Zeitraum. Die Liste bleibt während des
+Neuladens auf dem Bildschirm, und jeder Marktplatz aktualisiert sich, sobald
+er antwortet.
+
+## Wenn die Liste leer ist
+
+- **Keine neuen Nachrichten** heißt, nichts liegt im Zeitraum. Versuch einen
+  längeren. Blenden deine Filter alles aus, sagt die Liste **Nichts passt zu
+  diesen Filtern.**, und **Alle anzeigen** setzt sie zurück.
+- Erreicht SaleLinx einen Marktplatz nicht, sagt es das, statt eine leere
+  Liste zu zeigen, etwa wenn für ihn kein Tab offen ist oder du abgemeldet
+  bist. Behebe das und klicke auf Aktualisieren. Bei eBay steht da
+  **Verbinde eBay erneut, um deine eBay-Nachrichten hier zu sehen.** mit
+  einem Button **Neu verbinden**, weil nur das Neuverbinden es beheben kann.
+- **Depop-Konto nicht verknüpft. Seine Artikel werden hier nicht angezeigt.**
+  (oder dasselbe für Vinted) mit einem Button **Konto verknüpfen** heißt, du
+  hast diesen Marktplatz noch nicht verknüpft.
+
+## Tipps
+
+- Beginne mit **Warten auf Antwort**: Diese Käufer haben zuletzt geschrieben.
+- Vergrößere den Zeitraum, wenn eine Unterhaltung fehlt.
+- Nutze das **&times;** an einer Zeile, um sie bis zum nächsten
+  Aktualisieren aus dem Weg zu räumen.
+- Über **Öffnen in** oben im Chat kannst du jemanden blockieren oder melden.
+
+## Tarif und Zugriff
+
+Nachrichten ist in den Tarifen Testphase, Starter, Pro und Business
+enthalten. In Basis kannst du deine Nachrichten lesen, zum Antworten oder
+Löschen wirst du zum Upgrade aufgefordert. Was jeder Tarif enthält, steht
+auf der [Preisseite](/pricing).
+
+## Nächste Schritte
+
+- [Angebote](/docs/buyers/offers) - Käuferangebote im selben Panel annehmen,
+  ablehnen oder mit Gegenangebot beantworten.
+- [Etiketten](/docs/buyers/labels) - der nächste Schritt nach einem Verkauf.
+  Jede Bestellung dort hat einen Button **Nachricht**, der den Chat des
+  Käufers in diesem Tab öffnet.
+- [Wachstum](/docs/inventory/bots) - vergrößere das Publikum, von dem diese
+  Nachrichten kommen.

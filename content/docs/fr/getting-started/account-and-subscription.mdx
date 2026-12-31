@@ -4,11 +4,10 @@ export const metadata = {
     'Connectez-vous avec Google ou par e-mail, suivez votre consommation, changez de forfait, gérez la facturation et annulez depuis un seul endroit.',
   category: 'getting-started',
   slug: 'account-and-subscription',
-  order: 3,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['facturation', 'compte', 'abonnement', 'préréglages', 'synchronisation'],
   marketplaces: [],
-  status: 'stub',
+  status: 'published',
 };
 
 # Compte et abonnement
@@ -17,45 +16,245 @@ Votre identifiant SaleLinx couvre à la fois le site et l'extension. Le même
 compte vous connecte à la facturation sur salelinx.com et au panneau dans
 Chrome, mais vous vous connectez à chacun séparément.
 
-Vous pouvez vous connecter de deux façons&nbsp;: **Continuer avec Google**,
-ou une adresse e-mail et un mot de passe. Google est la voie la plus rapide
-et vous évite un mot de passe SaleLinx de plus à retenir.
+Vous pouvez vous connecter de deux façons&nbsp;: **Continuer avec Google**, ou une
+adresse e-mail et un mot de passe. Google est la voie la plus rapide et vous
+évite un mot de passe SaleLinx de plus à retenir. Si vous vous êtes inscrit
+avec Google et voulez aussi un mot de passe plus tard, vous pouvez en ajouter
+un depuis votre page de compte (voir «&nbsp;La sécurité du compte&nbsp;» plus bas).
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/docs/getting-started/account-and-subscription) pour
-le guide complet. Vous y trouverez l'utilisation sur plusieurs ordinateurs,
-le suivi de votre consommation, l'essai gratuit de 14&nbsp;jours, l'achat,
-le changement de forfait, la facturation Stripe, les paiements échoués, la
-sécurité du compte, l'annulation et la suppression du compte.
-</Callout>
+## Utiliser plusieurs ordinateurs
+
+Vous pouvez vous connecter sur plusieurs ordinateurs et téléphones, mais un
+seul à la fois peut utiliser SaleLinx. Si votre compte est déjà utilisé
+ailleurs, le panneau affiche **Utilisé sur un autre appareil**. Cliquez sur
+**Utiliser ici** pour continuer sur celui-ci. L'autre appareil est alors
+déconnecté de SaleLinx, ce qui annule aussi sa
+[file d'attente](/docs/getting-started/queue)&nbsp;: laissez donc d'abord se
+terminer les tâches importantes. Si vous préférez ne pas prendre la main,
+fermez le panneau sur l'autre appareil et le compte se libère au bout
+d'environ 10 minutes.
+
+## Où le trouver
+
+- **Sur le site**&nbsp;: votre page de compte est sur <a href="/account" className="underline underline-offset-4 hover:text-black dark:hover:text-white">salelinx.com/account</a>.
+  Le lien **Compte et facturation** de la fenêtre qui s'ouvre depuis l'icône
+  SaleLinx de la barre d'outils y mène aussi.
+- **Dans l'extension**&nbsp;: **Gérer le compte sur salelinx.com** sous **Compte
+  SaleLinx** dans l'onglet **Paramètres** du panneau, ou **Mon compte** dans le
+  menu qui s'ouvre quand vous survolez le bouton SaleLinx. La carte
+  **Abonnement** du même onglet montre votre formule, et son bouton **Voir les
+  formules** montre les autres. Voir
+  [Paramètres](/docs/getting-started/settings).
+
+## Les formules en bref
+
+Les formules se distinguent par les fonctions qu'elles débloquent et par ce
+que vous pouvez faire chaque jour ou chaque mois. Les prix actuels et le
+contenu de chaque formule sont sur la [page des tarifs](/pricing).
+L'extension lit ses limites au même endroit, donc ce que vous y voyez est ce
+que vous obtenez.
+
+## Voir ce que vous avez consommé
+
+La carte **Abonnement** de l'onglet **Paramètres** du panneau montre votre
+formule, son statut et une date&nbsp;: **Renouvellement**, **Fin de l'essai** ou
+**Fin**. Pendant l'essai, la formule affiche **Essai gratuit**. En dessous,
+une ligne pour chaque quota de votre formule, comme **Crosslists ce mois-ci**
+(les crosslists vers et depuis eBay comptent aussi) ou **Rafraîchissements
+aujourd'hui**, montre ce que vous avez utilisé sur votre quota. Les lignes
+plafonnées ont aussi une barre et indiquent ce qu'il reste, pour voir d'un
+coup d'œil si vous allez en manquer. Les lignes sans plafond affichent
+**Illimité**. Les formules avec stockage cloud ont aussi une ligne **Stockage
+cloud**.
+
+Les quotas journaliers repartent à zéro à minuit UTC, et les mensuels le 1er
+de chaque mois (UTC).
+
+## Basique, la formule gratuite
+
+Un compte sans essai ni formule payante est sur Basique, qui est gratuite et
+ne demande pas de carte. Elle comprend **Mes annonces** et **Statistiques**,
+plus 5 crosslists et 5 republications par mois. Tous les autres onglets
+s'ouvrent quand même, pour que vous puissiez regarder, et utiliser une
+fonction que Basique n'inclut pas affiche les formules.
+
+Quand un essai ou une formule payante se termine, votre compte revient à
+Basique. Vos annonces, réglages et données cloud restent dans votre compte,
+prêts pour quand vous vous réabonnerez.
+
+## L'essai gratuit de 14 jours
+
+Les nouveaux comptes peuvent démarrer un essai gratuit de 14 jours. Il a les
+mêmes fonctions que Starter, avec des quotas plus bas. Démarrez-le sur la
+[page des tarifs](/pricing), ou dans le panneau avec **Voir les formules** sur
+la carte **Abonnement** des Paramètres puis **Démarrer l'essai gratuit**, qui
+ouvre tout de suite Stripe Checkout. La même liste propose **Choisir Pro** si
+vous préférez commencer avec Pro.
+
+Une carte est requise pour démarrer l'essai, mais rien n'est débité pendant
+celui-ci. Au bout des 14 jours, l'essai devient automatiquement un abonnement
+Starter payant, sauf si vous annulez avant. Vous pouvez annuler à tout moment
+avant avec **Gérer l'abonnement** sur votre page de compte, et vous ne serez
+pas débité.
+
+Il y a un essai par personne. Si votre compte SaleLinx a déjà eu une formule,
+ou si un compte Depop, Vinted ou eBay que vous avez lié a déjà utilisé un
+essai, la page des tarifs saute l'essai et vous vous abonnez au prix normal.
+
+## S'abonner
+
+1. Ouvrez la [page des tarifs](/pricing).
+2. Cliquez sur **S'abonner** sur la formule voulue. Si vous n'êtes pas
+   connecté sur le site, il vous demande d'abord de vous connecter.
+3. Stripe Checkout s'ouvre. Cochez la case pour confirmer que votre formule
+   commence maintenant, puis payez.
+
+Les boutons de formule du panneau ouvrent directement Checkout. Vous les
+trouvez avec **Voir les formules** sur la carte **Abonnement** des
+Paramètres, ou en utilisant une fonction que votre formule n'inclut pas.
+
+Votre formule est active dès que le paiement passe. Pas besoin de réinstaller
+ni de vous reconnecter&nbsp;: le panneau prend en compte la nouvelle formule en
+quelques minutes, au prochain chargement d'une page Depop, Vinted ou eBay.
+
+Dans les applications iPhone et Android, vous choisissez Starter, Pro ou
+Business dans l'application, facturé chaque mois via Apple ou Google Play, et
+**Restaurer les achats** récupère un achat antérieur. Un compte est facturé à
+un seul endroit à la fois&nbsp;: si vous payez déjà sur salelinx.com, changez
+votre formule là-bas.
+
+## Passer à la formule payante pendant l'essai
+
+Pendant l'essai, les boutons de la page des tarifs démarrent votre formule
+payante au lieu d'ouvrir Checkout. Le bouton de Starter affiche **Passer à
+Starter maintenant**&nbsp;; Pro et Business affichent toujours **S'abonner**. Votre
+page de compte a aussi un bouton **Passer à Starter maintenant**.
+
+Rien ne se passe tant que vous n'avez pas confirmé. Un encadré explique que
+cela met fin à votre essai gratuit, débite votre carte maintenant puis chaque
+mois jusqu'à annulation, et que les limites de la nouvelle formule
+s'appliquent tout de suite. Cochez la case pour confirmer que vous voulez
+commencer la formule maintenant. Le bouton pour continuer (**Payer &hellip;
+et commencer**) affiche le montant qui sera débité. Si votre carte est
+refusée, votre formule reste telle quelle et vous pouvez mettre à jour votre
+carte et réessayer.
+
+## Changer de formule
+
+Une fois sur une formule payante, les changements se font dans le portail de
+facturation de Stripe. Cliquez sur **Gérer l'abonnement** sur votre page de
+compte et choisissez-y la nouvelle formule. Cliquer sur **S'abonner** sur la
+page des tarifs vous amène au même endroit.
+
+## Gérer la facturation
+
+Pour une formule achetée sur salelinx.com, cliquez sur **Gérer
+l'abonnement** sur votre page de compte pour ouvrir le portail de facturation
+de Stripe. Une formule achetée dans une application de téléphone se modifie
+ou s'annule plutôt chez Apple ou Google Play, et votre page de compte affiche
+**Gérer chez Apple** ou **Gérer dans Google Play**. Depuis Stripe, vous
+pouvez&nbsp;:
+
+- Changer de formule.
+- Mettre à jour votre moyen de paiement.
+- Télécharger vos factures.
+- Annuler.
+
+L'annulation prend effet à la fin de la période en cours. D'ici là, le
+panneau fonctionne normalement avec votre formule actuelle, votre page de
+compte montre la date de fin prévue, et la carte **Abonnement** du panneau
+affiche **Fin** et la date. Vous pouvez reprendre à tout moment avant cette
+date avec **Gérer l'abonnement**.
+
+Quand une formule se termine, votre compte revient à Basique (voir plus
+haut). Vos annonces, réglages et données cloud restent dans votre compte,
+prêts pour quand vous vous réabonnerez.
+
+## Si un paiement échoue ?
+
+Si un paiement échoue, votre page de compte affiche **Paiement échoué** et la
+carte **Abonnement** du panneau affiche **Impayé**. Pour régler cela, cliquez
+sur **Gérer l'abonnement** et mettez à jour votre carte.
+
+- **Si vous avez déjà payé SaleLinx**, vous gardez un accès complet pendant
+  7 jours le temps de régler le problème. Si le paiement n'est toujours pas
+  passé après 7 jours, votre compte est sur Basique jusqu'à ce qu'il passe.
+- **Si le premier débit après votre essai gratuit échoue**, il n'y a pas de
+  délai de grâce. Votre compte est sur Basique jusqu'à ce qu'un paiement
+  passe.
+
+## La sécurité du compte
+
+La carte **Sécurité** de votre page de compte gère votre mot de passe et votre
+adresse e-mail. Les deux changements se confirment par un lien que nous vous
+envoyons par e-mail.
+
+- **Mot de passe**&nbsp;: cliquez sur **Envoyer le lien** et suivez le lien pour
+  définir un nouveau mot de passe. Si vous vous êtes inscrit avec Google,
+  votre compte n'a pas encore de mot de passe. Cliquez sur **Envoyer le lien
+  de création** pour en ajouter un, afin de pouvoir aussi vous connecter avec
+  votre e-mail et un mot de passe.
+- **E-mail**&nbsp;: cliquez sur **Changer d'e-mail**, saisissez la nouvelle adresse
+  et cliquez sur **Envoyer la confirmation**. Le changement se termine quand
+  vous cliquez sur le lien de l'e-mail.
+
+La carte **Préférences e-mail** permet d'activer ou de désactiver les
+astuces et les offres occasionnelles. Les e-mails liés au compte, comme les
+reçus, les réinitialisations de mot de passe et les réponses à vos tickets de
+support, sont toujours envoyés.
+
+## Supprimer votre compte
+
+En bas de votre page de compte, cliquez sur **Supprimer le compte**.
+Saisissez votre mot de passe (les comptes connectés avec Google sautent cette
+étape) et cliquez sur **Envoyer l'e-mail de confirmation**. Rien n'est
+supprimé tant que vous n'ouvrez pas le lien de cet e-mail, dans les
+60 minutes, et ne cliquez pas sur **Supprimer définitivement mon compte**.
+
+La suppression retire vos annonces, images, comptes de marketplace liés,
+historique d'utilisation et tickets de support. Tout abonnement actif est
+annulé immédiatement, sans remboursement du temps restant sur la période. Si
+vous vous êtes abonné dans l'application iPhone, vous seul pouvez annuler cet
+abonnement&nbsp;: faites-le dans les Réglages de votre iPhone, sous votre nom >
+**Abonnements**, sinon Apple continue de vous débiter. Un abonnement Google
+Play cesse de se renouveler tout seul. La suppression est irréversible.
 
 ## Les préréglages suivent votre compte
 
-Plusieurs onglets du panneau permettent d'enregistrer leurs réglages
-sous forme de préréglages nommés&nbsp;: [Croissance](/docs/inventory/bots),
-[Rafraîchir](/docs/inventory/refresh), [Republier](/docs/inventory/relist)
-et le bloc **Acceptation automatique** dans [Offres](/docs/buyers/offers).
-Chacun est livré avec deux préréglages intégrés, **Par défaut** et
-**Prudent**, et ceux que vous enregistrez vous-même sont stockés avec
-votre compte SaleLinx, pas seulement dans le navigateur. La synchronisation
-fait partie de tous les forfaits, essai compris&nbsp;; sans forfait actif,
-vos préréglages restent sur l'appareil où vous les avez enregistrés et sont
-envoyés dès qu'un forfait est de nouveau actif. Avec un forfait actif&nbsp;:
+Vous pouvez enregistrer des préréglages nommés pour
+[Croissance](/docs/inventory/bots), [Rafraîchir](/docs/inventory/refresh),
+[Republier](/docs/inventory/relist), [Crosslist](/docs/inventory/crosslist)
+et [Stock mort](/docs/automate/dead-stock) (chacun dans sa propre carte sous
+**Paramètres** &gt; **Réglages avancés**), et pour
+l'[acceptation automatique des offres](/docs/automate/auto-offers) (dans sa
+fenêtre, dans l'onglet **Offres**). Chacun a un préréglage intégré **Par
+défaut**, et tous sauf Stock mort ont aussi **Prudent**. Ceux que vous
+enregistrez vous-même sont stockés avec votre compte SaleLinx et pas
+seulement dans le navigateur. La synchronisation est incluse dans toutes les
+formules payantes et l'essai. Avec Basique, vos préréglages restent sur
+l'appareil où vous les avez enregistrés, et sont envoyés quand vous avez de
+nouveau une formule payante ou un essai. Tant que la synchronisation est
+active&nbsp;:
 
-- **Ils survivent à une réinstallation** et apparaissent sur un
-  second ordinateur dès que vous vous y connectez.
-- **Si deux appareils diffèrent**, la liste modifiée le plus
-  récemment l'emporte, onglet par onglet.
-- **Les préréglages enregistrés avant l'arrivée de la
-  synchronisation** sont fusionnés par nom plutôt que perdus.
-- **Le préréglage sélectionné reste propre à chaque appareil.** En
-  choisir un sur votre portable ne change pas la sélection sur votre
-  ordinateur de bureau.
-- **Se déconnecter efface les préréglages de ce navigateur**, pour
-  que la personne suivante qui s'y connecte n'hérite pas des vôtres.
-  Ils reviennent à votre prochaine connexion.
+- **Ils survivent à une réinstallation** et apparaissent sur un second
+  ordinateur dès que vous vous y connectez.
+- **Si deux appareils diffèrent**, la liste modifiée le plus récemment
+  l'emporte, onglet par onglet.
+- **Les préréglages enregistrés avant l'arrivée de la synchronisation** sont
+  fusionnés par nom plutôt que perdus.
+- **Le préréglage sélectionné reste propre à chaque appareil.** En choisir un
+  sur votre portable ne change pas la sélection sur votre ordinateur de
+  bureau.
+- **Se déconnecter efface les préréglages de ce navigateur**, pour que la
+  personne suivante qui s'y connecte n'hérite pas des vôtres. Ils reviennent à
+  votre prochaine connexion.
 
-Les préréglages de vue de l'onglet **Mes annonces** (combinaisons de
-filtres et de tri enregistrées) sont une fonctionnalité distincte et plus
-ancienne. Ils restent sur l'appareil et ne se synchronisent pas.
+Les préréglages de vue de l'onglet **Mes annonces** (combinaisons de filtres
+et de tri enregistrées) sont une fonctionnalité distincte et plus ancienne.
+Ils restent sur l'appareil et ne se synchronisent pas.
+
+## Étapes suivantes
+
+- [Connecter votre première marketplace](/docs/getting-started/connect-your-first-marketplace)
+- [Paramètres](/docs/getting-started/settings)
+- Pour les questions de facturation, voir [la FAQ](/help/faq#billing).

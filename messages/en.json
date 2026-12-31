@@ -832,46 +832,17 @@
     "metaTitle": "Documentation and guides",
     "metaDescription": "Step-by-step guides for the SaleLinx Chrome extension: setup, crosslisting, relisting, automations, offers, messages and labels on Depop, Vinted and eBay.",
     "eyebrow": "Docs",
-    "heroTitle": "Learn SaleLinx.",
-    "heroBody": "Step-by-step guides and walkthroughs for the SaleLinx Chrome extension. For quick answers to common questions, head to the <faq>FAQ</faq>.",
-    "browseByTopic": "Browse by topic",
-    "byMarketplaceEyebrow": "By marketplace",
-    "byMarketplaceTitle": "Find help for a specific platform",
-    "faqLinkPrompt": "Looking for a quick answer?",
-    "faqLinkCta": "Browse the FAQ",
-    "category": {
-      "getting-started": {
-        "title": "Getting started",
-        "blurb": "Install the extension, sign in, and post your first listing.",
-        "metaDescription": "Get started with SaleLinx: install the Chrome extension, sign in, connect Depop, Vinted or eBay, and learn the queue, settings and your plan."
-      },
-      "inventory": {
-        "title": "Inventory & posting",
-        "blurb": "Listings, analytics, bots, relist, refresh, crosslist, shop designer, CSV import, cloud sync.",
-        "metaDescription": "Manage your stock with SaleLinx: My Listings, Analytics, Grow, relist, refresh, crosslist, Shop Designer, CSV import, bulk editing and cloud sync."
-      },
-      "automate": {
-        "title": "Automate",
-        "blurb": "Dead stock, send offers, linking, restocker, price drops.",
-        "metaDescription": "Automate selling with SaleLinx: dead stock, auto-accept offers, sending offers, linking listings, the restocker and scheduled price drops."
-      },
-      "buyers": {
-        "title": "Buyer messages",
-        "blurb": "Offers, messages, shipping labels and feedback.",
-        "metaDescription": "Handle buyers with SaleLinx: answer offers and messages from one panel, and print your shipping labels merged into a single PDF."
-      }
+    "heroTitle": "Learn SaleLinx",
+    "heroBody": "Pick what you want to do and follow the steps. For a quick answer, try the <faq>FAQ</faq>.",
+    "gettingStarted": "Getting started",
+    "guides": {
+      "install": "Add SaleLinx to Chrome and open the panel",
+      "connect": "Link your Depop, Vinted or eBay shop",
+      "account": "Plans, billing and what you have left this month",
+      "queue": "See what is running, pause it or change the order",
+      "settings": "Your shops, language, theme and marketplaces",
+      "phone": "Get SaleLinx on iPhone and Android"
     },
-    "task": {
-      "install": "Install the extension",
-      "connect": "Connect a marketplace",
-      "crosslist": "Crosslist a listing",
-      "manage": "Manage your inventory"
-    },
-    "categoryPageEyebrow": "Category",
-    "categoryCardBrowse": "Browse",
-    "articleCountOne": "{count} article",
-    "articleCountOther": "{count} articles",
-    "articleStub": "Stub",
     "articleUpdated": "Updated {date}",
     "sidebarAria": "Docs navigation",
     "search": {

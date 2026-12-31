@@ -4,39 +4,176 @@ export const metadata = {
     'Vincula SaleLinx a tu cuenta de Depop, Vinted o eBay en menos de un minuto y elige en qué marketplaces vendes.',
   category: 'getting-started',
   slug: 'connect-your-first-marketplace',
-  order: 2,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['configurar', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Conecta tu primera marketplace
 
-SaleLinx funciona a través de tu sesión de la marketplace en el
-navegador. No hay que introducir la contraseña de la marketplace ni
-copiar ninguna clave de API. Solo necesitas tener la sesión iniciada en
-Depop o Vinted en el mismo perfil del navegador donde está instalada
-SaleLinx. eBay se conecta de otra forma, a través de la página de
-inicio de sesión de eBay.
+SaleLinx funciona a través de tu sesión de la marketplace en el navegador. No
+hay que escribir ninguna contraseña de la marketplace ni copiar ninguna clave
+de API. Solo necesitas tener la sesión iniciada en Depop o Vinted en el mismo
+perfil del navegador en el que está instalado SaleLinx. eBay, en cambio, se
+conecta a través de su propia página de inicio de sesión (ver *Conectar eBay*
+más abajo).
 
-Cada cuenta de SaleLinx vincula una cuenta de Depop, una de Vinted y
-una de eBay. Es igual en todos los planes.
+Cada cuenta de SaleLinx vincula una cuenta por marketplace: una de Depop, una
+de Vinted y una de eBay. Es igual en todos los planes.
 
-En resumen: inicia sesión en Depop o en tu sitio de Vinted en una
-pestaña normal, abre el panel de SaleLinx con el botón de la esquina
-inferior izquierda de cualquier página de Depop, Vinted o eBay (en Depop
-y Vinted también con **Alt+S**) y, en la pantalla **Vincula tus
-tiendas**, elige en **Vendo en** dónde vendes y haz clic en
-**Vincular** junto a cada cuenta. Para eBay se abre una pequeña
-ventana: haz clic en **Continuar a eBay**, inicia sesión en la página
-de eBay y autoriza a SaleLinx a gestionar tus anuncios.
+## 1. Inicia sesión en la marketplace
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/getting-started/connect-your-first-marketplace)
-para los sitios de Vinted compatibles, cómo abrir el panel, la
-pantalla de vinculación, la conexión con eBay, qué pasa si no vendes en
-todas las marketplaces, dónde se gestionan después las cuentas
-vinculadas y la solución de problemas.
+Abre una pestaña normal e inicia sesión en
+[depop.com](https://www.depop.com) o en tu sitio de Vinted. Si vendes en los
+dos, inicia sesión en ambos.
+
+SaleLinx es compatible con estos sitios de Vinted por país: vinted.com, .co.uk,
+.ie, .fr, .de, .at, .be, .nl, .es, .pt, .it, .pl, .cz, .sk, .hu, .ro, .lt, .se,
+.dk y .fi.
+
+<Callout variant="tip" title="¿Por qué no hay que iniciar sesión en SaleLinx?">
+Cuando inicias sesión en Depop o Vinted, la marketplace te recuerda en tu
+navegador. SaleLinx usa esa misma sesión para hablar con la marketplace, igual
+que hacen las propias páginas de la marketplace. Nunca te pide, ve ni guarda la
+contraseña de la marketplace.
 </Callout>
+
+## 2. Abre el panel de SaleLinx
+
+En cualquier página de Depop, Vinted o eBay, haz clic en el botón de SaleLinx
+de la esquina inferior izquierda (también puedes pulsar **Alt+S**, que puedes
+cambiar en **Ajustes**, en **Atajo del panel**). El panel solo se abre en
+páginas de Depop, Vinted y eBay, no desde el icono de la barra de herramientas.
+En eBay, el botón aparece una vez que has permitido que SaleLinx funcione en las
+páginas de eBay (ver *Conectar eBay* más abajo). Si todavía no has iniciado
+sesión en SaleLinx, consulta antes
+[Instalar la extensión SaleLinx](/docs/getting-started/install-the-extension).
+
+## 3. Vincula tus tiendas
+
+Después de iniciar sesión, el panel muestra la pantalla **Vincula tus
+tiendas**. No necesitas un plan de pago para vincular.
+
+1. En **Vendo en**, elige entre Depop, Vinted y eBay. Las tres empiezan
+   marcadas; desmarca las que no uses.
+2. La fila de cada marketplace muestra la cuenta que SaleLinx ve en tu
+   navegador, con su foto y su nombre de usuario. Haz clic en **Vincular** para
+   conectarla.
+3. Si una fila muestra **Iniciar sesión** en lugar de **Vincular**, no has
+   iniciado sesión en esa marketplace. Haz clic en **Iniciar sesión**, entra en
+   la marketplace, vuelve al panel y vincula. Las filas vuelven a comprobarse
+   cuando regresas.
+4. Cuando al menos una de las marketplaces elegidas esté vinculada, haz clic en
+   **Continuar**. Hasta entonces, el botón sigue desactivado y dice qué falta.
+
+El panel se abre entonces en **Mis anuncios**, que muestra en una sola lista
+tus artículos de todas las marketplaces vinculadas.
+
+## Conectar eBay
+
+eBay se conecta de forma distinta a Depop y Vinted: a través de la propia
+página de inicio de sesión de eBay, no con la sesión de tu navegador.
+
+1. En la pantalla **Vincula tus tiendas**, o en **Ajustes > Cuentas de
+   plataformas**, haz clic en **Vincular** en la fila de eBay. Se abre una
+   pequeña ventana de SaleLinx.
+2. Haz clic en **Continuar a eBay**. Chrome pregunta si SaleLinx puede
+   funcionar en las páginas de eBay. Permítelo, para que el panel se abra en
+   eBay y se puedan leer tus borradores de eBay.
+3. Inicia sesión en la propia página de eBay y acepta que SaleLinx gestione tus
+   anuncios. La ventana indica que está conectando, se cierra sola y tu cuenta
+   de eBay aparece como vinculada. Si tarda más de un minuto y medio más o
+   menos, lo dice: cierra la ventana y vuelve a conectar eBay.
+
+Si respondiste que no a la pregunta de Chrome, eBay se vincula igualmente, pero
+el panel no se abrirá en las páginas de eBay. Haz clic en **Permitir** junto a
+**Mostrar SaleLinx en eBay** en **Ajustes > Cuentas de plataformas** para
+arreglarlo.
+
+SaleLinx nunca ve tu contraseña de eBay. Puedes retirarle el acceso en
+cualquier momento con **Desvincular** en Ajustes. Si los anuncios de esa cuenta
+tienen copia de seguridad en la nube, te pregunta si quieres conservarla.
+
+Una vez vinculado, tus anuncios de eBay aparecen en **Mis anuncios** y eBay
+pasa a ser origen y destino en [Crosslist](/docs/inventory/crosslist). La
+mayoría de las funciones de eBay usan la propia conexión de eBay, sin ninguna
+pestaña de eBay abierta. Guardar borradores de eBay, las etiquetas de eBay y
+las pestañas Crosslist, Republicar y Vincular necesitan una pestaña de eBay
+abierta y con la sesión iniciada; el panel te pide que abras una cuando hace
+falta.
+
+## Si no vendes en todas
+
+No tienes que usar todas las marketplaces. Elige cualquier combinación de
+**Depop**, **Vinted** y **eBay** en **Vendo en**, en la pantalla **Vincula tus
+tiendas**. Puedes cambiarlo cuando quieras en **Ajustes > Plataformas**: elige
+tus marketplaces y haz clic en **Aplicar**. Hasta que elijas, SaleLinx da por
+hecho que usas las tres.
+
+Desactivar una no es solo una preferencia visual. SaleLinx oculta las
+pestañas, los filtros y la fila de cuenta de esa marketplace, deja de pedirte
+que la vincules y se salta por completo su trabajo en segundo plano, así que no
+hay nada en marcha para una marketplace en la que no vendes.
+
+[Crosslist](/docs/inventory/crosslist) necesita al menos dos marketplaces
+activadas y vinculadas, y [Vincular](/docs/automate/linking) necesita también
+dos como mínimo. Las dos pestañas siguen visibles en lugar de desaparecer, y
+explican qué falta.
+
+Si abres el panel en una marketplace que has desactivado, muestra un aviso en
+lugar de bloquearte, con un botón para volver a activarla (por ejemplo,
+**Activar Vinted**) y **Descartar**.
+
+## Dónde se vinculan las cuentas
+
+Después de la configuración inicial, se vincula y desvincula en **Ajustes >
+Cuentas de plataformas**. Cada marketplace tiene allí una fila con la cuenta a
+la que está vinculada y un botón **Desvincular**. Cuando SaleLinx ve una cuenta
+de marketplace que aún no está vinculada, la fila muestra su nombre de usuario
+con un botón **Vincular**. Si has cerrado sesión en esa marketplace, muestra
+**Iniciar sesión**. Consulta [Ajustes](/docs/getting-started/settings) para el
+resto de esa pestaña.
+
+No lo confundas con la [pestaña Vincular](/docs/automate/linking), que hace
+otra cosa: empareja los anuncios de un mismo artículo entre tus marketplaces.
+
+## Solución de problemas
+
+**La cuenta ya está vinculada a otra cuenta de SaleLinx.**
+Una cuenta de Depop, Vinted o eBay solo puede estar vinculada a una cuenta de
+SaleLinx a la vez. Inicia sesión en la cuenta de SaleLinx a la que está
+vinculada, desvincúlala en **Ajustes > Cuentas de plataformas** y vuelve a
+intentarlo aquí.
+
+**La cuenta ya ha usado una prueba gratuita en otra cuenta de SaleLinx.**
+Cada cuenta de marketplace tiene una sola prueba gratuita. Para vincularla a
+esta cuenta de SaleLinx, contrata antes un plan de pago desde la
+[página de precios](/pricing). Si estás en una prueba gratuita, eso la termina
+y empieza a cobrarte al momento.
+
+**No se pudo vincular, no se encontró la sesión.**
+SaleLinx no ha encontrado tu sesión en esa marketplace. Inicia sesión en la
+marketplace en una pestaña normal y vuelve a intentarlo.
+
+**El panel dice que la marketplace tiene la sesión de otra cuenta.**
+La cuenta con la que has iniciado sesión en Depop o Vinted no es la vinculada a
+SaleLinx. Las funciones de esa marketplace no estarán disponibles hasta que
+inicies sesión en la marketplace con la cuenta vinculada, o la desvincules en
+**Ajustes > Cuentas de plataformas** y vincules la que estás usando ahora.
+
+**Mis anuncios sigue vacío.**
+Recarga tu pestaña de Depop o Vinted y vuelve a abrir el panel. Si el panel
+dice que tu sesión ha expirado, vuelve a iniciar sesión en la marketplace.
+
+**Estoy en el país de Vinted equivocado.**
+SaleLinx sigue el sitio de Vinted que usas en tu navegador. Si cambias de país
+(por ejemplo, de .co.uk a .fr), inicia sesión antes en el sitio nuevo.
+
+Para cualquier otra cosa, consulta la
+[sección de solución de problemas de la FAQ](/help/faq#troubleshooting).
+
+## Siguientes pasos
+
+- [Crosslist](/docs/inventory/crosslist)
+- [Mis anuncios](/docs/inventory/listings)

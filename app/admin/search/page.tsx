@@ -20,7 +20,6 @@ import {
 import { routing } from "@/i18n/routing";
 import { BLOG_LOCALES, listPosts } from "@/lib/blog/posts";
 import { LANDING_PAGES } from "@/lib/landing/pages";
-import { CATEGORIES } from "@/lib/docs/categories";
 import { ARTICLE_MODULES_BY_LOCALE } from "@/lib/docs/manifest";
 
 // The first visit of the day asks Google about every page.
@@ -56,8 +55,6 @@ function pageTitles(): Map<string, string> {
   for (const locale of BLOG_LOCALES)
     for (const { metadata } of listPosts(locale))
       titles.set(`/blog/${metadata.slug}`, metadata.title);
-  for (const { slug } of CATEGORIES)
-    titles.set(`/docs/${slug}`, `Docs: ${slug.replace(/-/g, " ")}`);
   for (const { metadata } of ARTICLE_MODULES_BY_LOCALE[routing.defaultLocale])
     titles.set(`/docs/${metadata.category}/${metadata.slug}`, metadata.title);
   return titles;

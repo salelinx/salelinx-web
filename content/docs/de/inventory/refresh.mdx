@@ -4,70 +4,260 @@ export const metadata = {
     'Speichert deine Depop-Anzeigen erneut, damit sie in der Suche aufrücken, ohne Preis, Fotos oder Text zu ändern. Manuell oder nach Zeitplan im Hintergrund.',
   category: 'inventory',
   slug: 'refresh',
-  order: 4,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['aktualisieren', 'depop', 'sichtbarkeit', 'planer', 'voreinstellungen'],
   marketplaces: ['depop'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Aktualisieren
 
-Der Tab **Aktualisieren** speichert deine Depop-Anzeigen erneut, ohne
-sie zu ändern. Jede neu gespeicherte Anzeige rückt wieder an die
-Spitze deines Shops und bekommt eine frische Zeit der letzten
-Bearbeitung, was sie in der Depop-Suche nach oben bringt. Käufer sehen
-denselben Preis, dieselben Fotos und denselben Text.
+Der Tab Aktualisieren speichert deine Depop-Anzeigen neu, ohne sie zu ändern.
+Jede neu gespeicherte Anzeige rückt wieder an die Spitze deines Shops und
+bekommt eine neue Zeit für „zuletzt bearbeitet“, was sie in der Depop-Suche
+nach oben bringt. Käufer sehen denselben Preis, dieselben Fotos und dieselben
+Worte.
 
 Der Tab hat zwei Teile:
 
-- **Auto-Aktualisierung** - aktualisiert deinen Shop nach Zeitplan
-  alle 4 bis 24&nbsp;Stunden, auch bei geschlossenem Panel. Nur Pro
-  und Business.
-- Manuelles Aktualisieren - hake die gewünschten Anzeigen an und
-  klicke auf **Aktualisieren**, oder nutze **Alle aktualisieren**. In
-  jedem Tarif, im Rahmen eines täglichen Kontingents.
+- **Auto-Aktualisierung** - aktualisiert deinen Shop nach Zeitplan, alle 4 bis
+  24 Stunden, auch bei geschlossenem Panel. Nur Pro und Business.
+- **Manuelles Aktualisieren** - hake die gewünschten Anzeigen an und klicke
+  auf **Aktualisieren**, oder nutze **Alle aktualisieren**. Starter und höher,
+  die kostenlose Testphase eingeschlossen, innerhalb eines
+  Tageskontingents.
 
-Aktualisieren gibt es nur für Depop. Es funktioniert von jeder Seite
-aus, solange irgendwo in Chrome ein Depop-Tab offen ist. Deine
-Shop-Reihenfolge bleibt dabei erhalten, weil SaleLinx von unten nach
-oben arbeitet.
+Aktualisieren gibt es nur für Depop. Es funktioniert von jeder Seite aus,
+solange irgendwo in Chrome ein Depop-Tab offen ist.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zur Funktionsweise
-(Erhalt der Shop-Reihenfolge, **Preis jedes Mal um 0,01
-verschieben**), zum manuellen Lauf, zu den
-**Aktualisierungs-Einstellungen**, zur Einrichtung der
-Auto-Aktualisierung und zur Wahl des Intervalls, zu Taktung und
-Sicherheit und zum täglichen Kontingent findest du in der
-[englischen Version](/docs/inventory/refresh).
-</Callout>
+## Wann du es nutzt
 
-## Voreinstellungen
+- Du stellst selten ein, und dein Shop ist im Feed nach unten gerutscht.
+- Um eine Handvoll Artikel ist es still geworden, aber du willst sie nicht von
+  Grund auf neu erstellen.
 
-Die Auswahl für Voreinstellungen oben in den
-**Aktualisierungs-Einstellungen** speichert diese Einstellungen unter
-einem Namen: **Max. Anzeigen pro Alle aktualisieren**, **Sekunden
-zwischen Anzeigen**, das Überspringen von Anzeigen, die in den letzten
-Tagen schon aktualisiert wurden, und **Preis jedes Mal um 0,01
-verschieben**. Eine Voreinstellung auszuwählen füllt alle vier auf
-einmal aus. Zwei sind eingebaut:
+Ist eine Anzeige seit Wochen online und hat noch fast keine Aufrufe, rettet sie
+eine Aktualisierung wahrscheinlich nicht. Probier stattdessen
+[Preissenkungen](/docs/automate/price-drops) oder
+[Neu einstellen](/docs/inventory/relist). Um deinen Shop in eine andere
+Reihenfolge zu bringen, nutze den
+[Shop-Designer](/docs/inventory/shop-designer), der Anzeigen in der von dir
+gewählten Reihenfolge neu speichert.
 
-- **Standard** - 100 Anzeigen pro Lauf, 7 Sekunden zwischen zwei
-  Anzeigen, Überspringen aus, Preisverschiebung aus.
-- **Vorsichtig** - 50 Anzeigen pro Lauf, 15 Sekunden zwischen zwei
-  Anzeigen. Langsamer, und erledigt weniger pro Lauf.
+## Wie eine Aktualisierung funktioniert
 
-Änderst du eine Einstellung von Hand, markiert die Auswahl die
-aktuellen Werte als nicht gespeichert; von dort kannst du sie als
-eigene Voreinstellung speichern. Speichern unter dem Namen einer
-deiner vorhandenen Voreinstellungen fragt nach, bevor sie
-überschrieben wird, und die eingebauten Namen lassen sich nicht
-wiederverwenden. Eigene Voreinstellungen kannst du nach einer
-Rückfrage löschen; die eingebauten nicht.
+Bei jeder Anzeige öffnet SaleLinx die Bearbeitungsdetails auf Depop und
+speichert sie ein paar Sekunden später direkt wieder. Sichtbar ändert sich
+nichts (außer du schaltest den Preisschubs unten ein), aber Depop vermerkt die
+Anzeige als bearbeitet.
 
-Deine gespeicherten Voreinstellungen liegen bei deinem
-SaleLinx-Konto, überstehen also eine Neuinstallation und folgen dir
-auf einen anderen Computer. Wie Synchronisation, Abmelden und die
-Auswahl pro Gerät funktionieren, steht unter
-[Konto und Abonnement](/docs/getting-started/account-and-subscription).
+### Die Reihenfolge deines Shops bleibt
+
+Neu speichern schiebt eine Anzeige an die Spitze deines Shops, von oben nach
+unten zu aktualisieren würde deinen Shop also umdrehen. SaleLinx arbeitet
+deshalb von unten nach oben: Die unterste Anzeige wird zuerst aktualisiert und
+die oberste zuletzt, sodass sie wieder oben landet.
+
+- **Alle aktualisieren** liest zuerst deinen ganzen Shop (ohne verkaufte
+  Artikel) und arbeitet dann von unten nach oben.
+- **Aktualisieren** bringt die angehakten Anzeigen in Shop-Reihenfolge und
+  macht dasselbe.
+
+Deckt ein Lauf deinen ganzen Shop ab, sieht er danach gleich aus. Deckt er nur
+einen Teil ab (wegen der Grenze pro Lauf, deines Tageskontingents oder der
+Einstellung zum Überspringen), stehen die aktualisierten Anzeigen über den
+anderen, untereinander in derselben Reihenfolge.
+
+### Den Preis um 0,01 verschieben
+
+**Preis jedes Mal um 0,01 verschieben** in den Aktualisierungs-Einstellungen
+ändert den Preis jeder Anzeige bei jeder Aktualisierung um 0,01 in deiner
+Shopwährung: einmal runter, beim nächsten Mal wieder hoch. Depop sieht dann
+eine echte Änderung statt eines unveränderten Speicherns. Standardmäßig ist es
+aus. Dann wird die Anzeige genau so gespeichert, wie sie war. Die
+Auto-Aktualisierung nutzt diese Einstellung auch.
+
+## Manuell ausführen
+
+Im Tab **Aktualisieren**:
+
+1. Warte, bis deine Anzeigen geladen sind. Sie sind nach Alter sortiert: Die
+   Anzeige, die am längsten nicht neu gespeichert wurde, steht oben.
+2. Hake die gewünschten Anzeigen an und klicke auf **Aktualisieren**, oder
+   klicke auf **Alle aktualisieren**.
+3. Bestätige. SaleLinx fragt vor dem Start und sagt dir, wie viele Anzeigen es
+   gleich anfasst, damit ein Fehlklick auf **Alle aktualisieren** nicht deinen
+   ganzen Shop zu einem langen Lauf verpflichtet.
+4. Beobachte den Fortschrittsbalken. Das &times; am Ende des Balkens bricht den
+   Lauf ab.
+
+Jede Zeile zeigt, wann die Anzeige zuletzt neu gespeichert wurde („vor 2 Tagen
+aktualisiert“), grün, wenn es kürzlich war, orange ab 3 Tagen und rot nach
+einer Woche. Das zählt jedes Speichern der Anzeige, auch Änderungen, die du auf
+Depop vornimmst. Reduzierte Anzeigen zeigen den ursprünglichen Preis
+durchgestrichen neben dem Aktionspreis.
+
+**Alle aktualisieren** ist ausgegraut, wenn es nichts zu tun gibt: Noch sind
+keine Anzeigen geladen (nutze den Neuladen-Button neben dem Suchfeld), oder
+jede Anzeige wurde innerhalb deines Überspring-Zeitraums aktualisiert.
+
+Du kannst das Panel schließen, während ein Lauf läuft. Er läuft im Hintergrund
+weiter, solange Chrome und ein Depop-Tab offen bleiben. Starten Chrome oder die
+Erweiterung mitten im Lauf neu, wird die Aufgabe pausiert: Drück in der
+Warteschlange auf **Fortsetzen**, und sie macht an der Stelle weiter.
+
+## Aktualisierungs-Einstellungen
+
+**Aktualisierungs-Einstellungen** findest du in den **Einstellungen** unter
+**Erweiterte Einstellungen**. Sie enthalten:
+
+- **Max. Anzeigen pro Alle aktualisieren** - Alle aktualisieren stoppt nach so
+  vielen. Standard 100. **Aktualisieren** macht immer genau die angehakten
+  Anzeigen.
+- **Anzeigen überspringen, die in den letzten (Tagen) aktualisiert wurden** -
+  Alle aktualisieren und die Auto-Aktualisierung lassen alles aus, was seit
+  kürzerer Zeit neu gespeichert wurde. 0, der Standard, aktualisiert alles.
+  Angehakte Anzeigen werden immer aktualisiert.
+- **Sekunden zwischen Anzeigen** - wie lange nach jeder Anzeige im Schnitt
+  gewartet wird. Standard 7, mindestens 5. Die ersten Anzeigen und die späteren
+  in einem langen Lauf bekommen etwas mehr, und lange Läufe machen ab und zu
+  eine längere Pause (die Warteschlange zeigt **Kurze Pause**), ein großer Lauf
+  kann also mittendrin mehrere Minuten ruhen.
+- **Preis jedes Mal um 0,01 verschieben** - siehe oben.
+
+Die Auto-Aktualisierung nutzt alle außer **Max. Anzeigen pro Alle
+aktualisieren**.
+
+### Voreinstellungen
+
+Die Voreinstellungs-Auswahl oben in den **Aktualisierungs-Einstellungen**
+speichert diese als benannten Satz. Eine Voreinstellung zu wählen, füllt alle
+vier auf einmal aus. Zwei sind eingebaut:
+
+- **Standard** - 100 Anzeigen pro Lauf, 7 Sekunden zwischen den Anzeigen,
+  Überspringen aus, Preisschubs aus.
+- **Vorsichtig** - 50 Anzeigen pro Lauf, 15 Sekunden zwischen den Anzeigen.
+  Langsamer und mit weniger pro Lauf.
+
+Änderst du eine Einstellung von Hand, markiert die Auswahl die aktuellen Werte
+als ungespeichert. Von dort kannst du sie als eigene Voreinstellung speichern.
+Speicherst du unter dem Namen einer vorhandenen eigenen Voreinstellung, wird
+vor dem Überschreiben gefragt, und die eingebauten Namen können nicht erneut
+verwendet werden. Eigene Voreinstellungen lassen sich nach einer Bestätigung
+löschen, die eingebauten nicht.
+
+Deine gespeicherten Voreinstellungen liegen bei deinem SaleLinx-Konto, sie
+überstehen also eine Neuinstallation und folgen dir auf einen anderen Computer.
+Unter [Konto und Abo](/docs/getting-started/account-and-subscription) steht,
+wie Synchronisation, Abmelden und die Auswahl pro Gerät funktionieren.
+
+## Auto-Aktualisierung nach Zeitplan
+
+Der Abschnitt **Auto-Aktualisierung** oben im Tab Aktualisieren führt Alle
+aktualisieren nach Zeitplan für dich aus. In Tarifen ohne sie zeigt der
+Abschnitt ein Schloss.
+
+### Einrichten
+
+1. Schalte den Schalter **Auto-Aktualisierung** ein.
+2. Wähle unter **Aktualisieren alle** ein Intervall: 4h, 6h, 8h (Standard),
+   12h oder 24h.
+
+Der erste Lauf passiert ein Intervall nach dem Einschalten. Um sofort einen zu
+starten, klicke auf **Jetzt starten**.
+
+Die Statuszeilen zeigen:
+
+- **Letzter Lauf** - wie lange der letzte Lauf der Auto-Aktualisierung her ist
+  und wie viele Anzeigen er von wie vielen versuchten aktualisiert hat.
+- **Nächster Lauf** - ein Countdown bis zum nächsten.
+
+Der nächste Lauf wird immer ab dem Ende des vorherigen gerechnet, ein mit
+**Jetzt starten** gestarteter Lauf setzt den Countdown also zurück. Änderst du
+das Intervall bei eingeschalteter Auto-Aktualisierung, beginnt der Countdown ab
+jetzt neu.
+
+Während ein geplanter Lauf läuft, wird aus **Jetzt starten**
+**Auto-Aktualisierung abbrechen**. Den Lauf abzubrechen (dort oder in der
+Warteschlange) schaltet auch die Auto-Aktualisierung aus, schalte sie also
+wieder ein, wenn du den Zeitplan wieder willst.
+
+### Was jeder geplante Lauf tut
+
+Jeder Lauf aktualisiert bis zu 200 Anzeigen, von unten nach oben wie Alle
+aktualisieren, und weniger, wenn dein Tageskontingent nicht mehr hergibt.
+Deine Einstellung zum Überspringen, die Sekunden zwischen den Anzeigen und der
+Preisschubs gelten alle. Weil jeder Lauf unten in deinem Shop beginnt, wird ein
+Shop, der für einen Lauf zu groß ist, über mehrere abgedeckt: Der nächste Lauf
+beginnt mit den Anzeigen, die der letzte nicht erreicht hat.
+
+Geplante Läufe finden nur statt, solange Chrome offen ist. Jeder braucht einen
+offenen Depop-Tab, angemeldet in dem in SaleLinx verknüpften Depop-Konto. Läuft
+eine andere Aufgabe von SaleLinx oder ist kein Depop-Tab offen, versucht es die
+Auto-Aktualisierung alle 5 Minuten erneut, bis zu 3-mal, und wartet dann auf den
+nächsten geplanten Lauf. Bist du in einem anderen Depop-Konto angemeldet, wird
+der Lauf bis zum nächsten geplanten Zeitpunkt übersprungen.
+
+### Ein Intervall wählen
+
+- **4h** - aggressiv. Am besten für große Shops mit dem passenden
+  Tageskontingent.
+- **8h** (Standard) - vernünftig für die meisten Shops: etwa drei Läufe am Tag.
+- **12h / 24h** - leichte Pflege für Shops, in denen sich selten etwas ändert.
+
+Geplante Läufe nutzen dasselbe Tageskontingent wie manuelle Aktualisierungen,
+wähle also ein Intervall, das hineinpasst.
+
+## Tempo und Sicherheit
+
+Manuelle und geplante Läufe gehen über die Taktung von SaleLinx, eine Anzeige
+nach der anderen. Beginnt Depop, Anfragen abzulehnen, zieht sich der Lauf
+zurück und versucht es ein paar Mal erneut. Passiert es weiter, stoppt der
+Lauf. Verweigert Depop den Zugriff ganz, stoppt der Lauf sofort, und du
+solltest dich vor einem neuen Versuch bei Depop ab- und wieder anmelden.
+
+Für einen Lauf gibt es keine Zeitgrenze. Er läuft, bis er die vorgenommenen
+Anzeigen erledigt hat oder du ihn stoppst.
+
+Will Depop eine bestimmte Anzeige nicht speichern, bleibt sie genau wie sie war,
+und der Lauf geht weiter. Meist heißt das, dass Kategorie oder Größe auf
+depop.com neu ausgewählt werden müssen.
+
+## Tipps
+
+- Stell **Anzeigen überspringen, die in den letzten (Tagen) aktualisiert
+  wurden** ein, damit dein Kontingent in die Anzeigen fließt, die am längsten
+  gewartet haben.
+- Lass bei einem großen Shop die Auto-Aktualisierung ihn über mehrere Läufe
+  abdecken.
+- Halte einen angemeldeten Depop-Tab offen, wenn ein geplanter Lauf ansteht.
+- Bewegen sich Anzeigen immer noch nicht, probier
+  [Neu einstellen](/docs/inventory/relist) oder eine Preisänderung.
+
+## Tageskontingent
+
+Jede erfolgreiche Aktualisierung zählt auf dein tägliches
+Aktualisierungs-Kontingent. Manuelle Aktualisierungen und die
+Auto-Aktualisierung teilen es sich. Es unterscheidet sich je Tarif (siehe
+[Preise](/pricing)) und wird um Mitternacht UTC zurückgesetzt. Verlangt ein Lauf
+mehr, als du übrig hast, wird er auf das Übrige gekürzt. Die Karte
+**Mitgliedschaft** im Tab Einstellungen zeigt, was dir heute noch bleibt, siehe
+[Einstellungen](/docs/getting-started/settings).
+
+Ein Layout im [Shop-Designer](/docs/inventory/shop-designer) anzuwenden,
+verbraucht dieses Kontingent nicht.
+
+Manuelles Aktualisieren braucht Starter oder höher, die kostenlose Testphase
+eingeschlossen. Basis hat keine Aktualisierungen. Die Auto-Aktualisierung gibt
+es nur in Pro und Business.
+
+## Nächste Schritte
+
+- [Shop-Designer](/docs/inventory/shop-designer) - bring deinen Shop in jede
+  gewünschte Reihenfolge.
+- [Neu einstellen](/docs/inventory/relist) - die stärkere Alternative für
+  wirklich tote Anzeigen.
+- [Preissenkungen](/docs/automate/price-drops) - senke den Preis von
+  Ladenhütern nach Zeitplan.
+- [Lagerhüter](/docs/automate/dead-stock) - finde, welche Anzeigen allein mit
+  Aktualisieren nicht zu retten sind.

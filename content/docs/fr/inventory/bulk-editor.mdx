@@ -4,42 +4,408 @@ export const metadata = {
     'Actions groupées sur la sélection dans Mes annonces : modifier, remiser, dupliquer, publier, sauvegarder, lier, crosslister, exporter, supprimer, republier.',
   category: 'inventory',
   slug: 'bulk-editor',
-  order: 1.5,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['édition en masse', 'annonces', 'photos', 'remise', 'suppression', 'republication', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Édition en masse
 
 Sélectionnez une ou plusieurs annonces dans
-[Mes annonces](/docs/inventory/listings) et une barre d'outils
-apparaît, avec le nombre d'annonces sélectionnées et les actions
-possibles. Elle n'affiche que les boutons qui ont du sens pour votre
-sélection, donc elle change avec celle-ci.
+[Mes annonces](/docs/inventory/listings) et une barre d'outils apparaît, avec
+le nombre d'annonces sélectionnées et les actions possibles. Elle n'affiche que
+les boutons qui ont du sens pour ce que vous avez choisi, elle change donc avec
+votre sélection. Ce guide les présente un par un.
 
-La plupart des actions sont mises en file d'attente et s'exécutent en
-arrière-plan, une annonce à la fois, avec leur progression dans la
-file d'attente du panneau. Vous pouvez continuer à travailler ou
-fermer le panneau pendant ce temps.
+La plupart des actions sont mises en file et s'exécutent en arrière-plan, une
+annonce à la fois, avec la progression affichée dans la file d'attente du
+panneau. Vous pouvez continuer à travailler ou fermer le panneau pendant ce
+temps. Une annonce qui attend une tâche affiche un badge **En attente** dans la
+grille et ne peut pas être sélectionnée de nouveau tant que la tâche ne l'a pas
+atteinte.
 
-Toujours présents&nbsp;: **Modifier**, **Mettre à jour**, **Dupliquer**,
+## La barre d'outils en un coup d'œil
+
+Ceux-ci sont toujours là&nbsp;: **Modifier**, **Mettre à jour**, **Dupliquer**,
 **Lier** (ou **Délier**), **Cloud**, **Exporter**, **Supprimer** et
-**Désélectionner**. Les autres dépendent de la sélection&nbsp;:
-**Remise** (annonces Depop actives), **Publier ailleurs** (crosslist),
-**Republier** (annonces vendues sauvegardées dans le cloud),
-**Publier** (brouillons) et **Masquer** ou **Afficher** (annonces
-Vinted). Quand la sélection contient une annonce eBay, **Dupliquer**,
-**Lier**, **Publier ailleurs** et **Republier** n'apparaissent pas&nbsp;:
-ils ne fonctionnent que sur Depop et Vinted.
+**Désélectionner**, qui vide la sélection. Les autres dépendent de ce que vous
+avez sélectionné&nbsp;:
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/docs/inventory/bulk-editor) pour le détail de
-chaque action&nbsp;: modification et **Édition en masse** des champs,
-statut, photos, découpage des photos (Depop), remise (Depop),
-crosslist, duplication, publication des brouillons, masquage (Vinted),
-cloud, liaison, export, suppression, republication des articles vendus
-et paliers d'abonnement.
-</Callout>
+- **Remise**&nbsp;: au moins une annonce Depop active.
+- **Publier ailleurs** (crosslist)&nbsp;: toutes les annonces sont actives et sur la
+  même marketplace.
+- **Republier**&nbsp;: au moins une annonce vendue ou supprimée qui était
+  sauvegardée dans le cloud.
+- **Publier brouillon**&nbsp;: au moins une annonce est un brouillon.
+- **Créer une annonce**&nbsp;: une seule ligne est sélectionnée et elle contient un
+  brouillon. Voir [Mes annonces](/docs/inventory/listings).
+- **Masquer** ou **Afficher**&nbsp;: toutes les annonces sont des annonces Vinted
+  actives ou masquées.
+
+Quand la sélection contient une annonce eBay, **Publier ailleurs** n'apparaît
+pas et **Dupliquer** est grisé («&nbsp;Les annonces eBay ne peuvent pas être
+dupliquées. Désélectionnez-les pour dupliquer les autres.&nbsp;»). **Lier** et
+**Republier** fonctionnent quand même avec eBay.
+
+**Formules.** **Sauvegarder dans le cloud** et **Mettre à jour le cloud** font
+partie des formules Pro et Business et affichent un cadenas sur les formules
+inférieures. **Republier** et **Lier** travaillent sur des annonces
+sauvegardées dans le cloud, ils demandent donc en pratique Pro ou Business
+aussi. **Publier ailleurs** utilise votre quota mensuel de crosslists (voir les
+[tarifs](/pricing)). Les autres actions ne dépendent d'aucune formule.
+
+## Modifier
+
+**Modifier** ouvre un éditeur avec une carte par annonce, pour changer chacune à
+la main ou faire la même modification sur beaucoup d'un coup avec **Édition en
+masse**.
+
+1. Sélectionnez les annonces et cliquez sur **Modifier**. Les annonces vendues,
+   les annonces que Vinted examine encore et les annonces Vinted réservées ne
+   peuvent pas être modifiées. Elles sont laissées de côté, avec une note en
+   haut de l'éditeur qui dit pourquoi.
+2. Changez n'importe quel champ sur n'importe quelle carte. Selon la
+   marketplace, une carte a&nbsp;:
+   - **Titre** (Vinted uniquement&nbsp;; sur Depop la première ligne de la
+     description est le titre).
+   - **Description**, **Catégorie**, **Marque**, **Prix**, **État** et
+     **Couleur** (jusqu'à deux).
+   - **Taille**, chargée à partir des tailles que permet la catégorie de
+     l'annonce.
+   - **Quantité** (Depop) ou **Format colis** (Vinted).
+   - Une pastille de statut (voir Le statut plus bas).
+   - La bande de photos (voir Les photos plus bas).
+   - Sur une carte eBay&nbsp;: titre, description, prix, quantité, photos,
+     catégorie, état, caractéristiques de l'objet et réglages des offres. Voir
+     [Mes annonces](/docs/inventory/listings) pour les détails eBay.
+3. Avec plusieurs annonces sélectionnées, l'éditeur s'ouvre sur leur liste&nbsp;:
+   cliquez sur une pour la modifier, puis sur **Terminé** pour revenir à la
+   liste. Cliquez sur **Mettre en file d’attente** (ou **Enregistrer** quand
+   vous modifiez une seule annonce). Les modifications sont mises en file et
+   envoyées aux marketplaces en arrière-plan.
+
+Sur Depop, la marque doit être une marque que Depop reconnaît. Sinon, l'éditeur
+le dit&nbsp;: choisissez-en une dans la liste, ou laissez le champ vide pour ne pas
+indiquer de marque.
+
+La barre en haut de l'éditeur a aussi une case pour tout sélectionner,
+**Retirer** (enlève les cartes cochées de cette modification sans toucher aux
+annonces), **Diviser les photos** (voir plus bas), **Édition en masse**, et un
+bouton qui affiche deux cartes par ligne. Cliquez n'importe où sur une carte
+pour la cocher.
+
+### Édition en masse
+
+1. Dans l'éditeur, cliquez sur **Édition en masse**. Un volet s'ouvre à droite.
+2. Choisissez un **Champ**&nbsp;: **Prix**, **Titre**, **Description**, **Marque**,
+   **État**, **Couleur**, **Taille**, **Quantité**, **Autoriser les offres**
+   (quand des annonces eBay sont dans l'éditeur), **Catégorie**, **Format
+   colis**, **Statut** ou **Image**.
+3. Saisissez ou choisissez la nouvelle valeur.
+4. Cliquez sur **Appliquer** pour ne changer que les cartes cochées, ou sur
+   **Tous** pour changer toutes les cartes de l'éditeur.
+5. Vérifiez les cartes, puis cliquez sur **Mettre en file d’attente**.
+
+Les modifications en masse ne s'appliquent que là où elles ont du sens.
+**Titre** et **Format colis** ignorent les cartes Depop, **Quantité** ignore les
+cartes Vinted, les cartes eBay ne prennent que **Prix**, **Titre**,
+**Description**, **Quantité** et **Autoriser les offres** (qui active ou
+désactive les offres eBay), et une catégorie ne s'applique qu'aux cartes de sa
+propre marketplace (la liste propose les catégories Depop et Vinted). Changer la
+catégorie efface la taille, car les tailles dépendent de la catégorie. Si rien
+dans l'éditeur ne peut recevoir la valeur, le volet affiche **Aucun article
+éligible pour ce champ**.
+
+**Prix** a un mode à côté de la valeur&nbsp;: **Définir à**, **Augmenter de**,
+**Diminuer de**, **Augmenter de&nbsp;%** ou **Diminuer de&nbsp;%**. Chaque mode part du
+prix que la carte affiche en ce moment, l'appliquer deux fois cumule donc. Une
+carte dont le prix tomberait à zéro ou moins est laissée telle quelle.
+
+### Le statut
+
+La pastille de statut de chaque carte propose les changements possibles pour
+cette annonce&nbsp;:
+
+- **Vinted**&nbsp;: passez de **Actif** à **Masqué** et inversement, ou **Publier**
+  un brouillon.
+- **Depop**&nbsp;: une annonce active peut être mise sur **Vendu**. Depop n'a pas de
+  masquage, cela met donc le stock à zéro, ce que Depop considère comme vendu.
+  Depop verrouille les annonces vendues, c'est donc irréversible&nbsp;; republier est
+  la seule façon de revenir.
+- **eBay**&nbsp;: **Terminer** met fin à une annonce active. Une annonce **Retiré**
+  propose **Republier**, qui la remet en vente&nbsp;; modifiez-la une fois en ligne.
+
+Dans **Édition en masse**, utilisez le champ **Statut** pour les annonces
+Vinted. Il propose **Actif**, **Masqué** et **Publier** (pour les brouillons
+Vinted), et chaque carte ne prend qu'un changement qu'elle peut faire. Pour
+publier des brouillons Depop, utilisez **Publier brouillon**.
+
+### Les photos
+
+Chaque carte a une bande de photos. La première est marquée **Couverture**.
+
+- La case **Ajouter** envoie une nouvelle photo, et le &times; sur une photo la
+  retire.
+- Faites glisser les photos pour les réordonner.
+- Le crayon sur une photo ouvre **Modifier la photo**, avec les curseurs
+  **Rotation**, **Échelle** et **Luminosité**, **Pivoter 90&deg;**,
+  **Retourner**, **Rogner**, **Aléatoire** (une légère retouche au hasard) et
+  **Réinitialiser**. Cliquez sur **Enregistrer la photo** quand l'aperçu après
+  vous convient.
+
+Pour ajuster beaucoup de photos d'un coup&nbsp;:
+
+1. Dans **Édition en masse**, choisissez **Image** et cliquez sur
+   **Configurer…**.
+2. **Modifier les photos en masse** montre toutes les photos des cartes cochées
+   (ou de toutes les cartes si aucune ne l'est). Cliquez sur une photo pour la
+   laisser de côté.
+3. Réglez les curseurs, **Pivoter 90&deg;** ou **Retourner**, puis cliquez sur
+   le bouton **Appliquer à**, qui indique combien de photos il va changer. Ou
+   cliquez sur **Aléatoire** pour donner à chaque photo choisie sa propre légère
+   retouche au hasard.
+4. Cliquez sur **Enregistrer** dans l'éditeur pour envoyer les photos modifiées.
+
+### Diviser les photos (Depop)
+
+**Diviser les photos** transforme chaque photo d'une annonce Depop en un
+brouillon à part, pour un lot que vous voulez vendre pièce par pièce.
+
+1. Dans l'éditeur, cochez une ou plusieurs annonces Depop avec au moins deux
+   photos.
+2. Cliquez sur **Diviser les photos**. La confirmation indique combien de
+   brouillons seront créés.
+3. Cliquez sur **Créer les brouillons**.
+
+Le prix, la marque, l'état et la livraison sont copiés dans chaque brouillon.
+Seule la première ligne de la description est reprise, pour que vous puissiez
+rédiger chacune. L'annonce d'origine n'est pas supprimée.
+
+## Remise (Depop)
+
+**Remise** met des annonces Depop actives en solde avec la remise propre à
+Depop, les acheteurs voient donc le prix d'origine barré. Les acheteurs qui ont
+aimé ou enregistré l'article sont prévenus de la baisse. Vinted n'a pas de
+remise par article, les annonces Vinted de la sélection sont donc laissées de
+côté.
+
+1. Cliquez sur **Remise**.
+2. Réglez le pourcentage avec le curseur (de 5 à 95&nbsp;&#37; par pas de 5) ou saisissez
+   un nombre entier de 1 à 95.
+3. Vérifiez la liste. Chaque annonce montre son nouveau prix, et toute annonce
+   qui a déjà cette remise, ou dont le prix soldé passerait sous le minimum de
+   1.00 de Depop, est signalée comme ignorée.
+4. Cliquez sur **Appliquer la remise**.
+
+Pour terminer une solde, sélectionnez les annonces, cliquez sur **Remise**, puis
+sur **Retirer la remise**.
+
+## Mettre à jour
+
+**Mettre à jour** relit les annonces sélectionnées sur leur marketplace, eBay
+compris, pour que la grille montre leur statut et leurs détails actuels.
+Utilisez-le après avoir modifié une annonce sur la marketplace elle-même, ou
+pour vérifier qu'une annonce est toujours en ligne. Il ne fait rien remonter
+dans le fil de recherche&nbsp;; pour cela, utilisez
+[l'onglet Rafraîchir](/docs/inventory/refresh).
+
+## Crosslist
+
+**Publier ailleurs** envoie la sélection directement dans la file de crosslist,
+la même que celle de [l'onglet Crosslist](/docs/inventory/crosslist), et crée
+une copie de chaque annonce sur l'autre marketplace&nbsp;: de Depop vers Vinted, ou
+de Vinted vers Depop. Pour publier vers ou depuis eBay, utilisez l'onglet
+Crosslist.
+
+1. Sélectionnez des annonces actives d'une seule marketplace. (Les brouillons,
+   les annonces vendues, les annonces eBay et les sélections mixtes n'ont pas le
+   bouton.)
+2. Cliquez sur **Publier ailleurs**. Il vous faut un onglet Depop et un onglet
+   Vinted ouverts, et les deux comptes liés à SaleLinx.
+
+Il n'y a pas d'étape de vérification depuis ici. Si vous voulez vérifier ou
+modifier les copies avant leur envoi, partez plutôt de l'onglet Crosslist. Si la
+sélection dépasse ce qu'il reste de votre quota mensuel, seul ce nombre est mis
+en file et le panneau vous le dit.
+
+Chaque copie est enregistrée en brouillon. Sur une formule avec la
+synchronisation cloud, l'original et sa copie sont aussi sauvegardés et liés,
+sauf si vous avez désactivé en dernier **Sauvegarder dans le cloud** ou **Lier à
+l'original** sous **Pour chaque article** dans la vérification de l'onglet
+Crosslist.
+
+## Dupliquer
+
+**Dupliquer** crée une copie en brouillon de chaque annonce sur la même
+marketplace. Les originaux ne sont pas touchés.
+
+1. Cliquez sur **Dupliquer**.
+2. Si toutes les lignes sélectionnées sont liées, la fenêtre **Annonces liées**
+   demande lesquelles dupliquer. Choisissez les marketplaces.
+3. Si la sélection contient des annonces Vinted vendues qui n'étaient pas
+   sauvegardées dans le cloud, SaleLinx prévient que seul un brouillon partiel
+   peut être créé pour elles et que vous devrez peut-être compléter certains
+   détails. Cliquez sur **Continuer** pour poursuivre.
+
+Les brouillons apparaissent dans la grille avec le statut **Brouillon**.
+Utilisez **Publier brouillon** pour les publier.
+
+## Publier des brouillons
+
+**Publier brouillon** apparaît quand la sélection contient un brouillon, sur
+n'importe quelle marketplace. Seuls les brouillons sont publiés.
+
+1. Cliquez sur **Publier brouillon**. La fenêtre **Publier les brouillons**
+   s'ouvre, avec une coche sur chaque brouillon. Décochez-en un pour le laisser
+   en brouillon.
+2. Choisissez **Publier maintenant**, ou **Planifier** et choisissez un
+   intervalle entre les publications (1, 5, 10 ou 30 minutes, ou saisissez le
+   vôtre).
+3. Cliquez sur **Démarrer**.
+
+La fenêtre vérifie d'abord chaque brouillon. Un brouillon auquel il manque
+quelque chose affiche **Renseigne d'abord …** et peut y être complété&nbsp;; les
+brouillons eBay montrent aussi les frais d'eBay. Depop ne publie pas un
+brouillon avec plus de 8 photos, retirez donc les photos en trop avec
+**Modifier**.
+
+SaleLinx fait des pauses entre les publications (plus longues sur Vinted),
+**Publier maintenant** prend donc quand même du temps pour un gros lot. Les
+publications continuent même si vous fermez le panneau.
+
+## Masquer et afficher (Vinted)
+
+**Masquer** retire de la vue des annonces Vinted actives sans les supprimer.
+Quand toutes les annonces sélectionnées sont déjà masquées, le bouton affiche
+**Afficher** et les remet. Le bouton n'apparaît que quand toute la sélection est
+faite d'annonces Vinted actives ou masquées.
+
+Cliquez dessus et confirmez&nbsp;: une fenêtre de progression traite les annonces une
+par une, puis indique combien ont réussi.
+
+## Cloud
+
+**Cloud** ouvre un petit menu&nbsp;:
+
+- **Sauvegarder dans le cloud**&nbsp;: sauvegarde les détails et les photos des
+  annonces sélectionnées sur votre compte SaleLinx. Seules les annonces actives
+  et les brouillons peuvent l'être&nbsp;; les autres sont ignorées et le panneau vous
+  dit combien.
+- **Mettre à jour le cloud**&nbsp;: renvoie les derniers détails et photos des
+  annonces déjà sauvegardées. Utilisez-le après avoir modifié une annonce sur la
+  marketplace.
+- **Retirer du cloud**&nbsp;: supprime les détails et les sauvegardes de photos des
+  annonces sélectionnées, après confirmation. Les annonces elles-mêmes restent
+  en ligne.
+
+**Mettre à jour le cloud** et **Retirer du cloud** n'apparaissent que quand au
+moins une annonce sélectionnée est sauvegardée. Les lignes se verrouillent avec
+une roue sur leur interrupteur cloud pendant la sauvegarde. Voir
+[Synchronisation cloud](/docs/inventory/cloud-sync).
+
+## Lier et délier
+
+**Lier** réunit les annonces d'un même article sur différentes marketplaces pour
+que SaleLinx sache qu'il s'agit d'un seul article. C'est à partir de cela que
+travaille le [Restockeur](/docs/automate/restocker). Les annonces liées
+apparaissent ensuite sur une seule ligne, avec une ligne par marketplace.
+
+1. Sélectionnez deux ou trois annonces, une sur chaque marketplace à lier&nbsp;:
+   n'importe lesquelles parmi Depop, Vinted et eBay. Pour ajouter une troisième
+   marketplace à des annonces déjà liées, sélectionnez leur ligne et la nouvelle
+   annonce.
+2. Vérifiez que chacune est active, vendue ou en brouillon, et sauvegardée dans
+   le cloud (et que la sauvegarde est finie).
+3. Cliquez sur **Lier**. Si les annonces sont configurées dans le Restockeur
+   avec des nombres de réassorts différents, choisissez celui que toutes doivent
+   utiliser.
+
+Si la sélection ne convient pas, le panneau dit pourquoi, par exemple
+«&nbsp;Choisissez une annonce par plateforme à lier&nbsp;: deux ou trois parmi Depop,
+Vinted et eBay.&nbsp;»
+
+Pour annuler, sélectionnez la ligne liée&nbsp;; le bouton affiche **Délier**. Délier
+deux annonces se fait immédiatement. Pour plusieurs liens à la fois, ou des
+annonces liées sur les trois marketplaces, la fenêtre **Délier ces annonces&nbsp;?**
+s'ouvre d'abord&nbsp;: décochez un lien pour le laisser en place, ou désactivez une
+marketplace pour garder son annonce liée aux autres, puis cliquez sur
+**Délier** avec le nombre de liens. Si les annonces sont suivies par le
+Restockeur, SaleLinx vous indique qu'elles resteront suivies chacune de leur
+côté.
+
+Pour trouver les paires correspondantes dans tout votre catalogue, utilisez
+[l'onglet Liaison](/docs/automate/linking).
+
+## Exporter
+
+**Exporter** télécharge un fichier CSV des annonces sélectionnées au format
+propre à SaleLinx, le même que celui que lit
+[l'import CSV](/docs/inventory/csv-import). Pour tout exporter, utilisez le
+bouton CSV de la barre d'outils de Mes annonces et choisissez **Tout exporter**.
+
+## Supprimer
+
+**Supprimer** retire définitivement les annonces de la marketplace. C'est
+irréversible. eBay n'a pas de suppression, une annonce eBay est donc terminée et
+retirée de Mes annonces à la place.
+
+1. Cliquez sur **Supprimer**.
+2. Si certaines annonces sont sauvegardées dans le cloud, la confirmation a une
+   case pour supprimer aussi leurs sauvegardes cloud. Elle est décochée au
+   départ&nbsp;: laissez-la ainsi et les sauvegardes restent, vous pourrez donc
+   republier les articles plus tard.
+3. Cliquez sur **Supprimer** pour confirmer.
+
+Si vous avez sélectionné une ligne liée entière, la confirmation liste chaque
+marketplace à la place, avec une coche **Annonce** et une coche **Cloud**&nbsp;:
+«&nbsp;Cochez ce qui doit partir. Les annonces sont cochées, les sauvegardes cloud
+non.&nbsp;» Décochez une annonce pour la garder en ligne, par exemple pour supprimer
+seulement la copie Vinted et continuer à vendre sur Depop. Cochez une case
+**Cloud** pour retirer aussi cette sauvegarde. Ne cocher qu'une sauvegarde la
+retire et laisse l'annonce en ligne.
+
+## Republier des articles vendus
+
+**Republier** apparaît quand la sélection contient une annonce vendue ou
+supprimée qui était sauvegardée dans le cloud. Il recrée l'article à partir de
+la copie cloud comme une nouvelle annonce sur la même marketplace, eBay
+compris. Pour republier plutôt des annonces actives, utilisez
+[l'onglet Republier](/docs/inventory/relist).
+
+1. Cliquez sur **Republier**. La fenêtre **Confirmation de republication**
+   s'ouvre.
+2. Sous **Plateformes**, choisissez sur lesquelles des marketplaces d'une ligne
+   liée republier.
+3. Sous **Modifications**, gardez **Recommandées**, ou choisissez **Ajuster**
+   pour définir vos propres changements de photo, de titre, de description et de
+   prix.
+4. Sous **Sauvegarde cloud**, choisissez où va la sauvegarde cloud&nbsp;:
+   - **Vers la nouvelle** reporte son lien, ses réglages de réassort et les
+     détails enregistrés sur la nouvelle annonce. C'est le choix habituel.
+   - **Garder sur la vendue** laisse cet enregistrement où il est.
+5. Activez **Enregistrer en brouillon** pour la publier vous-même plus tard,
+   puis cliquez sur **Republier** (ou **Republier en brouillons**).
+
+## Conseils
+
+- Filtrez d'abord la grille (plateforme, statut, **Avancé**), puis sélectionnez
+  tous les résultats&nbsp;: une action couvre alors exactement le lot voulu.
+- Lancez **Mettre à jour** avant une grosse modification si vous avez changé des
+  choses sur la marketplace elle-même.
+- Sauvegardez les annonces dans le cloud avant de les supprimer si vous pensez
+  les republier plus tard.
+- Dans **Édition en masse**, **Augmenter de** et **Diminuer de** se cumulent à
+  chaque clic sur **Appliquer**, cliquez donc une seule fois.
+
+## Voir aussi
+
+- [Mes annonces](/docs/inventory/listings)&nbsp;: la grille, les filtres et la
+  sélection.
+- [Crosslist](/docs/inventory/crosslist)&nbsp;: copiez vos annonces sur l'autre
+  marketplace avec une étape de vérification.
+- [Synchronisation cloud](/docs/inventory/cloud-sync)&nbsp;: ce qui est sauvegardé et
+  pourquoi.
+- [Liaison](/docs/automate/linking)&nbsp;: associez les annonces entre marketplaces.
+- [Republier](/docs/inventory/relist)&nbsp;: recréez des annonces actives pour les
+  remettre dans le fil de recherche.

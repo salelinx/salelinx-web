@@ -1,67 +1,51 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { CATEGORIES } from '@/lib/docs/categories';
+import { Icon } from '@/components/Icon';
+import { GUIDE_GROUPS } from '@/lib/docs/categories';
 import { listAllArticles } from '@/lib/docs/getArticle';
-import type { CategorySlug } from '@/lib/docs/types';
 import type { Locale } from '@/lib/i18n/locales';
 
-export async function DocsSidebar({
-  activeCategory,
-  activeSlug,
-}: {
-  activeCategory?: CategorySlug;
-  activeSlug?: string;
-}) {
-  const [t, locale] = await Promise.all([getTranslations('Docs'), getLocale()]);
-  const all = listAllArticles(locale as Locale);
-  const byCat = new Map<CategorySlug, typeof all>();
-  for (const m of all) {
-    const key = m.metadata.category;
-    if (!byCat.has(key)) byCat.set(key, []);
-    byCat.get(key)!.push(m);
-  }
+export async function DocsSidebar({ activeSlug }: { activeSlug: string }) {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const articles = listAllArticles(locale as Locale).map((m) => m.metadata);
 
   return (
-    <aside className="w-full shrink-0 lg:w-64" aria-label={t('sidebarAria')}>
-      <nav className="flex flex-col gap-6 text-sm">
-        {CATEGORIES.map((cat) => {
-          const articles = byCat.get(cat.slug) ?? [];
-          return (
-            <div key={cat.slug}>
-              <Link
-                href={`/docs/${cat.slug}`}
-                className={`font-[650] ${
-                  activeCategory === cat.slug
-                    ? 'text-ink'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                {t(`category.${cat.slug}.title`)}
-              </Link>
-              <ul className="mt-3 space-y-2 border-l border-ink/10 pl-4">
-                {articles.map((a) => {
-                  const isActive =
-                    activeCategory === cat.slug &&
-                    activeSlug === a.metadata.slug;
+    <aside
+      className="w-full shrink-0 border-t border-ink/10 pt-10 lg:order-first lg:w-64 lg:border-0 lg:pt-0"
+      aria-label={t('Docs.sidebarAria')}
+    >
+      <nav className="flex flex-col gap-7 text-sm">
+        {GUIDE_GROUPS.map((group) => (
+          <div key={group.id}>
+            <p className="font-[650]">{t(group.title)}</p>
+            <ul className="mt-2">
+              {articles
+                .filter((a) => a.slug in group.guides)
+                .map((a) => {
+                  const isActive = activeSlug === a.slug;
                   return (
-                    <li key={a.metadata.slug}>
+                    <li key={a.slug}>
                       <Link
-                        href={`/docs/${a.metadata.category}/${a.metadata.slug}`}
-                        className={`block leading-snug transition ${
+                        href={`/docs/${a.category}/${a.slug}`}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`-mx-3 flex items-center gap-2.5 rounded-xl px-3 py-1.5 leading-snug transition-colors ${
                           isActive
-                            ? 'text-ink'
+                            ? 'bg-cream font-medium text-ink'
                             : 'text-muted hover:text-ink'
                         }`}
                       >
-                        {a.metadata.title}
+                        <Icon
+                          name={group.guides[a.slug].icon}
+                          className="size-4 shrink-0"
+                        />
+                        {a.title}
                       </Link>
                     </li>
                   );
                 })}
-              </ul>
-            </div>
-          );
-        })}
+            </ul>
+          </div>
+        ))}
       </nav>
     </aside>
   );
