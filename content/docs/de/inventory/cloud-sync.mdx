@@ -7,45 +7,191 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['cloud', 'synchronisation', 'backup', 'speicher'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Cloud-Synchronisation
 
-SaleLinx hält deinen Anzeigenkatalog in deinem Browser. Die
-Cloud-Synchronisation kopiert eine Anzeige mit allen Details und Fotos
-in dein SaleLinx-Konto. Sie funktioniert je Anzeige: Du wählst, welche
-Anzeigen gespeichert werden, und nur diese werden kopiert.
+SaleLinx bewahrt deinen Anzeigenkatalog in deinem Browser auf. Die
+Cloud-Synchronisation kopiert eine Anzeige mit allen Details und Fotos in dein
+SaleLinx-Konto. Sie arbeitet pro Anzeige: Du wählst, welche gespeichert
+werden, und nur diese werden kopiert.
 
-Beim Speichern liest SaleLinx die vollständigen Details der Anzeige
-vom Marktplatz (Zustand, Farbe, Größe, die ganze Beschreibung, die
-Kategorie und die Fotos in voller Größe), sichert die Fotos und legt
-die Kopie in deinem Konto ab. Deshalb dauert ein Speichervorgang einen
-Moment. Gespeicherte Anzeigen sind die Grundlage für die
-[Verknüpfung](/docs/automate/linking), den
-[Restocker](/docs/automate/restocker) und das Neu-Einstellen
-verkaufter Artikel.
+Wenn du eine Anzeige speicherst, liest SaleLinx ihre vollständigen Details vom
+Marktplatz (Zustand, Farbe, Größe, die ganze Beschreibung, die Kategorie und
+die Fotos in voller Größe), sichert die Fotos und legt dann die Kopie in
+deinem Konto ab. Deshalb braucht das Speichern einen Moment.
 
-Enthalten ist die Cloud-Synchronisation in Pro und Business. In Basic, der
-Testphase und Starter sind die Schalter gesperrt. Nach einem Wechsel weg von
-Pro oder Business kannst du deine Kopien weiterhin über **Cloud** und **Aus
-der Cloud entfernen** in der Toolbar löschen.
+## Warum du Anzeigen in der Cloud speichern würdest
+
+- **Auf allen Geräten** - deine gespeicherten Anzeigen erscheinen in jedem
+  Browser, der in deinem SaleLinx-Konto angemeldet ist.
+- **Sicherung** - wird eine Anzeige vom Marktplatz entfernt, hat deine
+  Cloud-Kopie noch die Fotos und Details.
+- **Verkaufte Artikel neu einstellen** - wähle in Meine Anzeigen einen
+  verkauften oder gelöschten Artikel, der in der Cloud gespeichert wurde, und
+  dann **Neu einstellen**. Er geht als Live-Anzeige oder Entwurf wieder
+  online, mit unversehrten Fotos und Details, auch nachdem der Marktplatz ihn
+  nicht mehr anzeigt. Siehe [Neu einstellen](/docs/inventory/relist).
+- **Verknüpfung und Restocker** - eine
+  [Verknüpfung](/docs/automate/linking) zwischen Anzeigen auf Depop, Vinted
+  und eBay wird auf ihren Cloud-Kopien gespeichert, und der
+  [Restocker](/docs/automate/restocker) stellt aus der Cloud-Kopie neu ein.
+  Beides funktioniert nur bei gespeicherten Anzeigen.
+
+eBay-Anzeigen können auch gespeichert werden, zur Sicherung und um sie auf
+jedem Gerät zu sehen. Verknüpfung und Neu einstellen funktionieren auch mit
+eBay-Anzeigen. Der Restocker funktioniert nur mit Depop- und
+Vinted-Anzeigen.
+
+## Speichern, aktualisieren und entfernen
+
+Alles passiert im Tab **Meine Anzeigen**.
+
+- **Eine Anzeige** - jede Zeile hat in der Spalte **Cloud** einen Schalter.
+  Eine verknüpfte Zeile hat einen Schalter pro Marktplatz, sodass du siehst,
+  welche Seite gespeichert ist. Schalte ihn zum Speichern ein. Beim Speichern
+  dreht sich ein Ladesymbol, und die Zeile kann erst ausgewählt werden, wenn
+  das Speichern fertig ist. Schalte ihn aus, um die Cloud-Kopie zu entfernen.
+  Bei einer verknüpften Anzeige hebt das auch die Verknüpfung auf, deshalb
+  fragt SaleLinx zuerst (**Ausschalten und trennen**).
+- **Mehrere Anzeigen** - wähle die Zeilen, klicke in der Leiste auf **Cloud**
+  und wähle **In der Cloud speichern**, **Aus der Cloud entfernen** oder
+  **Cloud aktualisieren**. **Aus der Cloud entfernen** fragt zuerst nach. Den
+  Rest der Leiste erklärt die Seite
+  [Massenbearbeitung](/docs/inventory/bulk-editor).
+
+Aktive Anzeigen und Entwürfe können aus Meine Anzeigen gespeichert werden.
+Verkaufte und gelöschte Anzeigen in einer Auswahl werden übersprungen, wobei
+eine schon gespeicherte trotzdem entfernt werden kann.
+
+Manche Anzeigen werden für dich gespeichert:
+
+- **Neue Entwürfe**, die [Crosslist](/docs/inventory/crosslist) oder
+  [Anzeige erstellen](/docs/inventory/listings) mit eingeschaltetem **In der
+  Cloud sichern** anlegen, was anfangs der Fall ist. Crosslist speichert auch
+  das Original.
+- **Anzeigen, die du verknüpfst**, im
+  [Tab Verknüpfung](/docs/automate/linking), der sie beim Verknüpfen
+  speichert.
+
+Der Cloud-Filterbutton über dem Raster wechselt zwischen allen Anzeigen, nur
+in der Cloud gespeicherten und nur nicht gespeicherten.
+
+### Während ein Speichern läuft
+
+SaleLinx braucht den Marktplatz der Anzeige in einem offenen Tab, um ihre
+Details zu lesen. Ist der Tab nicht offen, wartet diese Anzeige, und das
+Speichern macht mit den anderen weiter. eBay-Anzeigen sind die Ausnahme:
+SaleLinx liest sie direkt von eBay, deshalb brauchen sie keinen Tab.
+
+Gespeichert wird im Hintergrund eine Anzeige nach der anderen, mit **Speichere
+in Cloud** und einem Zähler als Fortschritt. Alles andere, was SaleLinx auf
+dem Marktplatz tut, hat Vorrang. Beginnt der Marktplatz, Anfragen abzulehnen,
+stoppt das Speichern, und die restlichen Anzeigen bleiben für später
+eingereiht. Ist der Marktplatz-Tab bei einem anderen Konto angemeldet als dem,
+das mit SaleLinx verknüpft ist, stoppt das Speichern ganz, damit die Anzeigen
+eines anderen Shops nicht in deiner Sicherung landen können.
+
+### Die Kopie aktuell halten
+
+Wenn eine gespeicherte Anzeige verkauft wird oder sonst den Status ändert,
+wird die Cloud-Kopie automatisch aktualisiert. Auch Änderungen, die du über
+SaleLinx vornimmst, werden in der Cloud-Kopie gespeichert.
+
+Änderungen, die du direkt auf Depop, Vinted oder eBay vornimmst, werden nicht
+von selbst übernommen. Wähle die Anzeige und dann **Cloud** und **Cloud
+aktualisieren**, um ihre neuesten Details und Fotos erneut zu lesen. Schlägt
+das fehl, bleibt die vorhandene Cloud-Kopie erhalten.
+
+### Was das Entfernen bewirkt
+
+Wird eine Anzeige aus der Cloud entfernt, werden ihre Cloud-Kopie und die
+Foto-Sicherungen gelöscht. Die Anzeige auf dem Marktplatz und ihre Zeile in
+Meine Anzeigen bleiben unberührt. Außerdem wird die Restock-Verfolgung für
+diese Anzeige ausgeschaltet und die Verknüpfung mit ihren anderen
+Marktplätzen aufgehoben, weil beides auf der Cloud-Kopie liegt.
+
+## Was wo gespeichert wird
+
+1. **Dein Browser** enthält jede Anzeige, die SaleLinx gesehen hat, mit
+   Grundangaben wie Titel, Preis, Fotos und Status.
+2. **Dein SaleLinx-Konto** enthält nur die Anzeigen, die du gespeichert hast,
+   und ihre Foto-Sicherungen.
+
+Dein Browser ist die Hauptkopie. Die Cloud ist eine zusätzliche Sicherung
+obendrauf.
+
+## Wie deine Sicherung geschützt ist
+
+Cloud-Kopien gehen über eine verschlüsselte Verbindung (HTTPS) an SaleLinx und
+werden bei Supabase gespeichert, dem Datenbankanbieter, den SaleLinx nutzt und
+der seinen Speicher im Ruhezustand verschlüsselt. Zugriffsregeln binden jede
+gespeicherte Anzeige und jedes Foto an dein Konto, sodass kein anderer
+SaleLinx-Nutzer sie sehen kann.
+
+## Auf mehr als einem Gerät
+
+Ein Browser, der sich in deinem Konto anmeldet, lädt deine gespeicherten
+Anzeigen herunter, und jedes offene SaleLinx-Panel aktualisiert sich, wenn du
+etwas speicherst oder entfernst, sodass zwei Tabs oder zwei Computer
+gleichauf bleiben.
+
+## Anzeigen, die nur in der Cloud existieren
+
+Manchmal fällt eine Anzeige aus der Liste deines Browsers heraus (zum Beispiel
+ein alter verkaufter Artikel, den der Marktplatz nicht mehr zurückgibt),
+während ihre Cloud-Kopie noch da ist. SaleLinx zeigt diese trotzdem im Raster
+von Meine Anzeigen, damit du sie sehen und verwalten kannst, und sie folgen
+deinen Marktplatz- und Statusfiltern wie jede andere Zeile.
+
+## Wenn SaleLinx vorübergehend nicht erreichbar ist
+
+Kann SaleLinx seine Server mehrmals hintereinander nicht erreichen, zeigt das
+Panel **SaleLinx ist vorübergehend nicht verfügbar** mit **Wir sollten in
+Kürze wieder da sein.** Deine Anzeigen auf Depop, Vinted und eBay sind nicht
+betroffen, und du musst nichts tun: Die Meldung verschwindet von selbst,
+sobald SaleLinx seine Server wieder erreicht.
+
+Der Bildschirm verdeckt das ganze Panel, bis die Verbindung zurück ist, mit
+dem Button **SaleLinx schließen**, um das Panel zu schließen.
 
 ## Tipps
 
-- Speichere vor dem Verkauf: Ein verkaufter Artikel lässt sich nur neu
-  einstellen, wenn er gespeichert war.
-- Nach Änderungen direkt auf dem Marktplatz nutze **Cloud** und **Cloud
-  aktualisieren**.
-- Lass die Marktplatz-Tabs offen, während viele Anzeigen gespeichert werden.
+- Speichere Anzeigen, bevor sie verkauft werden. Ein verkaufter Artikel kann
+  nur neu eingestellt werden, wenn er gespeichert war.
+- Nutze nach Änderungen auf dem Marktplatz selbst **Cloud aktualisieren**,
+  damit die Sicherung passt.
+- Lass die Marktplatz-Tabs offen, während ein großes Speichern läuft, sonst
+  warten diese Anzeigen.
+- Mit dem Cloud-Filter findest du alles noch nicht Gespeicherte.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details dazu, wofür du
-Anzeigen in der Cloud speicherst, zum Speichern, Aktualisieren und
-Entfernen (Schalter **Cloud** und Toolbar), dazu, was wo gespeichert
-wird, wie deine Sicherung geschützt ist, zum Verhalten auf mehreren
-Geräten, zu Anzeigen, die nur noch in der Cloud existieren, zur
-Meldung **SaleLinx ist vorübergehend nicht verfügbar** und zu den
-Abostufen findest du in der
-[englischen Version](/en/docs/inventory/cloud-sync).
-</Callout>
+## Tarif und Zugriff
+
+- **Pro und Business** enthalten die Cloud-Synchronisation.
+- **Basis, die kostenlose Testphase und Starter** sehen die Cloud-Schalter und
+  die Optionen zum Speichern und Aktualisieren mit einem Schloss. Ein Klick
+  darauf öffnet die Aufforderung zum Upgrade. Wechselst du zu einem Tarif ohne
+  Cloud-Synchronisation, werden die Schalter gesperrt, auch bei bereits
+  gespeicherten Anzeigen. Diese Kopien kannst du weiterhin mit **Cloud** und
+  dann **Aus der Cloud entfernen** in der Leiste löschen.
+
+Jeder Tarif hat eine Grenze für den Cloud-Speicher für Fotos und Details, die
+aktuellen Werte stehen unter [Preise](/pricing). Dein Verbrauch erscheint als
+**Cloud-Speicher** auf der Karte **Mitgliedschaft** im Tab Einstellungen
+(siehe [Einstellungen](/docs/getting-started/settings)). Erreichst du die
+Grenze, wird nichts Neues mehr gespeichert, und die Aufforderung zum Upgrade
+erscheint. Anzeigen aus der Cloud zu entfernen, schafft Platz.
+
+## Nächste Schritte
+
+- [Meine Anzeigen](/docs/inventory/listings) - der Tab mit den
+  Cloud-Schaltern.
+- [Massenbearbeitung](/docs/inventory/bulk-editor) - viele Anzeigen auf
+  einmal speichern, aktualisieren oder entfernen.
+- [Verknüpfung](/docs/automate/linking) - gespeicherte Anzeigen über Depop,
+  Vinted und eBay verknüpfen.
+- [Restocker](/docs/automate/restocker) - stellt aus der Cloud-Kopie neu ein,
+  wenn ein Artikel verkauft wird.
+- [Neu einstellen](/docs/inventory/relist) - erstellt verkaufte Anzeigen aus
+  der Cloud-Sicherung neu.

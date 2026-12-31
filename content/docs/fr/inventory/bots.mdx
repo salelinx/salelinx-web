@@ -7,65 +7,247 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['croissance', 'suivre', 'ne plus suivre', 'bots', 'depop', 'vinted', 'audience', 'préréglages'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Croissance
 
-L'onglet **Croissance** (appelé **Bots** dans les versions précédentes)
-est votre boîte à outils pour développer votre audience. Depuis un seul
-endroit, vous pouvez suivre ou ne plus suivre les personnes autour de
-n'importe quel profil, et sur Depop aussi vos propres acheteurs, les
-auteurs d'avis d'une boutique ou les personnes qui ont liké une
-annonce. Il fonctionne sur Depop et Vinted&nbsp;: l'onglet agit sur la
-marketplace où le panneau est ouvert.
+L'onglet **Croissance** (appelé **Bots** dans les versions précédentes) est
+votre boîte à outils pour développer votre audience. Depuis un seul endroit,
+vous pouvez suivre ou ne plus suivre les personnes autour de n'importe quel
+profil, et sur Depop aussi vos propres acheteurs, les auteurs d'avis d'une
+boutique ou les personnes qui ont aimé une annonce. Il fonctionne sur Depop et
+Vinted&nbsp;: l'onglet agit sur la marketplace où le panneau est ouvert.
 
-Sur Depop, les boutons **Ajouter** du groupe **Liste noire**, dans les
-**Réglages de croissance**, constituent une liste de comptes que les
-exécutions de suivi Depop ne suivront jamais.
+## Pourquoi suivre des comptes
 
-Suivre et ne plus suivre demandent le forfait Starter ou supérieur, essai
-gratuit compris.
+- Suivre quelqu'un lui envoie généralement une notification, ce qui augmente les
+  chances que la personne regarde votre boutique.
+- Suivre des vendeurs de votre créneau vous fait apparaître dans leur réseau et
+  crée des abonnements réciproques.
+- Suivre vos acheteurs et les auteurs d'avis vous garde dans leur fil pour de
+  nouveaux achats.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/inventory/bots) pour le choix du profil
-cible, la liste complète des actions **Suivre** et **Ne plus suivre**,
-la liste noire (Depop), les réglages, la cadence et la sécurité, la
-limite d'abonnements Depop de 7&nbsp;500 et les quotas quotidiens.
-</Callout>
+## Choisir une cible
 
-## Préréglages
+L'onglet a trois parties&nbsp;: la carte du profil à gauche, les options de suivi au
+milieu et le **Journal d’activité** à droite. La carte montre le profil sur
+lequel l'onglet travaille, marqué **Depuis la page ouverte**. SaleLinx le reprend
+de la page ouverte derrière le panneau&nbsp;:
 
-Le sélecteur de préréglages en haut des **Réglages de croissance**
-enregistre les réglages d'exécution sous un nom&nbsp;: le nombre
-maximal d'actions par exécution, la limite de temps optionnelle, et
-l'attente personnalisée avec ses secondes minimum et maximum.
-Choisir un préréglage remplit tous ces réglages d'un coup. Deux sont
-intégrés&nbsp;:
+- Sur la page de profil de quelqu'un, ce compte est la cible.
+- Sur une page d'annonce Depop, le vendeur est la cible, et l'annonce est celle
+  sur laquelle **Fans** travaille.
+- Partout ailleurs, la carte affiche **Aucun profil ouvert**. Les lignes
+  **Abonnés** et **Abonnements** disent **Ouvrez un profil**, et leurs boutons
+  restent désactivés tant que vous n'en ouvrez pas un.
 
-- **Par défaut** - 70 actions par exécution, pas de limite de temps,
-  attente personnalisée désactivée.
-- **Prudent** - 40 actions par exécution, attente personnalisée
-  activée entre 10 et 15 secondes. Plus lent, et fait moins par
-  exécution.
+Il n'y a pas de champ où saisir un nom d'utilisateur&nbsp;: allez sur le profil
+voulu, puis ouvrez le panneau. Votre propre profil fonctionne aussi comme
+cible&nbsp;; la carte montre un badge **Vous**, et les lignes deviennent **Vos
+abonnés** et **Vos abonnements**. **Suivre** est désactivé sur **Vos
+abonnements**, puisque vous les suivez déjà.
 
-Modifiez un réglage à la main et le sélecteur signale les valeurs
-comme non enregistrées&nbsp;; vous pouvez alors les enregistrer
-comme préréglage à vous. Enregistrer sous le nom d'un de vos
-préréglages existants demande confirmation avant de l'écraser, et
-les noms intégrés ne peuvent pas être réutilisés. Vos propres
-préréglages peuvent être supprimés après confirmation&nbsp;; les
-intégrés, non.
+Vous devez être connecté à la marketplace, avec le compte lié à SaleLinx. Sinon
+tous les boutons sont désactivés, et en survoler un vous dit de vous connecter.
+Survoler un bouton dit aussi exactement ce que fera cette session. Une seule
+session tourne à la fois, les boutons sont donc désactivés pendant qu'une
+tourne.
 
-Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;:
-ils survivent à une réinstallation et vous suivent sur un autre
-ordinateur. Voir
-[Compte et abonnement](/docs/getting-started/account-and-subscription)
-pour la synchronisation, la déconnexion et la sélection par appareil.
+## Les options
+
+Les options sont regroupées selon les personnes qu'elles atteignent&nbsp;:
+
+- **Depuis un profil** (le nom du profil s'affiche quand celui de quelqu'un
+  d'autre est ouvert, et **Depuis votre profil** sur le vôtre)&nbsp;: **Abonnés** et
+  **Abonnements**, avec le nombre de chaque liste. Aussi **Avis clients** quand
+  la boutique de quelqu'un d'autre est ouverte.
+- **Depuis votre boutique**&nbsp;: **Acheteurs**, et **Avis clients** de votre propre
+  boutique.
+- **Depuis une annonce**&nbsp;: **Fans**.
+
+Chaque ligne a ses propres boutons **Ne plus suivre** et **Suivre**. **Fans** a
+seulement **Suivre**.
+
+## Suivre
+
+- **Abonnés**&nbsp;: suit toutes les personnes qui suivent le profil cible. Depop et
+  Vinted.
+- **Abonnements**&nbsp;: suit toutes les personnes que le profil cible suit. Depop et
+  Vinted.
+- **Acheteurs**&nbsp;: suit toutes les personnes qui vous ont acheté quelque chose.
+  Ce sont toujours vos propres acheteurs, quel que soit le profil affiché. Depop
+  uniquement.
+- **Avis clients**&nbsp;: suit toutes les personnes qui ont laissé un avis sur la
+  boutique cible, ou sur la vôtre si aucun profil n'est affiché. Depop
+  uniquement.
+- **Fans**&nbsp;: suit toutes les personnes qui ont aimé l'annonce ouverte. Demande
+  une page d'annonce Depop. Depop uniquement.
+
+Une session de suivi vous ignore, ainsi que les comptes que vous suivez déjà et,
+sur Depop, toute personne de votre liste noire. Une session **Fans** ignore aussi
+les comptes que vous avez bloqués ou qui vous bloquent.
+
+## Ne plus suivre
+
+- **Abonnés**&nbsp;: ne suit plus les comptes de la liste des abonnés du profil cible.
+  Depop et Vinted.
+- **Abonnements**&nbsp;: ne suit plus les comptes de la liste des abonnements du
+  profil cible. Depop et Vinted.
+- **Acheteurs**&nbsp;: ne suit plus toutes les personnes qui vous ont acheté quelque
+  chose, que SaleLinx les ait suivies ou non. Depop uniquement.
+- **Avis clients**&nbsp;: ne suit plus les auteurs d'avis de la boutique cible, ou de
+  la vôtre si aucun profil n'est affiché. Depop uniquement.
+
+Les comptes que vous ne suivez pas sont ignorés. Il n'y a pas de bouton unique
+pour ne plus suivre tout le monde&nbsp;: ouvrez votre propre profil et cliquez sur
+**Ne plus suivre** à la ligne **Vos abonnements**.
+
+Sur Vinted, seuls **Abonnés** et **Abonnements** apparaissent, pour suivre comme
+pour ne plus suivre.
+
+## La liste noire (Depop)
+
+Le groupe **Liste noire** dans **Paramètres** &gt; **Réglages avancés** &gt;
+**Réglages de croissance** constitue une liste de comptes que les sessions de
+suivi Depop ne suivront jamais&nbsp;:
+
+- **Ajouter** à côté de **Ignorer vos abonnements** ajoute tous les comptes que
+  vous suivez en ce moment.
+- **Ajouter** à côté de **Ignorer vos abonnés** ajoute tous les comptes qui vous
+  suivent.
+
+Chaque bouton lit votre liste sur Depop et ajoute les personnes qui ne sont pas
+encore dans la liste noire, vous pouvez donc appuyer de nouveau sans risque. Le
+résultat s'affiche dans le Journal d’activité de l'onglet Croissance.
+
+Une habitude courante&nbsp;: appuyez sur **Ajouter** à côté de **Ignorer vos
+abonnements** avant de ne plus suivre un lot de comptes, pour que les sessions
+de suivi suivantes ne reprennent pas les mêmes personnes.
+
+La liste noire est gardée dans ce navigateur et aucun écran du panneau ne permet
+de la voir ou de la modifier. Elle n'est pas utilisée sur Vinted, et les
+sessions qui ne suivent plus l'ignorent.
+
+## Réglages
+
+Ils se trouvent dans **Paramètres** &gt; **Réglages avancés** &gt; **Réglages de
+croissance**. Le bas de l'onglet Croissance montre ce que la prochaine session
+utilisera, par exemple «&nbsp;Jusqu'à 70 par session&nbsp;», avec un bouton **Modifier**
+qui les ouvre. **Limites** définit quand une session s'arrête et **Rythme**
+définit sa vitesse&nbsp;:
+
+- **Arrêter après ce nombre d’actions**&nbsp;: la session se termine une fois ce
+  nombre de personnes suivies ou retirées. Par défaut 70.
+- **Arrêter après ce nombre de minutes**&nbsp;: une limite de temps facultative. 0,
+  la valeur par défaut, signifie sans limite.
+- **Choisir mon propre temps d’attente**&nbsp;: désactivé par défaut. Désactivé, une
+  attente prudente est utilisée&nbsp;: de 5 à 8 secondes entre les actions sur
+  Depop, et un rythme naturel d'environ 7 secondes sur Vinted. Activé, chaque
+  action attend une durée au hasard entre les deux nombres de **Attendre entre
+  (secondes)**, chacun de 0.5 à 60. Aller plus vite augmente le risque de
+  blocage.
+
+Votre quota quotidien peut aussi raccourcir une session (voir plus bas).
+
+### Préréglages
+
+Le sélecteur de préréglages en haut des **Réglages de croissance** les
+enregistre sous un nom&nbsp;: le nombre maximal d'actions par session, la limite de
+temps facultative, et l'attente personnalisée avec ses secondes minimum et
+maximum. Choisir un préréglage les remplit tous d'un coup. Deux sont intégrés&nbsp;:
+
+- **Par défaut**&nbsp;: 70 actions par session, sans limite de temps, attente
+  personnalisée désactivée.
+- **Prudent**&nbsp;: 40 actions par session, attente personnalisée activée entre 10
+  et 15 secondes. Plus lent, et fait moins par session.
+
+Modifiez un réglage à la main et le sélecteur garde le nom du préréglage avec un
+point à côté, pour montrer que les valeurs ont changé. Son menu propose alors
+**Enregistrer comme nouveau…**, **Annuler les modifications** et, pour un de vos
+préréglages, **Enregistrer les modifications**. Enregistrer sous le nom d'un de
+vos préréglages existants demande confirmation avant de l'écraser, et les noms
+intégrés ne peuvent pas être réutilisés. Vos propres préréglages peuvent être
+supprimés après confirmation&nbsp;; les intégrés, non.
+
+Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;: ils survivent à
+une réinstallation et vous suivent sur un autre ordinateur. Voir
+[Compte et abonnement](/docs/getting-started/account-and-subscription) pour la
+synchronisation, la déconnexion et la sélection par appareil.
+
+## Rythme et sécurité
+
+**Sur Depop**, les sessions avancent au rythme régulier ci-dessus, avec une
+courte pause à chaque fois que SaleLinx charge la page de comptes suivante. Si
+Depop limite la vitesse d'une action, y compris avec sa limite sur 24 heures,
+SaleLinx attend 5 secondes et réessaie ce compte une fois&nbsp;; en cas de nouveau
+refus, la session s'arrête. Elle s'arrête immédiatement si Depop refuse l'accès.
+Dans ce cas, laissez passer quelques heures avant la session suivante, et si
+l'accès a été refusé, déconnectez-vous de Depop puis reconnectez-vous d'abord.
+
+**Sur Vinted**, les sessions passent par le moteur de cadence de SaleLinx&nbsp;:
+environ 7 secondes entre les actions, un peu plus lent pour les premières et de
+plus en plus lent au fil de la session, avec parfois une courte pause et une
+pause plus longue de 5 à 30 minutes toutes les 40 à 90 actions (la file
+d'attente affiche **En repos**). Choisir votre propre temps d'attente change
+l'écart entre les actions, mais les pauses ont lieu quand même. Si Vinted
+freine, la session ralentit et réessaie quelques fois, et s'arrête si cela
+continue.
+
+Pendant qu'une session tourne, le bas des options de suivi montre son nom, une
+barre de progression et un bouton **Arrêter**. Cliquez sur **Arrêter** pour y
+mettre fin à tout moment.
+
+## La limite d'abonnements de Depop
+
+Depop limite le nombre de comptes qu'une personne peut suivre, et SaleLinx
+considère que cette limite est de 7 500. Avant toute session de suivi Depop,
+SaleLinx vérifie combien de comptes vous suivez. Si vous êtes à la limite, la
+session ne démarre pas&nbsp;; si vous en êtes proche, la session est raccourcie pour
+rentrer. Pour faire de la place, arrêtez d'abord de suivre certains comptes,
+par exemple avec **Ne plus suivre** à la ligne **Vos abonnements** de votre
+propre profil.
+
+SaleLinx ne vérifie pas de limite d'abonnements sur Vinted.
+
+## Ce que vous verrez
+
+Les compteurs **Terminés**, **Ignorés** et **Échoués** en haut du **Journal
+d’activité** montent au fil de la session. Le journal liste chaque compte quand
+il est suivi, retiré ou ignoré, avec la raison d'un compte ignoré (par exemple,
+déjà suivi ou en liste noire). Lancer une nouvelle session efface le journal et
+les compteurs.
 
 ## Conseils
 
-- Choisissez des profils qui vendent le même type d'articles que vous.
-- Commencez par de petites exécutions et voyez comment la marketplace réagit.
-- Sur Depop, ajoutez vos abonnements à la liste noire avant de vous désabonner en nombre.
+- Choisissez des profils qui vendent ce que vous vendez, pour que les personnes
+  que vous suivez aient plus de chances de s'intéresser à votre boutique.
+- Commencez par de petites sessions et voyez comment la marketplace réagit.
+- Sur Depop, ajoutez les personnes que vous suivez à la liste noire avant de ne
+  plus suivre en grand nombre, pour que les sessions suivantes ne les suivent
+  pas de nouveau.
+- Survolez un bouton avant de cliquer pour voir exactement ce que fera la
+  session.
+
+## Formule et quota
+
+Suivre et ne plus suivre demandent Starter ou supérieur, essai gratuit compris.
+Sur Basique, l'onglet s'ouvre, mais cliquer sur **Suivre**, **Ne plus suivre**
+ou **Modifier** affiche les formules. Chaque formule a un quota quotidien
+d'abonnements et un quota quotidien de désabonnements, comptés séparément. Voir
+les [tarifs](/pricing) pour les chiffres actuels.
+
+Seuls les comptes réellement suivis ou retirés comptent&nbsp;; les comptes ignorés ne
+comptent pas. Les quotas se réinitialisent à minuit UTC. Si vous lancez une
+session qui demande plus que ce qu'il vous reste, elle est raccourcie pour
+rentrer. La carte **Abonnement** de l'onglet Paramètres montre ce qu'il vous
+reste aujourd'hui&nbsp;; voir [Paramètres](/docs/getting-started/settings).
+
+## Étapes suivantes
+
+- [Mes annonces](/docs/inventory/listings)&nbsp;: l'audience que vous développez ici
+  achète ce que vous publiez là.
+- [Messages](/docs/buyers/messages)&nbsp;: répondez aux conversations des acheteurs
+  depuis le panneau.
+- [Étiquettes](/docs/buyers/labels)&nbsp;: permet aussi de laisser une évaluation à
+  vos acheteurs Vinted en lot, pour boucler la boucle après la vente.

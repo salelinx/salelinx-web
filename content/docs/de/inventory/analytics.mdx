@@ -7,43 +7,267 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['statistiken', 'verkäufe', 'gewinn', 'steuer', 'buchhaltung', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Statistiken
 
-Der Tab **Statistiken** zeigt, wie dein Shop auf Depop, Vinted und
-eBay läuft. SaleLinx liest deine Verkaufshistorie auf jedem Marktplatz
-und bringt sie an einem Ort zusammen: was du verkauft hast, was dir
-nach Kosten und Ausgaben bleibt, welche Marktplätze und Marken sich
-am meisten lohnen und wie dein Jahr für die Steuer aussieht.
+**Statistiken** zeigt, wie dein Shop auf Depop, Vinted und eBay läuft. Die
+Seite liest deinen Verkaufsverlauf von jedem Marktplatz und bringt ihn an
+einem Ort zusammen: was du verkauft hast, was nach Kosten und Ausgaben übrig
+blieb, welcher Marktplatz und welche Marken am besten zahlen und wie dein
+Jahr steuerlich aussieht.
 
-Es gibt vier Ansichten: **Übersicht**, **Vergleich**, **Buchhaltung**
-und **Lagerhüter** (siehe [Lagerhüter](/docs/automate/dead-stock)).
-Über **Kosten** trägst du ein, was du für verkaufte Artikel und für
-deinen Bestand bezahlt hast, damit der Gewinn stimmt. Übersicht,
-Vergleich und Buchhaltung gibt es in jedem Abo; mit Pro und Business
-kannst du dir außerdem eigene Seiten bauen.
+Öffne sie über **Statistiken** in der Seitenleiste des Panels. Oben stehen
+vier Ansichten in einer Reihe: **Übersicht**, **Vergleich**,
+**Buchhaltung** und **Lagerhüter**. Mit Pro und Business kannst du dieser
+Reihe eigene Seiten hinzufügen (siehe unten *Deine eigenen Seiten*).
 
-Deine Verkäufe bleiben in diesem Browser. Die Kosten und Ausgaben, die
-du einträgst, werden in deinem SaleLinx-Konto gesichert.
+## Woher deine Verkäufe kommen
+
+Beim Öffnen des Tabs werden neue Verkäufe geholt, wenn das letzte Lesen eine
+Weile her ist: 30 Minuten bei Depop, eine Stunde bei Vinted und sechs Stunden
+bei eBay. **Aktualisieren** liest früher, wobei Vinted höchstens alle 10
+Minuten und eBay höchstens alle 15 gelesen wird. In den **Einstellungen**
+ausgeschaltete Marktplätze werden nicht gelesen. Eine Zeile oben sagt, wann
+deine Verkäufe zuletzt gelesen wurden, etwa **Verkäufe aktualisiert vor
+5m**.
+
+- **Depop** - aus deinen Depop-Belegen gelesen.
+- **Vinted** - aus deinen verkauften Bestellungen gelesen.
+- **eBay** - aus deinen offenen eBay-Bestellungen über dein verknüpftes
+  eBay-Konto gelesen. eBay gibt nur Bestellungen weiter, die bezahlt und noch
+  nicht zugestellt sind, aus den letzten 30 Tagen. Öffne Statistiken oder
+  [Etiketten](/docs/buyers/labels), während ein Verkauf auf den Versand
+  wartet, dann behält SaleLinx ihn von da an. eBay-Verkäufe aus der Zeit,
+  bevor du SaleLinx genutzt hast, erscheinen nicht.
+
+Das erste Lesen beginnt mit deinen neuesten Verkäufen. Ein langer Verlauf auf
+Depop oder Vinted kommt über mehrere Besuche statt auf einmal, und der Tab
+sagt das („Ältere Verkäufe von Vinted kommen noch“). Schon gelesene Verkäufe
+bleiben im Tab, ob ein Marktplatz-Tab offen ist oder nicht.
+
+Um neue Verkäufe von Depop und Vinted zu holen, braucht SaleLinx den
+Marktplatz in einem offenen Tab und dich angemeldet bei dem Konto, das mit
+SaleLinx verknüpft ist. Kann es einen Marktplatz nicht lesen, sagt die
+Statuszeile warum, zum Beispiel „Öffne Vinted in einem Tab, um neue Verkäufe
+zu holen“ oder „Melde dich bei Depop an, um neue Verkäufe zu holen“.
+
+**Was als Verkauf zählt.** Auf Depop ist es das, was Depop dir zahlt. Auf
+Vinted ist es der Artikelpreis, da der Käufer die Gebühr von Vinted und das
+Porto zahlt. Auf eBay ist es der Artikelpreis abzüglich eBays
+Verkaufsprovision, oder der volle Artikelpreis, wenn eBay die Gebühr nicht
+meldet. Stornierte und erstattete Verkäufe werden überall weggelassen. Ein
+noch nicht versendeter Verkauf zählt trotzdem, mit der Markierung **Offen**.
+
+## Wählen, was du siehst
+
+Über jeder Ansicht:
+
+- **Zeitraum** - **7 T**, **30 T**, **90 T** oder **12 M**, oder unter
+  **Mehr**: **Dieser Monat**, **Dieses Jahr**, **Gesamte Zeit** und **Eigene
+  Daten**.
+- **Vergleichen mit** - jede Veränderung wird am Zeitraum direkt davor oder
+  an derselben Zeit im Vorjahr gemessen. Jede Zahl sagt, woran (zum Beispiel
+  „vs. davor“).
+- **Plattform** - **Alle** oder ein einzelner Marktplatz.
+- **Währung** - Summen mischen nie Währungen, und nichts wird umgerechnet.
+  Verkaufst du in mehr als einer, wähle, welche du sehen willst.
+
+**CSV exportieren** lädt die Verkäufe aus dem angezeigten Zeitraum und
+Marktplatz herunter.
+
+## Übersicht
+
+Die Übersicht ist der schnelle Blick auf deinen Shop:
+
+- **Nettogewinn** - Umsatz abzüglich der eingetragenen Kosten und deiner
+  Ausgaben, mit Marge und Kapitalrendite. Er sagt, wie viele Verkäufe Kosten
+  haben („Kosten für 12 von 40 Verkäufen eingetragen“), denn bis alle welche
+  haben, ist der Gewinn zu hoch.
+- **Kennzahlen** - **Umsatz**, **Verkaufte Artikel**, **Durchschnittlicher
+  Verkauf**, **Abverkaufsquote** (verkaufte Artikel im Verhältnis zu
+  verkauften plus noch angebotenen), **Mittlere Tage bis zum Verkauf** und
+  **Wert der Anzeigen online**, jede mit einem kleinen Diagramm, wie sie sich
+  über den Zeitraum aufgebaut hat.
+- **Gut zu wissen** - bis zu vier einfache Sätze aus deinen eigenen Verkäufen
+  und deinem Bestand, etwa dass sich der Umsatz eines Marktplatzes bewegt,
+  dein bester Wochentag, Ware, die unter deinem Einkaufspreis angeboten wird,
+  oder Artikel, die seit über 90 Tagen online sind.
+- **Monatsziel** - dein Fortschritt und Tempo auf ein Umsatz- oder Gewinnziel
+  für den Monat. Lege es unter **Einstellungen** &gt; **Erweiterte
+  Einstellungen** &gt; **Analyse-Einstellungen** fest.
+- **Umsatz nach Plattform**, **Aufteilung nach Plattform** und **Wohin das
+  Geld ging** - von dem, was du verkauft hast, bis zu dem, was dir bleibt.
+- **Top-Marken** - welche Marken am meisten einbringen und wie schnell sie
+  sich verkaufen.
+- **Alter des Bestands** - deine Anzeigen online danach, wie lange sie schon
+  stehen. Über 90 Tage führt zu den Lagerhütern.
+- **Wo du einkaufst** - Gewinn danach, wo du deine Artikel gekauft hast,
+  sobald du das eingetragen hast (siehe unten *Kosten*).
+- **Letzte Verkäufe** - deine neuesten Verkäufe. Klicke auf die Karte, um
+  alle zu sehen, Kosten nachzutragen oder einen Verkauf als **Privat** zu
+  markieren (dein eigenes Ausmisten statt Handel, das die Buchhaltung
+  weglässt).
+
+Klicke auf eine Karte, um sie ganz zu öffnen, mit einem Diagramm, über das du
+mit der Maus fahren kannst, um jeden Wert abzulesen.
+
+## Vergleich
+
+Der Vergleich stellt deine Marktplätze nebeneinander. Dafür müssen unter
+**Einstellungen** &gt; **Marktplätze** mindestens zwei eingeschaltet sein.
+
+- **Vergleichstabelle** - jeder Marktplatz mit denselben Zahlen, der beste
+  ist markiert.
+- **Im Zeitverlauf** - eine Linie pro Marktplatz.
+- **Tage bis zum Verkauf nach Marke** - welche Marken wo schneller verkaufen.
+- **Wo mehrfach eingestellte Artikel verkauft wurden** - bei Artikeln, die
+  auf mehr als einem Marktplatz angeboten wurden, auf welchem sie verkauft
+  wurden.
+- **Eingestellt und verkauft** - neue Anzeigen im Verhältnis zu verkauften
+  Artikeln pro Marktplatz. Wer mehr einstellt als verkauft, baut Bestand auf.
+  Wer mehr verkauft als einstellt, baut ihn ab.
+- **Interaktion** - durchschnittliche Aufrufe, Likes und Angebote pro Anzeige
+  online, so wie jeder Marktplatz sie meldet.
+
+## Buchhaltung
+
+Die Buchhaltung zeigt dein Jahr Monat für Monat, fertig für deine
+Steuererklärung oder deine Steuerberatung.
+
+- **Jahr** - das britische Steuerjahr (6. April bis 5. April) oder das
+  Kalenderjahr. Das britische Steuerjahr wird angeboten, wenn die
+  britischen Steuerhilfen an sind.
+- **Monat für Monat** - Verkaufseinnahmen je Monat und der Gewinn nach Kosten
+  und Ausgaben, mit den Jahressummen.
+- **Verkaufskalender** - an welchen Tagen du etwas verkauft hast.
+- **Ausgaben** - trag Kosten ein, die nicht zu einem einzelnen Artikel
+  gehören: **Versand und Verpackung**, **Gebühren und Hervorhebungen**,
+  **Tools und Abos**, **Fahrten**, **Fahrtkosten** und **Sonstiges**. Bei den
+  Fahrtkosten wird der Betrag aus der Strecke und einem Satz berechnet,
+  anfangs mit den 45p pro Meile der HMRC in Großbritannien oder dem
+  Standardsatz der IRS in den USA. Anderswo gibst du den Satz selbst ein.
+- **Buchhaltung exportieren (CSV)** - eine Datei mit jedem Verkauf und jeder
+  Ausgabe des Jahres, für deine Unterlagen oder deine Steuerberatung. Private
+  Verkäufe werden weggelassen.
+
+### Steuerhilfen
+
+Sind die Steuerhilfen an, zeigt die Buchhaltung außerdem:
+
+- **Freibetrag für Handelseinkünfte (UK)** - vergleicht das Ansetzen deiner
+  tatsächlichen Kosten mit dem Nutzen des Freibetrags und markiert, was dir
+  weniger steuerpflichtigen Gewinn lässt.
+- **Meldung durch die Plattformen** - wie nah jeder Marktplatz daran ist,
+  deine Verkäufe dem Finanzamt zu melden. In Großbritannien und der EU
+  passiert das ab 30 Verkäufen oder &euro;2.000 (etwa &pound;1.700) in einem
+  Kalenderjahr. In den USA wird ein Formular 1099-K verschickt, sobald du
+  über $20.000 und 200 Verkäufe kommst, und manche Bundesstaaten melden
+  schon darunter. Gemeldet zu werden heißt für sich allein nicht, dass du
+  Steuern schuldest.
+- **Übersicht für die Steuererklärung** (UK und USA) - dein Jahr so
+  aufgebaut, wie deine Self-Assessment-Seiten für Selbstständige oder
+  Schedule C es verlangen.
+
+Wähle, wo du Steuern zahlst, unter **Einstellungen** &gt; **Erweiterte
+Einstellungen** &gt; **Analyse-Einstellungen** bei **Steuerhilfen**: **Nach
+meiner Währung**, **Vereinigtes Königreich**, **Europäische Union**,
+**Vereinigte Staaten** oder **Aus**.
+
+<Callout variant="warn" title="Eine Orientierung, keine Steuerberatung">
+Die Buchhaltung zählt nur, was SaleLinx kennt: die gelesenen Verkäufe und
+die Kosten und Ausgaben, die du eingetragen hast. Prüf deine Zahlen, bevor du
+sie einreichst, und frag eine Steuerberatung, wenn du unsicher bist.
+</Callout>
+
+## Lagerhüter
+
+**Lagerhüter** ist die vierte Ansicht in der Reihe. Sie bewertet jede Anzeige
+online nach Alter, Aufrufen und Likes und sortiert die, die sich nicht
+verkaufen, auf ein Board, wo du den Preis senken, sie neu einstellen oder
+löschen kannst. Siehe [Lagerhüter](/docs/automate/dead-stock).
+
+## Kosten: was du bezahlt hast
+
+Der Gewinn ist nur so gut wie die Kosten dahinter. **Kosten** oben in jeder
+Ansicht öffnet eine Liste mit zwei Seiten und zeigt, wie viele noch
+nachzutragen sind:
+
+- **Verkaufte Artikel** - Verkäufe noch ohne Kosten. Trag bei jedem ein, was
+  du bezahlt hast.
+- **Auf Lager** - deine Anzeigen online. Trag ein, was du bezahlt hast,
+  solange ein Artikel online ist, dann übernimmt der Verkauf diese Kosten,
+  wenn er sich verkauft, und sein Gewinn stimmt sofort. Ein gecrosslisteter
+  Artikel ist eine Zeile, und seine Kosten gehen mit auf den Marktplatz, auf
+  dem er verkauft wird.
+
+Ein Paket gekauft? Hake die Artikel an, die dazugehören, gib ein, was du
+insgesamt bezahlt hast, und drück **Kosten aufteilen**, um den Betrag auf sie
+zu verteilen.
+
+Neben jeden Kosten kannst du notieren, wo du den Artikel gekauft hast
+(**Gekauft bei**), etwa in einem Secondhandladen oder auf einem Flohmarkt.
+Wähle einen Ort, den du schon genutzt hast, oder gib einen neuen ein. **Wo du
+einkaufst** in der Übersicht zeigt dann, welche Orte sich am meisten lohnen.
+
+## Deine eigenen Seiten
+
+Mit **Pro** und **Business** kannst du eigene Statistikseiten aus Widgets
+bauen: jede Karte aus Übersicht, Vergleich und Buchhaltung, dazu ein eigenes
+Widget, bei dem du wählst, was gezählt wird (etwa Umsatz, Gewinn oder
+Artikel), wonach es aufgeteilt wird (Zeit, Marktplatz, Marke, Kategorie,
+Größe oder Kaufort) und wie es angezeigt wird (Zahl, Diagramm oder
+Tabelle).
+
+- **Neue Seite** beginnt leer oder als Kopie von Übersicht, Vergleich oder
+  Buchhaltung.
+- **Anpassen** lässt dich Widgets hinzufügen, entfernen, in der Größe ändern
+  und ziehen. Bei einer eingebauten Ansicht wird zuerst eine Kopie angelegt,
+  damit das Original bleibt, wie es ist.
+- Jede Seite hat ihren eigenen Zeitraum und Marktplatz, und ein Widget kann
+  seine eigenen behalten.
+
+Du kannst bis zu 12 Seiten haben, mit je bis zu 30 Widgets. Deine Seiten
+werden in diesem Browser gespeichert, sie folgen dir also nicht auf einen
+anderen Computer.
+
+Bei anderen Tarifen zeigen **Neue Seite** und **Anpassen** ein Schloss.
+Ändert sich dein Tarif, bleiben deine Seiten in der Reihe, aber
+verschwommen, und kommen beim Upgrade zurück.
+
+## Wo deine Daten liegen
+
+Deine Verkäufe werden von den Marktplätzen gelesen und in diesem Browser
+aufbewahrt, getrennt für jedes SaleLinx-Konto, sodass ein zweites Konto auf
+demselben Computer nie die Zahlen des ersten sieht. Die Kosten, die Kauforte,
+die Privat-Markierungen und die Ausgaben, die du eingibst, werden auch in
+deinem SaleLinx-Konto gesichert, sie folgen dir also auf einen anderen
+Computer. Gut zu wissen wird in deinem Browser berechnet.
 
 ## Tipps
 
-- Trag deine Kosten unter **Auf Lager** ein, solange der Artikel noch
-  online ist, dann stimmt der Gewinn beim Verkauf sofort.
-- Bei eBay: Öffne Statistiken oder Etiketten, solange die Bestellung
-  auf den Versand wartet, sonst fehlt der Verkauf.
-- Markiere eigene Kleiderschrank-Verkäufe als **Privat**, dann lässt
-  die Buchhaltung sie weg.
-- Die Verkäufe liegen in diesem Browser. Lade ab und zu
-  **Buchhaltung exportieren (CSV)** herunter.
+- Trag unter **Auf Lager** ein, was du bezahlt hast, solange Artikel noch
+  online sind, dann stimmt der Gewinn, sobald sie sich verkaufen.
+- Öffne bei eBay Statistiken oder Etiketten, solange Bestellungen auf den
+  Versand warten, sonst werden diese Verkäufe verpasst.
+- Markiere dein eigenes Kleiderschrank-Ausmisten als **Privat**, damit die
+  Buchhaltung es weglässt.
+- Verkäufe werden in diesem Browser aufbewahrt, lade also ab und zu
+  **Buchhaltung exportieren (CSV)** für deine Unterlagen herunter.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Woher die Verkäufe auf jedem
-Marktplatz kommen (auch das 30-Tage-Fenster von eBay), Zeitraum,
-Vergleich und Währung, die Ansichten im Detail, die Steuerhilfen,
-Ausgaben und Fahrtkosten, der CSV-Export, die Kosten, eigene Seiten
-und wo deine Daten liegen, steht in der
-[englischen Version](/en/docs/inventory/analytics).
-</Callout>
+## Tarif und Zugriff
+
+Die Ansichten **Übersicht**, **Vergleich** und **Buchhaltung** sind in jedem
+Tarif enthalten, auch ohne Abo. **Lagerhüter** gibt es mit Starter, Pro und
+Business und in der kostenlosen Testphase. Eigene Seiten gibt es mit Pro und
+Business. Auf der [Preisseite](/pricing) steht, was jeder Tarif enthält.
+
+## Nächste Schritte
+
+- [Lagerhüter](/docs/automate/dead-stock) - handle bei den Anzeigen, die sich
+  nicht verkaufen.
+- [Meine Anzeigen](/docs/inventory/listings) - die Anzeigen, aus denen die
+  Statistiken deinen Bestand lesen.
+- [Etiketten](/docs/buyers/labels) - versende deine Verkäufe und halte dabei
+  die eBay-Bestellungen in den Statistiken.

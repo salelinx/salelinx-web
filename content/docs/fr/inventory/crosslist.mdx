@@ -7,46 +7,373 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['crosslist', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Crosslist
 
-L'onglet **Crosslist** copie vers une autre marketplace des annonces
-que vous avez déjà créées sur l'une d'elles&nbsp;: Depop, Vinted ou
-eBay, dans tous les sens. Vous choisissez les articles, vous les
-vérifiez dans une étape de relecture, et SaleLinx crée chaque copie en
-arrière-plan. Pas de formulaire de vente à remplir deux fois, pas
-d'onglet à surveiller.
+L'onglet **Crosslist** copie vers une autre marketplace des annonces que vous
+avez déjà créées sur l'une d'elles&nbsp;: Depop, Vinted ou eBay, dans tous les sens.
+Vous choisissez les articles, vous les vérifiez dans une étape de relecture, et
+SaleLinx crée chaque copie en arrière-plan. Pas de formulaire de vente à remplir
+deux fois ni d'onglet à surveiller.
 
-Chaque copie est enregistrée en brouillon, sur eBay aussi, que vous
-vérifiez puis publiez vous-même. Si vous activez **Publier tout de
-suite** pour un article à l'étape de relecture, il est mis en ligne, et
-les frais d'eBay s'affichent d'abord. Avec les forfaits Pro et Business,
-l'annonce d'origine et sa copie sont liées automatiquement&nbsp;: voir
-[Liaison](/docs/automate/linking).
+Chaque copie est enregistrée en brouillon pour que vous la vérifiiez et la
+publiiez, sur eBay aussi, sauf si vous activez **Publier tout de suite** pour un
+article à l'étape de relecture.
 
-Il vous faut deux marketplaces liées à SaleLinx (parmi Depop, Vinted et
-eBay), un onglet ouvert et connecté pour chaque compte Depop ou Vinted
-que vous avez lié, un onglet ouvert sur votre site eBay pour les copies
-vers eBay (les brouillons y sont enregistrés), et un quota mensuel de
-crosslists (tous les forfaits en ont un, Basic et essai gratuit de
-14&nbsp;jours compris). Les crosslists vers ou depuis eBay
-comptent dans ce quota.
+<Figure
+  src="/og/crosslist.png"
+  alt="L'onglet Crosslist de SaleLinx copiant des annonces Vinted vers Depop, avec eBay également connecté"
+/>
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/inventory/crosslist) pour la sélection
-des annonces (marketplaces de départ et d'arrivée, filtres lié / non
-lié et statut), l'ajout par URL, l'étape de relecture, le
-fonctionnement détaillé (mapping catégorie / marque / taille /
-couleur, conversion des devises, copie des photos), les lots, les
-brouillons, la liaison après coup, le crosslist vers et depuis eBay
-(frais, livraison), les paliers d'abonnement et le dépannage.
-</Callout>
+## Quand l'utiliser
+
+- Vous publiez une nouveauté sur Depop et la voulez aussi sur Vinted, ou
+  l'inverse.
+- Vous vendez sur Depop ou Vinted et voulez les mêmes articles sur eBay, ou
+  l'inverse.
+- Vous faites le ménage dans une ancienne boutique et voulez copier tout ce qui
+  n'est pas encore sur l'autre marketplace.
+- Vous débutez sur SaleLinx et voulez reproduire votre catalogue existant d'un
+  coup.
+
+## Ce qu'il vous faut
+
+- **Deux marketplaces liées à SaleLinx**, deux au choix parmi Depop, Vinted et
+  eBay, activées dans **Paramètres &rarr; Plateformes** (voir
+  [Connecter votre première marketplace](/docs/getting-started/connect-your-first-marketplace)).
+- **Un onglet ouvert pour chacune des marketplaces Depop et Vinted entre
+  lesquelles vous publiez**, connecté à ces mêmes comptes. SaleLinx travaille
+  via ces sites. Publier vers eBay demande aussi un onglet ouvert sur votre site
+  eBay, connecté, car les brouillons eBay y sont enregistrés. S'il manque un
+  onglet, l'onglet Crosslist le dit et propose un bouton pour l'ouvrir.
+- **Des crosslists restants ce mois-ci.** Chaque formule, Basique comprise, a un
+  quota mensuel de crosslists.
+
+## Comment fonctionne Crosslist
+
+La carte **Comment fonctionne Crosslist** en haut de l'onglet le résume en trois
+points&nbsp;: copier une annonce entre Vinted, Depop et eBay sans remplir deux fois
+le formulaire de vente&nbsp;; en sélectionner autant que vous voulez, copiées l'une
+après l'autre&nbsp;; les copies sont enregistrées en brouillon, sauf si vous activez
+**Publier tout de suite**, et les frais d'eBay s'affichent avant toute mise en
+ligne là-bas. Fermez-la avec le &times; une fois le principe compris, elle reste
+masquée.
+
+## Choisir les annonces
+
+L'onglet montre une grille de vos propres annonces sur la marketplace de
+départ, les plus récentes en premier. Chaque carte a la photo (avec le logo de
+la marketplace et le prix dessus), le titre, une étiquette **Brouillon** pour
+les brouillons, des étiquettes de taille et de catégorie, la marque, l'état, et
+les favoris et les vues.
+
+Au-dessus de la grille&nbsp;:
+
+- **De** et **Vers**&nbsp;: choisissez la marketplace que vous copiez et celle vers
+  laquelle vous copiez. Une marketplace ne peut pas être des deux côtés, et le
+  bouton d'inversion entre les deux change le sens. eBay apparaît dans les deux
+  une fois lié. **Vers** peut avoir plusieurs marketplaces cochées. Le bouton
+  d'inversion est alors désactivé, et **Liés** veut dire lié sur toutes.
+- **Filtre de liaison**&nbsp;: **Tous**, Liés ou Non liés. Il commence sur **Tous**.
+  Non liés masque les annonces déjà liées à une annonce sur la marketplace
+  d'arrivée (**Vers**).
+- **Filtre de statut**&nbsp;: **Tous**, **Actives** ou **Brouillons**. Il commence
+  sur **Tous**&nbsp;: les brouillons peuvent être copiés comme les annonces en ligne.
+- **La recherche**, **Actualiser les annonces** (relit vos annonces sur la
+  marketplace), une case pour sélectionner toute la page, et la taille de page
+  (de 10 à 200 cartes).
+
+Cochez les cartes voulues, ou appuyez sur l'une et glissez sur les autres. Votre
+sélection est gardée quand vous changez de page. Le bouton affiche alors
+**Copier N sur** avec le logo de destination. Une fois la barre d'outils
+dépassée en faisant défiler, une copie de ce bouton flotte en bas à droite pour
+vous éviter de remonter.
+
+Une carte déjà en file pour une autre tâche (une modification, une suppression
+ou une duplication depuis Mes annonces, une republication ou un autre
+crosslist) est grisée avec un badge **En attente**. Elle ne peut pas être
+sélectionnée et sort de la sélection de toute la page, deux tâches ne peuvent
+donc pas se heurter sur la même annonce.
+
+## Ajouter par URL
+
+Pour copier quelque chose qui n'est pas dans la grille, ajoutez-le par son lien&nbsp;:
+
+1. Cliquez sur **Ajouter par URL**.
+2. Collez un ou plusieurs liens d'annonces, un par ligne. Si vous avez ouvert le
+   panneau sur une annonce Vinted, vous pouvez laisser le champ vide pour
+   utiliser cette annonce.
+3. Cliquez sur **Récupérer**. Chaque annonce apparaît dans une liste avec sa
+   photo, son titre et son prix, et un &times; pour la retirer. Tout lien qui
+   n'a pas pu être récupéré reste dans le champ.
+4. Cliquez sur **Ajouter à la liste**. Les annonces vont en tête de grille, déjà
+   cochées.
+
+Ne copiez que vos propres annonces. Les liens décident de la marketplace de
+départ (**De**), et les copies vont sur celle de **Vers**. Un lot copie depuis
+une seule marketplace, les liens d'une autre sont donc laissés de côté et le
+panneau dit combien.
+
+## Vérifier avant de copier
+
+Cliquer sur **Copier N sur** ouvre **Vérifier avant de copier**, avec une ligne
+par article. Avec plusieurs marketplaces dans **Vers**, vous les vérifiez une
+par une (**Vers Vinted &middot; 1 sur 2**), et confirmer l'une ouvre la
+suivante.
+
+- **Modifier** ouvre les détails de l'article&nbsp;: titre, description, catégorie,
+  marque, prix, état, couleur (jusqu'à deux) et taille. La catégorie, la marque
+  et la taille viennent des listes de la marketplace d'arrivée, vous pouvez donc
+  corriger une correspondance avant tout envoi. Cliquez sur **Enregistrer** pour
+  garder vos changements. Les prix sont dans la devise de l'annonce d'origine.
+- Le &times; (**Retirer**) sort l'article de ce lot.
+- Un avertissement apparaît sous un article quand quelque chose semble
+  anormal, par exemple un titre qui nomme une autre catégorie que celle choisie,
+  ou une taille enfant qui a dû être estimée.
+- Depop accepte jusqu'à 8 photos, Vinted 20 et eBay 24. Un article qui en a plus
+  est signalé&nbsp;: choisissez celles à transférer dans **Modifier**, sinon les
+  premières sont utilisées.
+
+En haut, sous **Pour chaque article**, trois interrupteurs définissent le sort de
+chaque copie&nbsp;:
+
+- **Publier tout de suite**&nbsp;: désactivé, la copie est enregistrée en brouillon à
+  publier vous-même. Il est désactivé à chaque ouverture de la vérification.
+- **Sauvegarder dans le cloud**&nbsp;: garde l'original et la nouvelle annonce dans
+  votre sauvegarde cloud, pour les republier ou les réassortir plus tard.
+  Activé au départ.
+- **Lier à l'original**&nbsp;: lie la copie à son original, pour qu'une vente sur
+  l'une mette à jour l'autre. Il nécessite la sauvegarde, et est activé au
+  départ.
+
+Chaque ligne a les trois mêmes sous forme d'icônes, pour les changer article par
+article. SaleLinx retient pour la prochaine fois ce que vous réglez sous **Pour
+chaque article**, sauf **Publier tout de suite**. La sauvegarde et la liaison
+demandent une formule avec la synchronisation cloud, et n'apparaissent pas sans
+elle. Si un article est déjà lié sur la marketplace d'arrivée, sa ligne le dit
+et laisse ces deux-là désactivés, car la copie y serait une deuxième.
+
+Quand tout vous convient, cliquez sur **Copier sur** avec le logo de
+destination. Le bouton reste grisé tant que des lignes à mettre en ligne sont
+encore vérifiées, et tant qu'il manque quelque chose à une ligne à publier,
+comme une taille ou une catégorie Vinted. Il dit alors quoi faire, par exemple
+**Complétez d'abord les articles signalés**. Si un article mis en ligne sur eBay
+a des frais, une fenêtre montre d'abord le total, facturé par eBay&nbsp;; cliquez sur
+**Crosslister** pour continuer ou sur **Retour**. Les articles rejoignent la file
+de crosslist.
+
+Vous pouvez aussi publier directement depuis
+[Mes annonces](/docs/inventory/listings)&nbsp;: sélectionnez des annonces actives
+d'une seule marketplace et cliquez sur **Publier ailleurs** dans la barre de
+sélection. Ce chemin saute l'étape de vérification et copie entre Depop et
+Vinted uniquement, avec ce que vous avez réglé en dernier sous **Pour chaque
+article**. Voir [Édition en masse](/docs/inventory/bulk-editor).
+
+## Les réglages Crosslist
+
+**Réglages Crosslist** se trouve dans **Paramètres**, sous **Réglages avancés**.
+**Secondes entre les annonces** est le temps d'attente après une annonce mise en
+ligne tout de suite avant de passer à la suivante, à quelques secondes près. Il
+commence à 30 secondes, et 0 n'attend jamais. Les brouillons n'attendent pas,
+sauf sur Vinted, où chacun est espacé d'au moins 20 secondes du précédent. Le
+même réglage s'applique quand vous publiez depuis Mes annonces.
+
+Le préréglage **Par défaut** utilise 30 secondes et **Prudent** 90. Vous pouvez
+aussi enregistrer vos propres préréglages.
+
+## Comment se déroule le crosslist
+
+Pour chaque article, SaleLinx lit l'annonce d'origine, traduit sa catégorie, son
+état, sa couleur, sa marque, sa taille et sa livraison vers ce qu'attend l'autre
+marketplace, transfère les photos et crée la copie sur la destination. Tout se
+passe en arrière-plan&nbsp;; rien n'est tapé dans le formulaire de vente de la
+marketplace. Depop n'a pas de champ titre séparé, sur une copie vers Depop le
+titre devient donc la première ligne de la description.
+
+Les cas courants sont gérés pour vous&nbsp;:
+
+- **Une marque que la destination ne reconnaît pas**&nbsp;: une copie Depop reçoit la
+  marque **Other** de Depop, et une copie Vinted reste sans marque. Choisissez
+  la bonne dans le brouillon avant de publier.
+- **Une couleur que la destination ne propose pas**&nbsp;: remplacée par la couleur
+  acceptée la plus proche (le moutarde devient jaune sur Depop, par exemple).
+- **Une taille absente des tailles de la destination**&nbsp;: laissée vide pour que
+  vous la définissiez.
+- **Des devises différentes**&nbsp;: si vos deux boutiques utilisent des devises
+  différentes, le prix est converti au taux de change du jour. Si aucun taux ne
+  peut être obtenu, la copie garde le même nombre dans la nouvelle devise (un
+  article à &pound;20 est publié à &euro;20), vérifiez donc le prix dans le
+  brouillon.
+- **Une photo qui ne peut pas être copiée**&nbsp;: elle est ignorée et les autres
+  passent. Si aucune photo ne peut l'être, l'article échoue.
+
+Si un crosslist semble anormal, la raison est en général dans cette liste.
+
+## Les lots
+
+Il n'y a pas de limite au nombre d'articles sélectionnés. Votre quota mensuel
+est le seul plafond&nbsp;: si vous en sélectionnez plus qu'il ne vous en reste, seul
+ce nombre est mis en file et le panneau vous dit combien sont passés.
+
+Un lot&nbsp;:
+
+- Traite un article à la fois. Après un article mis en ligne tout de suite, il
+  attend les **Secondes entre les annonces** des réglages Crosslist.
+- Affiche sa progression dans la file d'attente du panneau, et continue si vous
+  fermez le panneau.
+- Se met en pause si le navigateur redémarre en cours de route. Appuyez sur
+  **Reprendre** dans la file pour repartir de là où il s'est arrêté.
+- Saute un article qui échoue et passe au suivant. Resélectionnez-le plus tard
+  pour réessayer.
+- S'arrête si vous êtes déconnecté de Vinted. Connectez-vous et reprenez, il
+  repart de cet article.
+- Peut être mis en pause ou annulé depuis la file. Annuler garde les brouillons
+  déjà créés, mais plus rien n'est publié.
+- Relit la marketplace d'arrivée au fur et à mesure, les nouvelles copies
+  apparaissent donc dans Mes annonces.
+
+Chaque copie est décomptée de votre quota au moment où elle est créée, et les
+articles en échec ne comptent pas. Si le quota s'épuise en cours de route, le lot
+s'arrête.
+
+Quand le lot se termine, un avis **Publication croisée terminée** dit ce qui a
+été créé, par exemple «&nbsp;3 brouillons enregistrés sur Vinted. Finalisez-les et
+publiez-les depuis Mes annonces.&nbsp;»
+
+## Les copies sont enregistrées en brouillon
+
+Sauf si vous avez activé **Publier tout de suite**, chaque copie arrive en
+**brouillon**, sur eBay comme sur Depop et Vinted. Toute erreur de
+correspondance (mauvaise catégorie, marque manquante, taille vide) reste dans un
+brouillon que vous pouvez vérifier, pas sur une annonce visible des acheteurs.
+
+Ouvrez le brouillon sur la marketplace, corrigez ce qui semble faux et
+publiez-le. Vous pouvez aussi publier les brouillons depuis Mes annonces avec
+**Publier brouillon**.
+
+Avec **Publier tout de suite** activé, une copie eBay est mise en ligne à prix
+fixe. Une copie Depop ou Vinted est quand même créée en brouillon d'abord, puis
+publiée ensuite dans sa propre tâche, **Publication des brouillons**. Elle
+laisse 30 à 60 secondes entre les publications (90 à 120 sur Vinted) et fait une
+pause de 5 minutes tous les 10.
+
+## Lier l'original et la copie
+
+Avec **Sauvegarder dans le cloud** et **Lier à l'original** activés, ce qui est
+le cas au départ, SaleLinx sauvegarde l'original et sa copie dans le cloud et
+les lie, l'original n'apparaît donc plus sous Non liés pour cette marketplace.
+C'est à partir des annonces liées que travaille le
+[Restockeur](/docs/automate/restocker).
+
+Si vous aviez désactivé la liaison, vous pouvez les lier plus tard dans
+[l'onglet Liaison](/docs/automate/linking), ou sélectionner les deux dans Mes
+annonces et cliquer sur **Lier**. La sauvegarde cloud et la liaison font partie
+des formules Pro et Business.
+
+## Publier vers et depuis eBay
+
+Une fois votre compte eBay connecté dans **Paramètres &rarr; Comptes de
+plateformes**, eBay apparaît dans les sélecteurs **De** et **Vers**. Vous pouvez
+publier de Depop ou Vinted vers eBay, et d'eBay vers Depop ou Vinted.
+
+**Vers eBay.** SaleLinx choisit la catégorie eBay à partir du titre et de la
+catégorie d'origine, remplit les caractéristiques de l'objet qu'eBay demande
+(marque, couleur, taille, rayon et d'autres), et envoie les photos.
+
+- **Les copies eBay sont enregistrées comme brouillons eBay,** sauf si vous
+  activez **Publier tout de suite** pour un article, ce qui le met en ligne à
+  prix fixe.
+- **Vous voyez d'abord les frais d'eBay.** Pour chaque article réglé sur
+  **Publier tout de suite**, l'étape de vérification interroge eBay avant toute
+  publication, et montre les frais (ou **Mise en vente gratuite sur eBay**) et
+  tout ce qu'eBay refuserait. Une ligne qu'eBay refuserait a un bouton
+  **Compléter** pour ajouter ce qui manque.
+- **La livraison vient de SaleLinx ou de votre compte eBay.** SaleLinx utilise
+  la livraison que vous avez enregistrée dans SaleLinx s'il y en a une, sinon
+  les règles commerciales de vos annonces eBay, sinon la livraison que toutes
+  vos annonces eBay partagent. S'il n'y a rien sur quoi s'appuyer, l'onglet
+  Crosslist demande une fois votre livraison, vos retours et le code postal de
+  l'article. Vous pouvez les changer plus tard sous **Livraison** sur la ligne
+  eBay dans **Paramètres &rarr; Comptes de plateformes**.
+
+**Depuis eBay.** Choisissez eBay dans **De** et Depop ou Vinted dans **Vers**.
+SaleLinx lit la catégorie, l'état, les caractéristiques, la description et les
+photos de l'annonce eBay et les reporte, comme pour une origine Depop ou Vinted.
 
 ## Conseils
 
-- Essayez d'abord un ou deux articles et vérifiez les brouillons avant un gros lot.
-- Corrigez catégorie, taille et marque à l'étape de relecture, c'est plus rapide qu'ensuite.
-- Le filtre des annonces non liées montre ce qui n'est pas encore sur l'autre marketplace.
+- Essayez d'abord un ou deux articles et vérifiez les brouillons avant d'envoyer
+  un gros lot.
+- Corrigez la catégorie, la taille et la marque à l'étape de vérification. C'est
+  plus rapide que de modifier les brouillons ensuite.
+- Réglez le filtre sur Non liés pour voir ce qui n'est pas encore sur l'autre
+  marketplace.
+- Laissez **Lier à l'original** activé si vous voulez que le
+  [Restockeur](/docs/automate/restocker) travaille avec la paire.
+
+## Formule et accès
+
+Le crosslist est inclus dans toutes les formules, Basique comprise. Chaque
+formule a son propre quota mensuel de crosslists&nbsp;; voir les [tarifs](/pricing)
+pour les chiffres actuels. Les crosslists vers et depuis eBay comptent dedans
+comme les autres.
+
+Pour créer des annonces à partir d'un tableur, voir
+[l'import CSV](/docs/inventory/csv-import).
+
+## Dépannage
+
+**«&nbsp;Ouvrez Vinted pour publier entre vos boutiques ici.&nbsp;»** (ou la même chose
+avec Depop ou eBay) Utilisez le bouton **Ouvrir** pour ouvrir le site manquant,
+ou ouvrez-le vous-même. Vérifiez que chaque onglet est connecté au compte que
+vous avez lié à SaleLinx.
+
+**«&nbsp;Both Depop and Vinted accounts must be linked before crosslisting.&nbsp;»** (ou le
+même message nommant eBay&nbsp;; il s'affiche en anglais) Liez d'abord le compte
+manquant, ou désactivez une marketplace sur laquelle vous ne vendez pas dans
+**Paramètres &rarr; Plateformes**. Voir
+[Connecter votre première marketplace](/docs/getting-started/connect-your-first-marketplace).
+
+**eBay refuse un article.** L'étape de vérification montre ce dont eBay a besoin,
+en général une caractéristique obligatoire comme la taille ou le rayon. Cliquez
+sur **Compléter**, ajoutez-la, et l'article peut être publié.
+
+**«&nbsp;eBay is busy right now.&nbsp;»** eBay refuse temporairement les requêtes.
+Réessayez plus tard&nbsp;; rien n'a été publié ni facturé.
+
+**La marque est «&nbsp;Other&nbsp;» ou manquante.** La marque d'origine n'est pas dans la
+liste des marques de la marketplace d'arrivée. Choisissez une marque dans le
+brouillon avant de publier, ou réglez-la à l'étape de vérification la prochaine
+fois.
+
+**La catégorie semble fausse.** La correspondance de SaleLinx couvre bien les
+articles courants, mais les articles inhabituels peuvent atterrir au mauvais
+endroit. Surveillez l'avertissement de catégorie à l'étape de vérification, et
+choisissez la bonne catégorie dans le brouillon avant de publier.
+
+**Des photos manquent.** Une photo qui n'a pas pu être copiée est ignorée.
+Ajoutez-la dans le brouillon, ou supprimez le brouillon et copiez de nouveau
+l'article.
+
+**Le prix est faux.** Vos boutiques utilisent des devises différentes et aucun
+taux de change n'a pu être obtenu, le nombre a donc été gardé tel quel.
+Corrigez le prix dans le brouillon.
+
+**Une annonce Vinted n'est pas récupérée.** Pour une annonce qui n'est pas dans
+votre boutique synchronisée, SaleLinx lit la page publique de l'annonce, et si
+cela échoue il ouvre brièvement l'annonce dans un onglet en arrière-plan. Une
+annonce supprimée ou vendue ne peut pas être récupérée. Vérifiez le lien,
+cliquez sur **Actualiser les annonces** et réessayez.
+
+## Étapes suivantes
+
+- [Édition en masse](/docs/inventory/bulk-editor)&nbsp;: copiez, modifiez ou
+  supprimez des annonces en lot depuis Mes annonces.
+- [Liaison](/docs/automate/linking)&nbsp;: liez les annonces présentes sur plusieurs
+  marketplaces.
+- [Restockeur](/docs/automate/restocker)&nbsp;: utilise les annonces liées pour
+  republier automatiquement quand l'une se vend.
+- [Import CSV](/docs/inventory/csv-import)&nbsp;: créez des annonces à partir d'un
+  tableur.

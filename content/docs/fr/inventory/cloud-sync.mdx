@@ -7,44 +7,191 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['cloud', 'synchronisation', 'sauvegarde', 'stockage'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Synchronisation cloud
 
-SaleLinx conserve votre catalogue d'annonces dans votre navigateur. La
-synchronisation cloud copie une annonce, avec tous ses détails et ses
-photos, sur votre compte SaleLinx. Elle fonctionne annonce par
-annonce&nbsp;: vous choisissez lesquelles sauvegarder, et seules
-celles-ci sont copiées.
+SaleLinx garde votre catalogue d'annonces dans votre navigateur. La
+synchronisation cloud copie une annonce, avec tous ses détails et ses photos,
+sur votre compte SaleLinx. Elle fonctionne annonce par annonce&nbsp;: vous
+choisissez lesquelles sauvegarder, et seules celles-là sont copiées.
 
-Les annonces sauvegardées apparaissent sur chaque navigateur connecté à
-votre compte SaleLinx, et gardent leurs photos et leurs détails même si
-l'annonce est retirée de la marketplace. Elles rendent aussi possibles
-la republication des articles vendus, la
-[liaison](/docs/automate/linking) et le
-[Restockeur](/docs/automate/restocker). Tout se passe dans l'onglet
-**Mes annonces**, avec l'interrupteur de la colonne **Cloud** ou le
-bouton **Cloud** de la barre d'outils. La synchronisation cloud est
-incluse dans les forfaits **Pro** et **Business**.
+Quand vous sauvegardez une annonce, SaleLinx lit ses détails complets sur la
+marketplace (état, couleur, taille, toute la description, la catégorie et les
+photos en taille réelle), sauvegarde les photos, puis range la copie dans votre
+compte. C'est pourquoi une sauvegarde prend un moment à se terminer.
 
-Avec Basic, l'essai gratuit et Starter, les interrupteurs sont verrouillés.
-Si vous quittez Pro ou Business, vous pouvez encore supprimer vos copies avec
-**Cloud** puis **Retirer du cloud** dans la barre d'outils.
+## Pourquoi sauvegarder des annonces dans le cloud
+
+- **Sur tous vos appareils**&nbsp;: vos annonces sauvegardées apparaissent sur chaque
+  navigateur connecté à votre compte SaleLinx.
+- **Sauvegarde**&nbsp;: si une annonce est retirée de la marketplace, votre copie
+  cloud a toujours les photos et les détails.
+- **Republier des articles vendus**&nbsp;: sélectionnez dans Mes annonces un article
+  vendu ou supprimé qui était sauvegardé dans le cloud et choisissez
+  **Republier**. Il revient comme annonce en ligne ou brouillon, avec ses photos
+  et ses détails intacts, même après que la marketplace a cessé de l'afficher.
+  Voir [Republier](/docs/inventory/relist).
+- **Liaison et Restockeur**&nbsp;: un [lien](/docs/automate/linking) entre des
+  annonces sur Depop, Vinted et eBay est enregistré sur leurs copies cloud, et
+  le [Restockeur](/docs/automate/restocker) republie à partir de la copie cloud.
+  Les deux ne fonctionnent que sur des annonces sauvegardées.
+
+Les annonces eBay peuvent aussi être sauvegardées, pour la sauvegarde et pour
+les voir sur chaque appareil. La liaison et la republication fonctionnent aussi
+sur les annonces eBay. Le Restockeur ne fonctionne que sur les annonces Depop et
+Vinted.
+
+## Sauvegarder, mettre à jour et retirer
+
+Tout se passe dans l'onglet **Mes annonces**.
+
+- **Une annonce**&nbsp;: chaque ligne a un interrupteur dans la colonne **Cloud**.
+  Une ligne liée a un interrupteur par marketplace, vous voyez donc quel côté
+  est sauvegardé. Activez-le pour sauvegarder. Une roue tourne pendant la
+  sauvegarde, et la ligne ne peut pas être sélectionnée avant la fin.
+  Désactivez-le pour retirer la copie cloud. Sur une annonce liée, cela la
+  délie aussi, SaleLinx demande donc confirmation d'abord (**Désactiver et
+  délier**).
+- **Plusieurs annonces**&nbsp;: sélectionnez les lignes, cliquez sur **Cloud** dans
+  la barre d'outils, et choisissez **Sauvegarder dans le cloud**, **Retirer du
+  cloud** ou **Mettre a jour le cloud**. **Retirer du cloud** demande d'abord
+  confirmation. Voir [Édition en masse](/docs/inventory/bulk-editor) pour le
+  reste de la barre d'outils.
+
+Les annonces actives et les brouillons peuvent être sauvegardés depuis Mes
+annonces. Les annonces vendues et supprimées d'une sélection sont ignorées, mais
+une annonce déjà sauvegardée peut quand même être retirée.
+
+Certaines annonces sont sauvegardées pour vous&nbsp;:
+
+- **Les nouveaux brouillons** créés par [Crosslist](/docs/inventory/crosslist)
+  ou [Créer une annonce](/docs/inventory/listings) avec **Sauvegarder dans le
+  cloud** activé, ce qui est le cas au départ. Crosslist sauvegarde aussi
+  l'original.
+- **Les annonces que vous liez** dans
+  [l'onglet Liaison](/docs/automate/linking), qui les sauvegarde au moment de
+  les lier.
+
+Le bouton de filtre cloud au-dessus de la grille alterne entre toutes les
+annonces, seulement celles sauvegardées dans le cloud, et seulement celles qui
+ne le sont pas.
+
+### Pendant une sauvegarde
+
+SaleLinx a besoin que la marketplace de l'annonce soit ouverte dans un onglet
+pour lire ses détails. Si l'onglet n'est pas ouvert, cette annonce attend et la
+sauvegarde continue avec les autres. Les annonces eBay sont l'exception&nbsp;:
+SaleLinx les lit directement chez eBay, elles n'ont donc besoin d'aucun onglet.
+
+Les sauvegardes se font une annonce à la fois en arrière-plan, avec
+**Sauvegarde cloud** et un compteur qui montre la progression. Elles laissent la
+priorité à tout ce que SaleLinx fait d'autre sur la marketplace. Si la
+marketplace se met à refuser les requêtes, la sauvegarde s'arrête et les
+annonces restantes restent en file pour plus tard. Si l'onglet de la
+marketplace est connecté à un autre compte que celui lié à SaleLinx, la
+sauvegarde s'arrête complètement, pour que les annonces d'une autre boutique ne
+puissent pas se retrouver dans votre sauvegarde.
+
+### Garder la copie à jour
+
+Quand une annonce sauvegardée se vend ou change autrement de statut, la copie
+cloud est mise à jour automatiquement. Les modifications faites via SaleLinx
+sont aussi enregistrées dans la copie cloud.
+
+Les modifications faites directement sur Depop, Vinted ou eBay ne sont pas
+reportées toutes seules. Sélectionnez l'annonce et choisissez **Cloud** puis
+**Mettre a jour le cloud** pour relire ses derniers détails et photos. Si cela
+échoue, la copie cloud existante est conservée.
+
+### Ce que fait le retrait
+
+Retirer une annonce du cloud supprime sa copie cloud et ses sauvegardes de
+photos. L'annonce sur la marketplace et sa ligne dans Mes annonces ne sont pas
+touchées. Cela désactive aussi le suivi du réassort pour cette annonce et la
+délie de ses autres marketplaces, parce que les deux vivent sur la copie cloud.
+
+## Ce qui est stocké, et où
+
+1. **Votre navigateur** garde chaque annonce que SaleLinx a vue, avec des
+   détails de base comme le titre, le prix, les photos et le statut.
+2. **Votre compte SaleLinx** ne garde que les annonces que vous avez
+   sauvegardées, avec leurs sauvegardes de photos.
+
+Votre navigateur est la copie principale. Le cloud est une sauvegarde
+supplémentaire par-dessus.
+
+## Comment votre sauvegarde est protégée
+
+Les copies cloud voyagent vers SaleLinx par une connexion chiffrée (HTTPS) et
+sont stockées chez Supabase, le fournisseur de base de données qu'utilise
+SaleLinx, qui chiffre son stockage au repos. Des règles d'accès rattachent
+chaque annonce et chaque photo sauvegardée à votre compte, aucun autre
+utilisateur de SaleLinx ne peut donc les voir.
+
+## Sur plusieurs appareils
+
+Un navigateur qui se connecte à votre compte récupère vos annonces
+sauvegardées, et chaque panneau SaleLinx ouvert se met à jour quand vous
+sauvegardez ou retirez quelque chose, deux onglets ou deux ordinateurs restent
+donc au même point.
+
+## Les annonces présentes seulement dans le cloud
+
+Parfois une annonce disparaît de la liste de votre navigateur (par exemple un
+ancien article vendu que la marketplace ne renvoie plus) alors que sa copie
+cloud est toujours là. SaleLinx continue de l'afficher dans la grille Mes
+annonces pour que vous puissiez la voir et la gérer, et elle suit vos filtres de
+plateforme et de statut comme toute autre ligne.
+
+## Si SaleLinx est temporairement indisponible
+
+Si SaleLinx n'arrive pas à joindre ses serveurs plusieurs fois de suite, le
+panneau affiche **SaleLinx est temporairement indisponible** avec **Nous
+devrions être de retour dans un instant.** Vos annonces sur Depop, Vinted et
+eBay ne sont pas touchées, et vous n'avez rien à faire&nbsp;: le message disparaît
+tout seul dès que SaleLinx arrive de nouveau à joindre ses serveurs.
+
+L'écran couvre tout le panneau jusqu'au retour de la connexion, avec un bouton
+**Fermer SaleLinx** pour fermer le panneau.
 
 ## Conseils
 
-- Sauvegardez avant la vente&nbsp;: un article vendu ne peut être republié que
-  s'il a été sauvegardé.
-- Après une modification faite sur la marketplace, utilisez **Cloud** puis
-  **Mettre a jour le cloud**.
-- Gardez les onglets des marketplaces ouverts pendant un gros enregistrement.
+- Sauvegardez les annonces avant qu'elles se vendent. Un article vendu ne peut
+  être republié que s'il a été sauvegardé.
+- Après une modification sur la marketplace elle-même, utilisez **Mettre a jour
+  le cloud** pour que la sauvegarde corresponde.
+- Gardez les onglets des marketplaces ouverts pendant une grosse sauvegarde,
+  sinon ces annonces attendent.
+- Utilisez le filtre cloud pour trouver ce qui n'est pas encore sauvegardé.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/inventory/cloud-sync) pour
-l'enregistrement, la mise à jour et le retrait des annonces, ce qui
-est stocké où, la protection de vos sauvegardes, l'utilisation sur
-plusieurs appareils, les annonces présentes uniquement dans le cloud,
-l'indisponibilité temporaire de SaleLinx et les paliers d'abonnement.
-</Callout>
+## Formule et accès
+
+- **Pro et Business** incluent la synchronisation cloud.
+- **Basique, l'essai gratuit et Starter** voient les interrupteurs cloud et les
+  options de sauvegarde et de mise à jour avec un cadenas. Cliquer dessus ouvre
+  la proposition de changer de formule. Si vous passez à une formule sans
+  synchronisation cloud, les interrupteurs se verrouillent, y compris sur les
+  annonces déjà sauvegardées. Vous pouvez toujours supprimer ces copies avec
+  **Cloud** puis **Retirer du cloud** dans la barre d'outils.
+
+Chaque formule a une limite de stockage cloud pour les photos et les détails&nbsp;;
+voir les [tarifs](/pricing) pour les montants actuels. Votre utilisation
+s'affiche comme **Stockage cloud** sur la carte **Abonnement** dans l'onglet
+Paramètres (voir [Paramètres](/docs/getting-started/settings)). Quand vous
+atteignez la limite, les nouvelles sauvegardes s'arrêtent et la proposition de
+changer de formule apparaît. Retirer des annonces du cloud libère de la place.
+
+## Étapes suivantes
+
+- [Mes annonces](/docs/inventory/listings)&nbsp;: l'onglet où se trouvent les
+  interrupteurs cloud.
+- [Édition en masse](/docs/inventory/bulk-editor)&nbsp;: sauvegardez, mettez à jour
+  ou retirez beaucoup d'annonces d'un coup.
+- [Liaison](/docs/automate/linking)&nbsp;: liez des annonces sauvegardées entre
+  Depop, Vinted et eBay.
+- [Restockeur](/docs/automate/restocker)&nbsp;: republie à partir de la copie cloud
+  quand un article se vend.
+- [Republier](/docs/inventory/relist)&nbsp;: recrée des annonces vendues à partir de
+  la sauvegarde cloud.

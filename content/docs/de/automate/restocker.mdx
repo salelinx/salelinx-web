@@ -7,47 +7,268 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['restocker', 'bestand', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Restocker
 
-Der Restocker hält deinen Bestand zwischen den Marktplätzen ehrlich.
-Zwei Szenarien:
+Der Restocker hält deinen Bestand zwischen den Marktplätzen ehrlich. Er
+deckt zwei Fälle ab:
 
 1. **Mehrere Stück auf Vinted.** Du hast 3 gleiche T-Shirts. Stell
    **2 Restocks** ein: Bei jedem der ersten beiden Verkäufe stellt der
-   Restocker eine frische Vinted-Anzeige für das nächste Stück ein.
-   Der dritte Verkauf schließt den Artikel ab.
+   Restocker eine frische Vinted-Anzeige für das nächste Stück ein, der
+   Artikel bleibt also online, ohne dass du etwas tust. Der dritte Verkauf
+   schließt ihn ab.
 2. **Verknüpfte Artikel.** Derselbe Artikel ist auf Depop und Vinted
-   eingestellt und [verknüpft](/docs/automate/linking). Beide Seiten
-   teilen sich einen Bestand. Wenn das letzte Stück auf einer Seite
-   verkauft wird, nimmt der Restocker die andere Seite offline, damit
-   du nichts doppelt verkaufst.
+   eingestellt und [verknüpft](/docs/automate/linking). Beide Seiten teilen
+   sich einen Bestand. Wird das letzte Stück auf einer Seite verkauft, nimmt
+   der Restocker die andere Seite herunter, damit du denselben Artikel nicht
+   zweimal verkaufst.
 
-Neu eingestellt werden nur Vinted-Anzeigen. Auf Depop schreibt
-SaleLinx deinen Bestand stattdessen in Depops eigenes Mengenfeld, und
-Depop hält die Anzeige online, bis sie ausverkauft ist. Ein Artikel
-muss [in der Cloud gespeichert](/docs/inventory/cloud-sync) sein,
-bevor der Restocker ihn verfolgen kann.
+Neu eingestellt werden nur Vinted-Anzeigen. Vinted hat kein Mengenfeld, ein
+Artikel bleibt dort also nur über eine frische Anzeige oben. Auf Depop
+schreibt SaleLinx deinen Bestand stattdessen in Depops eigenes Mengenfeld,
+und Depop hält die Anzeige online, bis sie ausverkauft ist.
+
+Der Restocker arbeitet mit Depop- und Vinted-Anzeigen, nicht mit
+eBay-Angeboten. Er ist nicht das Einzige, was eine verknüpfte Anzeige
+herunternimmt: Seit Version 1.2.2 macht SaleLinx das bei verknüpften
+Anzeigen auch, wenn der Restocker aus ist oder nicht läuft, und für die
+eBay-Kopie einer Anzeige. Siehe [Verknüpfung](/docs/automate/linking).
+
+## Wo du ihn findest
+
+Im Tab **Restocker** im Panel wählst du aus, was verfolgt werden soll:
+
+- **Restocker öffnen** öffnet den Restocker selbst (siehe unten „Den
+  Restocker laufen lassen“). Während er läuft, erscheint auch hier ein Button
+  **Restocker stoppen**.
+- **Bestand exportieren** und **Bestand importieren** bringen deine
+  Restock-Zahlen als CSV-Datei heraus und wieder herein.
+- **Artikel hinzufügen** listet deine in der Cloud gespeicherten Anzeigen
+  auf, die noch nicht verfolgt werden, auch verkaufte. Ein verknüpftes Paar
+  erscheint als eine Zeile mit beiden Logos.
+- **Verfolgte Artikel** listet alles Verfolgte auf, mit einer
+  **Restocks**-Zahl je Zeile, einem Ein/Aus-Schalter und einem &times;-Button.
+  Schaltest du eine Zeile aus, verschwindet sie aus Verfolgte Artikel,
+  behält aber ihre Zahl und wandert zurück zu Artikel hinzufügen; &times;
+  entfernt sie und setzt die Zahl zurück. Beides gilt auch für den
+  verknüpften Partner. **Alle auswählen** und **Auswahl entfernen** wirken
+  auf mehrere Zeilen auf einmal.
+- Beide Listen lassen sich durchsuchen und nach Marktplatz oder nach
+  verknüpft und nicht verknüpft filtern. Sie zeigen nur Anzeigen auf Konten,
+  die mit SaleLinx verknüpft sind.
+- **Entwürfe (gesperrt)** erscheint, wenn einige deiner in der Cloud
+  gespeicherten Anzeigen Entwürfe sind (siehe unten).
+
+## Einen Artikel hinzufügen
+
+Ein Artikel muss [in der Cloud gespeichert](/docs/inventory/cloud-sync) sein,
+bevor er verfolgt werden kann, denn neue Anzeigen werden aus der Cloud-Kopie
+aufgebaut. Dann entweder:
+
+- **Aus Meine Anzeigen** - schalte in der Zeile einer aktiven Anzeige
+  **Restock** ein und stell die Anzahl der Restocks in der Spalte **Menge**
+  ein. Beides ist getrennt: Eine Zahl einzutippen startet die Verfolgung
+  nicht, solange der Schalter **Restock** aus ist. Bei einer Zeile mit einem
+  eBay-Angebot ist der Schalter aus, und bei einer verknüpften Zeile muss
+  jede Anzeige darin online und kein Entwurf sein.
+- **Aus dem Restocker-Tab** - klicke unter **Artikel hinzufügen** bei einer
+  Anzeige auf **Hinzufügen**, oder hake mehrere an und klicke auf **Auswahl
+  hinzufügen**. So hinzugefügte Artikel starten mit 1 Restock, außer sie
+  hatten schon eine gespeicherte Zahl. Ändern kannst du sie unter
+  **Verfolgte Artikel**.
+
+Die Zahl gibt an, wie oft SaleLinx den Artikel nach einem Verkauf wieder
+einstellen soll. Das ist einer weniger als die Stückzahl, die du hast, und es
+lohnt sich, das richtig herum zu verstehen:
+
+- **0 Restocks** ist der Standard in Meine Anzeigen und der normale Fall
+  eines Einzelstücks. Der Artikel bleibt verfolgt, Depop zeigt ihn mit 1 an,
+  und der erste Verkauf schließt ihn ab und nimmt den verknüpften Partner
+  herunter. Er wird nie neu eingestellt.
+- **2 Restocks** bedeutet 3 Stück: zweimal neu einstellen, dann ist der
+  Artikel abgeschlossen.
+
+### Entwürfe
+
+Entwürfe lassen sich nicht verfolgen. Sie stehen im Abschnitt **Entwürfe
+(gesperrt)**, bis du sie veröffentlichst. Hatte ein Entwurf schon eine
+Restock-Zahl gespeichert, kommt sie automatisch zurück, sobald die Anzeige
+online ist.
+
+### Bestand exportieren und importieren
+
+**Bestand exportieren** lädt deine verfolgten Artikel als CSV herunter, mit
+ID, Marktplatz, Titel, Anzahl der Restocks und ob die Verfolgung an ist.
+Ändere die Zahlen in einer Tabellenkalkulation und übernimm sie dann mit
+**Bestand importieren** alle auf einmal. Jede Zeile der Datei schaltet die
+Verfolgung mit ihrer Zahl ein, außer die Datei hat eine Spalte „enabled“,
+dann werden nur die mit true markierten Zeilen eingeschaltet. Der Import
+nimmt auch die CSV an, die **Alle exportieren** in Meine Anzeigen erzeugt.
+
+## Den Restocker laufen lassen
+
+1. Klicke im Tab **Restocker** auf **Restocker öffnen**. SaleLinx öffnet
+   deine Vinted-Seite mit den verkauften Bestellungen in einem neuen Tab
+   (oder wechselt dorthin, falls sie schon offen ist) und zeigt dort den
+   Restocker: seinen Status, deine verfolgten Artikel und seine
+   Einstellungen. Läuft er, tritt der Feed **Aktivität** an ihre Stelle.
+2. Klicke auf **Restocker starten**. Du brauchst einen offenen Vinted-Tab,
+   dazu einen Depop-Tab, wenn ein verfolgter Artikel auf Depop ist oder
+   verknüpft ist, beide angemeldet in den Konten, die mit SaleLinx verknüpft
+   sind. Fehlt etwas, sagt dir der Restocker, was du öffnen sollst, statt zu
+   starten.
+3. Zuerst holt er auf: Er übernimmt Depop-Verkäufe aus der Zeit, in der er
+   gestoppt war, prüft jede verfolgte Vinted-Anzeige und schickt deine
+   Bestandszahlen an Depop. Dann wechselt er auf **Live-Überwachung** und
+   prüft standardmäßig alle 60 bis 105 Sekunden auf neue Verkäufe.
+4. Klicke auf **Restocker stoppen**, um ihn zu stoppen, entweder auf dieser
+   Seite oder im Restocker-Tab des Panels.
+
+Lass den Restocker-Tab offen, solange er arbeitet. Wird er geschlossen, stoppt
+der Restocker, ebenso wenn Chrome oder SaleLinx neu starten (zum Beispiel
+nach einem Update). Verkäufe, die währenddessen passieren, werden beim
+nächsten Klick auf **Restocker starten** übernommen.
+
+Während eine Anzeige neu eingestellt wird, zeigt die Seite jeden Schritt an:
+**Warten** (nur wenn du eine Verzögerung eingestellt hast), **Daten
+abrufen**, **Fotos**, **Entwurf erstellen**, **Veröffentlichen** und
+**Abschluss**. Der Feed **Aktivität** listet Verkäufe, Restocks,
+Bestandsaktualisierungen und heruntergenommene Anzeigen auf.
+
+## So funktioniert es (Vinted-Neueinstellungen)
+
+1. Eine verfolgte Vinted-Anzeige wird verkauft.
+2. Bei der nächsten Prüfung bestätigt der Restocker den Verkauf direkt bei
+   Vinted, statt sich auf einen gespeicherten Status zu verlassen, und prüft
+   kurz vor dem Neueinstellen noch einmal.
+3. Er stellt eine frische Kopie aus der Cloud-Kopie ein (Titel,
+   Beschreibung, Fotos, Preis und Artikeldetails), mit den Änderungen aus
+   deinen Einstellungen (unten).
+4. Die Restock-Zahl sinkt um 1. Verknüpfung und Verfolgung wandern auf die
+   neue Anzeige.
+5. Ein Verkauf ohne verbleibende Restocks schließt den Artikel ab, statt ihn
+   neu einzustellen, du hast also nie eine aktive Anzeige ohne Bestand
+   dahinter. Die Verfolgung schaltet sich für diesen Artikel dann aus.
+
+## So funktioniert es (verknüpfte Paare)
+
+Sind eine Depop- und eine Vinted-Anzeige
+[verknüpft](/docs/automate/linking), teilen sie sich einen Bestand, und Depop
+zeigt ihn als Menge der Anzeige. Der Restocker handelt bei verknüpften Paaren
+nur, während er läuft.
+
+- **Ein Stück wird auf Vinted verkauft** - die Vinted-Anzeige wird neu
+  eingestellt, wenn noch Restocks übrig sind, und die Depop-Menge sinkt
+  entsprechend.
+- **Ein Stück wird auf Depop verkauft** - Depop senkt seine eigene Menge und
+  lässt die Anzeige online, die Vinted-Anzeige bleibt aktiv. SaleLinx bringt
+  den gemeinsamen Bestand herunter, wenn es deinen Depop-Bestand das nächste
+  Mal prüft, etwa alle 30 Minuten.
+- **Das letzte Stück wird verkauft** - die andere Seite kommt herunter. Depop
+  markiert eine Anzeige erst als verkauft, wenn ihre Menge null erreicht,
+  eine als verkauft angezeigte Depop-Anzeige gilt also als komplett
+  ausverkauft.
+
+Die Partner-Anzeige kommt erst herunter, wenn der Bestand 0 erreicht. Auf
+Depop heißt das, die Menge auf 0 zu setzen, sodass sie als ausverkauft
+erscheint. Auf Vinted gilt die Einstellung **Wenn ein verknüpfter Artikel
+ausverkauft ist**: Die Anzeige wird ausgeblendet (Standard und umkehrbar)
+oder gelöscht.
+
+Ein Verkauf auf eBay zieht hier keinen Bestand ab. Was ein eBay-Verkauf
+herunternimmt, steht unter [Verknüpfung](/docs/automate/linking).
+
+## Einstellungen
+
+Die Restocker-Seite hat einen Abschnitt **Einstellungen**. Änderungen werden
+sofort gespeichert und gelten nur für diesen Browser. Der Abschnitt ist
+ausgeblendet, während der Restocker läuft, stoppe ihn also, um eine
+Einstellung zu ändern.
+
+- **Fotomodifikationen** (standardmäßig an) - ändert jedes Foto leicht und
+  zufällig, damit jede neue Anzeige als frisch online geht. Du legst als
+  &plusmn;-Höchstwert fest, wie weit jede Änderung gehen darf, für
+  **Rotation (°)**, **Skalierung (%)** und **Helligkeit (%)** (standardmäßig
+  2, 3 und 5). Bei jedem Neueinstellen wird zufällig ein Wert bis dahin
+  gewählt.
+- **Textmodifikationen** - **Zufälligen Buchstaben im Titel umschalten** und
+  **Zufälligen Buchstaben in der Beschreibung umschalten** sind beide
+  standardmäßig an. Jedes wechselt bei jedem Neueinstellen die Groß- oder
+  Kleinschreibung eines zufälligen Buchstabens.
+- **Preismodifikation** - standardmäßig **Keine**. Wähle **Reduzieren %**
+  oder **Reduzieren fest**, um bei jedem Neueinstellen etwas vom Preis
+  abzuziehen.
+- **Zeitsteuerung** - **Verzögerung vor Repost** (standardmäßig 0 Minuten),
+  **Min-Verzögerung zwischen Reposts** und **Max-Verzögerung zwischen
+  Reposts** (standardmäßig 40 bis 80 Sekunden) und **Zeit zwischen
+  Prüfungen** (standardmäßig 1 Minute, von 30 Sekunden bis 30 Minuten).
+- **Wenn ein verknüpfter Artikel ausverkauft ist** - **Vinted-Inserat
+  ausblenden** (Standard) oder **Vinted-Inserat löschen**. Ausblenden lässt
+  sich rückgängig machen, Löschen ist endgültig.
+- **Erweitert** - **Als Entwürfe veröffentlichen** (standardmäßig aus)
+  speichert jedes Neueinstellen als Vinted-Entwurf, den du selbst
+  veröffentlichst. Die Restock-Zahl sinkt trotzdem, und die Verfolgung geht
+  weiter, sobald du den Entwurf veröffentlichst.
+
+Soll jede neue Anzeige ganz anders aussehen, nutze stattdessen
+[Neu einstellen](/docs/inventory/relist).
+
+## Was er nicht tut
+
+- **Kein Restock ohne bestätigten Verkauf.** SaleLinx wartet auf ein klares
+  Verkauft-Signal, bevor es handelt, damit eine vorübergehende Störung beim
+  Marktplatz keine Phantom-Neueinstellung auslöst.
+- **Er stellt nichts neu ein, das du schon wieder eingestellt hast.** Ist die
+  Anzeige beim Neueinstellen doch wieder aktiv, wird es abgebrochen.
+- **Er kann Löschen nicht von Verkauf unterscheiden.** Verschwindet eine
+  verfolgte Vinted-Anzeige von Vinted, gilt sie als verkauft und wird neu
+  eingestellt, wenn noch Restocks übrig sind. Entfern sie aus der Verfolgung,
+  bevor du sie löschst. Ausgeblendete und reservierte Anzeigen gelten nicht
+  als verkauft.
+- **Er stellt denselben Artikel nicht zweimal innerhalb von 5 Minuten neu
+  ein.** Ein fehlgeschlagenes Neueinstellen wird bei einer späteren Prüfung
+  erneut versucht.
+- **Er macht bei einer Sperre nicht weiter.** Blockiert Vinted deine Sitzung,
+  stoppt der Restocker.
+- **Er stellt auf Depop nichts neu ein.** Depop-Anzeigen bleiben über ihre
+  Menge online, bis sie ausverkauft sind.
+- **Er stellt nichts neu ein, während er gestoppt ist.** Erst nach
+  **Restocker starten** wird neu eingestellt, dann holt er Verpasstes nach.
+  Verknüpfte Anzeigen kommen trotzdem herunter, wenn eine verkauft wird
+  (siehe oben).
 
 ## Tipps
 
-- Trag einen Restock weniger ein, als du Stück hast.
-- Verschwindet eine verfolgte Vinted-Anzeige, gilt sie als verkauft und
-  wird bei Restbestand neu eingestellt. Entfern sie aus der Verfolgung,
-  bevor du sie löschst.
-- Melde dich vor dem Start bei deinen verknüpften Vinted- und
-  Depop-Konten an.
-- Nutze **Bestand exportieren** vor größeren Änderungen.
+- Trag einen Restock weniger ein, als du Stück hast: 3 in der Schublade
+  bedeutet 2 Restocks.
+- Bevor du eine verfolgte Anzeige auf Vinted löschst, entferne sie mit
+  &times; unter **Verfolgte Artikel**.
+- Melde dich bei deinen verknüpften Vinted- und Depop-Konten an, bevor du
+  auf **Restocker starten** klickst.
+- Nutze **Bestand exportieren**, um deine Zahlen vor einer größeren Änderung
+  zu sichern.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zum Restocker-Tab,
-zum Hinzufügen von Artikeln (aus Meine Anzeigen oder dem
-Restocker-Tab), zu Entwürfen, zu **Bestand exportieren** und
-**Bestand importieren**, zum Starten und Stoppen des Restockers, zu
-den Abläufen (Vinted-Neueinstellung, verknüpfte Paare), zu den
-Einstellungen, zu dem, was er nicht tut, und zu den Abostufen findest
-du in der
-[englischen Version](/en/docs/automate/restocker).
-</Callout>
+## Tarif und Zugriff
+
+Den Restocker gibt es **nur in Business**. Pro enthält ihn nicht, und in
+anderen Tarifen sind der Restocker-Tab und die Spalte **Restock** in Meine
+Anzeigen gesperrt.
+
+Der Restocker braucht außerdem die
+[Cloud-Synchronisation](/docs/inventory/cloud-sync) (für die neu
+eingestellten Inhalte) und für Paare über zwei Marktplätze die
+[Verknüpfung](/docs/automate/linking). Beide sind in Business enthalten.
+
+## Nächste Schritte
+
+- [Verknüpfung](/docs/automate/linking) - verbinde die Artikel, auf die der
+  Restocker reagiert. Eine crossgelistete Kopie wird automatisch mit dem
+  Original verknüpft, außer du schaltest beim Crosslisten **Mit dem Original
+  verknüpfen** aus.
+- [Cloud-Synchronisation](/docs/inventory/cloud-sync) - die Quelle der neu
+  eingestellten Inhalte.
+- [Neu einstellen](/docs/inventory/relist) - die aufwendigere Alternative,
+  wenn jede neue Anzeige wirklich neu aussehen soll.

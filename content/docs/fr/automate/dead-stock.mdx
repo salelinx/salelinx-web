@@ -7,40 +7,258 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['stock mort', 'statistiques', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Stock mort
 
-**Stock mort** note chaque annonce active de votre boutique selon son
-âge, ses vues et ses likes, puis la classe dans l'un des
-quatre niveaux de santé&nbsp;: **Stock mort**, **Stagnant**, **Lent**
-ou **Sain**. Il fait remonter les articles qui immobilisent du capital
-sans produire de ventes, pour que vous décidiez de baisser leur prix,
-de les republier ou de les supprimer.
+Stock mort note chaque annonce active de votre boutique selon son âge, son
+nombre de vues et de likes, puis classe sur un tableau celles qui ne se
+vendent pas. Il fait remonter les articles qui immobilisent du capital sans
+produire de ventes, pour que vous décidiez de baisser leur prix, de les
+republier ou de les supprimer.
 
-Stock mort est une vue de l'onglet
-[Statistiques](/docs/inventory/analytics)&nbsp;: ouvrez
-**Statistiques** dans la barre latérale du panneau, puis **Stock mort**
-dans la rangée de vues en haut. Il fonctionne sur Depop, Vinted et
-eBay.
+Stock mort est une vue de [Statistiques](/docs/inventory/analytics). Ouvrez
+**Statistiques** dans la barre latérale du panneau, puis **Stock mort** dans
+la rangée de vues en haut. La carte **Âge du stock** de l'**Aperçu** des
+statistiques y mène aussi.
+
+Stock mort fonctionne sur les annonces Depop, Vinted et eBay.
+
+## Quand l'utiliser
+
+- Votre boutique est assez grande pour que vous ne puissiez plus repérer à
+  l'œil les articles qui stagnent.
+- Vous voulez faire un «&nbsp;tri&nbsp;» régulier avant de mettre en ligne du nouveau
+  stock.
+- Vous allez configurer les [Baisses de prix](/docs/automate/price-drops) et
+  voulez choisir les bons candidats.
+- Vous voulez savoir combien d'argent dort dans du stock qui a peu de chances
+  de se vendre.
+
+## Comment se fait le classement
+
+Chaque annonce active est placée dans l'un des quatre niveaux. Les seuils
+changent selon la marketplace, car chacune a un engagement de base
+différent. Voici les valeurs par défaut&nbsp;; les **Réglages du stock mort**
+(voir plus bas) permettent de les modifier.
+
+**Depop**
+
+- **Mort**&nbsp;: 21 jours ou plus, et moins de 5 likes ou moins de 30 vues.
+- **Stagnant**&nbsp;: 10 jours ou plus, et moins de 5 likes ou moins de 30 vues.
+- **Lent**&nbsp;: 5 jours ou plus, et moins de 3 likes ou moins de 15 vues.
+- **Sain**&nbsp;: tout ce qui dépasse ces seuils.
+
+**Vinted**
+
+- **Mort**&nbsp;: 30 jours ou plus, et moins de 5 likes ou moins de 40 vues.
+- **Stagnant**&nbsp;: 14 jours ou plus, et moins de 5 likes ou moins de 40 vues.
+- **Lent**&nbsp;: 7 jours ou plus, et moins de 3 likes ou moins de 20 vues.
+- **Sain**&nbsp;: tout ce qui dépasse ces seuils.
+
+**eBay**
+
+Les annonces eBay restent en ligne jusqu'à la vente, elles mettent donc plus
+longtemps à être considérées comme anciennes. eBay compte des personnes qui
+suivent l'annonce plutôt que des likes, et ses vues couvrent les 90 derniers
+jours. Peu d'acheteurs suivent une annonce, donc sur eBay les deux chiffres
+doivent être bas.
+
+- **Mort**&nbsp;: 60 jours ou plus, et moins de 2 suivis et moins de 60 vues.
+- **Stagnant**&nbsp;: 30 jours ou plus, et moins de 2 suivis et moins de 60 vues.
+- **Lent**&nbsp;: 14 jours ou plus, et moins de 1 suivi et moins de 30 vues.
+- **Sain**&nbsp;: tout ce qui dépasse ces seuils.
+
+Si eBay n'a pas de nombre de vues pour une annonce, elle est jugée sur les
+suivis seuls. Les enchères ne sont jamais signalées, car elles se terminent
+d'elles-mêmes.
+
+Les annonces vendues, masquées et en brouillon sont exclues. L'âge est
+compté à partir de la date de création de l'annonce sur la marketplace, pas
+du dernier rafraîchissement ni du dernier changement de prix. Un article
+republié compte comme neuf, car la republication crée une nouvelle annonce.
+
+<Callout variant="tip" title="Pourquoi deux seuils (likes OU vues)&nbsp;?">
+Une annonce avec 50 vues mais aucun like échoue autrement qu'une annonce
+avec 5 likes mais aucune vue. Les deux sont des signes d'alerte. Sur Depop
+et Vinted, le «&nbsp;OU&nbsp;» attrape les deux cas. Vous pouvez le changer pour
+chaque marketplace dans les réglages du stock mort.
+</Callout>
+
+## Lire le tableau
+
+En haut, un titre indique combien d'annonces ne se vendent pas, par exemple
+«&nbsp;18 annonces ne se vendent pas&nbsp;», avec en dessous l'argent qu'elles
+immobilisent et l'âge de la plus ancienne, comme «&nbsp;420 £ immobilisés
+&middot; la plus ancienne&nbsp;: 64 jours&nbsp;». Si vous vendez dans plusieurs
+devises, vous voyez un total par devise. Quand rien ne dépasse vos limites,
+il affiche **Tout se vend bien**.
+
+En dessous, le tableau a quatre colonnes&nbsp;:
+
+- **Mort**&nbsp;: «&nbsp;Anciennes et presque ignorées. Ce sont elles qui ont le plus
+  besoin d'aide.&nbsp;»
+- **Stagnant**&nbsp;: «&nbsp;Elles vieillissent et les acheteurs s'en
+  désintéressent.&nbsp;»
+- **Lent**&nbsp;: «&nbsp;Annonces récentes au démarrage discret.&nbsp;»
+- **Prix baissé**&nbsp;: les annonces au repos après un **-10&nbsp;%**. Voir «&nbsp;Prix
+  baissé&nbsp;» ci-dessous.
+
+Chaque colonne indique combien d'annonces elle contient et leur valeur
+totale, les plus anciennes en premier. Elle montre huit cartes au départ&nbsp;;
+un bouton comme **Afficher 4 de plus** ouvre le reste. Une carte montre la
+photo de l'annonce, son titre, son prix, son âge, ses vues et ses likes
+(suivis sur eBay). Les annonces saines ne sont pas sur le tableau.
+
+Les boutons de marketplace au-dessus du tableau (**Tous**, ou Depop, Vinted
+ou eBay) filtrent toute la page, titre compris.
+
+Double-cliquez sur une carte pour ouvrir l'annonce sur la marketplace.
+
+## Passer à l'action
+
+Chaque carte a trois boutons&nbsp;:
+
+- **-10&nbsp;%**&nbsp;: baisse tout de suite le prix de l'annonce de 10&nbsp;% sur la
+  marketplace. Voir «&nbsp;Prix baissé&nbsp;» ci-dessous.
+- **Republier**&nbsp;: ouvre la fenêtre de republication avec cette annonce. Voir
+  [Republier](/docs/inventory/relist).
+- **Supprimer**&nbsp;: supprime l'annonce sur la marketplace (sur eBay, elle met
+  fin à l'annonce). Le premier clic change le bouton en **Cliquer pour
+  confirmer**&nbsp;; cliquez de nouveau dans les quelques secondes pour
+  continuer.
+
+**-10&nbsp;%** n'est pas proposé pour les annonces eBay avec variantes.
+
+**-10&nbsp;%** et **Supprimer** modifient vos vraies annonces, utilisez-les donc
+en connaissance de cause. Les changements sur les annonces Depop et Vinted
+passent par un onglet ouvert de cette marketplace, dans n'importe quelle
+fenêtre.
+
+### Une colonne entière
+
+Quand une colonne contient plus d'une annonce, des boutons en haut agissent
+sur toutes, avec leur nombre sur chacun&nbsp;: **Tout republier**, **-10&nbsp;% sur
+tout** et **Tout supprimer**. Les annonces déjà en attente d'une autre tâche
+sont laissées de côté.
+
+- **Tout republier** ouvre la fenêtre de republication avec les annonces de
+  la colonne.
+- **-10&nbsp;% sur tout** demande d'abord confirmation («&nbsp;Baisser de 10&nbsp;% le prix
+  de 18 annonces&nbsp;?&nbsp;»)&nbsp;: les nouveaux prix s'appliquent tout de suite, et les
+  annonces passent dans **Prix baissé** pendant 7 jours. Cliquez sur
+  **Baisser de 10&nbsp;%** pour continuer.
+- **Tout supprimer** demande aussi d'abord, car les annonces quittent
+  définitivement leur marketplace.
+
+Si la colonne couvre plusieurs marketplaces, la fenêtre a un bouton pour
+chacune afin que vous puissiez en écarter une. Les annonces d'une
+marketplace sans onglet ouvert sont laissées de côté, et la fenêtre vous dit
+d'ouvrir un onglet pour les inclure. Les deux tournent en arrière-plan via
+la [file d'attente](/docs/getting-started/queue).
+
+### Plusieurs annonces
+
+Cliquez sur une carte pour la sélectionner, faites glisser sur plusieurs, ou
+faites Maj + clic pour sélectionner toutes celles entre deux. Appuyez
+ensuite sur **Republier la sélection** dans la barre qui apparaît pour ouvrir
+la fenêtre de republication avec toutes ces annonces. **Effacer** vide la
+sélection.
+
+### Prix baissé
+
+Après un **-10&nbsp;%**, l'annonce quitte sa colonne et reste 7 jours dans **Prix
+baissé**, pour que votre liste de tâches raccourcisse à vue d'œil. Sa carte
+affiche un badge avec la taille de la baisse et le moment où elle a eu lieu&nbsp;;
+survolez-le pour voir l'ancien et le nouveau prix et le nombre de jours
+restants. Un deuxième **-10&nbsp;%** pendant ces 7 jours s'ajoute au premier (le
+badge affiche alors -19&nbsp;%) et relance les 7 jours.
+
+Pendant ce repos, l'annonce n'est pas comptée dans le titre ni dans l'argent
+immobilisé. Si elle n'est toujours pas vendue après 7 jours, elle retourne
+dans sa colonne.
+
+## Réglages du stock mort
+
+**Réglages du stock mort** se trouve dans **Paramètres**, sous **Réglages
+avancés**. Il y a une grille pour Depop, Vinted et eBay, avec une ligne pour
+**Mort**, **Stagnant** et **Lent** et ces colonnes&nbsp;:
+
+- **Jours en ligne**&nbsp;: l'âge qu'une annonce doit avoir.
+- **J'aime sous** (**Suivis sous** sur eBay) et **Vues sous**&nbsp;: à quel point
+  ses chiffres doivent être bas.
+
+Sous **Signaler une annonce quand**, choisissez **L'un des chiffres est bas**
+ou **Les deux chiffres sont bas** pour cette marketplace. Une annonce prend
+le premier niveau qu'elle atteint, en partant de Mort. Laissez les jours
+vides pour désactiver un niveau (la case affiche **Non**), ou laissez les
+likes et les vues vides pour signaler sur l'âge seul.
+
+Le préréglage **Par défaut** contient les chiffres ci-dessus. Modifiez-en un
+et vous pouvez enregistrer votre propre préréglage.
+
+## D'où viennent les données
+
+Stock mort utilise les mêmes données d'annonces que **Mes annonces**, que
+SaleLinx synchronise en arrière-plan tant que le panneau est ouvert.
+
+Si SaleLinx n'a pas encore relevé le nombre de vues ou de likes d'une
+annonce, il les compte comme zéro&nbsp;: une annonce ancienne peut donc apparaître
+signalée jusqu'à ce que la synchronisation suivante les remplisse.
+
+Le bouton de rechargement au-dessus du tableau (**Recharger les données des
+annonces depuis vos marketplaces** au survol) va chercher des données
+fraîches sur vos marketplaces et reclasse tout, sans attendre la
+synchronisation en arrière-plan. Utilisez-le après une série de ventes ou de
+changements de prix, quand les chiffres sont en retard sur la réalité de
+votre boutique.
+
+## La routine conseillée
+
+Un tri hebdomadaire où Stock mort alimente les autres outils&nbsp;:
+
+1. Ouvrez **Statistiques**, puis **Stock mort**, et regardez combien
+   d'argent est bloqué.
+2. Commencez par la colonne **Mort**. Pour chaque annonce&nbsp;:
+   - Si vous voulez toujours la vendre au prix actuel, cliquez sur
+     **Republier** pour lui donner une nouvelle date de mise en ligne.
+   - Si le prix est trop élevé, appuyez sur **-10&nbsp;%**, ou ajoutez-la aux
+     [Baisses de prix](/docs/automate/price-drops) pour des baisses
+     programmées.
+   - Si vous avez déjà essayé les deux, cliquez sur **Supprimer** et libérez
+     la place pour du nouveau stock.
+3. Passez à la colonne **Stagnant** et donnez à ces annonces un coup de pouce
+   plus léger avec [Rafraîchir](/docs/inventory/refresh).
+4. Laissez les articles **Lent** jusqu'au prochain tri&nbsp;; ils sont trop
+   récents pour agir.
 
 ## Conseils
 
-- Les actions sur une colonne touchent aussi les cartes pas encore
-  affichées&nbsp;: ouvrez-les avant de cliquer.
-- Traitez une boutique à la fois avec les boutons de marketplace.
-- Après un **-10&nbsp;%**, laissez 7 jours à l'annonce avant de baisser
-  encore.
-- Une suppression est définitive. Republiez plutôt si vous voulez
+- **Tout republier**, **-10&nbsp;% sur tout** et **Tout supprimer** agissent aussi
+  sur les cartes pas encore affichées dans la colonne&nbsp;: ouvrez-les avant de
+  cliquer.
+- Utilisez les boutons de marketplace pour traiter une boutique à la fois.
+- Après un **-10&nbsp;%**, laissez 7 jours à l'annonce avant de baisser encore.
+- **Supprimer** est définitif. Utilisez d'abord **Republier** si vous voulez
   toujours vendre l'article.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/automate/dead-stock) pour les seuils
-détaillés par marketplace (Depop, Vinted et eBay), la lecture du
-tableau et du capital immobilisé, les actions sur chaque annonce et
-sur une colonne entière (-10&nbsp;%, republier, supprimer), la colonne
-**Prix baissé**, les réglages de Stock mort, le flux de triage
-hebdomadaire recommandé et les formules qui l'incluent.
-</Callout>
+## Formule et accès
+
+Stock mort est inclus dans les formules **Starter, Pro et Business**, et dans
+l'essai gratuit, qui a les mêmes fonctions que Starter. Sans l'une de ces
+formules, la vue Stock mort indique quand même combien d'annonces ne se
+vendent pas et l'argent qu'elles immobilisent, mais les cartes sont floutées
+et tout bouton ouvre les formules. Le reste des statistiques est inclus dans
+toutes les formules.
+
+## Étapes suivantes
+
+- [Statistiques](/docs/inventory/analytics)&nbsp;: vos ventes, votre bénéfice et
+  votre stock sur toutes les marketplaces, avec Stock mort parmi ses vues.
+- [Baisses de prix](/docs/automate/price-drops)&nbsp;: programmez des baisses sur
+  les articles signalés ici.
+- [Rafraîchir](/docs/inventory/refresh)&nbsp;: un coup de visibilité plus léger
+  pour les articles stagnants.
+- [Republier](/docs/inventory/relist)&nbsp;: le bon outil pour les articles du
+  stock mort.

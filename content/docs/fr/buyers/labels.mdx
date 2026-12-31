@@ -7,34 +7,351 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['expédition', 'étiquettes', 'pdf', 'avis', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Étiquettes
 
-L'onglet **Étiquettes** rassemble vos commandes vendues sur Depop, Vinted
-et eBay et fusionne les étiquettes choisies en un seul PDF à imprimer ou
-à envoyer par e-mail. Vous pouvez aussi demander des étiquettes Vinted,
-prolonger le délai d'envoi ou annuler des commandes, acheter des
-étiquettes eBay et laisser des avis Vinted en lot.
+L'onglet **Étiquettes** rassemble vos commandes vendues sur Depop, Vinted et
+eBay et transforme les étiquettes choisies en un seul PDF à imprimer ou à
+envoyer par e-mail, au lieu d'ouvrir chaque commande sur la marketplace et
+d'enregistrer les étiquettes une par une. Le même onglet vous permet de
+commander des étiquettes, prolonger le délai ou annuler des commandes Vinted,
+d'acheter des étiquettes et de marquer comme envoyées des commandes eBay, et
+de laisser en lot des avis Vinted sur vos ventes terminées.
 
-L'onglet demande un abonnement **Pro ou Business**. L'envoi des
-étiquettes par e-mail est réservé à **Business**.
+## Ce qu'il affiche
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/buyers/labels) pour la liste des commandes,
-l'état des étiquettes, l'impression, le choix QR ou PDF, les étiquettes
-Vinted et eBay, la gestion des commandes, l'e-mail, les avis et les
-paliers d'abonnement.
-</Callout>
+L'onglet a deux listes&nbsp;:
+
+1. Les commandes à expédier, en haut&nbsp;: les ventes Depop en attente
+   d'expédition, les ventes Vinted qui attendent que vous les envoyiez et les
+   commandes eBay à poster. Les commandes eBay apparaissent une fois eBay lié
+   et activé dans **Paramètres &rarr; Plateformes**.
+2. **Commandes terminées**, en dessous&nbsp;: les ventes Vinted terminées sur
+   lesquelles vous pouvez encore laisser un avis. Voir «&nbsp;Les avis Vinted&nbsp;»
+   plus bas.
+
+Chaque carte de commande montre la photo et le titre de l'article,
+l'acheteur, le prix, l'ancienneté de la vente et le transporteur. Les
+commandes de plusieurs articles les listent un par un en dessous. Les
+commandes Vinted affichent aussi un compte à rebours avant la date limite
+d'envoi, estimée à cinq jours ouvrés après la vente, qui devient **En
+retard** une fois dépassée. Les commandes eBay affichent le même compte à
+rebours, avec la date limite d'envoi d'eBay.
+
+Au-dessus de la liste&nbsp;:
+
+- Des pastilles de plateforme (Tous, Depop, Vinted et eBay) avec un nombre
+  sur chacune.
+- Une liste déroulante des transporteurs (**Tous les transporteurs** par
+  défaut) avec le logo de chacun et le nombre de commandes concernées, pour
+  n'afficher par exemple que la pile Evri avant d'aller au point de dépôt.
+- Une recherche sur le titre de l'article ou l'acheteur.
+- Le bouton d'actualisation.
+
+La liste affiche 20 commandes par page, ou 50 ou 100 si vous le changez.
+Changer le filtre de plateforme ou de transporteur, la page ou la taille de
+page efface votre sélection.
+
+Une carte **Paiement en attente** additionne le prix des commandes restant à
+expédier dans la vue actuelle, par devise, réparti par marketplace quand
+plusieurs ont des commandes.
+
+L'onglet vérifie vos 24 dernières ventes Depop, vos 100 dernières ventes
+Vinted et vos commandes eBay des 30 derniers jours. Une commande eBay reste
+dans la liste après l'achat de son étiquette, pour que vous puissiez encore
+l'imprimer, jusqu'à sa livraison.
+
+Depop laisse indéfiniment des commandes vendues marquées en attente
+d'expédition&nbsp;: celles dont l'étiquette a expiré sont donc masquées, plutôt
+que de rester dans l'onglet avec une étiquette qui ne se scannera plus.
+
+### Le chargement
+
+Les détails des commandes Vinted se chargent un par un&nbsp;: une ligne de
+progression les compte («&nbsp;Chargement des détails 3 sur 8&nbsp;») et les cartes en
+attente affichent **Chargement des détails**. Quand vous revenez sur
+l'onglet, il montre tout de suite la dernière liste et la met à jour en
+arrière-plan. Cliquez sur le bouton d'actualisation pour tout recharger.
+
+## L'état de l'étiquette sur chaque carte
+
+- **Étiquette prête**&nbsp;: l'étiquette peut être imprimée. Sélectionnez la
+  carte.
+- **QR**&nbsp;: l'étiquette n'existe qu'en QR code. Elle s'imprime comme un
+  coupon QR à présenter au point de dépôt.
+- Le choix **PDF / QR** (Depop)&nbsp;: le transporteur propose les deux. Voir «&nbsp;QR
+  ou PDF&nbsp;» plus bas.
+- **Étiquette requise** sur une commande Vinted&nbsp;: aucune étiquette n'a encore
+  été commandée. Voir «&nbsp;Commander une étiquette Vinted&nbsp;» plus bas.
+- **Étiquette requise** sur une commande Depop&nbsp;: créez l'étiquette sur Depop.
+  SaleLinx n'a pas de bouton de commande d'étiquette pour Depop. Une fois
+  l'étiquette créée, actualisez l'onglet.
+- **Étiquette requise** sur une commande eBay&nbsp;: cliquez sur **Obtenir
+  l'étiquette**. Voir «&nbsp;Les étiquettes eBay&nbsp;» plus bas.
+
+## Sélectionner des commandes
+
+Cliquez sur une carte, ou sa case à cocher, pour la sélectionner. Cliquez de
+nouveau pour la désélectionner. Seules les cartes avec une étiquette prête
+peuvent être sélectionnées pour l'impression. La barre d'outils indique
+combien le sont.
+
+**Sélectionner les étiquettes prêtes** sélectionne toutes les commandes de la
+page actuelle qui ont une étiquette prête, en respectant les filtres et la
+recherche, pour préparer les envois du jour en une seule sélection.
+
+## Imprimer des étiquettes
+
+Cliquez sur **Imprimer les étiquettes** avec une ou plusieurs cartes
+sélectionnées. SaleLinx&nbsp;:
+
+1. Télécharge chaque étiquette depuis la marketplace.
+2. Les fusionne en un PDF, dans l'ordre où elles apparaissent dans l'onglet.
+3. Ouvre le PDF dans un nouvel onglet, dans la visionneuse PDF de Chrome, où
+   vous pouvez l'imprimer.
+
+Rien n'est enregistré dans votre dossier Téléchargements. Utilisez le bouton
+de téléchargement de la visionneuse si vous voulez une copie. Le PDF porte la
+date et le nombre d'étiquettes, comme `labels-13-Oct-2026-3`.
+
+Si une étiquette ne peut pas être téléchargée, SaleLinx la laisse de côté et
+fusionne le reste&nbsp;: comparez donc le nombre de pages à votre sélection.
+
+La première fois que vous imprimez ou envoyez une étiquette Depop, une
+fenêtre **Télécharger les étiquettes Depop** demande à laisser SaleLinx lire
+vos étiquettes d'expédition Depop. Cliquez sur **Autoriser**, puis acceptez
+la demande de Chrome. Vous ne le faites qu'une fois. Si vous refusez, les
+étiquettes Depop sont laissées de côté et les autres sont fusionnées.
+
+Les étiquettes Vinted et eBay fournies sur une feuille entière sont recadrées
+sur l'étiquette elle-même, pour ne pas gaspiller de papier.
+
+Les étiquettes eBay sont téléchargées via votre onglet eBay. Si aucun n'est
+ouvert quand vous en imprimez ou envoyez une, une fenêtre vous demande de
+l'ouvrir d'abord.
+
+## QR ou PDF (Depop)
+
+Depop propose certains transporteurs en QR code en plus du PDF. Pour ces
+commandes, la carte affiche un choix **PDF / QR**. Prenez celui que votre
+point de dépôt accepte&nbsp;: certains scannent un code au lieu de prendre une
+étiquette imprimée.
+
+Quand votre sélection contient plusieurs de ces commandes, un deuxième choix
+**PDF / QR** apparaît dans la barre d'outils et les règle toutes d'un coup,
+sans changer chaque carte. Il n'affiche QR que si toutes sont déjà sur QR.
+Sinon il affiche PDF, et un clic sur l'un ou l'autre côté règle toute la
+sélection.
+
+## Commander une étiquette Vinted
+
+Pour les commandes Vinted sans étiquette, la carte affiche un bouton **PDF**,
+un bouton **QR**, ou les deux, selon ce que propose le transporteur. Cliquez
+sur l'un d'eux et SaleLinx commande ce type d'étiquette auprès de Vinted. Un
+message **Étiquette commandée** le confirme.
+
+Vinted ne met pas toujours la commande à jour tout de suite&nbsp;: la carte peut
+rester sur **Étiquette requise** et ne peut pas être sélectionnée pour
+l'impression tant que Vinted n'a pas fait avancer la commande. Cliquez plus
+tard sur le bouton d'actualisation, ou récupérez l'étiquette depuis la
+commande sur Vinted. Si vous appuyez de nouveau sur **PDF** ou **QR** sur une
+commande qui a déjà une étiquette, SaleLinx prévient **Étiquette déjà
+commandée** et n'en commande une autre que si vous cliquez sur **Commander à
+nouveau**. Ne le faites que si vous vouliez changer de type d'étiquette.
+
+Si Vinted n'a pas votre adresse, vous voyez plutôt **Ajoutez votre adresse
+sur Vinted**&nbsp;: Vinted a besoin de votre adresse et de votre numéro de
+téléphone avant de pouvoir créer une étiquette. Ajoutez-les dans vos
+paramètres Vinted et réessayez.
+
+## Les étiquettes eBay
+
+Les commandes eBay sans étiquette ont un bouton **Obtenir l'étiquette**. Il
+ouvre **Étiquette eBay**, qui donne le prix des services postaux qu'eBay
+propose pour votre colis&nbsp;:
+
+1. Choisissez la **Taille du colis** (**Lettre**, **Grande lettre**, **Petit
+   colis**, **Colis moyen** ou **Grand colis**&nbsp;; elle démarre sur **Petit
+   colis**) et saisissez le **Poids (g)**. SaleLinx retient les deux pour
+   cette commande.
+2. La fenêtre montre ce que l'acheteur a payé pour la livraison, puis les
+   services qui acceptent le colis, avec le choix de l'acheteur en premier
+   (marqué **Choix de l'acheteur**) et le moins cher ensuite. Cinq
+   s'affichent au début&nbsp;; **Tout afficher** liste le reste, et **Rechercher un
+   service** les filtre. Si un service coûte plus que ce que l'acheteur a
+   payé, la fenêtre indique de combien.
+3. Choisissez un service et cliquez sur **Acheter l'étiquette** (le bouton
+   affiche le prix). C'est eBay qui vous facture l'étiquette, pas SaleLinx.
+
+Une fois l'étiquette achetée, un message **Étiquette achetée** apparaît et la
+commande est prête à imprimer depuis la liste avec **Imprimer les
+étiquettes**. Si eBay a besoin que vous confirmiez le paiement, la fenêtre le
+dit et vous n'avez pas encore été débité. Cliquez sur **Ouvrir eBay**,
+confirmez-le là-bas, puis actualisez l'onglet.
+
+**Marquer comme envoyé**, dans la même fenêtre, indique à eBay et à
+l'acheteur que la commande est en route. Ajoutez le **Transporteur** et un
+**Numéro de suivi (facultatif)** si vous les avez.
+
+Obtenir les prix, acheter une étiquette et l'imprimer passent par votre
+compte eBay dans le navigateur&nbsp;: gardez donc un onglet ouvert et connecté sur
+votre site eBay.
+
+## Gérer les commandes
+
+### Prolonger le délai d'envoi
+
+**Prolonger** apparaît sur les commandes Vinted en attente d'envoi, avant ou
+après la commande de l'étiquette. Il ouvre **Prolonger le délai d’envoi**,
+qui montre votre date limite actuelle et les prolongations proposées par
+Vinted, chacune avec sa nouvelle date. Choisissez-en une, modifiez la
+**Raison pour l’acheteur** si vous voulez, et cliquez sur **Prolonger**.
+Certaines commandes ne peuvent pas être prolongées, et la fenêtre le dit.
+
+La raison reprend au départ votre **Raison de prolongation par défaut**, que
+vous définissez dans les réglages des avis (voir «&nbsp;Configurer le message&nbsp;»
+plus bas). Au départ, elle dit&nbsp;: «&nbsp;Hi! Sorry for the delay, I need a bit more
+time to post this. Thanks for your patience!&nbsp;»
+
+### Annuler une commande
+
+Les commandes Vinted et eBay pas encore expédiées ont un bouton **Annuler**.
+Il ouvre **Annuler cette commande&nbsp;?**, où vous choisissez l'un des motifs
+d'annulation de la marketplace. Certains motifs Vinted permettent d'ajouter
+un mot pour l'acheteur. Cliquez sur **Annuler la commande** pour confirmer,
+ou sur **Conserver la commande** pour revenir en arrière. L'acheteur est
+prévenu et remboursé. L'annulation n'est pas disponible pour les commandes
+Depop.
+
+Une annulation eBay attend la confirmation d'eBay. En attendant, la carte
+affiche **Annulation en attente**&nbsp;: n'envoyez pas l'article.
+
+### Écrire à l'acheteur
+
+La plupart des cartes ont un bouton **Message** qui ouvre la conversation de
+l'acheteur dans l'onglet [Messages](/docs/buyers/messages). Les commandes
+Vinted ouvrent la conversation exacte. Les commandes Depop sont retrouvées
+d'après l'article et l'acheteur. Si la conversation est introuvable, SaleLinx
+indique **Aucune conversation** et propose une période plus longue dans
+Messages.
+
+## Envoyer des étiquettes par e-mail
+
+Vous voulez parfois les étiquettes sur un autre appareil (votre téléphone
+pour imprimer à la poste, ou l'ordinateur de la personne qui vous aide).
+Sélectionnez vos commandes et cliquez sur **Envoyer par e-mail**.
+
+La fenêtre **Envoyer les étiquettes par e-mail** demande où les envoyer.
+Saisissez n'importe quelle adresse dans **Destinataire**&nbsp;: la vôtre, celle
+d'une imprimerie ou d'une personne qui vous aide. Cochez **Mémoriser cette
+adresse** pour la pré-remplir la prochaine fois. Cliquez sur **Envoyer
+l’e-mail** et SaleLinx envoie le PDF fusionné en pièce jointe. L'objet et le
+message sont fixes.
+
+Vous pouvez envoyer jusqu'à 15 e-mails d'étiquettes par jour. Si vous
+atteignez la limite, la fenêtre le dit et vous pourrez recommencer le
+lendemain (UTC).
+
+Si le service d'e-mail n'est pas disponible, SaleLinx télécharge plutôt le
+PDF et ouvre votre logiciel de messagerie avec un e-mail pré-rempli, pour que
+vous joigniez le fichier vous-même. Si l'envoi échoue pour une autre raison,
+la fenêtre affiche **Échec de l’envoi** avec la raison, et vous pouvez
+réessayer.
+
+L'envoi par e-mail est une fonctionnalité Business. Avec Pro, le bouton
+affiche un cadenas et un clic dessus propose de changer de formule.
+
+## Les avis Vinted
+
+La liste **Commandes terminées** contient les ventes Vinted terminées sur
+lesquelles vous pouvez encore laisser un avis. Chaque carte a un bouton
+**Laisser un avis**. Vous pouvez publier les avis un par un ou en lot, avec un
+message de suivi facultatif dans la conversation.
+
+La liste déroulante dans l'en-tête de la section fixe jusqu'où remonter, de
+**7 derniers jours** à **90 derniers jours** (7, 14, 30, 60 ou 90 jours).
+Elle démarre à 30 jours et mémorise votre choix.
+
+### Quelles commandes apparaissent
+
+Une commande Vinted vendue n'apparaît que si **toutes** ces conditions sont
+vraies&nbsp;:
+
+- Vinted marque la commande comme terminée (l'acheteur a reçu l'article).
+- Vous n'avez pas encore laissé d'avis dessus.
+- Vinted propose toujours d'en laisser un (vous êtes dans le délai des avis).
+
+Les commandes encore en transit ou annulées n'apparaissent pas, vous n'évaluez
+donc jamais une commande que l'acheteur n'a pas reçue. Si la liste est vide,
+elle dit pourquoi, par exemple qu'aucune commande terminée sur la période
+choisie n'attend d'avis.
+
+### Configurer le message
+
+Cliquez sur **Avis** dans l'en-tête de la section pour ouvrir les réglages&nbsp;:
+
+- **Note**&nbsp;: de 1 à 5 étoiles. 5 par défaut.
+- **Message d’avis**&nbsp;: le texte public de l'avis. Par défaut, «&nbsp;Thank you for
+  your purchase!&nbsp;».
+- **Envoyer aussi un message de suivi dans la conversation**&nbsp;: quand c'est
+  coché, SaleLinx envoie aussi à l'acheteur un message privé après la
+  publication de l'avis. Désactivé par défaut.
+- Le message de suivi lui-même, dans la case sous l'interrupteur.
+- **Raison de prolongation par défaut**&nbsp;: le texte qui pré-remplit la raison
+  quand vous prolongez un délai d'envoi.
+
+Dans les deux messages, `@username` est remplacé par le nom d'utilisateur
+Vinted de l'acheteur. Écrivez `\@` pour un `@` littéral.
+
+Cliquez sur **Enregistrer** pour garder vos changements. **Réinitialiser**
+remplit le formulaire avec les valeurs par défaut, qui demandent aussi un
+**Enregistrer**. Les réglages sont stockés dans votre navigateur et
+s'appliquent à toutes les commandes. Il n'y a pas de réglage par commande.
+
+### Lancer l'envoi des avis
+
+Pour une seule commande, cliquez sur **Laisser un avis** sur sa carte. La
+carte disparaît une fois l'avis publié.
+
+Pour plusieurs&nbsp;:
+
+1. Cochez les commandes voulues, ou utilisez **Tout sélectionner** dans la
+   barre des commandes terminées.
+2. Cliquez sur **Laisser un avis aux sélectionnés**.
+3. SaleLinx les publie l'un après l'autre, avec une pause entre chaque.
+
+Les cartes sélectionnées quittent la liste dès que vous lancez l'envoi. S'il
+s'arrête en route, la prochaine actualisation de l'onglet fait revenir les
+commandes qui n'ont pas reçu d'avis.
+
+Un message de suivi qui échoue n'annule pas l'avis&nbsp;: la commande compte quand
+même comme faite. Si Vinted se met à refuser ou à limiter les requêtes,
+l'envoi s'arrête. Vérifiez que vous êtes toujours connecté à Vinted et
+réessayez plus tard.
 
 ## Conseils
 
-- Filtrez par transporteur avant d'imprimer, pour avoir un PDF par point
-  de dépôt.
+- Filtrez par transporteur avant d'imprimer, pour avoir un PDF par point de
+  dépôt.
 - Comparez le nombre de pages à votre sélection avant de poster.
-- Traitez d'abord les commandes **En retard**, ou utilisez **Prolonger**
-  sur Vinted.
+- Traitez d'abord les commandes **En retard**, ou utilisez **Prolonger** sur
+  Vinted.
 - Gardez vos onglets Vinted et eBay ouverts et connectés pendant
   l'impression.
+
+## Formule et accès
+
+L'onglet Étiquettes est inclus dans les formules **Pro et Business**. L'envoi
+par e-mail est réservé à **Business**. Avec Basique, Starter et l'essai
+gratuit, l'onglet est verrouillé. Voir les [tarifs](/pricing) pour la
+comparaison complète.
+
+## Étapes suivantes
+
+- [Messages](/docs/buyers/messages)&nbsp;: répondez aux messages des acheteurs
+  depuis le même panneau.
+- [Offres](/docs/buyers/offers)&nbsp;: bouclez l'avant-vente.
+- [Restockeur](/docs/automate/restocker)&nbsp;: republiez les articles que vous
+  avez en plusieurs exemplaires quand l'un se vend.

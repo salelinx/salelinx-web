@@ -7,36 +7,121 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['tienda', 'depop', 'diseño', 'maquetación'],
   marketplaces: ['depop'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Diseñador de tienda
 
-El **Diseñador de tienda** te permite reordenar los anuncios de tu
-tienda de Depop arrastrándolos al orden que quieras, y luego aplica ese
-orden por ti. Es útil para poner primero las piezas destacadas y
-llevar más abajo el stock antiguo.
+El Diseñador de tienda te permite reorganizar los anuncios de tu tienda de Depop
+arrastrándolos al orden que quieras, y después aplica ese orden por ti. Es útil
+para poner las piezas destacadas primero y empujar el género antiguo más abajo.
 
-Funciona porque Depop muestra tu tienda con el anuncio guardado más
-recientemente en primer lugar. Al aplicar un diseño, SaleLinx vuelve a
-guardar tus anuncios en el orden adecuado para que cada uno quede
-donde lo pusiste.
+Funciona porque Depop muestra tu tienda con el anuncio guardado más recientemente
+en primer lugar. Cuando aplicas un diseño, SaleLinx vuelve a guardar tus anuncios
+en el orden adecuado para que cada uno quede donde lo pusiste.
 
-Esta función es **solo Depop**.
+Esta función es **solo para Depop**.
+
+## Abrir el diseñador
+
+Abre la pestaña **Diseñador de tienda**. Funciona desde cualquier página, siempre
+que haya una pestaña de Depop abierta en algún sitio de Chrome. Cada vez que la
+abres, carga tus anuncios activos directamente desde Depop, en el orden en que tu
+tienda los muestra ahora. Las tiendas grandes pueden tardar unos segundos. La
+cuenta de Depop con la que has iniciado sesión tiene que ser la vinculada a
+SaleLinx.
+
+Tu tienda aparece dos veces, una al lado de la otra:
+
+- **Móvil**: tu tienda tal como se ve en un teléfono.
+- **Escritorio**: tu tienda tal como se ve en un navegador.
+
+Las dos muestran tu foto de perfil, tu biografía y los números de seguidores,
+seguidos y vendidos encima de la cuadrícula, para que puedas valorar el diseño
+como lo ve un comprador. Un cambio en una vista previa se refleja en las dos.
+
+## Reorganizar
+
+- **Arrastra** cualquier anuncio a un sitio nuevo.
+- **Mover arriba** y **Mover abajo**, los dos botones de flecha de cada anuncio, lo
+  mandan directamente al primer o al último puesto.
+- Los anuncios que ya no están en su sitio original aparecen marcados, para que
+  veas qué ha cambiado.
+- **Restablecer** devuelve todo al orden actual de tu tienda.
+
+El botón de recargar junto al número de artículos vuelve a traer tus anuncios
+desde Depop.
+
+## Aplicar el diseño
+
+Haz clic en **Aplicar diseño**. SaleLinx vuelve a guardar los anuncios que tienen
+que moverse, empezando por el más bajo y subiendo, de modo que el último que
+guarda queda arriba. Los anuncios del final de tu tienda que ya están en el orden
+correcto no se tocan.
+
+Por eso subir un anuncio es barato y bajarlo es caro. Llevar un anuncio arriba del
+todo vuelve a guardar solo ese anuncio. Mandar uno al final implica volver a
+guardar todos los anuncios que deben quedar por encima.
+
+Una barra de progreso muestra por dónde va, y **Detener** lo termina antes. Si lo
+detienes a medias, los anuncios ya guardados quedan en la parte superior de tu
+tienda y el resto conserva su orden anterior por debajo.
+
+Cada anuncio que se mueve tarda varios segundos, porque SaleLinx espacia los
+guardados como una persona que los fuera haciendo, así que una reorganización
+grande puede tardar un rato. Puedes cerrar el panel y seguir navegando; mantén
+abierta la pestaña de Depop. Las demás tareas de SaleLinx esperan hasta que
+termine. Cuando acaba, el diseñador vuelve a cargar tu tienda desde Depop para que
+compruebes el resultado. Un anuncio que no se puede guardar se cuenta como omitido
+y los demás continúan. Si Depop deniega el acceso o sigue limitando las
+peticiones, la ejecución se detiene.
+
+Volver a guardar es lo mismo que hace un [refresco](/docs/inventory/refresh), así
+que los anuncios que se movieron reciben también una fecha de «última edición»
+reciente. Aplicar un diseño no usa tu cupo diario de refrescos.
+
+<Callout variant="tip" title="Conservar tu diseño">
+Tu diseño dura hasta que otra cosa guarde un anuncio. Un anuncio nuevo, una
+edición o un refresco ponen ese anuncio en lo más alto de tu tienda. Refrescar
+todo y el Auto-refresco conservan tu orden cuando abarcan toda tu tienda; cuando
+una ejecución se queda corta (por su límite, tu cupo o el ajuste de omisión), los
+anuncios a los que llegó pasan arriba. Vuelve a aplicar tu diseño después.
+</Callout>
+
+## Tareas habituales
+
+**Destacar una colección nueva.** Arrastra las piezas nuevas arriba (o usa **Mover
+arriba** en cada una, empezando por la que quieras en último lugar) y haz clic en
+**Aplicar diseño**. Serán lo primero que vean los compradores en tu perfil.
+
+**Recuperar piezas antiguas.** Los anuncios antiguos se hunden a medida que
+publicas otros. Mueve arriba los que quieras que se vean y aplica. Como subir es
+barato, es rápido incluso en una tienda grande.
 
 ## Consejos
 
-- Publica, edita y actualiza primero, y aplica el diseño después, para que
-  nada vuelva arriba.
-- Subir un anuncio es rápido, bajarlo es lento.
-- Revisa las dos vistas previas antes de aplicar y usa la cuenta de Depop
-  vinculada a SaleLinx.
+- Haz primero tus anuncios nuevos, ediciones y refrescos, y aplica después el
+  diseño, para que nada vuelva a saltar arriba.
+- Cambia lo menos posible cerca del final: subir artículos es rápido, bajarlos es
+  lento.
+- Revisa las dos vistas previas antes de aplicar, ya que las filas se cortan de
+  forma distinta en el móvil y en el escritorio.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/inventory/shop-designer) para cómo
-abrir el diseñador, la reorganización (arrastrar, **Mover arriba**,
-**Mover abajo**, **Restablecer**), la aplicación con **Aplicar
-diseño**, cómo conservar tu diseño, las tareas habituales, las
-limitaciones y los planes que lo incluyen.
-</Callout>
+## Limitaciones
+
+- **Solo Depop.**
+- **Solo anuncios activos**: los artículos vendidos y los borradores no aparecen.
+- **Un único orden**: no hay secciones ni grupos.
+
+## Plan y acceso
+
+El Diseñador de tienda está incluido en Starter, Pro y Business, y en la prueba
+gratuita de 14 días. Sin uno de esos planes, la pestaña muestra un candado.
+
+## Siguientes pasos
+
+- [Refrescar](/docs/inventory/refresh): el guardado en el que se basa el
+  diseñador, para subir anuncios sin cambiar el orden.
+- [Crosslist](/docs/inventory/crosslist): publica cualquier anuncio en tus
+  otras marketplaces.
+- [Mis anuncios](/docs/inventory/listings): la vista unificada de tu inventario.

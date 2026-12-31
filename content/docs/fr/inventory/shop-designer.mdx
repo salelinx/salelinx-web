@@ -7,38 +7,129 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['boutique', 'depop', 'design', 'mise en page'],
   marketplaces: ['depop'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Designer de boutique
 
-Le Designer de boutique (l'onglet **Designer** du panneau) vous permet
-de réorganiser les annonces de votre boutique Depop en les faisant
-glisser dans l'ordre voulu, puis applique cet ordre pour vous. Pratique
-pour mettre en avant vos pièces phares et faire descendre le stock plus
-ancien.
+Le Designer de boutique vous permet de réorganiser les annonces de votre boutique
+Depop en les faisant glisser dans l'ordre voulu, puis applique cet ordre pour
+vous. C'est pratique pour mettre en avant vos pièces phares et faire descendre le
+stock plus ancien.
 
-Il fonctionne parce que Depop affiche votre boutique en commençant par
-l'annonce enregistrée le plus récemment. Quand vous appliquez une mise
-en page, SaleLinx re-enregistre vos annonces dans le bon ordre pour que
-chacune arrive à la place que vous lui avez donnée.
+Il fonctionne parce que Depop affiche votre boutique en commençant par l'annonce
+enregistrée le plus récemment. Quand vous appliquez une disposition, SaleLinx
+re-enregistre vos annonces dans le bon ordre pour que chacune arrive à la place
+que vous lui avez donnée.
 
 Cette fonctionnalité est **Depop uniquement**.
 
+## Ouvrir le designer
+
+Ouvrez l'onglet **Designer**. Il fonctionne depuis n'importe quelle page, tant
+qu'un onglet Depop est ouvert quelque part dans Chrome. À chaque ouverture, il
+charge vos annonces actives directement depuis Depop, dans l'ordre où votre
+boutique les montre à ce moment-là. Les grandes boutiques peuvent prendre quelques
+secondes. Le compte Depop auquel vous êtes connecté doit être celui lié à
+SaleLinx.
+
+Votre boutique apparaît deux fois, côte à côte&nbsp;:
+
+- **Mobile**&nbsp;: votre boutique telle qu'elle s'affiche sur un téléphone.
+- **Bureau**&nbsp;: votre boutique telle qu'elle s'affiche dans un navigateur.
+
+Les deux montrent votre photo de profil, votre bio et les compteurs d'abonnés,
+d'abonnements et de ventes au-dessus de la grille, pour juger la disposition comme
+un acheteur la voit. Un changement dans un aperçu apparaît dans les deux.
+
+## Réorganiser
+
+- **Faites glisser** n'importe quelle annonce vers une nouvelle place.
+- **Mettre en haut** et **Mettre en bas**, les deux boutons fléchés sur chaque
+  annonce, l'envoient directement à la première ou à la dernière place.
+- Les annonces qui ne sont plus à leur place d'origine sont marquées, pour voir ce
+  qui a changé.
+- **Réinitialiser** remet tout dans l'ordre actuel de votre boutique.
+
+Le bouton de rechargement à côté du nombre d'articles relit vos annonces depuis
+Depop.
+
+## Appliquer la disposition
+
+Cliquez sur **Appliquer**. SaleLinx re-enregistre les annonces qui doivent bouger,
+en commençant par la plus basse et en remontant, pour que la dernière enregistrée
+arrive en haut. Les annonces du bas de votre boutique déjà dans le bon ordre ne
+sont pas touchées.
+
+Faire monter une annonce coûte donc peu, et la faire descendre coûte cher. Mettre
+une annonce en haut ne re-enregistre que celle-ci. En envoyer une en bas oblige à
+re-enregistrer toutes les annonces qui doivent se trouver au-dessus.
+
+Une barre de progression montre l'avancement, et **Arrêter** termine plus tôt. Si
+vous arrêtez en cours de route, les annonces déjà re-enregistrées sont en haut de
+votre boutique et les autres gardent leur ancien ordre en dessous.
+
+Chaque annonce déplacée prend plusieurs secondes, car SaleLinx espace les
+enregistrements comme une personne qui les ferait un par un. Une grande
+réorganisation peut donc prendre du temps. Vous pouvez fermer le panneau et
+continuer à naviguer&nbsp;; gardez l'onglet Depop ouvert. Les autres tâches SaleLinx
+attendent la fin. Une fois terminé, le designer recharge votre boutique depuis
+Depop pour que vous vérifiiez le résultat. Une annonce qui ne s'enregistre pas est
+comptée comme ignorée et les autres continuent. Si Depop refuse l'accès ou limite
+sans cesse les demandes, l'exécution s'arrête.
+
+Re-enregistrer, c'est ce que fait un
+[rafraîchissement](/docs/inventory/refresh)&nbsp;: les annonces déplacées reçoivent
+donc aussi une nouvelle heure de «&nbsp;dernière modification&nbsp;». Appliquer une
+disposition n'utilise pas votre quota quotidien de rafraîchissements.
+
+<Callout variant="tip" title="Garder votre disposition">
+Votre disposition dure jusqu'à ce qu'autre chose enregistre une annonce. Une
+nouvelle annonce, une modification ou un rafraîchissement place cette annonce en
+haut de votre boutique. Tout rafraîchir et le rafraîchissement auto conservent
+votre ordre quand ils couvrent toute votre boutique&nbsp;; quand une exécution est
+écourtée (par sa limite, votre quota ou l'option d'ignorer), les annonces
+atteintes passent en haut. Appliquez alors de nouveau votre disposition.
+</Callout>
+
+## Tâches courantes
+
+**Mettre en avant une nouvelle collection.** Faites glisser les nouvelles pièces
+en haut (ou utilisez **Mettre en haut** sur chacune, en commençant par celle que
+vous voulez en dernier), puis cliquez sur **Appliquer**. Ce sera la première chose
+que les acheteurs verront sur votre profil.
+
+**Faire remonter les anciennes pièces.** Les anciennes annonces descendent à
+mesure que vous en publiez de nouvelles. Placez en haut celles que vous voulez
+montrer et appliquez. Comme monter coûte peu, c'est rapide même dans une grande
+boutique.
+
 ## Conseils
 
-- Faites d'abord vos nouvelles annonces, modifications et actualisations, puis
-  appliquez la mise en page, pour que rien ne repasse en tête ensuite.
-- Faire monter une annonce est rapide, la faire descendre est lent.
-- Vérifiez les deux aperçus avant d'appliquer, et connectez le compte Depop
-  lié à SaleLinx.
+- Faites d'abord vos nouvelles annonces, modifications et rafraîchissements, puis
+  appliquez la disposition, pour que rien ne repasse en tête ensuite.
+- Changez le moins possible près du bas&nbsp;: faire monter des articles est rapide,
+  les faire descendre est lent.
+- Vérifiez les deux aperçus avant d'appliquer, car les rangées se coupent
+  différemment sur téléphone et sur ordinateur.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/inventory/shop-designer) pour l'ouverture
-du designer (aperçus mobile et ordinateur), la réorganisation
-(glisser-déposer, **Mettre en haut**, **Mettre en bas**,
-**Réinitialiser**), l'application de la mise en page, la conservation
-de votre mise en page, les tâches courantes, les limitations et les
-paliers d'abonnement.
-</Callout>
+## Limites
+
+- **Depop uniquement.**
+- **Annonces actives uniquement**&nbsp;: les articles vendus et les brouillons ne sont
+  pas affichés.
+- **Un seul ordre à plat**&nbsp;: il n'y a ni sections ni groupes.
+
+## Formule et accès
+
+Le Designer de boutique est inclus dans les formules Starter, Pro et Business, et
+dans l'essai gratuit de 14 jours. Sans l'une de ces formules, l'onglet affiche un
+cadenas.
+
+## Étapes suivantes
+
+- [Rafraîchir](/docs/inventory/refresh)&nbsp;: le ré-enregistrement qui fait
+  fonctionner le designer, pour faire remonter des annonces sans changer l'ordre.
+- [Crosslist](/docs/inventory/crosslist)&nbsp;: publiez une annonce sur vos
+  autres marketplaces.
+- [Mes annonces](/docs/inventory/listings)&nbsp;: la vue d'ensemble de votre stock.

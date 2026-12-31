@@ -7,43 +7,265 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['lagerhüter', 'statistiken', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Lagerhüter
 
-**Lagerhüter** bewertet jede aktive Anzeige in deinem Shop nach
-Alter, Aufrufen und Likes und sortiert sie in vier
-Gesundheitsstufen: **Lagerhüter**, **Veraltet**, **Langsamläufer** und
-**Gesund**. So siehst du die Artikel, die Kapital binden, ohne Umsatz
-zu bringen, und kannst entscheiden, ob du den Preis senkst, sie neu
+**Lagerhüter** bewertet jede aktive Anzeige in deinem Shop nach Alter,
+Aufrufen und Likes und sortiert die, die sich nicht verkaufen, in ein
+Board ein. So siehst du, welche Artikel Kapital binden, ohne Umsatz zu
+bringen, und kannst entscheiden, ob du den Preis senkst, sie neu
 einstellst oder löschst.
 
-Lagerhüter ist eine Ansicht im Tab
-[Statistiken](/docs/inventory/analytics): Öffne **Statistiken** in der
-Seitenleiste des Panels und dann oben in der Reihe der Ansichten
-**Lagerhüter**. Es funktioniert mit Depop, Vinted und eBay.
+Lagerhüter ist eine Ansicht in den [Statistiken](/docs/inventory/analytics).
+Öffne **Statistiken** in der Seitenleiste des Panels und dann
+**Lagerhüter** in der Reihe der Ansichten oben. Auch die Karte **Alter
+des Bestands** in der Übersicht der Statistiken führt hierher.
 
-Verkaufte, versteckte und Entwurfs-Anzeigen zählen nicht mit. Das
-Alter wird ab dem Tag gemessen, an dem die Anzeige auf dem Marktplatz
-erstellt wurde.
+Lagerhüter funktioniert mit Anzeigen auf Depop, Vinted und eBay.
+
+## Wann du es nutzt
+
+- Dein Shop ist so groß, dass du alte Artikel nicht mehr selbst im Blick
+  behältst.
+- Du willst regelmäßig aussortieren, bevor du neue Ware einstellst.
+- Du willst gerade [Preissenkungen](/docs/automate/price-drops)
+  einrichten und die richtigen Kandidaten auswählen.
+- Du willst wissen, wie viel Geld in Ware steckt, die sich
+  wahrscheinlich nicht verkauft.
+
+## So funktioniert die Einstufung
+
+Jede aktive Anzeige landet in einer von vier Stufen. Die Schwellenwerte
+unterscheiden sich je nach Marktplatz, weil jeder ein anderes übliches
+Maß an Interaktion hat. Das sind die Standardwerte; in den
+**Lagerhüter-Einstellungen** (siehe unten) kannst du sie ändern.
+
+**Depop**
+
+- **Lagerhüter**: 21+ Tage alt und weniger als 5 Likes oder weniger als
+  30 Aufrufe.
+- **Veraltet**: 10+ Tage alt und weniger als 5 Likes oder weniger als 30
+  Aufrufe.
+- **Langsam**: 5+ Tage alt und weniger als 3 Likes oder weniger als 15
+  Aufrufe.
+- **Gesund**: alles, was über diesen Werten liegt.
+
+**Vinted**
+
+- **Lagerhüter**: 30+ Tage alt und weniger als 5 Likes oder weniger als
+  40 Aufrufe.
+- **Veraltet**: 14+ Tage alt und weniger als 5 Likes oder weniger als 40
+  Aufrufe.
+- **Langsam**: 7+ Tage alt und weniger als 3 Likes oder weniger als 20
+  Aufrufe.
+- **Gesund**: alles, was über diesen Werten liegt.
+
+**eBay**
+
+eBay-Anzeigen laufen, bis sie verkauft sind, daher dauert es länger, bis
+sie als alt gelten. eBay hat Beobachter statt Likes, und die Aufrufe
+gelten für die letzten 90 Tage. Nur wenige Käufer beobachten eine
+Anzeige, deshalb müssen bei eBay beide Zahlen niedrig sein.
+
+- **Lagerhüter**: 60+ Tage alt und weniger als 2 Beobachter und weniger
+  als 60 Aufrufe.
+- **Veraltet**: 30+ Tage alt und weniger als 2 Beobachter und weniger
+  als 60 Aufrufe.
+- **Langsam**: 14+ Tage alt und weniger als 1 Beobachter und weniger als
+  30 Aufrufe.
+- **Gesund**: alles, was über diesen Werten liegt.
+
+Hat eBay für eine Anzeige keine Aufrufzahl, wird sie allein nach den
+Beobachtern beurteilt. Auktionen werden nie markiert, weil sie von selbst
+enden.
+
+Verkaufte, ausgeblendete und als Entwurf gespeicherte Anzeigen werden
+nicht berücksichtigt. Das Alter zählt ab dem Datum, an dem die Anzeige
+auf dem Marktplatz erstellt wurde, nicht ab der letzten Aktualisierung
+oder Preisänderung. Ein neu eingestellter Artikel gilt als neu, weil
+dabei eine neue Anzeige entsteht.
+
+<Callout variant="tip" title="Warum zwei Schwellenwerte (Likes ODER Aufrufe)?">
+Eine Anzeige mit 50 Aufrufen, aber null Likes hat ein anderes Problem als
+eine mit 5 Likes, aber ohne Aufrufe. Beides ist ein Warnzeichen. Bei
+Depop und Vinted erfasst das ODER beide Fälle. Du kannst das für jeden
+Marktplatz in den Lagerhüter-Einstellungen ändern.
+</Callout>
+
+## Das Board lesen
+
+Oben steht eine Überschrift, wie viele Anzeigen sich nicht verkaufen, zum
+Beispiel „18 Anzeigen verkaufen sich nicht“, darunter, wie viel Geld sie
+binden und wie alt die älteste ist, etwa „420 £ gebunden &middot;
+älteste: 64 Tage“. Verkaufst du in mehreren Währungen, siehst du eine
+Summe je Währung. Liegt nichts über deinen Grenzwerten, steht dort
+**Alles verkauft sich gut**.
+
+Darunter hat das Board vier Spalten:
+
+- **Lagerhüter** - „Alt und kaum beachtet. Diese brauchen am meisten
+  Hilfe.“
+- **Veraltet** - „Werden älter, und das Interesse lässt nach.“
+- **Langsam** - „Neuere Anzeigen mit einem ruhigen Start.“
+- **Preis gesenkt** - Anzeigen, die nach **-10 %** ruhen. Siehe unten
+  unter Preis gesenkt.
+
+Jede Spalte zeigt, wie viele Anzeigen sie enthält und was sie zusammen
+wert sind, die älteste zuerst. Anfangs sind acht Karten zu sehen; ein
+Button wie **4 weitere anzeigen** öffnet den Rest. Eine Karte zeigt Foto,
+Titel, Preis, Alter, Aufrufe und Likes (bei eBay Beobachter) der Anzeige.
+Gesunde Anzeigen sind nicht auf dem Board.
+
+Die Marktplatz-Buttons über dem Board (**Alle** oder Depop, Vinted oder
+eBay) schränken die ganze Seite ein, auch die Überschrift.
+
+Ein Doppelklick auf eine Karte öffnet die Anzeige auf dem Marktplatz.
+
+## Aktionen ausführen
+
+Jede Karte hat drei Buttons:
+
+- **-10 %** - senkt den Preis der Anzeige auf dem Marktplatz sofort um
+  10 %. Siehe unten unter „Preis gesenkt“.
+- **Neu einstellen** - öffnet das Fenster Neu einstellen mit dieser
+  Anzeige. Siehe [Neu einstellen](/docs/inventory/relist).
+- **Löschen** - löscht die Anzeige auf dem Marktplatz (bei eBay wird die
+  Anzeige beendet). Beim ersten Klick ändert sich der Button zu **Zum
+  Bestätigen klicken**; klicke innerhalb weniger Sekunden erneut, um
+  fortzufahren.
+
+**-10 %** wird bei eBay-Anzeigen mit Varianten nicht angeboten.
+
+**-10 %** und **Löschen** ändern deine echten Anzeigen, nutze sie also
+bewusst. Änderungen an Anzeigen auf Depop und Vinted laufen über einen
+offenen Tab dieses Marktplatzes, in einem beliebigen Fenster.
+
+### Eine ganze Spalte
+
+Enthält eine Spalte mehr als eine Anzeige, wirken Buttons oben in der
+Spalte auf alle, jeweils mit der Anzahl: **Alle neu einstellen**, **Alle
+-10 %** und **Alle löschen**. Anzeigen, die schon auf einen anderen
+Auftrag warten, bleiben außen vor.
+
+- **Alle neu einstellen** öffnet das Fenster Neu einstellen mit den
+  Anzeigen der Spalte.
+- **Alle -10 %** fragt zuerst nach („18 Anzeigen um 10 % senken?“): Die
+  neuen Preise gelten sofort, und die Anzeigen wandern für 7 Tage zu
+  **Preis gesenkt**. Klicke auf **10 % senken**, um fortzufahren.
+- **Alle löschen** fragt ebenfalls zuerst nach, weil die Anzeigen
+  endgültig von ihren Marktplätzen verschwinden.
+
+Umfasst die Spalte mehrere Marktplätze, hat das Fenster für jeden einen
+Button, sodass du einen auslassen kannst. Anzeigen auf einem Marktplatz
+ohne offenen Tab sind nicht dabei, und das Fenster sagt dir, dass du
+einen Tab öffnen sollst, um sie einzubeziehen. Beides läuft im
+Hintergrund über die [Warteschlange](/docs/getting-started/queue).
+
+### Mehrere Anzeigen
+
+Klicke auf eine Karte, um sie auszuwählen, ziehe über mehrere oder klicke
+mit Umschalt, um alle dazwischen auszuwählen. Klicke dann in der Leiste,
+die erscheint, auf **Auswahl neu einstellen**, um das Fenster Neu
+einstellen mit allen zu öffnen. **Löschen** hebt die Auswahl auf.
+
+### Preis gesenkt
+
+Nach **-10 %** verlässt die Anzeige ihre Spalte und ruht 7 Tage unter
+**Preis gesenkt**, sodass deine To-do-Liste sichtbar kürzer wird. Ihre
+Karte zeigt ein Badge mit der Höhe der Senkung und dem Zeitpunkt; fahre
+mit der Maus darüber, um den alten und neuen Preis und die verbleibenden
+Tage zu sehen. Ein zweites **-10 %** innerhalb dieser 7 Tage kommt zum
+ersten hinzu (das Badge zeigt dann -19 %) und startet die 7 Tage neu.
+
+Während die Anzeige ruht, zählt sie weder in der Überschrift noch beim
+gebundenen Geld. Hat sie sich nach 7 Tagen immer noch nicht verkauft,
+kehrt sie in ihre Spalte zurück.
+
+## Lagerhüter-Einstellungen
+
+Die **Lagerhüter-Einstellungen** findest du in den **Einstellungen** unter
+**Erweiterte Einstellungen**. Dort gibt es für Depop, Vinted und eBay je
+ein Raster mit einer Zeile für **Lagerhüter**, **Veraltet** und
+**Langsam** und diesen Spalten:
+
+- **Tage online** - wie alt eine Anzeige sein muss.
+- **Likes unter** (**Beobachter unter** bei eBay) und **Aufrufe unter** -
+  wie niedrig ihre Zahlen sein müssen.
+
+Wähle unter **Anzeige markieren, wenn** für den Marktplatz **Eine Zahl
+niedrig ist** oder **Beide Zahlen niedrig sind**. Eine Anzeige erhält die
+erste Stufe, die zutrifft, von Lagerhüter abwärts. Lass die Tage leer, um
+eine Stufe abzuschalten (das Feld zeigt **Aus**), oder lass Likes und
+Aufrufe leer, um nur nach dem Alter zu markieren.
+
+Die Voreinstellung **Standard** enthält die oben genannten Werte. Ändere
+einen davon und du kannst eine eigene Voreinstellung speichern.
+
+## Woher die Daten kommen
+
+Lagerhüter nutzt dieselben Anzeigendaten wie **Meine Anzeigen**, die
+SaleLinx im Hintergrund synchron hält, solange das Panel geöffnet ist.
+
+Hat SaleLinx für eine Anzeige noch keine Aufrufe oder Likes erfasst,
+zählen sie als null, sodass eine ältere Anzeige als markiert erscheinen
+kann, bis die nächste Synchronisation sie ausfüllt.
+
+Der Neuladen-Button über dem Board (beim Überfahren **Anzeigendaten von
+deinen Marktplätzen neu laden**) holt frische Daten von deinen
+Marktplätzen und stuft alles neu ein, ohne auf die Synchronisation im
+Hintergrund zu warten. Nutze ihn nach vielen Verkäufen oder
+Preisänderungen, wenn die Zahlen hinter dem tatsächlichen Stand deines
+Shops zurückliegen.
+
+## Empfohlener Ablauf
+
+Ein wöchentliches Aussortieren, das mit Lagerhüter die anderen Werkzeuge
+steuert:
+
+1. Öffne **Statistiken**, dann **Lagerhüter**, und prüfe, wie viel Geld
+   feststeckt.
+2. Beginne mit der Spalte **Lagerhüter**. Für jede Anzeige:
+   - Willst du weiterhin zum aktuellen Preis verkaufen, wähle **Neu
+     einstellen**, damit sie ein neues Anzeigendatum bekommt.
+   - Ist der Preis zu hoch, drücke **-10 %** oder füge sie zu
+     [Preissenkungen](/docs/automate/price-drops) hinzu, um einen
+     Senkungsplan zu nutzen.
+   - Hast du beides schon versucht, wähle **Löschen** und mach den Platz
+     für neue Ware frei.
+3. Mach mit der Spalte **Veraltet** weiter und gib diesen Anzeigen mit
+   [Aktualisieren](/docs/inventory/refresh) einen kleinen Schub.
+4. Lass **Langsame** Artikel bis zum nächsten Durchgang in Ruhe; sie sind
+   noch zu jung, um zu handeln.
 
 ## Tipps
 
-- Aktionen für eine ganze Spalte betreffen auch noch nicht angezeigte
-  Karten. Klapp sie vorher auf.
-- Arbeite mit den Marktplatz-Buttons einen Shop nach dem anderen ab.
-- Gib einer Anzeige nach **-10%** erst 7 Tage, bevor du weiter senkst.
-- Löschen lässt sich nicht rückgängig machen. Stell den Artikel lieber
-  neu ein, wenn du ihn noch verkaufen willst.
+- **Alle neu einstellen**, **Alle -10 %** und **Alle löschen** einer
+  Spalte wirken auch auf die noch nicht angezeigten Karten, öffne sie also
+  vor dem Klick.
+- Nutze die Marktplatz-Buttons, um einen Shop nach dem anderen
+  abzuarbeiten.
+- Gib der Anzeige nach **-10 %** ihre 7 Tage, bevor du erneut senkst.
+- **Löschen** lässt sich nicht rückgängig machen. Wähle zuerst **Neu
+  einstellen**, wenn du den Artikel noch verkaufen willst.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zu den
-Schwellenwerten je Marktplatz (Depop, Vinted und eBay), zum Aufbau
-des Boards und zum gebundenen Kapital, zu den Aktionen für einzelne
-Anzeigen und ganze Spalten (**-10%**, **Neu einstellen**,
-**Löschen**), zur Spalte **Preis gesenkt**, zu den
-Lagerhüter-Einstellungen, zur Datenbasis, zum empfohlenen
-wöchentlichen Ablauf und zu den Abostufen findest du in der
-[englischen Version](/en/docs/automate/dead-stock).
-</Callout>
+## Tarif und Zugang
+
+Lagerhüter ist in **Starter, Pro und Business** enthalten sowie in der
+kostenlosen Testphase, die dieselben Funktionen wie Starter hat. Ohne
+einen dieser Tarife zeigt die Ansicht Lagerhüter weiterhin, wie viele
+Anzeigen sich nicht verkaufen und wie viel Geld sie binden, aber die
+Karten sind unscharf und jeder Button öffnet die Tarife. Der Rest der
+Statistiken ist in jedem Tarif enthalten.
+
+## Nächste Schritte
+
+- [Statistiken](/docs/inventory/analytics) - Verkäufe, Gewinn und Bestand
+  über alle Marktplätze, mit Lagerhüter als einer der Ansichten.
+- [Preissenkungen](/docs/automate/price-drops) - Senkungen für die hier
+  markierten Artikel planen.
+- [Aktualisieren](/docs/inventory/refresh) - ein kleinerer
+  Sichtbarkeitsschub für veraltete Artikel.
+- [Neu einstellen](/docs/inventory/relist) - das passende Werkzeug für
+  Lagerhüter.

@@ -7,32 +7,114 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['angebote', 'auto-angebote', 'likes', 'vinted', 'automatisierung', 'ebay'],
   marketplaces: ['vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Angebote senden
 
-Der Tab **Auto-Angebote** findet die Leute, die deine Vinted-Artikel
-geliked haben oder deine eBay-Angebote beobachten, und schickt ihnen ein
-Angebot: mit dem Rabatt deiner Wahl, aber nie unter deiner
-Preisuntergrenze. Nutze ihn, wenn ein Artikel Interesse weckt, sich aber
-nicht verkauft. Wer auf Vinted für einen Artikel schon ein Angebot
-bekommen hat, bekommt dafür 30 Tage lang kein weiteres. eBay erlaubt nur
-ein Angebot pro Anzeige alle 48 Stunden.
+Wer einen Artikel geliked hat, ist dein heißester Käufer: Er hat ihn gesehen,
+er will ihn, und irgendetwas hält ihn zurück. Meist ist es der Preis. Der Tab
+**Auto-Angebote** im Panel findet die Leute, die deine Vinted-Artikel geliked
+haben oder deine eBay-Angebote beobachten, und schickt jedem ein Angebot. So
+machst du aus Interesse Verkäufe, ohne irgendwem von Hand zu schreiben.
 
 Das ist eine andere Funktion als
-[Angebote automatisch annehmen](/docs/automate/auto-offers), die
-Angebote annimmt, die Käufer *dir* schicken. Hier machst du das Angebot.
-Öffnen und scannen geht in jedem Abo, zum Senden brauchst du **Pro oder
-Business**.
+[Angebote automatisch annehmen](/docs/automate/auto-offers), die Angebote
+annimmt, die Käufer *dir* schicken. Angebote senden geht nach außen: Du
+machst das Angebot.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zur Funktionsweise
-(Scannen, Artikel auswählen, **Rabatt**, **Mindestpreis**, Nachricht,
-eigener Angebotspreis), zu den Schutzmechanismen, zu den Statistiken
-und zu den Abostufen findest du in der
-[englischen Version](/en/docs/automate/send-offers).
-</Callout>
+## Wann du es brauchst
+
+- Ein Artikel hat viele Likes oder Beobachter, verkauft sich aber nicht.
+- Du willst vor einem Nachschub oder Saisonwechsel Bestand abbauen.
+- Du bietest Interessierten lieber einen kleinen Rabatt an, statt mit einer
+  [Preissenkung](/docs/automate/price-drops) den Preis für alle zu senken.
+
+## So funktioniert es
+
+1. **Scannen.** Verkaufst du auf Vinted und eBay, wähle oben **Alle**,
+   **Vinted** oder **eBay** und drücke dann den Scan-Button (**Likes
+   scannen** für Vinted, **Beobachter scannen** für eBay, **Scannen** für
+   beide). Die Wahl wird gemerkt.
+   - Auf Vinted liest SaleLinx bis zu 200 deiner neuesten Benachrichtigungen
+     und gruppiert die Likes nach Artikel, du siehst also jeden Artikel mit
+     der Zahl neuer Liker. Artikel, deren Liker alle schon ein Angebot
+     bekommen haben, fallen heraus, und die mit den meisten neuen Likern
+     stehen oben.
+   - Auf eBay fragt SaleLinx bei eBay, welche Angebote Leute beobachten oder
+     im Warenkorb haben, und zeigt, wie viele jedes beobachten. Ein Angebot,
+     zu dem du in den letzten 48 Stunden ein Angebot geschickt hast, fällt
+     heraus.
+2. **Artikel wählen.** Anfangs ist jeder Artikel angehakt. Entferne den Haken
+   bei denen, die du auslassen willst, oder nutze **Alle auswählen**, um alle
+   an- oder abzuhaken.
+3. **Preis festlegen.** Wähle einen **Rabatt** (5 bis 50 %, Standard 10 %)
+   und einen **Mindestpreis** (Standard 1,00 und nie unter 1). Kennt SaleLinx
+   den Preis eines Artikels, wird sein Feld **Angebot** aus diesen beiden
+   Einstellungen ausgefüllt und passt sich an, wenn du sie änderst. Tipp in
+   das Feld **Angebot** eines Artikels deinen eigenen Preis ein, um ihn für
+   diesen Artikel zu überschreiben.
+4. **Nachricht hinzufügen (optional).** Schreib in das Feld **Nachricht** eine
+   Notiz mit bis zu 2000 Zeichen, die mit jedem Angebot gesendet wird. Auf
+   Vinted landet sie im Chat, auf eBay geht sie mit dem Angebot an die
+   Beobachter. Das Feld ist anfangs leer, es wird also nichts gesendet, bis
+   du etwas tippst. Schalte **Nachricht** aus, um Angebote ohne deine Notiz
+   zu senden.
+5. **Senden.** Der Button zeigt, wie viele Angebote rausgehen, zum Beispiel
+   **12 Angebote senden**, und eine Übersicht zeigt, was sie wert sind. Auf
+   Vinted ist das ein Angebot pro neuem Liker. Auf eBay ist es ein Angebot
+   pro Anzeige, das alle erreicht, die sie beobachten.
+
+Das Angebot ist der Preis des Artikels minus dein Rabatt, aber nie unter
+deinem Mindestpreis. Ein selbst eingetippter Preis muss mindestens deinem
+Mindestpreis entsprechen und unter dem Artikelpreis liegen; sonst erscheint
+ein Hinweis unter dem Feld, und der Artikel wird nicht gesendet. Liegt dein
+Mindestpreis auf oder über dem Preis eines Artikels, bleibt auch dieser
+außen vor. Hat sich der Preis bis zum Versand geändert und wäre das Angebot
+kein Rabatt mehr, wird dieser Käufer übersprungen.
+
+**Neu scannen** liest erneut und frischt die Liste auf. Während Angebote
+rausgehen, zeigt ein Fortschrittsbalken, wie viele gesendet, übersprungen und
+fehlgeschlagen sind, und **Stopp** beendet den Durchlauf.
+
+Rabatt, Mindestpreis und Nachricht werden beim Senden in diesem Browser
+gespeichert. Voreinstellungen gibt es für diesen Tab nicht.
+
+## Eingebaute Schutzmechanismen
+
+- **Ein Angebot pro Liker und Artikel.** Wer für einen Artikel schon ein
+  Angebot bekommen hat, bekommt 30 Tage lang kein weiteres, egal wie oft du
+  scannst. SaleLinx merkt sich das in deinem Browser.
+- **eBays eigene Grenzen.** eBay erlaubt ein Angebot pro Anzeige alle 48
+  Stunden. Seine Angebote gelten 2 Tage, und Käufer können kein Gegenangebot
+  machen.
+- **Eins nach dem anderen.** Vinted-Angebote gehen mit Abstand raus, über
+  dieselbe Warteschlange wie deine anderen Vinted-Aufträge. Bittet Vinted
+  SaleLinx, langsamer zu machen, pausiert der Auftrag und läuft weiter,
+  sobald die Wartezeit um ist. eBay-Angebote werden etwa alle anderthalb
+  Sekunden gesendet. Bei **Alle** kommt eBay zuerst, dann Vinted.
+- **Wenn eBay Nein sagt.** Eine Anzeige, die laut eBay schon ein Angebot hat
+  oder niemanden zum Anschreiben, zählt als übersprungen. Erreichst du eBays
+  Angebotslimit, musst du neu verbinden oder erlaubt deine eBay-Seite solche
+  Angebote nicht, stoppt der eBay-Teil des Durchlaufs.
+- **Läuft im Hintergrund.** Der Auftrag läuft weiter, wenn du das Panel
+  schließt, und du kannst ihn in der Warteschlange pausieren oder abbrechen.
+  Lass dabei einen Vinted-Tab offen, weil Vinted-Angebote darüber gesendet
+  werden. eBay-Angebote brauchen keinen eBay-Tab.
+
+## Statistiken
+
+Oben im Tab siehst du, wie die Angebote laufen:
+
+- **Angebote gesendet** in den letzten 30 Tagen. Auf eBay zählt jede Anzeige,
+  zu der du ein Angebot geschickt hast, einmal.
+- **Verkaufte Artikel** unter den Artikeln, zu denen du Angebote geschickt
+  hast.
+- **Verkaufsrate**, verkaufte Artikel im Verhältnis zu gesendeten Angeboten.
+
+**Kürzlich gesendet** listet deine letzten 30 Angebote mit dem Käufer (auf
+eBay, wie viele Käufer es erreicht hat), dem Preis des Artikels und deinem
+Angebot auf.
 
 ## Tipps
 
@@ -43,3 +125,20 @@ und zu den Abostufen findest du in der
 - Prüfe bei teureren Artikeln das Feld **Angebot** und trage einen eigenen
   Preis ein, wenn der Prozentsatz zu großzügig ist.
 - Lass einen Vinted-Tab offen, bis der Durchlauf fertig ist.
+
+## Tarif und Zugriff
+
+Angebote senden funktioniert auf Vinted und eBay und braucht dein in
+SaleLinx verknüpftes Konto auf diesem Marktplatz. Fehlt es, zeigt der Tab
+einen Button **Konto verknüpfen**. Öffnen und scannen kannst du in jedem
+Tarif. Zum Senden brauchst du **Pro oder Business**: In Basis, Starter und
+der kostenlosen Testphase fordert dich der Sende-Button zum Upgrade auf.
+
+## Nächste Schritte
+
+- [Angebote automatisch annehmen](/docs/automate/auto-offers) - nimm
+  eingehende Angebote oberhalb deiner Schwelle automatisch an.
+- [Angebote](/docs/buyers/offers) - Angebote von Hand annehmen, mit
+  Gegenangebot beantworten oder ablehnen.
+- [Lagerhüter](/docs/automate/dead-stock) - finde die Artikel, die am meisten
+  einen Schubs brauchen.

@@ -7,41 +7,255 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['stock muerto', 'estadísticas', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Stock muerto
 
 **Stock muerto** puntúa cada anuncio activo de tu tienda según su
-antigüedad, sus vistas y sus me gusta, y lo clasifica en
-cuatro niveles de salud: **Stock muerto**, **Estancado**, **Lento** y
-**Saludable**. Saca a la luz los artículos que inmovilizan capital sin
-generar ventas, para que decidas si bajar el precio, republicarlos o
-eliminarlos.
+antigüedad, sus vistas y sus me gusta, y coloca en un tablero los que no
+se venden. Saca a la luz los artículos que inmovilizan capital sin generar
+ventas, para que decidas si bajar el precio, republicarlos o eliminarlos.
 
-Stock muerto es una vista de la pestaña
-[Estadísticas](/docs/inventory/analytics): abre **Estadísticas** en la
-barra lateral del panel y luego **Stock muerto** en la fila de vistas
-de arriba.
+Stock muerto es una vista dentro de
+[Estadísticas](/docs/inventory/analytics). Abre **Estadísticas** en la
+barra lateral del panel y luego **Stock muerto** en la fila de vistas de
+arriba. La tarjeta **Antigüedad del stock** del resumen de Estadísticas
+también lleva aquí.
 
-Los umbrales son distintos en Depop, Vinted y eBay, y los anuncios
-vendidos, ocultos y en borrador no se tienen en cuenta.
+Stock muerto funciona con anuncios de Depop, Vinted y eBay.
+
+## Cuándo usarlo
+
+- Tu tienda es tan grande que no puedes localizar a ojo los artículos
+  estancados.
+- Quieres hacer una revisión periódica antes de publicar stock nuevo.
+- Vas a configurar las [bajadas de precio](/docs/automate/price-drops) y
+  quieres elegir los candidatos adecuados.
+- Quieres saber cuánto dinero tienes parado en stock que difícilmente se
+  va a vender.
+
+## Cómo funciona la clasificación
+
+Cada anuncio activo se coloca en uno de cuatro niveles. Los umbrales
+cambian según la marketplace, porque cada una tiene niveles de interacción
+distintos. Estos son los valores por defecto; los **Ajustes de stock
+muerto** (ver más abajo) te permiten cambiarlos.
+
+**Depop**
+
+- **Muerto**: 21 días o más, y menos de 5 me gusta o menos de 30 vistas.
+- **Estancado**: 10 días o más, y menos de 5 me gusta o menos de 30
+  vistas.
+- **Lento**: 5 días o más, y menos de 3 me gusta o menos de 15 vistas.
+- **Saludable**: todo lo que supere esos mínimos.
+
+**Vinted**
+
+- **Muerto**: 30 días o más, y menos de 5 me gusta o menos de 40 vistas.
+- **Estancado**: 14 días o más, y menos de 5 me gusta o menos de 40
+  vistas.
+- **Lento**: 7 días o más, y menos de 3 me gusta o menos de 20 vistas.
+- **Saludable**: todo lo que supere esos mínimos.
+
+**eBay**
+
+Los anuncios de eBay siguen activos hasta que se venden, así que tardan
+más en considerarse antiguos. eBay tiene seguidores en lugar de me gusta,
+y sus vistas cubren los últimos 90 días. Pocos compradores siguen un
+anuncio, así que en eBay las dos cifras tienen que ser bajas.
+
+- **Muerto**: 60 días o más, y menos de 2 seguidores y menos de 60 vistas.
+- **Estancado**: 30 días o más, y menos de 2 seguidores y menos de 60
+  vistas.
+- **Lento**: 14 días o más, y menos de 1 seguidor y menos de 30 vistas.
+- **Saludable**: todo lo que supere esos mínimos.
+
+Si eBay no da la cifra de vistas de un anuncio, se juzga solo por los
+seguidores. Las subastas nunca se marcan, porque terminan solas.
+
+Los anuncios vendidos, ocultos y en borrador quedan excluidos. La
+antigüedad se cuenta desde la fecha en que se creó el anuncio en la
+marketplace, no desde el último refresco o cambio de precio. Un artículo
+republicado cuenta como nuevo, porque al republicar se crea un anuncio
+nuevo.
+
+<Callout variant="tip" title="¿Por qué dos umbrales (me gusta O vistas)?">
+Un anuncio con 50 vistas y cero me gusta falla de forma distinta a uno
+con 5 me gusta y ninguna vista. Cualquiera de las dos cosas es una señal
+de alarma. En Depop y Vinted, el «o» detecta los dos tipos de fallo.
+Puedes cambiarlo para cada marketplace en los Ajustes de stock muerto.
+</Callout>
+
+## Cómo leer el tablero
+
+Arriba, un titular dice cuántos anuncios no se están vendiendo, por
+ejemplo «18 anuncios no se venden», y debajo cuánto dinero inmovilizan y
+la antigüedad del más antiguo, como «420 £ inmovilizados &middot; el más
+antiguo: 64 días». Si vendes en más de una moneda, ves un total por cada
+una. Cuando nada supera tus límites, pone **Todo se está vendiendo bien**.
+
+Debajo, el tablero tiene cuatro columnas:
+
+- **Muerto**: «Antiguos y casi sin atención. Son los que más ayuda
+  necesitan.»
+- **Estancado**: «Se hacen viejos y los compradores pierden interés.»
+- **Lento**: «Anuncios nuevos con un comienzo tranquilo.»
+- **Precio rebajado**: anuncios que descansan después de un **-10 %**. Ver
+  Precio rebajado más abajo.
+
+Cada columna muestra cuántos anuncios contiene y cuánto suman, con los más
+antiguos primero. Al principio muestra ocho tarjetas; un botón como
+**Mostrar 4 más** abre el resto. Una tarjeta muestra la foto del anuncio,
+el título, el precio, la antigüedad, las vistas y los me gusta
+(seguidores en eBay). Los anuncios saludables no aparecen en el tablero.
+
+Los botones de marketplace de encima del tablero (**Todos**, o Depop,
+Vinted o eBay) filtran toda la página, titular incluido.
+
+Haz doble clic en cualquier tarjeta para abrir el anuncio en la
+marketplace.
+
+## Qué puedes hacer
+
+Cada tarjeta tiene tres botones:
+
+- **-10 %**: baja al momento el precio del anuncio en la marketplace un
+  10 %. Ver «Precio rebajado» más abajo.
+- **Republicar**: abre la ventana de Republicar con ese anuncio. Consulta
+  [Republicar](/docs/inventory/relist).
+- **Eliminar**: elimina el anuncio en la marketplace (en eBay lo
+  finaliza). El primer clic cambia el botón a **Clic para confirmar**; haz
+  clic otra vez en unos segundos para seguir adelante.
+
+**-10 %** no se ofrece en los anuncios de eBay con variaciones.
+
+**-10 %** y **Eliminar** cambian tus anuncios reales, así que úsalos con
+cabeza. Los cambios en anuncios de Depop y Vinted pasan por una pestaña
+abierta de esa marketplace, en cualquier ventana.
+
+### Una columna entera
+
+Cuando una columna tiene más de un anuncio, los botones de la parte
+superior actúan sobre todos, con el número en cada uno: **Republicar
+todos**, **-10 % a todos** y **Eliminar todos**. Los anuncios que ya están
+esperando otra tarea se quedan fuera.
+
+- **Republicar todos** abre la ventana de Republicar con los anuncios de la
+  columna.
+- **-10 % a todos** pregunta primero («¿Bajar un 10 % 18 anuncios?»): los
+  nuevos precios se aplican al momento, y los anuncios pasan a **Precio
+  rebajado** durante 7 días. Haz clic en **Bajar un 10 %** para seguir.
+- **Eliminar todos** también pregunta primero, porque los anuncios salen de
+  sus marketplaces para siempre.
+
+Si la columna abarca varias marketplaces, la ventana tiene un botón para
+cada una para que puedas dejar alguna fuera. Los anuncios de una
+marketplace sin ninguna pestaña abierta se quedan fuera, y la ventana te
+dice que abras una pestaña para incluirlos. Las dos acciones se ejecutan
+en segundo plano a través de la [cola](/docs/getting-started/queue).
+
+### Varios anuncios
+
+Haz clic en una tarjeta para seleccionarla, arrastra por varias o usa
+Mayús y clic para seleccionar todas las que haya en medio. Luego pulsa
+**Republicar seleccionados** en la barra que aparece para abrir la ventana
+de Republicar con todas. **Borrar** vacía la selección.
+
+### Precio rebajado
+
+Después de un **-10 %**, el anuncio sale de su columna y descansa en
+**Precio rebajado** durante 7 días, así ves cómo tu lista de tareas se
+acorta. Su tarjeta lleva una etiqueta con el tamaño de la rebaja y cuándo
+se hizo; pasa el ratón por encima para ver el precio anterior y el nuevo y
+cuántos días quedan. Un segundo **-10 %** dentro de esos 7 días se suma al
+primero (la etiqueta pasa a decir -19 %) y reinicia los 7 días.
+
+Mientras descansa, el anuncio no cuenta en el titular ni en el dinero
+inmovilizado. Si a los 7 días sigue sin venderse, vuelve a su columna.
+
+## Ajustes de stock muerto
+
+**Ajustes de stock muerto** está en **Ajustes**, dentro de **Ajustes
+avanzados**. Tiene una cuadrícula para cada una de Depop, Vinted y eBay,
+con una fila para **Muerto**, **Estancado** y **Lento** y estas columnas:
+
+- **Días publicado**: cuánto tiempo tiene que llevar un anuncio.
+- **Me gusta bajo** (**Seguidores bajo** en eBay) y **Vistas bajo**: cómo
+  de bajas tienen que ser sus cifras.
+
+En **Marcar un anuncio cuando**, elige **Una de las cifras es baja** o
+**Las dos cifras son bajas** para esa marketplace. Un anuncio toma el
+primer nivel que cumple, empezando por Muerto. Deja los días vacíos para
+desactivar un nivel (la casilla muestra **No**), o deja vacíos los me
+gusta y las vistas para marcar solo por antigüedad.
+
+El preajuste **Predeterminado** contiene las cifras de arriba. Cambia
+cualquiera y podrás guardar tu propio preajuste.
+
+## De dónde salen los datos
+
+Stock muerto usa los mismos datos de anuncios que **Mis anuncios**, que
+SaleLinx mantiene sincronizados en segundo plano mientras el panel está
+abierto.
+
+Si SaleLinx todavía no ha registrado las vistas o los me gusta de un
+anuncio, los cuenta como cero, así que un anuncio antiguo puede aparecer
+marcado hasta que la siguiente sincronización los rellene.
+
+El botón de recargar de encima del tablero (**Recargar los datos de
+anuncios desde tus marketplaces** al pasar el ratón) trae datos nuevos de
+tus marketplaces y vuelve a clasificarlo todo, en lugar de esperar a la
+sincronización en segundo plano. Úsalo después de una racha de ventas o de
+cambios de precio, cuando las cifras van por detrás de cómo está tu tienda
+en realidad.
+
+## Rutina recomendada
+
+Una revisión semanal que usa Stock muerto para poner en marcha las demás
+herramientas:
+
+1. Abre **Estadísticas**, luego **Stock muerto**, y mira cuánto dinero
+   tienes parado.
+2. Empieza por la columna **Muerto**. Para cada anuncio:
+   - Si todavía quieres vender al precio actual, usa **Republicar** para
+     darle una fecha de publicación nueva.
+   - Si el precio es demasiado alto, pulsa **-10 %**, o añádelo a las
+     [bajadas de precio](/docs/automate/price-drops) para rebajarlo según
+     un calendario.
+   - Si ya has probado las dos cosas, usa **Eliminar** y libera el hueco
+     para stock nuevo.
+3. Pasa a la columna **Estancado** y dale a esos anuncios un empujón más
+   suave con [Refrescar](/docs/inventory/refresh).
+4. Deja los anuncios de **Lento** hasta la siguiente revisión; son
+   demasiado recientes para actuar.
 
 ## Consejos
 
-- Las acciones de columna afectan también a las tarjetas que aún no se
-  muestran: ábrelas antes de hacer clic.
+- **Republicar todos**, **-10 % a todos** y **Eliminar todos** de una
+  columna afectan también a las tarjetas que aún no se muestran, así que
+  ábrelas antes de hacer clic.
 - Usa los botones de marketplace para revisar una tienda cada vez.
-- Después de un **-10%**, dale 7 días al anuncio antes de bajar más.
-- Eliminar no se puede deshacer. Republica si todavía quieres vender el
-  artículo.
+- Después de un **-10 %**, dale sus 7 días al anuncio antes de bajar más.
+- **Eliminar** no se puede deshacer. Usa **Republicar** antes si todavía
+  quieres vender el artículo.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/automate/dead-stock) para los umbrales
-detallados por marketplace (Depop, Vinted y eBay), cómo leer el
-tablero y el capital bloqueado, las acciones por anuncio y por
-columna, la columna de precio rebajado, los ajustes de Stock muerto,
-cómo se obtienen los datos, el flujo semanal de triaje recomendado y
-los planes que lo incluyen.
-</Callout>
+## Plan y acceso
+
+Stock muerto está incluido en **Starter, Pro y Business**, y en la prueba
+gratuita, que tiene las mismas funciones que Starter. Sin uno de esos
+planes, la vista de Stock muerto sigue mostrando cuántos anuncios no se
+venden y el dinero que inmovilizan, pero las tarjetas salen difuminadas y
+cualquier botón abre los planes. El resto de Estadísticas está en todos
+los planes.
+
+## Siguientes pasos
+
+- [Estadísticas](/docs/inventory/analytics): tus ventas, beneficios y
+  stock en todas las marketplaces, con Stock muerto como una de sus vistas.
+- [Bajadas de precio](/docs/automate/price-drops): programa rebajas para
+  los artículos que marques aquí.
+- [Refrescar](/docs/inventory/refresh): un empujón de visibilidad más suave
+  para los artículos estancados.
+- [Republicar](/docs/inventory/relist): la herramienta adecuada para los
+  artículos de stock muerto.

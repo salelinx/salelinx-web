@@ -7,43 +7,257 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['estadísticas', 'ventas', 'beneficio', 'impuestos', 'cuentas', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Estadísticas
 
-La pestaña **Estadísticas** muestra cómo va tu tienda en Depop, Vinted
-y eBay. SaleLinx lee el historial de ventas de cada marketplace y lo
-reúne en un solo sitio: lo que has vendido, lo que te queda después de
-costes y gastos, qué marketplaces y marcas rinden más, y cómo va tu
-año para los impuestos.
+**Estadísticas** muestra cómo va tu tienda en Depop, Vinted y eBay. Lee tu
+historial de ventas de cada marketplace y lo reúne en un solo sitio: qué has
+vendido, con cuánto te has quedado después de costes y gastos, qué
+marketplace y qué marcas rinden más, y cómo pinta tu año a efectos de
+impuestos.
 
-Tiene cuatro vistas: **Resumen**, **Comparar**, **Cuentas** y **Stock
-muerto** (consulta [Stock muerto](/docs/automate/dead-stock)). El
-botón **Costes** sirve para anotar lo que pagaste por los artículos
-vendidos y por los que siguen en stock, y ver tu beneficio real.
-Resumen, Comparar y Cuentas están en todos los planes; en Pro y
-Business también puedes crear tus propias páginas.
+Ábrela desde **Estadísticas** en la barra lateral del panel. Arriba tiene
+cuatro vistas en una fila: **Resumen**, **Comparar**, **Cuentas** y **Stock
+muerto**. En Pro y Business puedes añadir tus propias páginas a esa fila
+(consulta *Tus propias páginas* más abajo).
 
-Tus ventas se quedan en este navegador. Los costes y gastos que anotas
-se guardan en tu cuenta de SaleLinx.
+## De dónde salen tus ventas
+
+Al abrir la pestaña se traen las ventas nuevas si ha pasado un tiempo desde
+la última lectura: 30 minutos para Depop, una hora para Vinted y seis horas
+para eBay. **Actualizar** lee antes, aunque Vinted se lee como mucho cada 10
+minutos y eBay cada 15. Las marketplaces desactivadas en **Ajustes** no se
+leen. Una línea arriba dice cuándo se leyeron tus ventas por última vez, como
+**Ventas actualizadas hace 5m**.
+
+- **Depop**: se lee de tus recibos de Depop.
+- **Vinted**: se lee de tus pedidos vendidos.
+- **eBay**: se lee de tus pedidos abiertos de eBay a través de tu cuenta de
+  eBay vinculada. eBay solo comparte los pedidos pagados y aún no entregados,
+  de los últimos 30 días. Abre Estadísticas o
+  [Etiquetas](/docs/buyers/labels) mientras una venta está pendiente de envío,
+  y SaleLinx la conserva a partir de entonces. Las ventas de eBay anteriores a
+  que empezaras a usar SaleLinx no aparecen.
+
+La primera lectura empieza por tus ventas más recientes. Un historial largo
+de Depop o Vinted llega a lo largo de varias visitas en lugar de de una vez,
+y la pestaña lo indica («Aún están llegando ventas antiguas de Vinted»). Las
+ventas ya leídas se quedan en la pestaña, haya o no una pestaña de la
+marketplace abierta.
+
+Para traer ventas nuevas de Depop y Vinted, SaleLinx necesita esa
+marketplace abierta en una pestaña y que hayas iniciado sesión en la cuenta
+vinculada a SaleLinx. Cuando no puede leer una marketplace, la línea de
+estado dice por qué, por ejemplo «Abre Vinted en una pestaña para traer las
+ventas nuevas» o «Inicia sesión en Depop para traer las ventas nuevas».
+
+**Qué cuenta una venta.** En Depop es lo que Depop te paga. En Vinted es el
+precio del artículo, ya que el comprador paga la comisión de Vinted y el
+envío. En eBay es el precio del artículo menos la comisión por valor final de
+eBay, o el precio completo del artículo si eBay no indica la comisión. Las
+ventas canceladas y reembolsadas se excluyen en todas partes. Una venta que
+aún no se ha enviado cuenta igualmente, con una etiqueta **Pendiente**.
+
+## Elegir qué ves
+
+Encima de cada vista:
+
+- **Periodo**: **7 d**, **30 d**, **90 d** o **12 m**, o en **Más**: **Este
+  mes**, **Este año**, **Desde el principio** y **Fechas a elegir**.
+- **Comparar con**: cada cambio se mide frente al periodo justo anterior, o
+  frente a las mismas fechas del año pasado. Cada cifra dice cuál (por ejemplo
+  «vs antes»).
+- **Marketplace**: **Todas**, o una sola marketplace.
+- **Moneda**: los totales nunca mezclan monedas y no se convierte nada. Si
+  vendes en más de una, elige cuál quieres ver.
+
+**Exportar CSV** descarga las ventas del periodo y la marketplace que estás
+viendo.
+
+## Resumen
+
+El Resumen es la lectura rápida de tu tienda:
+
+- **Beneficio neto**: ingresos menos los costes que has añadido y tus gastos,
+  con tu margen y el retorno sobre el coste. Indica cuántas ventas tienen
+  coste («Costes añadidos en 12 de 40 ventas»), porque el beneficio sale
+  demasiado alto hasta que todas lo tienen.
+- **Cifras clave**: **Ingresos**, **Artículos vendidos**, **Venta media**,
+  **Tasa de venta** (artículos vendidos frente a vendidos más los que siguen
+  publicados), **Mediana de días hasta la venta** y **Valor del stock
+  publicado**, cada una con un pequeño gráfico de cómo se ha ido formando en
+  el periodo.
+- **Para que lo sepas**: hasta cuatro frases sencillas elegidas de tus propias
+  ventas y stock, como que los ingresos de una marketplace se están moviendo,
+  tu mejor día de la semana, stock con un precio por debajo de lo que pagaste
+  o artículos publicados desde hace más de 90 días.
+- **Objetivo mensual**: tu progreso y ritmo hacia un objetivo de ingresos o
+  beneficio para el mes. Configúralo en **Ajustes** &gt; **Ajustes avanzados**
+  &gt; **Ajustes de Estadísticas**.
+- **Ingresos por plataforma**, **Reparto por plataforma** y **Adónde fue el
+  dinero**: desde lo que vendiste hasta lo que te quedaste.
+- **Mejores marcas**: qué marcas ganan más y a qué velocidad se venden.
+- **Antigüedad del stock**: tus anuncios publicados según el tiempo que
+  llevan. Lo que pasa de 90 días enlaza a Stock muerto.
+- **Dónde compras**: beneficio según dónde compraste tus artículos, una vez
+  que has añadido dónde (consulta *Costes* más abajo).
+- **Ventas recientes**: tus últimas ventas. Haz clic en la tarjeta para verlas
+  todas, añadir costes o marcar una venta como **Personal** (vaciar tu propio
+  armario en lugar de comerciar, que Cuentas deja fuera).
+
+Haz clic en cualquier tarjeta para abrirla entera, con un gráfico sobre el que
+puedes pasar el ratón para leer cada valor.
+
+## Comparar
+
+Comparar pone tus marketplaces una al lado de otra. Necesita al menos dos
+marketplaces activadas en **Ajustes** &gt; **Plataformas**.
+
+- **Marcador**: todas las marketplaces con las mismas cifras, con la mejor
+  señalada.
+- **A lo largo del tiempo**: una línea por marketplace.
+- **Días hasta la venta por marca**: qué marcas se venden antes y dónde.
+- **Dónde se vendieron los artículos publicados en varias**: en los artículos
+  publicados en más de una marketplace, en cuál se vendieron.
+- **Publicados y vendidos**: anuncios nuevos frente a artículos vendidos en
+  cada marketplace. Publicar más de lo que vendes acumula stock; vender más de
+  lo que publicas lo reduce.
+- **Interacción**: media de vistas, me gusta y ofertas por anuncio publicado,
+  tal como las indica cada marketplace.
+
+## Cuentas
+
+Cuentas muestra tu año mes a mes, listo para tu declaración de impuestos o tu
+gestor.
+
+- **Año**: el año fiscal del Reino Unido (del 6 de abril al 5 de abril) o el
+  año natural. El año fiscal británico se ofrece con las ayudas fiscales del
+  Reino Unido activadas.
+- **Mes a mes**: los ingresos por ventas de cada mes y el beneficio después de
+  costes y gastos, con los totales del año.
+- **Calendario de ventas**: qué días hiciste una venta.
+- **Gastos**: añade costes que no son un solo artículo: **Envíos y embalaje**,
+  **Comisiones y destacados**, **Herramientas y suscripciones**,
+  **Desplazamientos**, **Kilometraje** y **Otros**. Kilometraje calcula el
+  importe a partir de la distancia y una tarifa, partiendo de los 45p por
+  milla de HMRC en el Reino Unido o de la tarifa estándar del IRS en
+  Estados Unidos. En otros países escribes tú la tarifa.
+- **Exportar contabilidad (CSV)**: un archivo con todas las ventas y gastos
+  del año, para tus registros o tu gestor. Las ventas personales se excluyen.
+
+### Ayudas fiscales
+
+Con las ayudas fiscales activadas, Cuentas muestra además:
+
+- **Exención por actividad comercial (R. U.)**: compara deducir tus costes
+  reales con acogerte a la exención, y señala la opción que te deja menos
+  beneficio imponible.
+- **Declaración de las plataformas**: lo cerca que está cada marketplace de
+  declarar tus ventas a Hacienda. En el Reino Unido y la UE eso ocurre a
+  partir de 30 ventas o 2000 &euro; (unas 1700 &pound;) en un año natural. En
+  Estados Unidos se envía un formulario 1099-K cuando superas 20 000 $ y 200
+  ventas, y algunos estados declaran con menos. Que te declaren no significa
+  por sí solo que debas impuestos.
+- **Resumen para la declaración** (Reino Unido y Estados Unidos): tu año
+  organizado como lo piden las páginas de autónomos de tu Self Assessment o el
+  Schedule C.
+
+Elige dónde pagas impuestos en **Ajustes** &gt; **Ajustes avanzados** &gt;
+**Ajustes de Estadísticas**, en **Ayudas fiscales**: **Según mi moneda**,
+**Reino Unido**, **Unión Europea**, **Estados Unidos** o **Desactivadas**.
+
+<Callout variant="warn" title="Una guía, no asesoramiento fiscal">
+Cuentas solo incluye lo que SaleLinx conoce: las ventas que ha leído y los
+costes y gastos que has añadido. Comprueba tus cifras antes de presentar la
+declaración y consulta a un gestor si tienes dudas.
+</Callout>
+
+## Stock muerto
+
+**Stock muerto** es la cuarta vista de la fila. Puntúa cada anuncio publicado
+según su antigüedad, vistas y me gusta, y ordena los que no se venden en un
+tablero donde puedes bajar el precio, republicarlos o eliminarlos. Consulta
+[Stock muerto](/docs/automate/dead-stock).
+
+## Costes: lo que pagaste
+
+El beneficio solo es tan bueno como los costes que hay detrás. **Costes**, en
+la parte superior de cada vista, abre una lista con dos lados y muestra
+cuántos quedan por añadir:
+
+- **Artículos vendidos**: ventas todavía sin coste. Escribe lo que pagaste por
+  cada una.
+- **En stock**: tus anuncios publicados. Añade lo que pagaste mientras un
+  artículo está publicado, y la venta toma ese coste cuando se vende, así que
+  su beneficio es correcto desde el principio. Un artículo publicado en varias
+  marketplaces es una sola fila, y su coste va con él a la marketplace donde
+  se venda.
+
+¿Compraste un lote? Marca los artículos que incluye, escribe lo que pagaste en
+total y pulsa **Repartir el coste** para dividirlo entre ellos.
+
+Junto a cada coste puedes anotar dónde compraste el artículo (**Comprado
+en**), como una tienda solidaria o un mercadillo. Elige un sitio que ya hayas
+usado o escribe uno nuevo. **Dónde compras**, en el Resumen, muestra después
+qué sitios rinden más.
+
+## Tus propias páginas
+
+En **Pro** y **Business** puedes crear tus propias páginas de Estadísticas con
+widgets: todas las tarjetas de Resumen, Comparar y Cuentas, más un widget
+personalizado en el que eliges qué contar (como ingresos, beneficio o
+artículos), cómo dividirlo (tiempo, marketplace, marca, categoría, talla o
+lugar de compra) y cómo mostrarlo (un número, un gráfico o una tabla).
+
+- **Nueva página** empieza una página vacía o a partir de una copia de
+  Resumen, Comparar o Cuentas.
+- **Personalizar** permite añadir, quitar, redimensionar y arrastrar widgets.
+  En una vista integrada primero hace una copia, para que la original siga
+  como está.
+- Cada página tiene su propio periodo y marketplace, y un widget puede tener
+  los suyos.
+
+Puedes tener hasta 12 páginas, con hasta 30 widgets en cada una. Tus páginas
+se guardan en este navegador, así que no te siguen a otro ordenador.
+
+En los demás planes, **Nueva página** y **Personalizar** muestran un candado.
+Si tu plan cambia, las páginas que creaste se quedan en la fila pero
+difuminadas, y vuelven cuando mejoras de plan.
+
+## Dónde se guardan tus datos
+
+Tus ventas se leen de las marketplaces y se guardan en este navegador, por
+separado para cada cuenta de SaleLinx, así que una segunda cuenta en el mismo
+ordenador nunca ve las cifras de la primera. Los costes, dónde compraste los
+artículos, las marcas de personal y los gastos que escribes también se copian
+en tu cuenta de SaleLinx, así que te siguen a otro ordenador. Para que lo
+sepas se calcula en tu navegador.
 
 ## Consejos
 
-- Anota lo que pagaste en **En stock** mientras el artículo sigue
-  publicado, para que el beneficio sea correcto al venderse.
-- En eBay, abre Estadísticas o Etiquetas mientras el pedido está
-  pendiente de envío; si no, la venta se pierde.
-- Marca como **Personal** lo que vendes de tu propio armario para que
-  Cuentas lo deje fuera.
-- Las ventas se guardan en este navegador: descarga de vez en cuando
-  **Exportar contabilidad (CSV)**.
+- Añade lo que pagaste en **En stock** mientras los artículos siguen
+  publicados, para que el beneficio sea correcto en cuanto se vendan.
+- En eBay, abre Estadísticas o Etiquetas mientras haya pedidos pendientes de
+  envío, o esas ventas se perderán.
+- Marca las ventas de vaciar tu propio armario como **Personal** para que
+  Cuentas las deje fuera.
+- Las ventas se guardan en este navegador, así que descarga **Exportar
+  contabilidad (CSV)** de vez en cuando para tus registros.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/inventory/analytics) para saber de dónde
-salen las ventas de cada marketplace (incluido el plazo de 30 días de
-eBay), el periodo, la comparación y la moneda, cada vista en detalle,
-las ayudas fiscales, los gastos y el kilometraje, la exportación CSV,
-los costes, las páginas propias y dónde se guardan tus datos.
-</Callout>
+## Plan y acceso
+
+Las vistas **Resumen**, **Comparar** y **Cuentas** están en todos los planes,
+también sin suscripción. **Stock muerto** está en Starter, Pro y Business, y en
+la prueba gratuita. Tus propias páginas están en Pro y Business. Consulta la
+[página de precios](/pricing) para ver qué incluye cada plan.
+
+## Siguientes pasos
+
+- [Stock muerto](/docs/automate/dead-stock): actúa sobre los anuncios que no
+  se venden.
+- [Mis anuncios](/docs/inventory/listings): los anuncios de los que
+  Estadísticas lee tu stock.
+- [Etiquetas](/docs/buyers/labels): envía tus ventas y, de paso, conserva los
+  pedidos de eBay en Estadísticas.

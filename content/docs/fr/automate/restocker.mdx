@@ -7,43 +7,261 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['restockeur', 'stock', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Restockeur
 
-Le Restockeur garde votre stock cohérent entre les marketplaces. Il
-gère deux scénarios&nbsp;:
+Le Restockeur garde votre stock juste entre les marketplaces. Il gère deux
+scénarios&nbsp;:
 
-1. **Vendeur Vinted multi-quantité.** Vous avez 3 exemplaires d'un
-   t-shirt. Réglez-le sur 2 remises en vente&nbsp;: à chacune des deux
-   premières ventes, le Restockeur republie une nouvelle annonce Vinted
-   pour l'exemplaire suivant. La troisième vente clôt l'article.
-2. **Articles liés.** Le même article est publié sur Depop et Vinted
-   et [lié](/docs/automate/linking). Les deux côtés partagent un seul
-   compteur de stock. Quand le dernier exemplaire se vend d'un côté, le
-   Restockeur retire l'autre côté pour éviter une double vente.
+1. **Vendeur Vinted multi-quantité.** Vous avez 3 exemplaires d'un t-shirt.
+   Réglez-le sur **2 restocks**&nbsp;: à chacune des deux premières ventes, le
+   Restockeur republie une nouvelle annonce Vinted pour l'exemplaire suivant,
+   et l'article reste en ligne sans que vous fassiez rien. La troisième vente
+   le clôt.
+2. **Articles liés.** Le même article est publié sur Depop et Vinted et
+   [lié](/docs/automate/linking). Les deux côtés partagent un seul compteur de
+   stock. Quand le dernier exemplaire se vend d'un côté, le Restockeur retire
+   l'autre côté pour que vous ne vendiez pas deux fois le même article.
 
-Seules les annonces Vinted sont republiées. Sur Depop, SaleLinx
-inscrit votre stock dans le champ de quantité de Depop, qui garde
-l'annonce en ligne jusqu'à épuisement. Le Restockeur est réservé au
-forfait **Business** et ne fonctionne qu'avec des annonces
-sauvegardées dans le cloud.
+Seules les annonces Vinted sont republiées. Vinted n'a pas de champ quantité,
+donc une nouvelle annonce est le seul moyen de garder un article en ligne.
+Sur Depop, SaleLinx inscrit plutôt votre stock dans le champ quantité de
+Depop, et Depop garde l'annonce en ligne jusqu'à épuisement.
+
+Le Restockeur fonctionne avec les annonces Depop et Vinted, pas eBay. Il
+n'est pas le seul à retirer une annonce liée&nbsp;: depuis la version 1.2.2,
+SaleLinx le fait aussi pour les annonces liées quand le Restockeur est
+désactivé ou arrêté, et pour la copie eBay d'une annonce. Voir
+[Liaison](/docs/automate/linking).
+
+## Où le trouver
+
+L'onglet **Restockeur** du panneau sert à choisir ce que vous suivez&nbsp;:
+
+- **Ouvrir le Restockeur** ouvre le Restockeur lui-même (voir «&nbsp;Lancer le
+  Restockeur&nbsp;» ci-dessous). Pendant qu'il tourne, un bouton **Arrêter**
+  apparaît aussi ici.
+- **Exporter le stock** et **Importer le stock** font sortir et entrer vos
+  nombres de restocks sous forme de fichier CSV.
+- **Ajouter des articles** liste vos annonces sauvegardées dans le cloud qui
+  ne sont pas encore suivies, les vendues comprises. Une paire liée apparaît
+  sur une seule ligne avec les deux logos.
+- **Articles suivis** liste tout ce qui est suivi, avec un nombre de
+  **Remises en vente** sur chaque ligne, un interrupteur marche/arrêt et un
+  bouton &times;. Désactiver une ligne la retire des articles suivis mais
+  garde son nombre, elle retourne donc dans Ajouter des articles&nbsp;; &times;
+  la retire et remet le nombre à zéro. Les deux s'appliquent aussi à son
+  annonce liée. **Tout sélectionner** et **Retirer la sélection** agissent sur
+  plusieurs lignes à la fois.
+- Les deux listes permettent la recherche et le filtre par marketplace ou par
+  articles liés et non liés. Elles n'affichent que les annonces des comptes
+  liés à SaleLinx.
+- **Brouillons (verrouillés)** apparaît quand certaines de vos annonces
+  sauvegardées dans le cloud sont des brouillons (voir ci-dessous).
+
+## Ajouter un article
+
+Un article doit être [sauvegardé dans le cloud](/docs/inventory/cloud-sync)
+avant de pouvoir être suivi, car les republications sont reconstruites à
+partir de la copie cloud. Ensuite, au choix&nbsp;:
+
+- **Depuis Mes annonces**&nbsp;: activez **Restock** sur la ligne d'une annonce
+  active et indiquez le nombre de restocks dans la colonne **Qté**. Les deux
+  sont indépendants&nbsp;: saisir un nombre ne lance pas le suivi tant que
+  l'interrupteur **Restock** n'est pas activé. L'interrupteur est désactivé
+  pour une ligne qui contient une annonce eBay, et une ligne liée demande que
+  toutes ses annonces soient en ligne, pas en brouillon.
+- **Depuis l'onglet Restockeur**&nbsp;: sous **Ajouter des articles**, cliquez sur
+  **Ajouter** à côté d'une annonce, ou cochez-en plusieurs et cliquez sur
+  **Ajouter la sélection**. Les articles ajoutés ainsi démarrent à 1 restock,
+  sauf s'ils avaient déjà un nombre enregistré. Changez-le dans **Articles
+  suivis**.
+
+Le nombre indique combien de fois vous voulez que SaleLinx remette l'article
+en vente après une vente. C'est un de moins que le nombre d'exemplaires que
+vous avez, et il vaut la peine de bien le comprendre&nbsp;:
+
+- **0 restocks** est la valeur par défaut dans Mes annonces, et c'est le cas
+  ordinaire de la pièce unique. L'article reste suivi, Depop l'affiche avec
+  une quantité de 1, et la première vente le clôt et retire l'annonce liée. Il
+  n'est jamais republié.
+- **2 restocks** veut dire 3 exemplaires&nbsp;: deux republications, puis
+  l'article est clos.
+
+### Les brouillons
+
+Les brouillons ne peuvent pas être suivis. Ils restent dans la section
+**Brouillons (verrouillés)** jusqu'à ce que vous les publiiez. Si un
+brouillon avait déjà un nombre de restocks enregistré, il revient
+automatiquement une fois l'annonce en ligne.
+
+### Exporter et importer le stock
+
+**Exporter le stock** télécharge vos articles suivis en CSV avec, pour chaque
+annonce, son identifiant, sa marketplace, son titre, son nombre de restocks
+et si le suivi est activé. Modifiez les nombres dans un tableur, puis utilisez
+**Importer le stock** pour tout appliquer d'un coup. Chaque ligne du fichier
+active le suivi avec son nombre, sauf si le fichier a une colonne enabled,
+auquel cas seules les lignes marquées true sont activées. L'import accepte
+aussi le CSV produit par **Tout exporter** dans Mes annonces.
+
+## Lancer le Restockeur
+
+1. Dans l'onglet **Restockeur**, cliquez sur **Ouvrir le Restockeur**.
+   SaleLinx ouvre la page de vos commandes vendues Vinted dans un nouvel
+   onglet, ou bascule dessus si elle est déjà ouverte, et y affiche le
+   Restockeur&nbsp;: son état, vos articles suivis et ses réglages. Une fois qu'il
+   tourne, le fil **Activité** prend leur place.
+2. Cliquez sur **Démarrer**. Il vous faut un onglet Vinted ouvert, plus un
+   onglet Depop si un article suivi est sur Depop ou lié, tous deux connectés
+   aux comptes liés à SaleLinx. S'il manque quelque chose, le Restockeur vous
+   dit quoi ouvrir au lieu de démarrer.
+3. Il commence par se mettre à jour&nbsp;: il récupère les ventes Depop faites
+   pendant qu'il était arrêté, vérifie chaque annonce Vinted suivie et envoie
+   vos nombres de stock à Depop. Puis il passe en **Surveillance en direct**,
+   et cherche de nouvelles ventes toutes les 60 à 105 secondes par défaut.
+4. Cliquez sur **Arrêter** pour l'arrêter, sur cette page ou dans l'onglet
+   Restockeur du panneau.
+
+Gardez l'onglet du Restockeur ouvert pendant qu'il travaille. Le fermer
+arrête le Restockeur, tout comme un redémarrage de Chrome ou de SaleLinx
+(après une mise à jour, par exemple). Les ventes faites pendant qu'il est
+arrêté sont récupérées la prochaine fois que vous cliquez sur **Démarrer**.
+
+Pendant une republication, la page montre chaque étape en direct&nbsp;: **En
+attente** (seulement si vous avez fixé un délai), **Récupération**,
+**Photos**, **Création brouillon**, **Publication** et **Finalisation**. Le
+fil **Activité** liste les ventes, les restocks, les mises à jour de stock et
+les annonces retirées.
+
+## Comment ça marche (republications Vinted)
+
+1. Une annonce Vinted suivie se vend.
+2. À sa vérification suivante, le Restockeur confirme la vente directement
+   auprès de Vinted au lieu de se fier à un statut en mémoire, puis vérifie
+   encore une fois juste avant de republier.
+3. Il republie une nouvelle copie construite à partir de la copie cloud
+   (titre, description, photos, prix et détails de l'article), avec les
+   modifications de vos réglages (ci-dessous) appliquées.
+4. Le nombre de restocks baisse de 1. Le lien et le suivi passent à la
+   nouvelle annonce.
+5. Une vente sans restock restant clôt l'article au lieu de le republier,
+   vous n'avez donc jamais une annonce en ligne sans stock derrière. Le suivi
+   est alors désactivé pour cet article.
+
+## Comment ça marche (paires liées)
+
+Quand une annonce Depop et une annonce Vinted sont
+[liées](/docs/automate/linking), elles partagent un seul compteur de stock,
+et Depop l'affiche comme quantité de l'annonce. Le Restockeur n'agit sur les
+paires liées que pendant qu'il tourne.
+
+- **Un exemplaire se vend sur Vinted**&nbsp;: l'annonce Vinted est republiée s'il
+  reste des restocks, et la quantité Depop baisse d'autant.
+- **Un exemplaire se vend sur Depop**&nbsp;: Depop baisse lui-même sa quantité et
+  garde l'annonce en ligne, et l'annonce Vinted reste en ligne. SaleLinx
+  baisse le compteur partagé à sa prochaine vérification de votre stock
+  Depop, environ toutes les 30 minutes.
+- **Le dernier exemplaire se vend**&nbsp;: l'autre côté est retiré. Depop ne
+  marque une annonce comme vendue qu'une fois sa quantité à zéro, donc une
+  annonce Depop affichée comme vendue est traitée comme entièrement épuisée.
+
+L'annonce liée n'est retirée que quand le stock atteint 0. Sur Depop, cela
+veut dire mettre sa quantité à 0 pour qu'elle apparaisse comme épuisée. Sur
+Vinted, cela suit le réglage **Quand un article lié est épuisé**&nbsp;: l'annonce
+est masquée (par défaut, et réversible) ou supprimée.
+
+Une vente sur eBay ne retire aucun stock ici. Voir
+[Liaison](/docs/automate/linking) pour ce qu'une vente eBay retire.
+
+## Les réglages
+
+La page du Restockeur a une section **Paramètres**. Les changements sont
+enregistrés au fur et à mesure et ne concernent que ce navigateur. La section
+est masquée pendant que le Restockeur tourne, arrêtez-le donc pour changer un
+réglage.
+
+- **Modifications photo** (activé par défaut)&nbsp;: fait de petits changements
+  aléatoires sur chaque photo pour que chaque republication soit mise en ligne
+  comme une nouvelle annonce. Vous fixez jusqu'où chacun peut aller, avec un
+  maximum &plusmn; pour **Rotation (°)**, **Zoom (%)** et **Luminosité (%)**
+  (2, 3 et 5 par défaut). Chaque republication tire une valeur au hasard
+  jusqu'à ce maximum.
+- **Modifications texte**&nbsp;: **Changer la casse d’une lettre dans le titre** et
+  **Changer la casse d’une lettre dans la description** sont tous deux activés
+  par défaut. Chacun change la casse d'une lettre au hasard à chaque
+  republication.
+- **Modification du prix**&nbsp;: **Aucune** par défaut. Choisissez **Réduire&nbsp;%**
+  ou **Réduire fixe** pour baisser un peu le prix à chaque republication.
+- **Délais**&nbsp;: **Délai avant repost** (0 minute par défaut), **Délai min entre
+  reposts** et **Délai max entre reposts** (40 à 80 secondes par défaut), et
+  **Délai entre les vérifications** (1 minute par défaut, de 30 secondes à
+  30 minutes).
+- **Quand un article lié est épuisé**&nbsp;: **Masquer l’annonce Vinted** (par
+  défaut) ou **Supprimer l’annonce Vinted**. Le masquage peut être annulé, la
+  suppression est définitive.
+- **Avancé**&nbsp;: **Publier en brouillon** (désactivé par défaut) enregistre
+  chaque republication comme brouillon Vinted que vous publiez vous-même. Le
+  nombre de restocks baisse quand même, et le suivi reprend une fois le
+  brouillon publié.
+
+Si vous préférez que chaque nouvelle annonce ait l'air complètement
+différente, utilisez plutôt [Republier](/docs/inventory/relist).
+
+## Ce qu'il ne fait pas
+
+- **Pas de restock sans vente confirmée.** SaleLinx attend un signal de vente
+  clair avant d'agir, pour qu'un bug passager de la marketplace ne déclenche
+  pas une republication fantôme.
+- **Pas de republication d'un article que vous avez déjà remis en ligne.** Si
+  l'annonce s'avère de nouveau en ligne au moment de republier, la
+  republication est annulée.
+- **Il ne distingue pas une suppression d'une vente.** Une annonce Vinted
+  suivie qui disparaît de Vinted est considérée comme vendue et republiée s'il
+  reste des restocks. Retirez-la du suivi avant de la supprimer. Les annonces
+  masquées et réservées ne sont pas considérées comme vendues.
+- **Pas deux republications du même article en moins de 5 minutes.** Une
+  republication qui échoue est retentée à une vérification suivante.
+- **Il ne force pas un blocage.** Si Vinted bloque votre session, le
+  Restockeur s'arrête.
+- **Pas de republication sur Depop.** Les annonces Depop restent en ligne
+  grâce à leur quantité jusqu'à épuisement.
+- **Pas de republication quand il est arrêté.** Rien n'est republié tant que
+  vous n'avez pas cliqué sur **Démarrer**, et il rattrape alors ce qu'il a
+  manqué. Les annonces liées sont quand même retirées quand l'une se vend
+  (voir plus haut).
 
 ## Conseils
 
-- Saisissez une remise en vente de moins que le nombre d'exemplaires.
-- Une annonce Vinted suivie qui disparaît est considérée comme vendue et
-  republiée s'il reste du stock. Retirez-la du suivi avant de la
-  supprimer.
-- Connectez-vous à vos comptes Vinted et Depop liés avant de démarrer.
-- Utilisez **Exporter le stock** avant un gros changement.
+- Saisissez un de moins que le nombre d'exemplaires que vous avez&nbsp;: 3 dans le
+  tiroir, c'est 2 restocks.
+- Avant de supprimer une annonce suivie sur Vinted, retirez-la avec &times;
+  sous **Articles suivis**.
+- Connectez-vous à vos comptes Vinted et Depop liés avant de cliquer sur
+  **Démarrer**.
+- Utilisez **Exporter le stock** pour garder une copie de vos nombres avant un
+  gros changement.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/automate/restocker) pour l'onglet
-Restockeur, l'ajout d'un article, l'export et l'import du stock, le
-lancement du Restockeur, le détail des deux flux (republications
-Vinted, paires liées), les réglages, ce que le Restockeur ne fait pas
-et les paliers d'abonnement.
-</Callout>
+## Formule et accès
+
+Le Restockeur est réservé à la formule **Business**. La formule Pro ne
+l'inclut pas, et avec les autres formules l'onglet Restockeur et la colonne
+**Restock** de Mes annonces sont verrouillés.
+
+Le Restockeur a aussi besoin de la
+[Synchronisation cloud](/docs/inventory/cloud-sync) (pour le contenu
+republié) et, pour les paires entre marketplaces, de la
+[Liaison](/docs/automate/linking). Les deux sont incluses avec Business.
+
+## Étapes suivantes
+
+- [Liaison](/docs/automate/linking)&nbsp;: associez les articles sur lesquels le
+  Restockeur agit. Une copie crosslistée est liée automatiquement à
+  l'original, sauf si vous désactivez **Lier à l'original** au moment du
+  crosslisting.
+- [Synchronisation cloud](/docs/inventory/cloud-sync)&nbsp;: la source du contenu
+  republié.
+- [Republier](/docs/inventory/relist)&nbsp;: l'alternative plus poussée quand vous
+  voulez que chaque republication ait l'air vraiment neuve.

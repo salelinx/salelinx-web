@@ -7,76 +7,307 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['neu einstellen', 'relist', 'depop', 'vinted', 'ebay', 'voreinstellungen'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Neu einstellen
 
-Der Tab **Neu einstellen** veröffentlicht eine brandneue Kopie einer
-eingeschlafenen Anzeige und löscht danach das Original. Die Fotos
-werden mit kleinen Änderungen neu gespeichert (auf Wunsch auch Titel,
-Beschreibung und Preis). Likes und Aufrufe der alten Anzeige
-werden nicht übernommen.
+Neu einstellen postet eine brandneue Kopie einer festgefahrenen Anzeige und
+löscht dann das Original. Die Fotos werden mit kleinen Änderungen neu
+gespeichert, und du kannst auch Titel, Beschreibung und Preis ändern.
 
-SaleLinx liest jede Anzeige live von Depop oder Vinted und legt eine
-Sicherungskopie in deinem Browser ab. Zuerst wird die neue Anzeige
-veröffentlicht, danach das Original gelöscht. Klappt das
-Veröffentlichen nicht, bleibt das Original unangetastet. Auf eBay ist es
-umgekehrt: Die Anzeige wird zuerst beendet und dann neu eingestellt, ohne
-Foto-Änderungen.
+Das Ergebnis: Dein Artikel bekommt ein neues Einstelldatum und geht als neue
+Ware an die Käufer, statt als alte Ware immer weiter nach unten zu sinken.
 
-Die **Foto-Änderungen** sind eine leichte zufällige Drehung,
-Skalierung und Helligkeitsänderung. Auch wenn du sie ausschaltest,
-bekommt jedes Foto eine minimale Farbverschiebung und einen winzigen
-Zoom und wird neu gespeichert. Die Reihenfolge der Fotos bleibt
-gleich.
+Neu einstellen funktioniert auf Depop, Vinted und eBay. Auf eBay beendet es die
+Anzeige und stellt sie neu ein, ohne Fotoänderungen. Eine Auktion wird wieder
+als Auktion eingestellt, und wird eine mit Geboten neu eingestellt, endet sie
+vorzeitig und alle Gebote werden storniert. Eine beendete eBay-Anzeige kannst
+du auch aus [Meine Anzeigen](/docs/inventory/listings) wieder zum Verkauf
+stellen: Wähle sie, klicke auf **Bearbeiten** und wähle in ihrem Status **Neu
+einstellen**.
 
-Verkaufte Artikel erscheinen nicht in diesem Tab. Hast du einen
-verkauften Artikel in der Cloud gesichert, stellst du ihn über
-**Meine Anzeigen** neu ein, siehe
+## Wann du es nutzt
+
+- Eine Anzeige ist seit Wochen online, ohne voranzukommen.
+- Ein [Aktualisieren](/docs/inventory/refresh) hat sie nicht bewegt.
+- Du willst beim Neueinstellen gleich den Preis ändern.
+
+Die neue Kopie ist eine eigene Anzeige mit eigenem Link, Likes und Aufrufe der
+alten gehen also nicht mit. Willst du eine Depop-Anzeige nur nach oben bringen,
+ohne sie neu zu erstellen, nutze den
+[Tab Aktualisieren](/docs/inventory/refresh).
+
+## So funktioniert es
+
+Bei jeder Depop- oder Vinted-Anzeige, die du neu einstellst, macht SaleLinx
+Folgendes:
+
+1. Es liest die Anzeige direkt von Depop oder Vinted (Titel, Beschreibung,
+   Preis, Kategorie, Größe, Marke, Zustand, Versand und Fotos) und behält eine
+   Sicherungskopie in deinem Browser.
+2. Es lädt jedes Foto herunter, wendet die Fotoänderungen an und lädt die neuen
+   Versionen nacheinander hoch.
+3. Es postet die neue Anzeige mit den gewählten Änderungen an Titel,
+   Beschreibung und Preis, oder speichert sie als Entwurf, wenn du das
+   wolltest.
+4. Ist die Anzeige in der Cloud gespeichert, zieht es ihre Cloud-Kopie (und
+   eine Verknüpfung zu ihren Gegenstücken auf deinen anderen Marktplätzen) zur
+   neuen Anzeige um.
+5. Es löscht das Original.
+
+Zuerst wird gepostet, dann gelöscht. Kann die neue Anzeige nicht erstellt
+werden, bleibt das Original unberührt, und nichts geht verloren. Geht die neue
+online, aber das Original lässt sich nicht löschen, sind beide online, prüf
+also deinen Shop und lösch die alte von Hand. Auf Vinted wird die Kopie als
+Entwurf angelegt und dann veröffentlicht, schlägt das Veröffentlichen fehl,
+findest du vielleicht einen übrigen Entwurf in deinen Vinted-Entwürfen.
+
+Auf eBay läuft es umgekehrt: Zuerst wird die Anzeige beendet und dann neu
+eingestellt. Schlägt das Neueinstellen fehl, bleibt die Anzeige beendet, und
+das Aktivitätsprotokoll sagt das. Stell sie aus
+[Meine Anzeigen](/docs/inventory/listings) wieder zum Verkauf.
+
+Ein Foto, das sich nicht herunter- oder hochladen lässt, fehlt in der neuen
+Anzeige. Das Neueinstellen schlägt nur fehl, wenn kein Foto hochgeladen werden
+kann.
+
+## Ein Neueinstellen starten
+
+Öffne den Tab **Neu einstellen**. Er zeigt deine Live-Anzeigen auf Depop,
+Vinted und eBay in einer Liste, die ältesten zuerst, mit der Zeit, seit der
+jede online ist: rot bei unter 3 Tagen, orange bei 3 bis 7 Tagen und danach
+grün. Marktplätze, die du in den Einstellungen ausgeschaltet hast, werden
+weggelassen. Ist ein Marktplatz, auf dem du verkaufst, in keinem Tab offen
+(eBay eingeschlossen), bittet dich ein Popup, ihn zu öffnen.
+
+1. Grenze die Liste bei Bedarf ein: **Alle**, Depop, Vinted oder eBay, das
+   Suchfeld (sucht in Titeln und Marken) und der Altersfilter: **Jedes
+   Alter**, **Mehr als**, **Weniger als** oder **Zwischen**, in Stunden, Tagen
+   oder Wochen.
+2. Hake die Anzeigen an, die du neu einstellen willst. Das Kästchen links in
+   der Suchzeile hakt alles auf der aktuellen Seite an.
+3. Klicke auf **Neu einstellen**. Das Fenster **Neu einstellen bestätigen**
+   öffnet sich.
+4. Prüf die Optionen unter **Für jeden Artikel** (unten) und dann die Zeile
+   jeder Anzeige darunter, wo du eine Anzeige weglassen oder ihre Optionen
+   ändern kannst.
+5. Klicke auf **Neu einstellen**. Der Button lautet **Als Entwürfe neu
+   einstellen** mit deiner Anzahl, wenn jeder Artikel als Entwurf gespeichert
+   werden soll, und **Gebote stornieren und neu einstellen**, wenn eine
+   angehakte eBay-Auktion Gebote hat. Er bleibt ausgegraut, solange nichts
+   angehakt oder ein Preis ungültig ist.
+
+Hakst du mehr Anzeigen an, als du diesen Monat noch neu einstellen darfst, sagt
+das Fenster das, und nur so viele werden neu eingestellt.
+
+Während des Laufs zeigt ein Fortschrittsbalken, wie weit er ist und etwa wie
+lange es noch dauert, und jede Anzeige darin zeigt **Wartet**, **Wird neu
+eingestellt…**, **Neu eingestellt**, **Fehlgeschlagen** oder **Übersprungen**.
+Läuft eine andere Aufgabe von SaleLinx, steht im Balken **Wartet in der
+Warteschlange**, bis sie fertig ist. Am Ende zählt eine Zusammenfassung, was
+neu eingestellt, übersprungen, fehlgeschlagen oder nicht erledigt wurde. Sie
+bleibt, bis du sie schließt oder eine andere Anzeige anhakst. **Stopp** beendet
+den Lauf vorzeitig und entfernt auch noch wartende Neueinstellungen aus der
+Warteschlange. SaleLinx fragt vorher.
+
+Die Liste wird live von deinen Marktplätzen gelesen und zeigt nur, was gerade
+in deinem Shop ist. Der Neuladen-Button neben dem Suchfeld holt sie erneut.
+
+Du kannst ein Neueinstellen auch aus
+[Lagerhüter](/docs/automate/dead-stock), einer Ansicht in den Statistiken,
+starten. Es öffnet dasselbe Bestätigungsfenster.
+
+### Cloud-Artikel und verkaufte Artikel
+
+**Cloud-Artikel anzeigen** tauscht die Liste gegen Anzeigen, die du in der
+Cloud gespeichert hast und die auf dem Marktplatz nicht mehr online sind (**In
+der Cloud (nicht live)**). Diese Ansicht ist nur zum Nachsehen, von dort kannst
+du nicht neu einstellen.
+
+Verkaufte Artikel und gelöschte Anzeigen sind nicht im Tab Neu einstellen. Hast
+du einen in der Cloud gespeichert, stell ihn stattdessen aus **Meine Anzeigen**
+neu ein: Wähle ihn und nutze **Neu einstellen** in der Auswahlleiste. Siehe
 [Massenbearbeitung](/docs/inventory/bulk-editor).
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zum Ablauf, zu den
-Filtern im Tab, zum Bestätigungsfenster (Foto-, Titel-,
-Beschreibungs- und Preis-Änderungen, Speichern als Entwurf), zu
-Rabatten auf Depop, zur Taktung und zu deinem monatlichen Kontingent
-findest du in der [englischen Version](/en/docs/inventory/relist).
-</Callout>
+## Das Fenster Neu einstellen bestätigen
+
+Die Optionen stehen unter **Für jeden Artikel** und gelten für jede angehakte
+Anzeige. Darunter hat jede Anzeige eine eigene Zeile. Entferne den Haken, um
+sie wegzulassen, oder schalte mit ihren Symbolen Foto, Titel, Beschreibung,
+Preis oder Entwurf nur für sie ein oder aus. Ein Schalter unter **Für jeden
+Artikel** ändert jede Zeile, die du nicht selbst geändert hast.
+
+eBay-Zeilen haben kein Fotosymbol, und sind alle Anzeigen auf eBay, sind die
+Fotooptionen ausgeblendet. Die Zeile einer eBay-Auktion sagt, dass sie wieder
+als Auktion eingestellt wird, mit demselben Startpreis, derselben Laufzeit und
+einem Sofort-Kaufen-Preis. Hat sie Gebote, warnt die Zeile, dass das
+Neueinstellen die Auktion vorzeitig beendet und alle storniert. eBay beendet
+eine Auktion mit Geboten nicht in ihren letzten 12 Stunden, diese bleibt also
+online.
+
+### Foto-Änderungen
+
+Standardmäßig an und empfohlen. Jedes Foto wird um einen kleinen Zufallsbetrag
+gedreht, skaliert und aufgehellt (oder abgedunkelt), bis zu den Grenzen, die du
+festlegst:
+
+- **Drehung** - standardmäßig bis &plusmn;2&deg; (bis 10&deg; einstellbar).
+- **Skalierung** - standardmäßig bis &plusmn;2% (bis 15%).
+- **Helligkeit** - standardmäßig bis &plusmn;1,8% (bis 25%).
+
+Jedes Foto bekommt außerdem eine ganz leichte Farbverschiebung und wird als
+neue JPEG-Datei gespeichert. Ein winziger Zoom deckt die Ecken ab, die eine
+Drehung freilegen würde, dabei wird ein schmaler Rand abgeschnitten.
+Reihenfolge und Titelbild bleiben. Die Vorschau **Vorher** und **Nachher** zeigt
+dein erstes Foto mit der Hälfte jeder Grenze und ändert sich mit den Zahlen.
+
+Schaltest du die **Foto-Änderungen** aus, werden ihre Optionen ausgegraut und
+die Änderungen an Drehung, Skalierung und Helligkeit entfallen. Jedes Foto
+bekommt trotzdem die leichte Farbverschiebung, den winzigen Zoom und ein neues
+Speichern, die neuen Dateien sind also nie exakte Kopien der Originale.
+
+### Änderungen an Titel und Beschreibung
+
+Beide standardmäßig an. Jede ändert bei einem zufälligen Wort die
+Groß-/Kleinschreibung des ersten Buchstabens (zum Beispiel wird aus `vintage`
+`Vintage`), damit der Text nicht mit dem Original identisch ist. Beides
+funktioniert auch auf eBay, wo sich nur der Text der Beschreibung ändert, nie
+ihre Formatierung. Auf eBay werden die Text- und Preisänderungen nach dem
+Neueinstellen gemacht. Schlägt dieser Schritt fehl, zählt das Neueinstellen
+trotzdem, behält aber den alten Text und Preis.
+
+Depop hat kein eigenes Titelfeld. Auf Depop ändern die **Titel-Änderungen** die
+erste Zeile der Beschreibung und die **Beschreibungs-Änderungen** den Rest.
+
+### Preisänderungen
+
+Standardmäßig aus. Schalte sie ein, um beim Neueinstellen Preise zu ändern,
+wähle dann eine Änderung für alle Anzeigen und den Betrag:
+
+- **Keine Massenänderung**
+- **Reduzieren um %** oder **Erhöhen um %**
+- **Reduzieren (fest)** oder **Erhöhen (fest)** (ein Betrag in deiner
+  Shopwährung)
+
+Jede Zeile zeigt dann ihren neuen Preis in einem Feld. Überschreib ein Feld, um
+diese Anzeige von Hand zu bepreisen. Dein Preis bleibt, wenn du später die
+Massenänderung änderst, und der Button &#8634; daneben setzt den Massenpreis
+zurück. Ein leeres Feld oder eine Null wird rot (**Preis größer als 0
+eingeben**), und **Neu einstellen** bleibt ausgegraut, bis du es korrigierst.
+Das Feld einer eBay-Auktion beginnt mit ihrem Startpreis. Depop nimmt keine
+Preise unter 1,00 an, eine niedrigere Änderung wird auf Depop auf 1,00
+angehoben.
+
+### Als Entwurf speichern
+
+**Als Entwurf speichern** macht die neue Kopie zum Entwurf statt zur
+Live-Anzeige, auf Depop, Vinted oder eBay. Das Original wird trotzdem gelöscht
+(auf eBay beendet), der Artikel steht also nicht zum Verkauf, bis du den
+Entwurf veröffentlichst. Ein eBay-Entwurf wird über einen eBay-Tab gespeichert,
+halte also einen offen und angemeldet. Ohne ihn startet der Lauf nicht.
+
+## Aktionsrabatte auf Depop
+
+Ist eine Depop-Anzeige reduziert (das Raster zeigt den ursprünglichen Preis
+durchgestrichen), wendet SaleLinx denselben Rabatt in Prozent auf die neue
+Anzeige an, sobald sie gepostet ist. Er wird aus dem Preis der neuen Anzeige
+berechnet, einschließlich deiner Preisänderung. Er wird nicht erneut angewendet,
+wenn:
+
+- du als Entwurf speicherst (setz den Rabatt nach dem Veröffentlichen erneut),
+  oder
+- der reduzierte Preis unter 1,00 fallen würde.
+
+Schlägt das erneute Anwenden fehl, geht das Neueinstellen trotzdem durch, und
+die neue Anzeige bleibt zum vollen Preis.
+
+## Taktung
+
+**Einstellungen zum Neueinstellen** ist eine Karte im Tab **Einstellungen**
+unter **Erweiterte Einstellungen**. Sie enthält **Sekunden zwischen Anzeigen**:
+wie lange SaleLinx nach jeder Anzeige mindestens wartet, plus zufällig bis zu
+30 Sekunden. Es beginnt bei 30 Sekunden, geht nicht darunter und gilt auf Depop,
+Vinted und eBay. Vinted wartet immer mindestens 90 Sekunden, egal was du
+eingibst. Lange Läufe auf Depop und Vinted machen außerdem ab und zu eine
+längere Pause (die Warteschlange zeigt **Kurze Pause**), ein großer Lauf kann
+also mittendrin mehrere Minuten ruhen. Das ist zu erwarten.
+
+Jedes Neueinstellen braucht auch für sich eine Weile, länger bei Anzeigen mit
+vielen Fotos, weil die Fotos nacheinander mit kurzen Pausen hochgeladen werden.
+Du kannst das Panel während des Laufs schließen, halte aber für jeden
+Marktplatz, auf dem du neu einstellst, einen Tab offen. Andere Aufgaben von
+SaleLinx warten in der Warteschlange, bis der Lauf fertig ist.
 
 ## Voreinstellungen
 
-Die Auswahl für Voreinstellungen oben in den
-**Neu-einstellen-Einstellungen** speichert die Einstellungen unter
-einem Namen: **Sekunden zwischen Anzeigen** plus jede Option im
-Bestätigungsfenster (Foto-, Titel- und Beschreibungs-Änderungen,
-Preis-Änderung, als Entwurf speichern). Eine Voreinstellung
-auszuwählen füllt alles auf einmal aus. Zwei sind eingebaut:
+Die Voreinstellungs-Auswahl oben in den **Einstellungen zum Neueinstellen**
+speichert die Einstellungen als benannten Satz: die Sekunden zwischen Anzeigen
+und die Optionen **Für jeden Artikel** aus dem Fenster Neu einstellen
+bestätigen (Änderungen an Foto, Titel und Beschreibung, die Preisänderung und
+Als Entwurf speichern). Entscheidungen in einzelnen Zeilen werden nicht
+gespeichert. Eine Voreinstellung zu wählen, füllt alle auf einmal aus. Zwei
+sind eingebaut:
 
-- **Standard** - 30 Sekunden zwischen zwei Anzeigen; Foto-Änderungen
-  an, mit &plusmn;2&deg; Drehung, &plusmn;2 % Skalierung und
-  &plusmn;1,8 % Helligkeit; Titel- und Beschreibungs-Änderungen an;
-  Preis-Änderung aus; Entwurf aus.
-- **Vorsichtig** - 60 Sekunden zwischen zwei Anzeigen, und jede Kopie
-  landet als Entwurf. Langsamer, und nichts geht online, bevor du es
+- **Standard** - 30 Sekunden zwischen Anzeigen. Foto-Änderungen an, mit
+  &plusmn;2&deg; Drehung, &plusmn;2% Skalierung und &plusmn;1,8% Helligkeit.
+  Änderungen an Titel und Beschreibung an, Preisänderung aus, als Entwurf
+  speichern aus.
+- **Vorsichtig** - 60 Sekunden zwischen Anzeigen, und jedes Neueinstellen
+  landet als Entwurf. Langsamer, und nichts geht online, bis du es
   veröffentlichst (die Originale werden trotzdem gelöscht).
 
-Änderst du eine Einstellung von Hand, markiert die Auswahl die
-aktuellen Werte als nicht gespeichert; von dort kannst du sie als
-eigene Voreinstellung speichern. Speichern unter dem Namen einer
-deiner vorhandenen Voreinstellungen fragt nach, bevor sie
-überschrieben wird, und die eingebauten Namen lassen sich nicht
-wiederverwenden. Eigene Voreinstellungen kannst du nach einer
-Rückfrage löschen; die eingebauten nicht.
+Änderst du eine Einstellung von Hand, behält die Auswahl den Namen der
+Voreinstellung mit einem Punkt daneben, um zu zeigen, dass die Werte geändert
+sind. Ihr Menü bietet dann **Als neue Voreinstellung speichern…**,
+**Zurücksetzen** und bei deinen eigenen Voreinstellungen **Änderungen
+speichern**. Speicherst du unter dem Namen einer vorhandenen eigenen
+Voreinstellung, wird vor dem Überschreiben gefragt, und die eingebauten Namen
+können nicht erneut verwendet werden. Eigene Voreinstellungen lassen sich nach
+einer Bestätigung löschen, die eingebauten nicht.
 
-Deine gespeicherten Voreinstellungen liegen bei deinem
-SaleLinx-Konto, überstehen also eine Neuinstallation und folgen dir
-auf einen anderen Computer. Wie Synchronisation, Abmelden und die
-Auswahl pro Gerät funktionieren, steht unter
-[Konto und Abonnement](/docs/getting-started/account-and-subscription).
+Deine gespeicherten Voreinstellungen liegen bei deinem SaleLinx-Konto, sie
+überstehen also eine Neuinstallation und folgen dir auf einen anderen Computer.
+Unter [Konto und Abo](/docs/getting-started/account-and-subscription) steht,
+wie Synchronisation, Abmelden und die Auswahl pro Gerät funktionieren.
 
 ## Tipps
 
-- Stelle zuerst ein paar Anzeigen neu ein und prüfe sie, bevor du viele auswählst.
-- Willst du jede Kopie prüfen, speichere sie als Entwurf. Der Artikel steht erst wieder zum Verkauf, wenn du sie veröffentlichst.
-- Mit dem Altersfilter wählst du nur Anzeigen, die schon länger online sind.
+- Stell zuerst ein paar alte Anzeigen neu ein und prüf, dass sie richtig
+  aussehen, bevor du einen großen Schwung startest.
+- Probier **Als Entwurf speichern**, wenn du jede Kopie vor dem Onlinegehen
+  prüfen willst. Der Artikel steht nicht zum Verkauf, bis du ihn
+  veröffentlichst.
+- Nutze den Altersfilter, um nur die Anzeigen herauszusuchen, die schon eine
+  Weile stehen.
+- Stell nichts nur für eine kleine Preisänderung neu ein. Bearbeite es
+  stattdessen in [Meine Anzeigen](/docs/inventory/listings).
+
+## Tarif und Kontingent
+
+Neu einstellen gibt es in jedem Tarif, auch in Basis, mit einem monatlichen
+Kontingent, das höhere Tarife erhöhen. Die aktuellen Zahlen stehen unter
+[Preise](/pricing).
+
+- Jedes erfolgreiche Neueinstellen zählt einmal, auf jedem Marktplatz.
+  Fehlgeschlagene zählen nicht.
+- Das Kontingent wird zu Beginn jedes Kalendermonats (UTC) zurückgesetzt.
+- Wählst du mehr Anzeigen, als du übrig hast, wird der Lauf auf das Übrige
+  gekürzt, und das Panel sagt es dir.
+- Die Karte **Mitgliedschaft** im Tab Einstellungen zeigt, was dir noch bleibt.
+  Siehe [Einstellungen](/docs/getting-started/settings).
+
+Brauchst du nur einen leichteren Schub für die Sichtbarkeit (ohne Löschen und
+neu Posten), ist der [Tab Aktualisieren](/docs/inventory/refresh) auf Depop die
+sanftere Alternative.
+
+## Nächste Schritte
+
+- [Aktualisieren](/docs/inventory/refresh) - die sanftere Alternative.
+- [Massenbearbeitung](/docs/inventory/bulk-editor) - in der Cloud gespeicherte
+  verkaufte Artikel neu einstellen und andere Aktionen auf ausgewählten
+  Anzeigen.
+- [Lagerhüter](/docs/automate/dead-stock) - finde, welche Anzeigen Kandidaten
+  zum Neueinstellen sind.
+- [Restocker](/docs/automate/restocker) - Artikel neu einstellen, von denen du
+  mehr hast, wenn einer verkauft wird.

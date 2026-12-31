@@ -7,43 +7,391 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['edición masiva', 'anuncios', 'fotos', 'descuento', 'eliminar', 'republicar', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Editor masivo
 
-Selecciona uno o más anuncios en [Mis anuncios](/docs/inventory/listings)
-y aparece una barra de herramientas con el número de anuncios
-seleccionados y las acciones que puedes hacer. Solo muestra los botones
-que tienen sentido para lo que has elegido, así que cambia a medida que
-cambia tu selección.
+Selecciona uno o más anuncios en [Mis anuncios](/docs/inventory/listings) y
+aparece una barra de herramientas con el número de seleccionados y las
+acciones que puedes hacer. Solo muestra los botones que tienen sentido para lo
+que has elegido, así que cambia a medida que cambia tu selección. Esta guía
+explica cada uno.
 
-Siempre están **Editar**, **Actualizar**, **Duplicar**, **Vincular** (o
-**Desvincular**), **Nube**, **Exportar**, **Eliminar** y
-**Deseleccionar**, que vacía la selección. El resto depende de lo que
-hayas seleccionado. Si la selección incluye un anuncio de eBay,
-**Publicar cruzado** no aparece y **Duplicar** queda desactivado.
-**Vincular** y **Republicar** también funcionan con eBay.
+La mayoría de las acciones se ponen en cola y se ejecutan en segundo plano, un
+anuncio cada vez, con el progreso visible en la cola de tareas del panel.
+Puedes seguir trabajando o cerrar el panel mientras se ejecutan. Un anuncio
+que está esperando una tarea muestra una etiqueta **En cola** en la cuadrícula
+y no se puede volver a seleccionar hasta que la tarea llega a él.
 
-La mayoría de las acciones se ponen en cola y se ejecutan en segundo
-plano, anuncio por anuncio, con el progreso visible en la
-[cola](/docs/getting-started/queue) del panel. Puedes seguir trabajando
-o cerrar el panel mientras se ejecutan.
+## La barra de herramientas de un vistazo
+
+Estos están siempre: **Editar**, **Actualizar**, **Duplicar**, **Vincular** (o
+**Desvincular**), **Nube**, **Exportar**, **Eliminar** y **Deseleccionar**, que
+borra la selección. El resto depende de lo que hayas seleccionado:
+
+- **Descuento**: al menos un anuncio activo de Depop.
+- **Crosslist**: todos los anuncios están activos y en la misma marketplace.
+- **Republicar**: al menos un anuncio vendido o eliminado que se guardó en la
+  nube.
+- **Publicar borrador**: al menos un anuncio es un borrador.
+- **Crear anuncio**: hay una fila seleccionada y contiene un borrador. Consulta
+  [Mis anuncios](/docs/inventory/listings).
+- **Ocultar** o **Mostrar**: todos los anuncios son anuncios de Vinted activos u
+  ocultos.
+
+Cuando la selección incluye un anuncio de eBay, **Crosslist** no aparece y
+**Duplicar** está en gris («Los anuncios de eBay no se pueden duplicar.
+Deselecciónalos para duplicar el resto.»). **Vincular** y **Republicar** siguen
+funcionando con eBay.
+
+**Planes.** **Guardar en la nube** y **Actualizar la nube** forman parte de los
+planes Pro y Business y muestran un candado en los planes inferiores.
+**Republicar** y **Vincular** funcionan con anuncios guardados en la nube, así
+que en la práctica también necesitan Pro o Business. **Crosslist** consume tu
+cupo mensual de crosslists (consulta los [precios](/pricing)). Las demás
+acciones no dependen del plan.
+
+## Editar
+
+**Editar** abre un editor con una tarjeta por anuncio, para que puedas cambiar
+cada uno a mano o hacer el mismo cambio en muchos a la vez con **Edición
+masiva**.
+
+1. Selecciona los anuncios y haz clic en **Editar**. Los anuncios vendidos, los
+   que Vinted todavía está revisando y los anuncios reservados de Vinted no se
+   pueden editar. Quedan fuera, con una nota en la parte superior del editor
+   que dice por qué.
+2. Cambia cualquier campo en cualquier tarjeta. Según la marketplace, una
+   tarjeta tiene:
+   - **Título** (solo Vinted; en Depop la primera línea de la descripción es el
+     título).
+   - **Descripción**, **Categoría**, **Marca**, **Precio**, **Estado** y
+     **Color** (hasta dos).
+   - **Talla**, cargada a partir de las tallas que permite la categoría de ese
+     anuncio.
+   - **Cantidad** (Depop) o **Tamaño del paquete** (Vinted).
+   - Una etiqueta de estado (consulta Estado más abajo).
+   - La tira de fotos (consulta Fotos más abajo).
+   - En una tarjeta de eBay: título, descripción, precio, cantidad, fotos,
+     categoría, estado, características del artículo y ajustes de ofertas.
+     Consulta [Mis anuncios](/docs/inventory/listings) para los detalles de
+     eBay.
+3. Con varios anuncios seleccionados, el editor se abre en una lista de ellos:
+   haz clic en uno para editarlo y luego en **Listo** para volver a la lista.
+   Haz clic en **Poner en cola** (o **Guardar cambios** cuando editas un solo
+   anuncio). Las ediciones se ponen en cola y se envían a las marketplaces en
+   segundo plano.
+
+En Depop, la marca tiene que ser una que Depop reconozca. Si no lo es, el
+editor lo dice: elige una de la lista o déjala vacía para no poner marca.
+
+La barra de la parte superior del editor tiene además una casilla para
+seleccionar todo, **Quitar** (saca las tarjetas marcadas de esta edición sin
+tocar los anuncios), **Dividir fotos** (ver más abajo), **Edición masiva** y un
+botón que muestra dos tarjetas por fila. Haz clic en cualquier parte de una
+tarjeta para marcarla.
+
+### Edición masiva
+
+1. En el editor, haz clic en **Edición masiva**. Se abre un panel a la derecha.
+2. Elige un **Campo**: **Precio**, **Título**, **Descripción**, **Marca**,
+   **Estado**, **Color**, **Talla**, **Cantidad**, **Permitir ofertas** (cuando
+   hay anuncios de eBay en el editor), **Categoría**, **Tamaño del paquete**,
+   **Estado** o **Imagen**.
+3. Escribe o elige el nuevo valor.
+4. Haz clic en **Aplicar** para cambiar solo las tarjetas que has marcado, o en
+   **Todos** para cambiar todas las tarjetas del editor.
+5. Revisa las tarjetas y haz clic en **Poner en cola**.
+
+Los cambios en lote solo se aplican donde tienen sentido. **Título** y
+**Tamaño del paquete** omiten las tarjetas de Depop, **Cantidad** omite las de
+Vinted, las tarjetas de eBay solo admiten **Precio**, **Título**,
+**Descripción**, **Cantidad** y **Permitir ofertas** (que activa o desactiva las
+ofertas de eBay), y una categoría solo se aplica a las tarjetas de su propia
+marketplace (la lista ofrece categorías tanto de Depop como de Vinted).
+Cambiar la categoría borra la talla, porque las tallas dependen de la
+categoría. Si nada en el editor puede recibir el valor, el panel dice **Ningún
+artículo elegible para este campo**.
+
+**Precio** tiene un modo junto al valor: **Fijar en**, **Aumentar en**,
+**Reducir en**, **Aumentar en %** o **Reducir en %**. Cada modo parte del precio
+que la tarjeta muestra en ese momento, así que aplicarlo dos veces se acumula.
+Una tarjeta cuyo precio quedaría en cero o menos se deja como está.
+
+### Estado
+
+La etiqueta de estado de cada tarjeta ofrece los cambios que ese anuncio puede
+hacer:
+
+- **Vinted**: cambiar entre **Activo** y **Oculto**, o **Publicar** un
+  borrador.
+- **Depop**: un anuncio activo se puede poner como **Vendido**. Depop no tiene
+  opción de ocultar, así que esto pone el stock a cero, que Depop trata como
+  vendido. Depop bloquea los anuncios vendidos, así que no se puede deshacer;
+  republicar es la única vuelta atrás.
+- **eBay**: **Finalizar** termina un anuncio activo. Un anuncio **Retirado**
+  ofrece **Republicar**, que lo vuelve a poner en venta; edítalo cuando esté
+  publicado.
+
+En **Edición masiva**, usa el campo **Estado** para los anuncios de Vinted.
+Ofrece **Activo**, **Oculto** y **Publicar** (para borradores de Vinted), y
+cada tarjeta solo aplica un cambio que pueda hacer. Para publicar borradores de
+Depop, usa **Publicar borrador**.
+
+### Fotos
+
+Cada tarjeta tiene una tira de fotos. La primera foto está marcada como
+**Portada**.
+
+- La casilla **Añadir** sube una foto nueva, y la &times; de una foto la quita.
+- Arrastra las fotos para reordenarlas.
+- El lápiz de una foto abre **Editar foto**, con los controles deslizantes
+  **Rotación**, **Escala** y **Brillo**, **Girar 90&deg;**, **Voltear**,
+  **Recortar**, **Aleatorio** (un ligero retoque al azar) y **Restablecer**.
+  Haz clic en **Guardar foto** cuando la vista del resultado esté bien.
+
+Para ajustar muchas fotos a la vez:
+
+1. En **Edición masiva**, elige **Imagen** y haz clic en
+   **Configurar&hellip;**.
+2. **Editar fotos en lote** muestra todas las fotos de las tarjetas marcadas (o
+   de todas las tarjetas si no has marcado ninguna). Haz clic en una foto para
+   dejarla fuera.
+3. Ajusta los controles, **Girar 90&deg;** o **Voltear**, y haz clic en el
+   botón **Aplicar a**, que muestra cuántas fotos va a cambiar. O haz clic en
+   **Aleatorio** para dar a cada foto elegida su propio retoque ligero al azar.
+4. Haz clic en **Guardar cambios** en el editor para subir las fotos editadas.
+
+### Dividir fotos (Depop)
+
+**Dividir fotos** convierte cada foto de un anuncio de Depop en su propio
+borrador, para un lote que quieres vender pieza por pieza.
+
+1. En el editor, marca uno o más anuncios de Depop con al menos dos fotos.
+2. Haz clic en **Dividir fotos**. La confirmación dice cuántos borradores va a
+   crear.
+3. Haz clic en **Crear borradores**.
+
+El precio, la marca, el estado y el envío se copian a todos los borradores. Solo
+pasa la primera línea de la descripción, para que puedas escribir cada una. El
+anuncio original no se elimina.
+
+## Descuento (Depop)
+
+**Descuento** pone anuncios activos de Depop en oferta con el propio descuento
+de Depop, así que los compradores ven el precio original tachado. Los
+compradores que dieron me gusta o guardaron el artículo reciben un aviso de la
+rebaja. Vinted no tiene descuento por artículo, así que los anuncios de Vinted
+de la selección quedan fuera.
+
+1. Haz clic en **Descuento**.
+2. Fija el porcentaje con el control deslizante (de 5 a 95 &#37; en pasos de 5)
+   o escribe cualquier número entero de 1 a 95.
+3. Revisa la lista. Cada anuncio muestra su nuevo precio, y cualquier anuncio
+   que ya tenga ese descuento, o cuyo precio rebajado quedaría por debajo del
+   mínimo de 1,00 de Depop, se marca como omitido.
+4. Haz clic en **Aplicar descuento**.
+
+Para terminar una oferta, selecciona los anuncios, haz clic en **Descuento** y
+luego en **Quitar descuento**.
+
+## Actualizar
+
+**Actualizar** vuelve a leer los anuncios seleccionados de su marketplace, eBay
+incluido, para que la cuadrícula muestre su estado y datos actuales. Úsalo
+después de editar un anuncio en la propia marketplace, o para comprobar si un
+anuncio sigue publicado. No sube nada en los resultados de búsqueda; para eso,
+usa la [pestaña Refrescar](/docs/inventory/refresh).
+
+## Crosslist
+
+**Crosslist** envía la selección directamente a la cola de crosslist, la misma
+que usa la [pestaña Crosslist](/docs/inventory/crosslist), y crea una copia de
+cada anuncio en la otra marketplace: de Depop a Vinted, o de Vinted a Depop.
+Para publicar hacia o desde eBay, usa la pestaña Crosslist.
+
+1. Selecciona solo anuncios activos de una marketplace. (Los borradores, los
+   anuncios vendidos, los anuncios de eBay y las selecciones mixtas no tienen
+   el botón.)
+2. Haz clic en **Crosslist**. Necesitarás una pestaña de Depop y otra de Vinted
+   abiertas, y ambas cuentas vinculadas a SaleLinx.
+
+Desde aquí no hay ningún paso de revisión. Si quieres revisar o editar las
+copias antes de enviarlas, empieza desde la pestaña Crosslist. Si la selección
+es mayor que lo que te queda del cupo mensual, solo se ponen en cola esos y el
+panel te lo dice.
+
+Cada copia se guarda como borrador. En un plan con sincronización en la nube, el
+original y su copia también se guardan en la nube y se vinculan, salvo que la
+última vez desactivaras **Guardar en la nube** o **Vincular con el original** en
+**Para cada artículo**, en la revisión de la pestaña Crosslist.
+
+## Duplicar
+
+**Duplicar** crea una copia en borrador de cada anuncio en la misma
+marketplace. Los originales no se tocan.
+
+1. Haz clic en **Duplicar**.
+2. Si todas las filas seleccionadas están vinculadas, la ventana **Anuncios
+   vinculados** pregunta cuáles de los anuncios vinculados duplicar. Elige las
+   marketplaces.
+3. Si la selección incluye anuncios vendidos de Vinted que no se guardaron en la
+   nube, SaleLinx avisa de que solo se puede hacer un borrador parcial de ellos
+   y quizá tengas que rellenar algunos datos. Haz clic en **Continuar** para
+   seguir.
+
+Los borradores aparecen en la cuadrícula con el estado **Borrador**. Usa
+**Publicar borrador** para publicarlos.
+
+## Publicar borradores
+
+**Publicar borrador** aparece cuando la selección incluye un borrador, en
+cualquier marketplace. Solo se publican los borradores.
+
+1. Haz clic en **Publicar borrador**. Se abre la ventana **Publicar
+   borradores**, con una marca en cada borrador. Desmarca uno para dejarlo como
+   borrador.
+2. Elige **Publicar ya**, o **Programar** y escoge un intervalo entre
+   publicaciones (1, 5, 10 o 30 minutos, o escribe el tuyo).
+3. Haz clic en **Empezar**.
+
+La ventana comprueba primero cada borrador. Un borrador al que le falta algo
+dice **Rellena primero ...** y se puede completar ahí; los borradores de eBay
+también muestran la tarifa de eBay. Depop no publica un borrador con más de 8
+fotos, así que quita las que sobren con **Editar**.
+
+SaleLinx hace pausas entre publicaciones (más largas en Vinted), así que
+**Publicar ya** tarda igualmente un rato con un lote grande. Las publicaciones
+siguen aunque cierres el panel.
+
+## Ocultar y Mostrar (Vinted)
+
+**Ocultar** quita de la vista anuncios activos de Vinted sin eliminarlos. Cuando
+todos los anuncios seleccionados ya están ocultos, el botón pone **Mostrar** y
+los vuelve a poner. El botón solo aparece cuando toda la selección son anuncios
+de Vinted activos u ocultos.
+
+Haz clic y confirma, y una ventana de progreso recorre los anuncios uno por uno
+y al final indica cuántos han salido bien.
+
+## Nube
+
+**Nube** abre un menú pequeño:
+
+- **Guardar en la nube**: guarda los datos y las fotos de los anuncios
+  seleccionados en tu cuenta de SaleLinx. Solo se pueden guardar anuncios
+  activos y borradores; los demás se omiten y el panel te dice cuántos.
+- **Actualizar la nube**: vuelve a enviar los datos y fotos más recientes de los
+  anuncios que ya están guardados. Úsalo después de editar un anuncio en la
+  marketplace.
+- **Quitar de la nube**: elimina los datos y copias de fotos guardados de los
+  anuncios seleccionados, tras tu confirmación. Los anuncios siguen publicados.
+
+**Actualizar la nube** y **Quitar de la nube** solo aparecen cuando al menos un
+anuncio seleccionado está guardado. Las filas se bloquean con un indicador de
+carga en su interruptor de la nube mientras se guardan. Consulta
+[Sincronización en la nube](/docs/inventory/cloud-sync).
+
+## Vincular y Desvincular
+
+**Vincular** une los anuncios de un mismo artículo en distintas marketplaces
+para que SaleLinx sepa que son un solo artículo. De ahí parte el
+[Restocker](/docs/automate/restocker). Los anuncios vinculados se muestran
+después como una sola fila, con una línea por cada marketplace.
+
+1. Selecciona dos o tres anuncios, uno en cada marketplace que quieras
+   vincular: cualquiera de Depop, Vinted y eBay. Para añadir una tercera
+   marketplace a anuncios ya vinculados, selecciona su fila y el anuncio nuevo.
+2. Comprueba que cada uno está activo, vendido o es un borrador, y guardado en
+   la nube (y que ha terminado de guardarse).
+3. Haz clic en **Vincular**. Si los anuncios están configurados en el Restocker
+   con distintos recuentos de reposición, elige cuál deben usar todos.
+
+Si la selección no encaja, el panel dice por qué, por ejemplo «Elige un anuncio
+de cada plataforma que quieras vincular: dos o tres entre Depop, Vinted y
+eBay.».
+
+Para deshacerlo, selecciona la fila vinculada; el botón pone **Desvincular**.
+Desvincular dos anuncios se hace al momento. Para varios vínculos a la vez, o
+anuncios vinculados en las tres marketplaces, se abre primero la ventana
+**¿Desvincular estos anuncios?**: desmarca un vínculo para dejarlo como está, o
+desactiva una marketplace para mantener su anuncio vinculado a los demás, y
+luego haz clic en **Desvincular** con el número de vínculos. Si el Restocker
+está siguiendo los anuncios, SaleLinx te avisa de que seguirán en seguimiento
+por separado.
+
+Para encontrar parejas que coincidan en todo tu catálogo, usa la
+[pestaña Vincular](/docs/automate/linking).
+
+## Exportar
+
+**Exportar** descarga un archivo CSV de los anuncios seleccionados en el formato
+propio de SaleLinx, el mismo que lee la
+[Importación CSV](/docs/inventory/csv-import). Para exportar todo, usa el botón
+CSV de la barra de herramientas de Mis anuncios y elige **Exportar todo**.
+
+## Eliminar
+
+**Eliminar** borra anuncios de la marketplace para siempre. No se puede
+deshacer. eBay no permite eliminar, así que un anuncio de eBay se finaliza y se
+quita de Mis anuncios.
+
+1. Haz clic en **Eliminar**.
+2. Si alguno de los anuncios está guardado en la nube, la confirmación tiene una
+   casilla para borrar también sus copias en la nube. Viene sin marcar: déjala
+   así y las copias se conservan, para que puedas republicar los artículos más
+   adelante.
+3. Haz clic en **Eliminar** para confirmar.
+
+Si has seleccionado una fila vinculada entera, la confirmación enumera cada
+marketplace, con una marca **Anuncio** y otra **Nube**: «Marca lo que debe
+eliminarse. Los anuncios vienen marcados; las copias en la nube, no.» Desmarca
+un anuncio para mantenerlo publicado, por ejemplo para eliminar solo la copia de
+Vinted y seguir vendiendo en Depop. Marca una casilla **Nube** para eliminar
+también esa copia. Marcar solo una copia elimina la copia y deja el anuncio
+publicado.
+
+## Republicar artículos vendidos
+
+**Republicar** aparece cuando la selección incluye un anuncio vendido o
+eliminado que se guardó en la nube. Vuelve a crear el artículo a partir de la
+copia en la nube como un anuncio nuevo en la misma marketplace, eBay incluido.
+Para republicar anuncios activos, usa la
+[pestaña Republicar](/docs/inventory/relist).
+
+1. Haz clic en **Republicar**. Se abre la ventana **Confirmar republicación**.
+2. En **Plataformas**, elige en cuáles de las marketplaces de una fila vinculada
+   quieres republicar.
+3. En **Cambios**, deja **Recomendado**, o elige **Ajustar** para definir tus
+   propios cambios de foto, título, descripción y precio.
+4. En **Copia en la nube**, elige dónde va la copia:
+   - **Mover al nuevo** lleva su vínculo, ajustes de reposición y datos
+     guardados al anuncio nuevo. Es la opción habitual.
+   - **Dejar en el vendido** deja ese registro donde está.
+5. Activa **Guardar como borrador** para publicarlo tú más tarde, y haz clic en
+   **Republicar** (o **Republicar como borradores**).
 
 ## Consejos
 
-- Filtra primero la cuadrícula y luego selecciona todos los resultados: así
-  la acción abarca justo lo que quieres.
-- Guarda en la nube antes de eliminar si quizá quieras republicar más tarde.
-- Las publicaciones de borradores van espaciadas (más en Vinted), así que un
-  lote grande tarda, aunque cierres el panel.
+- Filtra primero la cuadrícula (plataforma, estado, **Avanzado**) y luego
+  selecciona todas las coincidencias, para que una acción cubra exactamente el
+  grupo que quieres.
+- Usa **Actualizar** antes de una edición grande si has cambiado cosas en la
+  propia marketplace.
+- Guarda los anuncios en la nube antes de eliminarlos si quizá quieras
+  republicarlos más adelante.
+- En **Edición masiva**, **Aumentar en** y **Reducir en** se acumulan cada vez
+  que haces clic en **Aplicar**, así que haz clic una sola vez.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/inventory/bulk-editor) para la barra de
-herramientas y los planes, la edición (incluidas la edición masiva, el
-estado, las fotos y la división de fotos en Depop), los descuentos de
-Depop, el refresco, el crosslist, la duplicación, la publicación de
-borradores, ocultar y mostrar en Vinted, la nube, la vinculación, la
-exportación, la eliminación y la republicación de artículos vendidos.
-</Callout>
+## Relacionado
+
+- [Mis anuncios](/docs/inventory/listings): la cuadrícula, los filtros y la
+  selección.
+- [Crosslist](/docs/inventory/crosslist): copia anuncios a la otra marketplace
+  con un paso de revisión.
+- [Sincronización en la nube](/docs/inventory/cloud-sync): qué se guarda y por
+  qué.
+- [Vincular](/docs/automate/linking): empareja anuncios entre marketplaces.
+- [Republicar](/docs/inventory/relist): vuelve a crear anuncios activos para
+  devolverlos a los resultados de búsqueda.

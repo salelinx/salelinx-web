@@ -7,40 +7,232 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['vincular', 'restocker', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Vincular
 
-La pestaña **Vincular** empareja los anuncios de un mismo artículo en
-Depop, Vinted y eBay para que el resto de SaleLinx sepa que son el mismo
-artículo físico. Cuando uno se vende, SaleLinx retira los demás,
-salvo que queden varias unidades en stock. Lo
-comprueba cada 5&nbsp;minutos aproximadamente en Depop y Vinted, y cada 15
-en eBay, mientras Chrome esté abierto, así que no es instantáneo. El
-[Restocker](/docs/automate/restocker) también mantiene sincronizado el
-stock de Depop y Vinted, y [Mis anuncios](/docs/inventory/listings)
-muestra los anuncios vinculados en una sola fila.
+La pestaña **Vincular** une los anuncios de un mismo artículo en Depop,
+Vinted y eBay para que el resto de SaleLinx sepa que son el mismo artículo
+físico. Un artículo puede estar vinculado en dos de ellas o en las tres.
+Una vez vinculados los anuncios:
+
+- Cuando uno se vende, SaleLinx retira los demás (ver «Retirar los demás
+  cuando uno se vende» más abajo).
+- El [Restocker](/docs/automate/restocker) mantiene sincronizado el stock
+  de los anuncios de Depop y Vinted.
+- [Mis anuncios](/docs/inventory/listings) los muestra en una sola fila con
+  una línea por marketplace, y el filtro **Vinculados** los encuentra.
+- El filtro **Vinculados** / **Sin vincular** de la pestaña Restocker los
+  reconoce como vinculados.
 
 Un [Crosslist](/docs/inventory/crosslist) vincula el original y la copia
-por ti. Usa esta pestaña (o Mis anuncios) para los artículos que
-publicaste tú en varias marketplaces y para los anuncios cuyo vínculo se
-eliminó. Necesitas una pestaña de Depop y otra de Vinted abiertas.
-Vincular y retirar anuncios está incluido en los planes Pro y Business.
+nueva por ti mientras **Vincular con el original** esté activado, que es
+como viene al principio, y
+[Crear anuncio](/docs/inventory/listings) puede vincular los anuncios que
+crea. Usa esta pestaña (o Mis anuncios) para los artículos que publicaste
+tú en varias marketplaces, las copias hechas sin vincular y los anuncios
+cuyo vínculo se eliminó.
+
+## Lo que necesitas
+
+- **Sincronización en la nube en tu plan.** El vínculo se guarda en las
+  copias de la nube. Al vincular desde aquí, los anuncios se guardan en la
+  nube por ti, y una tarjeta que aún no está guardada lleva la etiqueta
+  **Se guarda en la nube**.
+  [Sincronización en la nube](/docs/inventory/cloud-sync) explica el resto.
+- **Una pestaña abierta de Depop y de Vinted.** Cada columna se rellena con
+  una lectura nueva de esa marketplace. Si no está abierta, o la sesión ha
+  caducado, la columna muestra una nota corta con un enlace para abrirla en
+  lugar de los anuncios. eBay no necesita ninguna pestaña abierta, pero si
+  su conexión ha caducado, la columna te pide que la vuelvas a conectar en
+  Ajustes.
+- Aquí se pueden vincular anuncios activos y borradores. Los anuncios
+  vendidos no aparecen en las columnas, pero un vínculo se mantiene después
+  de una venta, porque el Restocker todavía lo necesita.
+
+## Cómo leer la pestaña
+
+Arriba:
+
+- **Todos**, **Activos** y **Borradores**: qué anuncios muestran las
+  columnas. Empieza en **Todos**.
+- **Todos**, **Vinculados** y **Sin vincular**: muestra solo los anuncios ya
+  vinculados con otra marketplace, o solo los que no tienen vínculo.
+- **Enlaces recomendados**: sugiere coincidencias para vincular de una vez.
+- **Actualizar**: vuelve a leer Depop y Vinted.
+
+Debajo hay una columna por cada marketplace que tienes vinculada a SaleLinx
+y activada en **Ajustes**. Cada una lista los anuncios que aún no están
+vinculados, primero los guardados en la nube, con un buscador y un
+contador. Una tarjeta muestra la foto, el título y el precio, además de la
+etiqueta **Borrador** cuando corresponde. Un anuncio vinculado con otra
+marketplace se queda en su columna mientras falte una tercera, marcado con
+los logos de sus parejas («Vinculado en» al pasar el ratón).
+
+Abajo, **Ya vinculados** es una sección plegada con tus vínculos actuales,
+con botones para ordenarlos por título, de la A a la Z o de la Z a la A.
+Haz clic en la flecha para abrirla. Un vínculo al que le falta una
+marketplace tiene un botón **+** con su nombre, que te lleva de vuelta a las
+columnas para buscar la coincidencia.
+
+En tu primera visita aparece arriba una tarjeta **¿Qué es vincular?** que
+puedes cerrar.
+
+## Vincular a mano
+
+1. **Haz clic en una tarjeta de cualquier columna.** Las otras columnas se
+   reordenan por puntuación de coincidencia y ponen un porcentaje en cada
+   tarjeta: verde para las coincidencias probables, ámbar para las dudosas y
+   gris para las flojas. Si nada en una marketplace se le parece, esa
+   columna lo dice y ofrece un botón **Publicar en** esa marketplace.
+2. **Haz clic en el anuncio equivalente en otra columna.** La ventana
+   **¿Vincular estos anuncios?** muestra las fotos, los títulos y los
+   precios con la puntuación de coincidencia entre ellos.
+3. **Haz clic en Vincular.** Los anuncios se guardan en la nube si no lo
+   estaban ya, y se vinculan.
+
+Vuelve a hacer clic en una tarjeta seleccionada para quitar la selección.
+
+## La puntuación de coincidencia
+
+La puntuación va de 0 a 100 y se basa en lo parecidos que son los dos
+títulos, con un pequeño extra cuando los precios son cercanos. Antes de
+comparar, SaleLinx pasa los dos títulos a minúsculas, quita la puntuación y
+los acentos e ignora palabras de relleno habituales como «the», «size»,
+«vintage», «new» e «y2k», para que las diferencias de forma no la
+despisten.
+
+- **80 a 100**: etiqueta verde, una coincidencia segura.
+- **50 a 79**: etiqueta ámbar, merece un vistazo.
+- **Menos de 50**: etiqueta gris, probablemente no tienen relación.
+
+La coincidencia no es perfecta. Toma una etiqueta verde como una buena
+sugerencia que aun así debes comprobar, no como una prueba.
+
+## Enlaces recomendados
+
+Haz clic en **Enlaces recomendados** para ver una al lado de la otra las
+coincidencias muy cercanas, con 90 puntos o más, usando cada anuncio una
+sola vez. Cada fila muestra las fotos, los títulos, los precios y las
+marketplaces, y tiene su propio botón **Vincular**.
+
+**Vincular todo**, con el número de coincidencias, vincula todas las filas a
+la vez. Primero pregunta (**¿Vincular todas estas coincidencias?**): cada
+una se guarda antes en la nube y después se vincula, así que comprueba que
+las coincidencias son correctas. Haz clic en **Listo** para volver a las
+columnas. Si ninguna puntúa lo suficiente, verás **Sin coincidencias
+recomendadas.**
+
+Las recomendaciones solo tienen en cuenta los anuncios que muestran las
+columnas, así que con **Activos** elegido, los borradores quedan fuera.
+
+## Actualizar
+
+**Actualizar** vuelve a leer tus anuncios de Depop y Vinted a la vez y
+recarga las columnas. Úsalo después de añadir anuncios nuevos. El botón gira
+mientras trabaja. eBay se lee con su propio ritmo, más o menos cada 15
+minutos.
+
+## Vincular desde Mis anuncios
+
+También puedes vincular sin abrir esta pestaña. En **Mis anuncios**,
+selecciona dos o tres anuncios, uno en cada marketplace, y haz clic en
+**Vincular** en la barra de herramientas. Con una fila vinculada
+seleccionada, el mismo botón pone **Desvincular**. Consulta
+[Editor masivo](/docs/inventory/bulk-editor) para el resto de la barra.
+
+Desde Mis anuncios, cada anuncio tiene que estar guardado en la nube (y
+haber terminado de guardarse), y estar activo, vendido o en borrador. Si el
+Restocker los rastrea con distinto número de reposiciones, SaleLinx pregunta
+cuál usar.
+
+## Desvincular
+
+En **Ya vinculados**, haz clic en **Desvincular** en un vínculo entre dos
+anuncios. El vínculo se elimina sin tocar los anuncios, y estos vuelven a
+las columnas. Un artículo vinculado en las tres marketplaces tiene en su
+lugar una &times; junto a cada anuncio («Desvincular solo este anuncio»),
+que saca solo ese. Si el Restocker rastreaba alguno, todos siguen
+rastreados, cada uno con el número de reposiciones más alto.
+
+Quitar de la nube cualquiera de los anuncios también elimina su vínculo.
+
+## Retirar los demás cuando uno se vende
+
+Añadido en la versión 1.2.2. Cuando un anuncio vinculado se vende en Depop,
+Vinted o eBay, SaleLinx retira los demás anuncios del grupo para que el
+artículo no se venda dos veces:
+
+- **Depop**: la cantidad se pone a 0, así que aparece como agotado.
+- **Vinted**: el anuncio se oculta por defecto, o se elimina si lo elegiste
+  así en el ajuste **Cuando un artículo vinculado se agota** del Restocker.
+- **eBay**: el anuncio se finaliza. Se queda en Mis anuncios, así que puedes
+  republicarlo.
+
+Viene activado. El interruptor **Retirar los anuncios vinculados cuando uno
+se venda**, en **Ajustes de vinculación** (en **Ajustes**, dentro de
+**Ajustes avanzados**), lo desactiva. Si lo vuelves a activar, no actúa
+sobre las ventas hechas mientras estaba desactivado.
+
+Tiene límites:
+
+- **No es instantáneo.** SaleLinx detecta una venta en su siguiente
+  comprobación, más o menos cada 5 minutos en Depop y Vinted y cada 15 en
+  eBay. Entretanto, otro comprador podría llevarse el artículo.
+- **Solo funciona con Chrome abierto y SaleLinx en marcha.** Para revisar
+  Depop y Vinted hace falta una pestaña de Depop o de Vinted abierta. eBay
+  no la necesita.
+- **Necesita Pro o Business.** En otros planes no se retira nada.
+- **Deja los anuncios publicados mientras haya stock.** Es decir, un anuncio
+  que muestra más de una unidad en stock en su marketplace, o un artículo
+  vinculado que el Restocker rastrea con al menos una reposición pendiente.
+  El Restocker no descuenta stock por una venta en eBay, así que cambia tú
+  la cifra.
+- **Necesita que hayas iniciado sesión.** Para retirar un anuncio de Depop o
+  Vinted hace falta una pestaña con la sesión de la cuenta vinculada a
+  SaleLinx.
+- **Procesa pocas ventas a la vez.** Hasta 5 ventas nuevas por marketplace
+  en cada comprobación; el resto va en la siguiente.
+- **Se rinde tras varios fallos.** SaleLinx reintenta una retirada fallida
+  hasta 12 veces y después te pide que finalices tú el anuncio. Una venta
+  cancelada no vuelve a publicar los demás anuncios.
+- **Ignora las ventas anteriores a su activación.**
+
+Si el [Restocker](/docs/automate/restocker) está en marcha y rastrea el
+artículo, una venta en Depop o Vinted la gestiona el Restocker (descuenta
+stock y republica), y SaleLinx sigue retirando la copia de eBay.
+
+Cuando actúa, una tarjeta te dice qué se ha retirado, qué se ha dejado
+publicado y qué ha fallado. Si un anuncio sigue activo, la tarjeta tiene un
+botón para ayudarte, por ejemplo cuando hay una pestaña cerrada o no has
+iniciado sesión.
 
 ## Consejos
 
-- Revisa cada fila antes de **Vincular todo**: dos tallas del mismo
-  artículo pueden puntuar muy alto.
-- Deja abiertas una pestaña de Depop y otra de Vinted.
+- Revisa cada fila antes de **Vincular todo**. Dos tallas o colores del
+  mismo artículo pueden puntuar muy alto.
+- Deja abiertas una pestaña de Depop y otra de Vinted, para que se detecten
+  las ventas y se retiren los demás anuncios.
+- Si tienes varias unidades de un artículo, pon la cantidad correcta en la
+  marketplace o en el Restocker antes de que se venda.
 - Si una tarjeta dice **Sigue activo**, resuélvelo enseguida.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/automate/linking) para lo que
-necesitas, cómo leer la pestaña, el guardado en la nube desde la
-propia pestaña, el emparejamiento manual, la puntuación de
-coincidencia y sus bandas de color, los **Enlaces recomendados**, la
-vinculación desde Mis anuncios, cómo desvincular y los planes que la
-incluyen.
-</Callout>
+## Plan y acceso
+
+Vincular está incluido en **Pro y Business**. En la prueba gratuita y en
+Starter la pestaña aparece bloqueada, con un aviso para mejorar de plan.
+
+La sincronización en la nube, que hace falta para vincular, también es de
+Pro y Business, así que los requisitos coinciden. El
+[Restocker](/docs/automate/restocker), que es quien más usa los anuncios
+vinculados, es solo para Business.
+
+## Siguientes pasos
+
+- [Sincronización en la nube](/docs/inventory/cloud-sync): el requisito para
+  cualquier vínculo.
+- [Crosslist](/docs/inventory/crosslist): crea la copia en la otra
+  marketplace, vinculada al original.
+- [Restocker](/docs/automate/restocker): descuenta stock en los anuncios
+  vinculados de Depop y Vinted.

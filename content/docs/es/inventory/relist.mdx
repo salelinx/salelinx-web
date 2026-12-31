@@ -7,68 +7,296 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['republicar', 'depop', 'vinted', 'ebay', 'ajustes guardados'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Republicar
 
-**Republicar** es un refresco con más fuerza. Publica una copia nueva
-de un anuncio estancado y después elimina el original. Las fotos se
-guardan de nuevo con pequeños cambios (y, si quieres, también el
-título, la descripción y el precio). En eBay es al revés: primero se
-finaliza el anuncio y después se vuelve a publicar, sin cambios en las
-fotos.
+Republicar publica una copia completamente nueva de un anuncio estancado y
+después elimina el original. Las fotos se vuelven a guardar con pequeños cambios,
+y también puedes cambiar el título, la descripción y el precio.
 
-El resultado: tu artículo recibe una nueva fecha de publicación y
-vuelve a llegar a los compradores como stock nuevo, en lugar de seguir
-hundiéndose como stock antiguo. La copia es un anuncio distinto con su
-propio enlace, así que los me gusta y las vistas del anterior no se
-conservan.
+El resultado: tu artículo recibe una fecha de publicación nueva y vuelve a llegar
+a los compradores como género nuevo, en lugar de seguir hundiéndose como género
+viejo.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/inventory/relist) para cuándo usarlo,
-el funcionamiento detallado (primero publicar, después eliminar),
-cómo lanzar una republicación, los artículos en la nube y los
-vendidos, la ventana de confirmación (modificaciones de fotos, título,
-descripción y precio, guardar como borrador), los descuentos de
-Depop, el ritmo y la asignación mensual de cada plan.
-</Callout>
+Republicar funciona en Depop, Vinted y eBay. En eBay finaliza el anuncio y lo
+vuelve a publicar, sin cambios en las fotos. Una subasta se republica como
+subasta, y republicar una que tiene pujas la termina antes de tiempo y cancela
+todas las pujas. También puedes volver a poner en venta un anuncio de eBay
+finalizado desde [Mis anuncios](/docs/inventory/listings): selecciónalo, haz clic
+en **Editar** y elige **Republicar** en su estado.
 
-## Ajustes guardados
+## Cuándo usarlo
 
-El selector de ajustes guardados en la parte superior de **Ajustes de
-republicación** almacena la configuración con un nombre: los segundos
-entre anuncios, más cada opción de la ventana **Confirmar
-republicación** (cambios de fotos, de título y de descripción, el
-cambio de precio y guardar como borrador). Elegir uno rellena todo de
-golpe. Hay dos incorporados:
+- Un anuncio lleva semanas publicado sin ningún movimiento.
+- Un [refresco](/docs/inventory/refresh) no lo ha movido.
+- Quieres cambiar el precio a la vez que lo vuelves a publicar.
 
-- **Predeterminado** - 30 segundos entre anuncios; modificaciones de
-  fotos activadas, con &plusmn;2&deg; de rotación, &plusmn;2 % de
-  escala y &plusmn;1,8 % de brillo; cambios de título y descripción
-  activados; cambio de precio desactivado; guardar como borrador
-  desactivado.
-- **Prudente** - 60 segundos entre anuncios, y cada republicación se
-  guarda como borrador. Más lento, y nada se publica hasta que lo
-  publiques tú (los originales se eliminan igualmente).
+La copia nueva es un anuncio distinto con su propio enlace, así que los likes y
+las vistas del antiguo no se conservan. Si solo quieres subir un poco un anuncio
+de Depop sin volver a crearlo, usa en su lugar la
+[pestaña Refrescar](/docs/inventory/refresh).
 
-Cambia cualquier ajuste a mano y el selector marca los valores como
-sin guardar; desde ahí puedes guardarlos como un ajuste propio.
-Guardar con el nombre de uno de tus ajustes existentes pide
-confirmación antes de sobrescribirlo, y los nombres incorporados no
-se pueden reutilizar. Tus propios ajustes guardados se pueden borrar
-tras una confirmación; los incorporados, no.
+## Cómo funciona
 
-Tus ajustes guardados se almacenan con tu cuenta de SaleLinx, así
-que sobreviven a una reinstalación y te siguen a otro ordenador.
-Consulta
-[Cuenta y suscripción](/docs/getting-started/account-and-subscription)
-para saber cómo funcionan la sincronización, el cierre de sesión y
-la selección por dispositivo.
+Para cada anuncio de Depop o Vinted que republicas, SaleLinx:
+
+1. Lee el anuncio en directo desde Depop o Vinted (título, descripción, precio,
+   categoría, talla, marca, estado, envío y fotos) y guarda una copia de
+   seguridad en tu navegador.
+2. Descarga cada foto, aplica los cambios de foto y sube las versiones nuevas de
+   una en una.
+3. Publica el anuncio nuevo con los cambios de título, descripción y precio que
+   elegiste, o lo guarda como borrador si así lo pediste.
+4. Si el anuncio está guardado en la nube, traslada su copia en la nube (y
+   cualquier vínculo con sus equivalentes en tus otras marketplaces) al anuncio
+   nuevo.
+5. Elimina el original.
+
+Primero se publica y después se elimina. Si el anuncio nuevo no se puede crear, el
+original se deja como está y no se pierde nada. Si el nuevo se publica pero el
+original no se puede eliminar, tendrás los dos en venta, así que revisa tu tienda
+y elimina el antiguo a mano. En Vinted la copia se crea como borrador y luego se
+publica, así que si falla la publicación puede que encuentres un borrador suelto
+en tus borradores de Vinted.
+
+En eBay funciona al revés: el anuncio se finaliza primero y luego se vuelve a
+publicar. Si esa republicación falla, el anuncio queda finalizado, y el registro
+de actividad lo indica. Vuelve a ponerlo en venta desde
+[Mis anuncios](/docs/inventory/listings).
+
+Una foto que no se puede descargar o subir se queda fuera del anuncio nuevo. La
+republicación solo falla si no se sube ninguna de las fotos.
+
+## Hacer una republicación
+
+Abre la pestaña **Republicar**. Muestra tus anuncios activos de Depop, Vinted y
+eBay en una sola lista, los más antiguos primero, con cuánto tiempo lleva
+publicado cada uno: en rojo si son menos de 3 días, en naranja de 3 a 7 días y en
+verde a partir de ahí. Las marketplaces que has desactivado en Ajustes se quedan
+fuera. Si una marketplace en la que vendes no está abierta en una pestaña (eBay
+incluido), una ventana emergente te pide que la abras.
+
+1. Acota la lista si lo necesitas: **Todos**, Depop, Vinted o eBay, el cuadro de
+   búsqueda (busca en títulos y marcas) y el filtro de antigüedad: **Cualquier
+   edad**, **Más de**, **Menos de** o **Entre**, en horas, días o semanas.
+2. Marca los anuncios que quieras republicar. La casilla a la izquierda de la fila
+   de búsqueda marca todo lo de la página actual.
+3. Haz clic en **Republicar**. Se abre la ventana **Confirmar republicación**.
+4. Revisa las opciones de **Para cada artículo** (más abajo) y luego la fila de
+   cada anuncio debajo de ellas, donde puedes dejar fuera un anuncio o cambiar sus
+   opciones.
+5. Haz clic en **Republicar**. Dice **Republicar como borradores** con tu número
+   cuando todos los artículos están configurados para guardarse como borrador, y
+   **Cancelar pujas y republicar** cuando una subasta de eBay que marcaste tiene
+   pujas. Sigue en gris mientras no haya nada marcado o haya un precio no válido.
+
+Si marcas más anuncios de las republicaciones que te quedan este mes, la ventana
+lo indica, y solo se republican esos.
+
+Durante la ejecución, una barra de progreso muestra cuánto ha avanzado y cuánto
+queda aproximadamente, y cada anuncio muestra **Esperando**, **Republicando…**,
+**Republicado**, **Fallido** u **Omitido**. Si hay otra tarea de SaleLinx en
+marcha, la barra dice **En espera en la cola** hasta que termine. Al acabar, un
+resumen cuenta lo republicado, omitido, fallido o sin hacer. Se queda hasta que lo
+cierras o marcas otro anuncio. **Detener** termina la ejecución antes y quita
+también las republicaciones que aún esperan en la cola; SaleLinx pregunta antes.
+
+La lista se lee en directo desde tus marketplaces, así que solo muestra anuncios
+que están en tu tienda ahora mismo. El botón de recargar junto al cuadro de
+búsqueda la vuelve a cargar.
+
+También puedes iniciar una republicación desde
+[Stock muerto](/docs/automate/dead-stock), una vista de Estadísticas. Abre la
+misma ventana de confirmación.
+
+### Artículos en la nube y artículos vendidos
+
+**Mostrar artículos de la nube** cambia la lista por los anuncios que guardaste en
+la nube y que ya no están activos en la marketplace (**En la nube (no activo)**).
+Esa vista es solo de consulta; no puedes republicar desde ella.
+
+Los artículos vendidos, y los anuncios que eliminaste, no están en la pestaña
+Republicar. Si guardaste uno en la nube, republícalo desde **Mis anuncios**:
+selecciónalo y usa **Republicar** en la barra de selección. Consulta
+[Editor masivo](/docs/inventory/bulk-editor).
+
+## La ventana Confirmar republicación
+
+Las opciones están en **Para cada artículo** y se aplican a todos los anuncios que
+marcaste. Debajo, cada anuncio tiene su propia fila. Desmarca una fila para dejar
+fuera ese anuncio, o usa sus iconos para activar o desactivar la foto, el título,
+la descripción, el precio o el borrador solo para ese anuncio. Cambiar un
+interruptor de **Para cada artículo** cambia todas las filas que no hayas cambiado
+tú.
+
+Las filas de eBay no tienen icono de foto, y cuando todos los anuncios son de eBay
+las opciones de foto se ocultan. La fila de una subasta de eBay indica que se
+republica como subasta, con el mismo precio inicial, duración y precio de Cómpralo
+ya, si lo hay. Si tiene pujas, la fila avisa de que republicar termina la subasta
+antes de tiempo y las cancela todas. eBay no permite terminar una subasta con
+pujas en sus últimas 12 horas, así que esa sigue activa.
+
+### Modificaciones de fotos
+
+Activadas de forma predeterminada, y recomendadas. Cada foto se gira, se escala y
+se aclara (u oscurece) una pequeña cantidad al azar, hasta los límites que fijes:
+
+- **Rotación**: hasta &plusmn;2&deg; de forma predeterminada (puedes fijar hasta
+  10&deg;).
+- **Escala**: hasta &plusmn;2% de forma predeterminada (hasta 15%).
+- **Brillo**: hasta &plusmn;1,8% de forma predeterminada (hasta 25%).
+
+Cada foto recibe además un cambio de color muy leve y se vuelve a guardar como un
+archivo JPEG nuevo. Un zoom diminuto cubre las esquinas que dejaría al descubierto
+una rotación, así que se recorta una franja mínima de los bordes. El orden de las
+fotos, y cuál va primero, se quedan como estaban. La vista previa **Antes** y
+**Después** muestra tu primera foto con la mitad de cada límite aplicado, y se
+actualiza al cambiar los números.
+
+Desactivar **Modificaciones de fotos** pone en gris sus opciones y quita los
+cambios de rotación, escala y brillo. Cada foto sigue recibiendo el leve cambio de
+color, el zoom diminuto y un guardado nuevo, así que los archivos nuevos nunca son
+copias exactas de los originales.
+
+### Modificaciones del título y de la descripción
+
+Las dos activadas de forma predeterminada. Cada una cambia entre mayúscula y
+minúscula la primera letra de una palabra al azar (por ejemplo, `vintage` pasa a
+ser `Vintage`), así que el texto no es idéntico al original. Las dos funcionan
+también en eBay, donde solo cambia el texto de la descripción, nunca su formato.
+En eBay los cambios de texto y precio se hacen después de republicar; si ese paso
+falla, la republicación cuenta igualmente, pero conserva el texto y el precio
+antiguos.
+
+Depop no tiene un campo de título aparte. En Depop, **Modificaciones del título**
+cambia la primera línea de la descripción y **Modificaciones de la descripción**
+cambia el resto.
+
+### Modificaciones de precio
+
+Desactivadas de forma predeterminada. Actívalas para cambiar precios al
+republicar, y elige un cambio para todos los anuncios y la cantidad:
+
+- **Sin cambio masivo**
+- **Reducir por %** o **Aumentar en %**
+- **Reducir (fijo)** o **Aumentar (fijo)** (una cantidad en la moneda de tu tienda)
+
+La fila de cada anuncio muestra entonces su nuevo precio en un cuadro. Escribe
+encima de un cuadro para poner a mano el precio de ese anuncio. Tu precio se
+mantiene si después cambias el cambio masivo, y el botón &#8634; de al lado
+recupera el precio masivo. Un cuadro vacío o a cero se pone en rojo (**Introduce
+un precio mayor que 0**), y **Republicar** sigue en gris hasta que lo corrijas. El
+cuadro de una subasta de eBay parte de su precio inicial. Depop no acepta precios
+por debajo de 1,00, así que un cambio que quede por debajo se sube a 1,00 en
+Depop.
+
+### Guardar como borrador
+
+**Guardar como borrador** hace que la copia nueva sea un borrador en lugar de un
+anuncio publicado, en Depop, Vinted o eBay. El original se elimina igualmente (en
+eBay se finaliza), así que el artículo está fuera de la venta hasta que publiques
+el borrador. Un borrador de eBay se guarda a través de una pestaña de eBay, así
+que ten una abierta y con la sesión iniciada; sin ella la ejecución no empieza.
+
+## Descuentos en Depop
+
+Si un anuncio de Depop está rebajado (la cuadrícula muestra su precio original
+tachado), SaleLinx vuelve a aplicar el mismo porcentaje de descuento al anuncio
+nuevo una vez publicado. El descuento se calcula a partir del precio del anuncio
+nuevo, incluido cualquier cambio de precio que hayas hecho. No se vuelve a aplicar
+cuando:
+
+- guardas como borrador (vuelve a poner el descuento después de publicar), o
+- el precio con descuento quedaría por debajo de 1,00.
+
+Si falla al volver a aplicar el descuento, la republicación sale adelante igual y
+el anuncio nuevo se queda al precio completo.
+
+## Ritmo
+
+**Ajustes de republicación** es una tarjeta de la pestaña **Ajustes**, dentro de
+**Ajustes avanzados**. Contiene **Segundos entre anuncios**: cuánto espera
+SaleLinx como mínimo después de cada anuncio, con hasta 30 segundos añadidos al
+azar. Empieza en 30 segundos y no puede bajar más, y se aplica en Depop, Vinted y
+eBay. Vinted siempre espera al menos 90 segundos, pongas lo que pongas. Las
+ejecuciones largas en Depop y Vinted hacen además de vez en cuando una pausa mayor
+(la cola de tareas muestra **En descanso**), así que una ejecución grande puede
+quedarse parada varios minutos a mitad. Es lo esperado.
+
+Cada republicación tarda también un rato por sí sola, más en los anuncios con
+muchas fotos, porque las fotos se suben de una en una con pausas cortas. Puedes
+cerrar el panel mientras se ejecuta, pero mantén abierta una pestaña de cada
+marketplace en la que estés republicando. Las demás tareas de SaleLinx esperan en
+la cola hasta que la ejecución termine.
+
+## Preajustes
+
+El selector de preajustes en la parte superior de **Ajustes de republicación**
+guarda los ajustes de republicación como un conjunto con nombre: los segundos
+entre anuncios, más las opciones de **Para cada artículo** de la ventana Confirmar
+republicación (cambios de foto, título y descripción, el cambio de precio y
+guardar como borrador). Las elecciones que haces en filas sueltas no se guardan.
+Al elegir un preajuste se rellenan todos a la vez. Hay dos incluidos:
+
+- **Predeterminado**: 30 segundos entre anuncios; modificaciones de fotos
+  activadas, con &plusmn;2&deg; de rotación, &plusmn;2% de escala y
+  &plusmn;1,8% de brillo; cambios de título y descripción activados; cambio de
+  precio desactivado; guardar como borrador desactivado.
+- **Prudente**: 60 segundos entre anuncios, y cada republicación queda como
+  borrador. Más lento, y nada se publica hasta que lo publicas tú (los originales
+  se eliminan igualmente).
+
+Cambia cualquier ajuste a mano y el selector conserva el nombre del preajuste con
+un punto al lado, para mostrar que los valores han cambiado. Su menú ofrece
+entonces **Guardar como nuevo…**, **Revertir** y, para un preajuste tuyo,
+**Guardar cambios**. Guardar con el nombre de uno de tus preajustes existentes
+pide confirmación antes de sobrescribirlo, y los nombres incluidos no se pueden
+reutilizar. Tus propios preajustes se pueden eliminar tras una confirmación; los
+incluidos no.
+
+Tus preajustes guardados se almacenan con tu cuenta de SaleLinx, así que
+sobreviven a una reinstalación y te siguen a otro ordenador. Consulta
+[Cuenta y suscripción](/docs/getting-started/account-and-subscription) para saber
+cómo funcionan la sincronización, el cierre de sesión y la selección por
+dispositivo.
 
 ## Consejos
 
-- Republica primero unos pocos anuncios y revísalos antes de un lote grande.
-- Para comprobar cada copia, guárdala como borrador. El artículo no está a la venta hasta que la publiques.
-- Usa el filtro de antigüedad para elegir solo los anuncios que llevan tiempo publicados.
+- Republica primero unos pocos anuncios antiguos y comprueba que quedan bien antes
+  de lanzar un lote grande.
+- Prueba **Guardar como borrador** si quieres revisar cada copia antes de
+  publicarla. El artículo está fuera de la venta hasta que lo publiques.
+- Usa el filtro de antigüedad para elegir solo los anuncios que llevan un tiempo
+  publicados.
+- No republiques algo solo por un pequeño cambio de precio. Edítalo en
+  [Mis anuncios](/docs/inventory/listings).
+
+## Plan y cupo
+
+Republicar está en todos los planes, incluido Básico, con un cupo mensual de
+republicaciones que los planes superiores amplían. Consulta los
+[precios](/pricing) para ver las cifras actuales.
+
+- Cada republicación que sale adelante cuenta una vez, en cualquier marketplace.
+  Las que fallan no cuentan.
+- El cupo se restablece al principio de cada mes natural (UTC).
+- Si seleccionas más anuncios de los que te quedan, la ejecución se recorta a lo
+  que queda y el panel te lo dice.
+- La tarjeta **Membresía** de la pestaña Ajustes muestra lo que te queda. Consulta
+  [Ajustes](/docs/getting-started/settings).
+
+Si solo necesitas un empujón más ligero de visibilidad (sin eliminar y volver a
+publicar), la [pestaña Refrescar](/docs/inventory/refresh) es la alternativa más
+suave en Depop.
+
+## Siguientes pasos
+
+- [Refrescar](/docs/inventory/refresh): la alternativa más suave.
+- [Editor masivo](/docs/inventory/bulk-editor): republica artículos vendidos que
+  guardaste en la nube, y otras acciones sobre los anuncios seleccionados.
+- [Stock muerto](/docs/automate/dead-stock): encuentra qué anuncios son candidatos
+  a republicar.
+- [Restocker](/docs/automate/restocker): vuelve a publicar artículos de los que
+  tienes más cuando se vende uno.

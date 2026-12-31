@@ -7,35 +7,187 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['markdown', 'precio', 'automatización'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Bajadas de precio
 
-**Bajadas de precio** reduce el precio de los anuncios que has
-incluido, según el calendario que fijas para cada artículo. Da salida
-al stock lento sin que tengas que acordarte de revisarlo, y nunca baja
-del precio mínimo que elijas. Funciona en Depop, Vinted y eBay.
+**Bajadas de precio** reduce el precio de los anuncios que has incluido,
+según el calendario que fijas para cada artículo. Da salida al stock lento
+sin que tengas que acordarte de revisarlo, y nunca baja del precio mínimo
+que elijas.
 
-Las bajadas son acumulativas, no compuestas: cada bajada es un
-porcentaje del precio original, no del precio actual. Solo puedes
-incluir anuncios activos guardados en la
-[nube](/docs/inventory/cloud-sync), y la función está incluida
-únicamente en el plan **Business**.
+Las bajadas de precio funcionan con anuncios de Depop, Vinted y eBay. Se
+saltan las subastas de eBay, porque el precio de una subasta es su puja
+actual, y los anuncios de eBay con variaciones.
+
+## Cómo se calcula
+
+Las bajadas son **acumulativas**, no compuestas. El ciclo N busca:
+
+```
+precio_nuevo = precio_original × (1 − N × porcentaje / 100)
+```
+
+Así, con un 10 % por ciclo, un artículo de 30 £ baja:
+
+- Ciclo 1: 30 £ &rarr; 27 £ (10 % menos que el original)
+- Ciclo 2: 27 £ &rarr; 24 £ (20 % menos que el original)
+- Ciclo 3: 24 £ &rarr; 21 £ (30 % menos que el original)
+- ...
+
+El porcentaje es siempre «N % del precio original», nunca del precio
+actual. Eso significa que la cantidad en libras de cada ciclo se mantiene
+constante en lugar de ir encogiendo. El precio original es el que tenía el
+anuncio cuando se hizo su primera bajada.
+
+Si una bajada dejara el precio por debajo del **precio mínimo** del
+artículo, se pone el precio mínimo. Cuando un artículo llega a su mínimo,
+las bajadas se detienen. Sin precio mínimo, las bajadas paran cuando el
+porcentaje acumulado llega al 100 %.
+
+## Qué anuncios puedes rastrear
+
+Las bajadas de precio trabajan con los anuncios que has guardado en la
+nube. Solo los anuncios activos guardados en la nube aparecen en
+**Anuncios disponibles**. Para guardar los demás, haz clic en **Guardar en
+la nube** (muestra cuántos de los anuncios que enseñan tus filtros aún no
+están guardados). La ventana **Guardar en la nube** los lista, todos
+marcados: desmarca los que no quieras guardar y guarda. También puedes
+guardar anuncios en **Mis anuncios**. Consulta
+[Sincronización en la nube](/docs/inventory/cloud-sync).
+
+Las subastas de eBay salen en gris con el aviso «Las subastas no pueden
+usar las bajadas de precio».
+
+## Cómo configurarlo
+
+En la pestaña **Rebajas**:
+
+1. En **Anuncios disponibles**, marca los anuncios que quieras y haz clic
+   en **Añadir selección**, o haz clic en **Añadir** en una fila. El
+   buscador, el filtro de marketplace y el filtro de antigüedad te ayudan
+   a encontrar los artículos estancados. Los anuncios añadidos pasan a
+   **Anuncios rastreados**.
+2. Cada anuncio rastreado tiene su propia regla, escrita como una frase que
+   editas ahí mismo: **Bajar un** (un porcentaje) **cada** (un número de)
+   **días** **hasta** (un precio mínimo) **contando desde** **Edad del
+   anuncio** o **Ahora**.
+   - El porcentaje va de 1 a 90 por ciclo.
+   - Los días entre bajadas van de 1 a 180. También es la antigüedad que
+     debe tener el anuncio (contada desde el punto de partida) antes de la
+     primera bajada.
+   - El precio mínimo es opcional. Déjalo vacío para no tener mínimo.
+   - **Edad del anuncio** cuenta desde que se creó el anuncio, así que un
+     artículo más antiguo que su intervalo está listo para bajar al
+     momento. **Ahora** cuenta desde que haces clic, así que la primera
+     bajada espera un intervalo completo.
+3. Activa **Activar las bajadas de precio** en la parte superior de la
+   pestaña y elige en **Comprobar cada** con qué frecuencia busca SaleLinx
+   bajadas pendientes: 12 h, 24 h (1 día), 48 h (2 días), 3 días, 7 días o
+   14 días. Por defecto son 24 h.
+
+Los anuncios que añades empiezan con un 15 % cada 3 días, con un mínimo de
+la mitad del precio actual y contando desde la antigüedad del anuncio.
+Cambia lo que no te convenza antes de la siguiente comprobación.
+
+Para cambiar varios artículos a la vez, márcalos en **Anuncios
+rastreados** y haz clic en **Edición masiva**. Rellena solo los campos que
+quieras cambiar (descuento, frecuencia, precio mínimo, punto de partida) y
+haz clic en **Aplicar**; lo que dejes en blanco se queda como está en cada
+artículo.
+
+## El calendario de bajadas
+
+Debajo de cada anuncio rastreado, una fila de precios escalonados muestra
+lo que va a pasar: el precio actual (**Ahora**) y después cada bajada
+prevista con su fecha, terminando en **mínimo** cuando es el precio mínimo
+el que la detiene. Muestra hasta 12 bajadas. Encima, la línea del anuncio
+indica su precio, cuántos días lleva activo, cuántas bajadas ha tenido y
+cuándo toca la siguiente.
+
+## Cuándo se ejecutan las bajadas
+
+Con **Activar las bajadas de precio** encendido, SaleLinx revisa tus
+anuncios rastreados con el intervalo que elegiste; la primera comprobación
+llega un intervalo después de activarlo. **Próxima ejecución** muestra
+cuándo será la siguiente, y **Ejecutar ahora** lanza una al momento.
+
+En Depop y Vinted, cada comprobación usa los precios y estados que
+SaleLinx sincronizó por última vez, en lugar de volver a preguntar a la
+marketplace. Los anuncios de eBay se vuelven a leer de eBay antes de
+bajarles el precio. Si esa lectura falla, o eBay está desactivado en
+**Ajustes**, no se cambia ningún precio de eBay en esa ejecución. Con cada
+anuncio rastreado:
+
+- Se salta el anuncio si se ha vendido o ya no está activo.
+- Se lo salta si no ha pasado su intervalo desde la última bajada (o, si
+  todavía no ha tenido ninguna, desde su punto de partida).
+- Se lo salta si ya está en su precio mínimo.
+- Se salta un anuncio de Depop que esté en una oferta de Depop, porque
+  cambiar el precio terminaría la oferta.
+- En los demás casos, pone el nuevo precio en la marketplace.
+
+Como máximo una bajada por artículo en cada ejecución. Un artículo que
+lleve 60 días activado con un intervalo de 14 días baja una vez en la
+siguiente ejecución. No se pone al día lanzando 4 bajadas seguidas. Una
+ejecución cambia como máximo 50 precios de eBay; el resto espera a la
+siguiente.
+
+Una bajada siempre fija un precio menor que el último que SaleLinx
+sincronizó. Si bajas un precio a mano en la marketplace, deja que SaleLinx
+sincronice tus anuncios (abre el panel en Depop o Vinted) antes de la
+siguiente comprobación, para que ninguna bajada se calcule a partir del
+precio antiguo, más alto.
+
+Mantén abierta una pestaña de Depop o de Vinted para los anuncios que
+rastreas, porque SaleLinx cambia los precios a través de esas pestañas.
+eBay no necesita ninguna pestaña abierta. Si hay otra tarea de SaleLinx en
+marcha cuando toca una comprobación, lo vuelve a intentar cada 5 minutos,
+hasta 3 veces, y después espera a la siguiente comprobación programada.
+
+## Historial
+
+Haz clic en **Historial** para abrir **Rebajas recientes**, un registro de
+los últimos 500 cambios de precio que SaleLinx ha hecho o intentado hacer:
+qué anuncio, qué marketplace, el precio de antes y el de después, el
+porcentaje y cuándo. Un cambio que falló (por ejemplo, porque el anuncio
+ya no existe) aparece marcado con el error.
+
+**Borrar historial** vacía el registro sin afectar a los artículos
+rastreados.
+
+## Cómo dejar de rebajar un artículo
+
+Haz clic en la &times; de un anuncio rastreado (**Dejar de rastrear**), o
+marca varios y haz clic en **Quitar selección**. El anuncio vuelve a
+**Anuncios disponibles** y no hay más bajadas. Las que ya se aplicaron se
+mantienen; el anuncio simplemente deja de moverse. Si lo vuelves a añadir
+más tarde, empieza un calendario nuevo desde el precio que tenga entonces.
+
+Para pararlo todo a la vez, desactiva **Activar las bajadas de precio**.
+Eso también cancela una ejecución que esté en cola o en marcha.
 
 ## Consejos
 
-- Pon un precio mínimo al que todavía te compense vender.
+- Pon cada precio mínimo en una cifra por la que aún te compense vender,
+  contando lo que pagaste.
 - Elige **Ahora** en los anuncios antiguos si no quieres que bajen en la
   primera comprobación.
-- No compruebes con menos frecuencia que tu plazo más corto entre
-  bajadas.
+- Que **Comprobar cada** no supere tu número de días más corto. Una
+  comprobación semanal no puede rebajar un artículo cada 3 días.
+- Revisa el **Historial** de vez en cuando para ver los cambios que
+  fallaron.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/automate/price-drops) para el cálculo
-acumulativo, qué anuncios puedes rastrear, la configuración de la
-regla de cada anuncio, el calendario de bajadas, cuándo se ejecutan
-las comprobaciones, el historial, cómo dejar de rebajar un artículo y
-los planes que lo incluyen.
-</Callout>
+## Plan y acceso
+
+Las bajadas de precio son **solo para Business**. Pro no las incluye.
+
+## Siguientes pasos
+
+- [Stock muerto](/docs/automate/dead-stock): descubre qué anuncios son
+  candidatos a una rebaja.
+- [Sincronización en la nube](/docs/inventory/cloud-sync): guarda en la
+  nube los anuncios que quieres rastrear.
+- [Refrescar](/docs/inventory/refresh): la alternativa más suave para los
+  artículos a los que no quieres bajar el precio.

@@ -7,42 +7,140 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['import', 'masse', 'csv'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Import CSV
 
-Importez un inventaire existant depuis un autre outil et publiez-le
-sous forme d'annonces sur Depop ou Vinted. SaleLinx détecte le format
-du fichier à partir des en-têtes des colonnes, donc pas besoin de
-mapper les champs à la main pour les exports pris en charge (SaleLinx,
-dotb, Shopify).
+Importez un inventaire existant depuis un autre outil et publiez-le sous forme
+d'annonces sur Depop ou Vinted. SaleLinx détermine le format du fichier à
+partir des en-têtes de colonnes, vous n'avez donc pas à associer les champs à
+la main pour les exports pris en charge.
 
-L'import se lance depuis le bouton **CSV** de la barre d'outils de
-**Mes annonces**. **Enregistrer comme brouillon** est coché par
-défaut&nbsp;: la plupart des exports ne contiennent pas tous les
-détails exigés par la marketplace, et un brouillon vous laisse les
-compléter avant la mise en ligne. L'import CSV est inclus dans tous les
-forfaits, Basic compris.
+## Quand l'utiliser
 
-Pour importer, cliquez sur **Importer CSV**, choisissez le fichier (20 Mo au
-maximum), vérifiez l'aperçu, choisissez Vinted ou Depop sous **Plateforme
-cible** (pas eBay), puis **Démarrer l'import**. Ouvrez d'abord la marketplace
-dans un onglet, connecté au compte lié. Les lignes sans photo sont ignorées.
-Sur Depop, la description est reprise (le titre seulement si elle est vide) et
-l'annonce est située au Royaume-Uni.
+- Vous quittez un autre outil de revente (par exemple dotb).
+- Vous importez un export de produits Shopify.
+- Vous rechargez un export SaleLinx après une remise à zéro ou un changement de
+  plateforme.
+
+Si vous n'avez qu'une poignée d'articles, le parcours habituel de
+[Crosslist](/docs/inventory/crosslist) est plus rapide.
+
+## Formats pris en charge
+
+SaleLinx vérifie les en-têtes et affiche dans l'aperçu le format trouvé, par
+exemple **Format&nbsp;: Shopify**&nbsp;:
+
+- **SaleLinx**&nbsp;: le fichier que créent les boutons **Exporter** et **Tout
+  exporter** de SaleLinx. Reconnu à ses colonnes `platform`, `platform_id`,
+  `title`, `price` et `photo_1`. Il contient le titre, la description, la
+  marque, le prix, la devise et les photos.
+- **dotb**&nbsp;: un export au format propre à Vinted. Reconnu à ses colonnes
+  `title`, `description`, `price` et `photo_1`, et affiché comme **Format&nbsp;:
+  Vinted** dans l'aperçu. Quand vous l'importez sur Vinted, il contient aussi la
+  catégorie, la taille, l'état, le format du colis, les couleurs, la marque et
+  les mesures, c'est donc celui qui demande le moins de retouches.
+- **Shopify**&nbsp;: un CSV de produits d'une boutique Shopify. Les lignes qui
+  partagent un identifiant (handle) deviennent un seul article avec toutes ses
+  images. Le fournisseur (vendor) devient la marque, le HTML est retiré de la
+  description, et les titres longs sont coupés à 100 caractères. Les titres avec
+  sept majuscules ou plus sont passés en minuscules.
+
+Si aucun ne correspond, l'aperçu affiche **Format CSV non reconnu** et
+**Démarrer l’import** reste grisé. Vous pouvez sauter la détection en
+choisissant un format dans le menu **Format** avant de choisir le fichier, mais
+les colonnes doivent quand même porter les noms qu'utilise ce format.
+
+## Avant de commencer
+
+Ouvrez la marketplace de destination dans un onglet, connecté au même compte que
+celui lié à SaleLinx. Un import Vinted s'arrête aussitôt si aucun onglet Vinted
+n'est ouvert, et un import Depop s'arrête si vous n'êtes pas connecté à Depop.
+
+## Importer
+
+1. Ouvrez l'onglet **Mes annonces**.
+2. Cliquez sur le bouton **CSV** (l'icône de fichier) dans la barre d'outils.
+3. Sous **Importer**, laissez **Format** sur **Détection auto** (ou choisissez
+   **SaleLinx**, **dotb** ou **Shopify**) et cliquez sur **Importer CSV**.
+4. Cliquez sur **Choisir un fichier CSV (format Vinted ou Shopify)** et
+   choisissez votre fichier. N'importe lequel des trois formats ci-dessus marche
+   ici, jusqu'à 20 Mo.
+5. Vérifiez l'aperçu&nbsp;: le format détecté, le nombre d'articles trouvés et les
+   cinq premières lignes avec leur titre, leur prix et leur nombre d'images.
+6. Sous **Plateforme cible**, choisissez **Vinted** ou **Depop**. L'import CSV
+   ne publie pas sur eBay.
+7. Laissez **Enregistrer comme brouillon** coché (il l'est par défaut) pour créer
+   des brouillons que vous vérifiez sur la marketplace avant leur mise en ligne.
+   Décochez-le pour publier tout de suite.
+8. Cliquez sur **Démarrer l’import**.
+
+SaleLinx traite le fichier un article à la fois, avec des pauses entre les envois
+de photos et les annonces. La barre de progression montre combien d'articles ont
+été créés, ont échoué ou ont été ignorés. Cliquez sur **Arrêter** pour
+interrompre l'import en cours de route. Si rien n'échoue, la fenêtre se ferme
+d'elle-même à la fin de l'import.
+
+## Ce qui est rempli
+
+La marketplace a encore besoin de détails que la plupart des exports ne
+contiennent pas, attendez-vous donc à terminer certaines annonces à la main&nbsp;:
+
+- **Vinted**&nbsp;: depuis un fichier SaleLinx ou Shopify, la catégorie, la taille et
+  la marque restent vides. L'état est mis sur **Bon état** et le format du colis
+  sur petit quand le fichier ne le précise pas.
+- **Depop**&nbsp;: SaleLinx remplit la description, la marque, le prix et les photos.
+  Depop n'a pas de champ titre, le titre n'est donc utilisé que si une ligne n'a
+  pas de description. La catégorie, la taille, l'état et la livraison restent à
+  compléter. Les annonces sont situées au Royaume-Uni, vérifiez-le donc si vous
+  vendez d'ailleurs.
+
+C'est pourquoi **Enregistrer comme brouillon** est le choix le plus sûr pour tout
+sauf un fichier dotb envoyé sur Vinted.
+
+Vérifiez aussi la devise dans l'aperçu. Les fichiers Shopify sont toujours lus
+en euros, quelle que soit la devise de votre boutique.
+
+## Les lignes ignorées
+
+- Les lignes sans URL de photo sont ignorées et comptées comme ignorées.
+- Les lignes vides sont ignorées, de même que les lignes Shopify sans
+  identifiant (handle).
+
+Une photo qui ne peut pas être téléchargée est laissée de côté, et l'article est
+quand même créé avec les photos qui ont marché, même s'il n'y en a aucune. Si la
+marketplace refuse un article (par exemple parce qu'un détail obligatoire
+manque), il est compté comme échoué et l'import passe à la ligne suivante. Si la
+publication sur Vinted échoue après la création du brouillon, le brouillon reste
+sur Vinted, regardez donc là avant de réimporter la ligne.
+
+## Exporter
+
+Le même menu **CSV** a un bouton **Tout exporter**. Il télécharge toutes les
+annonces de **Mes annonces**, de toutes les marketplaces (eBay compris) et de
+tous les statuts, en CSV au format SaleLinx. Utilisez-le comme sauvegarde, ou
+pour transférer un inventaire vers un autre compte SaleLinx. Pour n'exporter que
+certaines annonces, sélectionnez-les et utilisez **Exporter** dans la barre
+d'outils (voir [Édition en masse](/docs/inventory/bulk-editor)).
 
 ## Conseils
 
-- Testez avec deux ou trois lignes avant d'importer tout l'inventaire.
-- N'importez pas deux fois le même fichier&nbsp;: les doublons ne sont pas
-  détectés.
-- Les fichiers Shopify sont toujours lus en euros&nbsp;: vérifiez les prix.
+- Importez d'abord un fichier de deux ou trois lignes et vérifiez les brouillons
+  avant de faire tout l'inventaire.
+- Mettez le titre au début de chaque description si vous importez sur Depop.
+- N'importez pas deux fois le même fichier&nbsp;: SaleLinx ne détecte pas les
+  doublons.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/inventory/csv-import) pour les formats
-pris en charge, la procédure d'import, ce qui est rempli
-automatiquement, les lignes ignorées, l'export et les paliers
-d'abonnement.
-</Callout>
+## Formule et accès
+
+L'import et l'export CSV sont inclus dans toutes les formules, Basique comprise.
+Les annonces importées ne comptent pas dans votre quota mensuel de crosslists.
+
+## Étapes suivantes
+
+- [Crosslist](/docs/inventory/crosslist)&nbsp;: le parcours un par un.
+- [Mes annonces](/docs/inventory/listings)&nbsp;: gérez tout ce que vous venez
+  d'importer.
+- [Synchronisation cloud](/docs/inventory/cloud-sync)&nbsp;: sauvegardez votre
+  catalogue importé sur tous vos appareils.

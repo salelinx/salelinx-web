@@ -7,41 +7,184 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['nube', 'sincronización', 'copia de seguridad', 'almacenamiento'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Sincronización en la nube
 
-SaleLinx guarda tu catálogo de anuncios en tu navegador. La
-sincronización en la nube copia un anuncio, con todos sus detalles y
-fotos, en tu cuenta de SaleLinx. Funciona anuncio por anuncio: tú
-eliges qué anuncios guardar y solo se copian esos.
+SaleLinx guarda tu catálogo de anuncios en tu navegador. La sincronización en la
+nube copia un anuncio, con todos sus datos y fotos, en tu cuenta de SaleLinx.
+Funciona anuncio por anuncio: tú eliges cuáles guardar, y solo esos se copian.
 
-Al guardar un anuncio, SaleLinx lee sus detalles completos en la
-marketplace, hace una copia de las fotos y guarda la copia en tu
-cuenta. Los anuncios guardados son los que hacen posibles la
-vinculación, la republicación de artículos vendidos y el Restocker. Se
-guardan y se quitan desde la pestaña **Mis anuncios**, y la función
-está incluida en los planes **Pro y Business**.
+Cuando guardas un anuncio, SaleLinx lee todos sus datos de la marketplace
+(estado, color, talla, la descripción completa, la categoría y las fotos a
+tamaño completo), hace copia de las fotos y luego guarda la copia en tu cuenta.
+Por eso un guardado tarda un momento en completarse.
 
-Con Basic, la prueba gratuita y Starter, los interruptores están bloqueados.
-Si dejas Pro o Business, todavía puedes borrar tus copias con **Nube** y
-**Quitar de la nube** en la barra de herramientas.
+## Por qué guardar anuncios en la nube
+
+- **Varios dispositivos**: tus anuncios guardados aparecen en todos los
+  navegadores con la sesión iniciada en tu cuenta de SaleLinx.
+- **Copia de seguridad**: si un anuncio se elimina de la marketplace, tu copia
+  en la nube sigue teniendo las fotos y los datos.
+- **Republicar artículos vendidos**: selecciona en Mis anuncios un artículo
+  vendido o eliminado que se guardó en la nube y elige **Republicar**. Vuelve a
+  subirse como anuncio publicado o como borrador, con sus fotos y datos
+  intactos, incluso después de que la marketplace haya dejado de mostrarlo.
+  Consulta [Republicar](/docs/inventory/relist).
+- **Vincular y el Restocker**: un [vínculo](/docs/automate/linking) entre
+  anuncios de Depop, Vinted y eBay se guarda en sus copias en la nube, y el
+  [Restocker](/docs/automate/restocker) vuelve a publicar a partir de la copia
+  en la nube. Ambos solo funcionan con anuncios guardados.
+
+Los anuncios de eBay también se pueden guardar, como copia de seguridad y para
+verlos en todos tus dispositivos. Vincular y Republicar también funcionan con
+anuncios de eBay. El Restocker solo funciona con anuncios de Depop y Vinted.
+
+## Guardar, actualizar y quitar
+
+Todo se hace en la pestaña **Mis anuncios**.
+
+- **Un anuncio**: cada fila tiene un interruptor en la columna **Cloud**. Una
+  fila vinculada tiene un interruptor por marketplace, para que veas qué lado
+  está guardado. Actívalo para guardar. Aparece un indicador de carga mientras
+  se guarda, y la fila no se puede seleccionar hasta que termina. Desactívalo
+  para quitar la copia en la nube. En un anuncio vinculado eso también lo
+  desvincula, así que SaleLinx pregunta antes (**Desactivar y desvincular**).
+- **Varios anuncios**: selecciona las filas, haz clic en **Nube** en la barra de
+  herramientas y elige **Guardar en la nube**, **Quitar de la nube** o
+  **Actualizar la nube**. **Quitar de la nube** te pide que confirmes antes.
+  Consulta [Editor masivo](/docs/inventory/bulk-editor) para el resto de la
+  barra.
+
+Desde Mis anuncios se pueden guardar anuncios activos y borradores. Los
+vendidos y eliminados de una selección se omiten, aunque uno que ya esté
+guardado sí se puede quitar.
+
+Algunos anuncios se guardan solos:
+
+- **Borradores nuevos** creados por [Crosslist](/docs/inventory/crosslist) o por
+  [Crear anuncio](/docs/inventory/listings) con **Guardar en la nube**
+  activado, que es como viene al principio. Crosslist guarda también el
+  original.
+- **Anuncios que vinculas** en la [pestaña Vincular](/docs/automate/linking),
+  que los guarda a medida que los vincula.
+
+El botón de filtro de la nube, encima de la cuadrícula, alterna entre mostrar
+todos los anuncios, solo los guardados en la nube y solo los que no lo están.
+
+### Mientras se guarda
+
+SaleLinx necesita la marketplace del anuncio abierta en una pestaña para leer
+sus datos. Si la pestaña no está abierta, ese anuncio espera y el guardado
+sigue con los demás. Los anuncios de eBay son la excepción: SaleLinx los lee
+directamente de eBay, así que no necesitan pestaña.
+
+Los guardados se ejecutan en segundo plano, un anuncio cada vez, con
+**Guardando en la nube** y un contador que muestra el progreso. Ceden el paso a
+cualquier otra cosa que SaleLinx esté haciendo en la marketplace. Si la
+marketplace empieza a rechazar solicitudes, el guardado se detiene y los
+anuncios que quedan se mantienen en cola para más tarde. Si la pestaña de la
+marketplace tiene la sesión iniciada con una cuenta distinta de la vinculada a
+SaleLinx, el guardado se detiene por completo, para que los anuncios de otra
+tienda no acaben en tu copia.
+
+### Mantener la copia al día
+
+Cuando un anuncio guardado se vende o cambia de estado, la copia en la nube se
+actualiza automáticamente. Las ediciones que haces a través de SaleLinx también
+se guardan en la copia.
+
+Las ediciones que haces directamente en Depop, Vinted o eBay no se copian solas.
+Selecciona el anuncio y elige **Nube** y luego **Actualizar la nube** para
+volver a leer sus datos y fotos más recientes. Si falla, se conserva la copia
+que ya había.
+
+### Qué hace quitar
+
+Quitar un anuncio de la nube elimina su copia en la nube y las copias de sus
+fotos. El anuncio en la marketplace y su fila en Mis anuncios no se tocan.
+También desactiva el seguimiento de reposición de ese anuncio y lo desvincula de
+sus otras marketplaces, porque ambas cosas viven en la copia en la nube.
+
+## Qué se guarda y dónde
+
+1. **Tu navegador** guarda todos los anuncios que SaleLinx ha visto, con datos
+   básicos como título, precio, fotos y estado.
+2. **Tu cuenta de SaleLinx** guarda solo los anuncios que has guardado, más las
+   copias de sus fotos.
+
+Tu navegador es la copia principal. La nube es una copia de seguridad adicional.
+
+## Cómo se protege tu copia
+
+Las copias en la nube viajan hasta SaleLinx por una conexión cifrada (HTTPS) y
+se almacenan con Supabase, el proveedor de bases de datos que usa SaleLinx, que
+cifra su almacenamiento en reposo. Las reglas de acceso ligan cada anuncio y
+foto guardados a tu cuenta, así que ningún otro usuario de SaleLinx puede
+verlos.
+
+## En más de un dispositivo
+
+Un navegador que inicia sesión en tu cuenta descarga tus anuncios guardados, y
+todos los paneles de SaleLinx abiertos se actualizan cuando guardas o quitas
+algo, así que dos pestañas o dos ordenadores van al mismo paso.
+
+## Anuncios que solo existen en la nube
+
+A veces un anuncio desaparece de la lista de tu navegador (por ejemplo, un
+artículo vendido antiguo que la marketplace ya no devuelve) mientras su copia en
+la nube sigue ahí. SaleLinx sigue mostrándolos en la cuadrícula de Mis anuncios
+para que puedas verlos y gestionarlos, y respetan tus filtros de plataforma y
+estado como cualquier otra fila.
+
+## Si SaleLinx no está disponible temporalmente
+
+Si SaleLinx no puede conectar con sus servidores varias veces seguidas, el
+panel muestra **SaleLinx no está disponible temporalmente** con **Deberíamos
+volver en un momento.** Tus anuncios en Depop, Vinted y eBay no se ven
+afectados, y no tienes que hacer nada: el mensaje desaparece solo en cuanto
+SaleLinx vuelve a conectar con sus servidores.
+
+La pantalla cubre todo el panel hasta que vuelve la conexión, con un botón
+**Cerrar SaleLinx** para cerrar el panel.
 
 ## Consejos
 
-- Guarda antes de vender: un artículo vendido solo se puede republicar si
-  estaba guardado.
-- Después de editar en la marketplace, usa **Nube** y **Actualizar la nube**.
-- Deja abiertas las pestañas de las marketplaces mientras se guarda un lote
-  grande.
+- Guarda los anuncios antes de que se vendan. Un artículo vendido solo se puede
+  republicar si se guardó.
+- Después de editar en la propia marketplace, usa **Actualizar la nube** para
+  que la copia coincida.
+- Mantén abiertas las pestañas de las marketplaces mientras se ejecuta un
+  guardado grande, o esos anuncios esperarán.
+- Usa el filtro de la nube para encontrar lo que aún no está guardado.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/inventory/cloud-sync) para por qué
-guardar anuncios en la nube, cómo guardarlos, actualizarlos y
-quitarlos, qué se guarda y dónde, cómo se protege la copia, el uso en
-varios dispositivos, los anuncios que solo existen en la nube, qué
-pasa si SaleLinx no está disponible temporalmente, los planes y el
-límite de almacenamiento.
-</Callout>
+## Plan y acceso
+
+- **Pro y Business** incluyen la sincronización en la nube.
+- **Básico, la prueba gratuita y Starter** ven los interruptores de la nube y las
+  opciones de guardar y actualizar con un candado. Al hacer clic se abre el aviso
+  para mejorar de plan. Si pasas a un plan sin sincronización en la nube, los
+  interruptores se bloquean, también en los anuncios ya guardados. Aun así puedes
+  borrar esas copias con **Nube** y luego **Quitar de la nube** en la barra de
+  herramientas.
+
+Cada plan tiene un límite de almacenamiento en la nube para fotos y datos;
+consulta los [precios](/pricing) para ver las cantidades actuales. Tu consumo
+aparece como **Almacenamiento en la nube** en la tarjeta **Membresía** de la
+pestaña Ajustes (consulta [Ajustes](/docs/getting-started/settings)). Cuando
+llegas al límite, no se guarda nada nuevo y aparece el aviso para mejorar de
+plan. Quitar anuncios de la nube libera espacio.
+
+## Siguientes pasos
+
+- [Mis anuncios](/docs/inventory/listings): la pestaña donde están los
+  interruptores de la nube.
+- [Editor masivo](/docs/inventory/bulk-editor): guarda, actualiza o quita muchos
+  anuncios a la vez.
+- [Vincular](/docs/automate/linking): vincula anuncios guardados entre Depop,
+  Vinted y eBay.
+- [Restocker](/docs/automate/restocker): vuelve a publicar desde la copia en la
+  nube cuando se vende un artículo.
+- [Republicar](/docs/inventory/relist): vuelve a crear anuncios vendidos desde la
+  copia en la nube.

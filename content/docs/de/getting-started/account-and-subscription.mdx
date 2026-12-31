@@ -7,61 +7,255 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['abrechnung', 'konto', 'abonnement', 'voreinstellungen', 'synchronisation'],
   marketplaces: [],
-  status: 'stub',
+  status: 'published',
 };
 
 # Konto und Abonnement
 
-Dein SaleLinx-Login gilt für die Website und die Erweiterung. Dasselbe
-Konto meldet dich bei der Abrechnung auf salelinx.com und im Panel in
-Chrome an, allerdings meldest du dich bei beiden getrennt an.
+Dein SaleLinx-Login gilt für die Website und die Erweiterung. Dasselbe Konto
+meldet dich bei der Abrechnung auf salelinx.com und im Panel in Chrome an,
+allerdings meldest du dich bei beiden getrennt an.
 
-Du kannst dich auf zwei Arten anmelden: mit **Mit Google fortfahren**
-oder mit E-Mail und Passwort. Google ist der schnellere Weg, und du
-brauchst kein eigenes SaleLinx-Passwort. Wenn du dich mit Google
-registriert hast und später doch ein Passwort möchtest, kannst du auf
-deiner Kontoseite eines hinzufügen.
+Du kannst dich auf zwei Arten anmelden: mit **Mit Google fortfahren** oder
+mit E-Mail und Passwort. Google ist der schnellere Weg, und du brauchst kein
+eigenes SaleLinx-Passwort. Wenn du dich mit Google registriert hast und
+später doch ein Passwort möchtest, kannst du auf deiner Kontoseite eines
+hinzufügen (siehe unten Kontosicherheit).
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Für die ausführliche Anleitung
-siehe die [englische Version](/en/docs/getting-started/account-and-subscription).
-Dort findest du die Details zur Nutzung auf mehreren Computern, zur
-Anzeige deines Verbrauchs, zur kostenlosen 14-tägigen Testphase, zu
-Abo-Abschluss, Upgrade während der Testphase, Tarifwechsel,
-Stripe-Abrechnung und Kündigung, zu fehlgeschlagenen Zahlungen, zur
-Kontosicherheit und zum Löschen deines Kontos.
-</Callout>
+## Mehr als einen Computer nutzen
+
+Du kannst dich auf mehreren Computern und Handys anmelden, aber immer nur
+eines davon kann SaleLinx nutzen. Ist dein Konto schon woanders in
+Benutzung, zeigt das Panel **Auf einem anderen Gerät in Benutzung**. Klicke
+auf **Hier verwenden**, um hier weiterzumachen. Das andere Gerät wird dann
+von SaleLinx abgemeldet, was auch seine
+[Warteschlange](/docs/getting-started/queue) abbricht, lass also wichtige
+Durchläufe vorher zu Ende laufen. Willst du lieber nicht übernehmen, schließe
+das Panel auf dem anderen Gerät, dann wird das Konto nach etwa 10 Minuten
+frei.
+
+## Wo du es findest
+
+- **Website**: Deine Kontoseite findest du unter <a href="/account" className="underline underline-offset-4 hover:text-black dark:hover:text-white">salelinx.com/account</a>.
+  Auch der Link **Konto und Abrechnung** im Fenster, das sich über das
+  SaleLinx-Symbol in der Symbolleiste öffnet, führt dorthin.
+- **Erweiterung**: **Konto auf salelinx.com verwalten** unter
+  **SaleLinx-Konto** im Tab **Einstellungen** des Panels, oder **Mein Konto**
+  im Menü, das sich öffnet, wenn du mit der Maus über den SaleLinx-Button
+  fährst. Die Karte **Mitgliedschaft** im selben Tab zeigt deinen Tarif, und
+  ihr Button **Abos ansehen** zeigt die anderen Tarife. Siehe
+  [Einstellungen](/docs/getting-started/settings).
+
+## Die Tarife auf einen Blick
+
+Die Tarife unterscheiden sich darin, welche Funktionen sie freischalten und
+wie viel du pro Tag oder Monat tun kannst. Die aktuellen Preise und was jeder
+Tarif enthält, stehen auf der [Preisseite](/pricing). Die Erweiterung liest
+ihre Limits aus derselben Quelle, was du dort siehst, bekommst du also auch.
+
+## Deinen Verbrauch ansehen
+
+Die Karte **Mitgliedschaft** im Tab **Einstellungen** des Panels zeigt deinen
+Tarif, seinen Status und ein Datum: **Verlängert am**, **Testphase endet am**
+oder **Endet am**. Während der Testphase steht als Tarif **Kostenlose
+Testphase** da. Darunter steht eine Zeile für jedes Kontingent deines Tarifs,
+etwa **Crosslists diesen Monat** (Crosslists zu und von eBay zählen mit) oder
+**Aktualisierungen heute**, mit dem, was du von deinem Kontingent verbraucht
+hast. Zeilen mit Limit haben außerdem einen Balken und sagen, wie viele noch
+übrig sind, so siehst du auf einen Blick, ob es bald knapp wird. Zeilen ohne
+Limit zeigen **Unbegrenzt**. Tarife mit Cloud-Speicher haben auch eine Zeile
+**Cloud-Speicher**.
+
+Tageskontingente werden um Mitternacht UTC zurückgesetzt, Monatskontingente
+am 1. jedes Monats (UTC).
+
+## Basis, der kostenlose Tarif
+
+Ein Konto ohne Testphase oder kostenpflichtigen Tarif läuft auf Basis. Das
+ist kostenlos und braucht keine Karte. Enthalten sind **Meine Anzeigen** und
+**Statistiken**, dazu 5 Crosslists und 5 Relists pro Monat. Alle anderen Tabs
+lassen sich trotzdem öffnen, du kannst dich also umsehen, und wenn du eine
+Funktion nutzt, die Basis nicht enthält, werden die Tarife gezeigt.
+
+Endet eine Testphase oder ein kostenpflichtiger Tarif, fällt dein Konto auf
+Basis zurück. Deine Anzeigen, Einstellungen und Cloud-Daten bleiben in deinem
+Konto, bereit für den Fall, dass du wieder abonnierst.
+
+## Kostenlose 14-tägige Testphase
+
+Neue Konten können eine 14-tägige kostenlose Testphase starten. Sie hat
+dieselben Funktionen wie Starter, mit niedrigeren Kontingenten. Du startest
+sie auf der [Preisseite](/pricing), oder im Panel mit **Abos ansehen** auf
+der Karte **Mitgliedschaft** in den Einstellungen und dann **Testphase
+starten**, was direkt Stripe Checkout öffnet. In derselben Liste gibt es **Pro
+wählen**, wenn du lieber mit Pro beginnst.
+
+Zum Start der Testphase ist eine Karte nötig, aber währenddessen wird nichts
+abgebucht. Nach den 14 Tagen wird die Testphase automatisch zu einem
+kostenpflichtigen Starter-Abo, außer du kündigst vorher. Du kannst jederzeit
+davor mit **Abonnement verwalten** auf deiner Kontoseite kündigen und zahlst
+dann nichts.
+
+Pro Person gibt es eine Testphase. Hatte dein SaleLinx-Konto schon einmal
+einen Tarif oder hat ein verknüpftes Depop-, Vinted- oder eBay-Konto schon
+eine Testphase genutzt, überspringt die Preisseite die Testphase, und du
+abonnierst zum normalen Preis.
+
+## Abonnieren
+
+1. Öffne die [Preisseite](/pricing).
+2. Klicke beim gewünschten Tarif auf **Abonnieren**. Bist du auf der Website
+   nicht angemeldet, wirst du zuerst dazu aufgefordert.
+3. Stripe Checkout öffnet sich. Hake das Kästchen an, um zu bestätigen, dass
+   dein Tarif jetzt beginnt, und schließ dann die Zahlung ab.
+
+Die Tarif-Buttons im Panel öffnen Checkout direkt. Du erreichst sie mit
+**Abos ansehen** auf der Karte **Mitgliedschaft** in den Einstellungen oder
+wenn du eine Funktion nutzt, die dein Tarif nicht enthält.
+
+Dein Tarif ist aktiv, sobald die Zahlung durch ist. Du musst weder neu
+installieren noch dich neu anmelden: Das Panel übernimmt den neuen Tarif
+innerhalb weniger Minuten, sobald du das nächste Mal eine Depop-, Vinted-
+oder eBay-Seite lädst.
+
+In den Apps für iPhone und Android wählst du Starter, Pro oder Business in
+der App, monatlich abgerechnet über Apple oder Google Play, und **Käufe
+wiederherstellen** holt einen früheren Kauf zurück. Ein Konto wird immer nur
+an einer Stelle abgerechnet: Zahlst du schon auf salelinx.com, ändere deinen
+Tarif dort.
+
+## Upgrade während der Testphase
+
+Während der Testphase starten die Buttons auf der Preisseite deinen
+kostenpflichtigen Tarif, statt Checkout zu öffnen. Der Button von Starter
+heißt **Starter jetzt starten**; bei Pro und Business steht weiterhin
+**Abonnieren**. Auch deine Kontoseite hat einen Button **Starter jetzt
+starten**.
+
+Nichts passiert, bevor du bestätigst. Ein Fenster erklärt, dass damit deine
+kostenlose Testphase endet, deine Karte jetzt und jeden Monat belastet wird,
+bis du kündigst, und dass die Limits des neuen Tarifs sofort gelten. Hake
+das Kästchen an, um zu bestätigen, dass der Tarif jetzt beginnen soll. Der
+Button zum Fortfahren (**… zahlen und starten**) zeigt den Betrag, der
+abgebucht wird. Wird deine Karte abgelehnt, bleibt dein Tarif wie er war, und
+du kannst die Karte aktualisieren und es noch einmal versuchen.
+
+## Tarif wechseln
+
+Hast du einen kostenpflichtigen Tarif, wechselst du ihn im Abrechnungsportal
+von Stripe. Klicke auf deiner Kontoseite auf **Abonnement verwalten** und
+wähle dort den neuen Tarif. Ein Klick auf **Abonnieren** auf der Preisseite
+führt an dieselbe Stelle.
+
+## Abrechnung verwalten
+
+Bei einem auf salelinx.com gekauften Tarif klickst du auf deiner Kontoseite
+auf **Abonnement verwalten**, um das Abrechnungsportal von Stripe zu öffnen.
+Ein in einer Handy-App gekaufter Tarif wird stattdessen bei Apple oder Google
+Play geändert oder gekündigt, und deine Kontoseite zeigt **Bei Apple
+verwalten** oder **In Google Play verwalten**. In Stripe kannst du:
+
+- Deinen Tarif ändern.
+- Deine Zahlungsart aktualisieren.
+- Rechnungen herunterladen.
+- Kündigen.
+
+Eine Kündigung wirkt zum Ende des laufenden Zeitraums. Bis dahin
+funktioniert das Panel normal mit deinem aktuellen Tarif, deine Kontoseite
+zeigt das geplante Enddatum, und die Karte **Mitgliedschaft** im Panel zeigt
+**Endet am** mit dem Datum. Bis zu diesem Datum kannst du jederzeit über
+**Abonnement verwalten** fortsetzen.
+
+Endet ein Tarif, fällt dein Konto auf Basis zurück (siehe oben). Deine
+Anzeigen, Einstellungen und Cloud-Daten bleiben in deinem Konto, bereit für
+den Fall, dass du wieder abonnierst.
+
+## Was, wenn eine Zahlung fehlschlägt?
+
+Schlägt eine Zahlung fehl, zeigt deine Kontoseite **Zahlung fehlgeschlagen**
+und die Karte **Mitgliedschaft** im Panel **Überfällig**. Um das zu beheben,
+klicke auf **Abonnement verwalten** und aktualisiere deine Karte.
+
+- **Hast du schon einmal für SaleLinx bezahlt**, behältst du 7 Tage lang
+  vollen Zugriff, während du es regelst. Ist die Zahlung nach 7 Tagen immer
+  noch nicht durch, läuft dein Konto auf Basis, bis sie es ist.
+- **Schlägt die erste Abbuchung nach deiner kostenlosen Testphase fehl**,
+  gibt es keine Schonfrist. Dein Konto läuft auf Basis, bis eine Zahlung
+  durchgeht.
+
+## Kontosicherheit
+
+Die Karte **Sicherheit** auf deiner Kontoseite verwaltet dein Passwort und
+deine E-Mail-Adresse. Beide Änderungen werden über einen Link bestätigt, den
+wir dir per E-Mail schicken.
+
+- **Passwort**: Klicke auf **Link senden** und folge dem Link, um ein neues
+  Passwort festzulegen. Hast du dich mit Google registriert, hat dein Konto
+  noch kein Passwort. Klicke auf **Link zum Festlegen senden**, um eines
+  hinzuzufügen, dann kannst du dich auch mit E-Mail und Passwort anmelden.
+- **E-Mail**: Klicke auf **E-Mail ändern**, gib die neue Adresse ein und
+  klicke auf **Bestätigung senden**. Die Änderung ist abgeschlossen, wenn du
+  auf den Link in der E-Mail klickst.
+
+Auf der Karte **E-Mail-Einstellungen** kannst du Tipps und gelegentliche
+Angebote ein- oder ausschalten. E-Mails zum Konto, etwa Belege,
+Passwort-Zurücksetzungen und Antworten auf deine Support-Tickets, werden
+immer verschickt.
+
+## Dein Konto löschen
+
+Klicke unten auf deiner Kontoseite auf **Konto löschen**. Gib dein Passwort
+ein (bei Konten mit Google-Anmeldung entfällt dieser Schritt) und klicke auf
+**Bestätigungs-E-Mail senden**. Gelöscht wird erst, wenn du innerhalb von 60
+Minuten den Link in dieser E-Mail öffnest und auf **Mein Konto dauerhaft
+löschen** klickst.
+
+Beim Löschen verschwinden deine Anzeigen, Bilder, verknüpften
+Marktplatz-Konten, dein Nutzungsverlauf und deine Support-Tickets. Ein
+aktives Abo wird sofort gekündigt, ohne Erstattung für die restliche Zeit im
+Abrechnungszeitraum. Hast du in der iPhone-App abonniert, kannst nur du
+dieses Abo kündigen: Mach das in den Einstellungen deines iPhones unter
+deinem Namen > **Abos**, sonst bucht Apple weiter ab. Ein Google-Play-Abo
+verlängert sich von selbst nicht mehr. Löschen lässt sich nicht rückgängig
+machen.
 
 ## Voreinstellungen folgen deinem Konto
 
-Mehrere Tabs im Panel lassen dich ihre Einstellungen als benannte
-Voreinstellungen speichern: [Wachstum](/docs/inventory/bots),
+Du kannst benannte Voreinstellungen speichern für
+[Wachstum](/docs/inventory/bots),
 [Aktualisieren](/docs/inventory/refresh),
 [Neu einstellen](/docs/inventory/relist),
-[Crosslist](/docs/inventory/crosslist),
-[Lagerhüter](/docs/automate/dead-stock) und der Block **Angebote
-automatisch annehmen** in [Angebote](/docs/buyers/offers). Jeder bringt
-die eingebaute Voreinstellung **Standard** mit (und, außer Lagerhüter,
-**Vorsichtig**), und die, die du
-selbst speicherst, liegen bei deinem SaleLinx-Konto statt nur im
-Browser. Die Synchronisation ist in jedem kostenpflichtigen Tarif
-und in der Testphase enthalten; mit Basis bleiben deine Voreinstellungen auf
-dem Gerät, auf dem du sie gespeichert hast, und werden hochgeladen, sobald du
-wieder einen kostenpflichtigen Tarif oder eine Testphase hast. Solange
-synchronisiert wird:
+[Crosslist](/docs/inventory/crosslist) und
+[Lagerhüter](/docs/automate/dead-stock) (jeweils auf einer eigenen Karte
+unter **Einstellungen** &gt; **Erweiterte Einstellungen**) sowie für
+[Angebote automatisch annehmen](/docs/automate/auto-offers) (im Fenster im
+Tab **Angebote**). Jeder bringt die eingebaute Voreinstellung **Standard**
+mit, und alle außer Lagerhüter haben auch **Vorsichtig**. Die, die du selbst
+speicherst, liegen bei deinem SaleLinx-Konto statt nur im Browser. Die
+Synchronisation ist in jedem kostenpflichtigen Tarif und in der Testphase
+enthalten. In Basis bleiben deine Voreinstellungen auf dem Gerät, auf dem du
+sie gespeichert hast, und werden hochgeladen, sobald du wieder einen
+kostenpflichtigen Tarif oder eine Testphase hast. Solange synchronisiert
+wird:
 
-- **Sie überstehen eine Neuinstallation** und erscheinen auf einem
-  zweiten Computer, sobald du dich dort anmeldest.
-- **Weichen zwei Geräte voneinander ab**, gewinnt die zuletzt
-  geänderte Liste, getrennt je Tab.
-- **Voreinstellungen, die du vor der Synchronisation gespeichert
-  hast**, werden nach Namen zusammengeführt statt verworfen.
-- **Welche Voreinstellung ausgewählt ist, bleibt pro Gerät.** Eine auf
-  dem Laptop zu wählen ändert die Auswahl auf dem Desktop nicht.
-- **Abmelden entfernt die Voreinstellungen aus diesem Browser**, damit
-  die nächste Person, die sich dort anmeldet, deine nicht erbt. Sie
-  kommen bei deiner nächsten Anmeldung zurück.
+- **Sie überstehen eine Neuinstallation** und erscheinen auf einem zweiten
+  Computer, sobald du dich dort anmeldest.
+- **Weichen zwei Geräte voneinander ab**, gewinnt die zuletzt geänderte
+  Liste, getrennt je Tab.
+- **Voreinstellungen, die du vor der Synchronisation gespeichert hast**,
+  werden nach Namen zusammengeführt statt verworfen.
+- **Welche Voreinstellung ausgewählt ist, bleibt pro Gerät.** Eine auf dem
+  Laptop zu wählen ändert die Auswahl auf dem Desktop nicht.
+- **Abmelden entfernt die Voreinstellungen aus diesem Browser**, damit die
+  nächste Person, die sich dort anmeldet, deine nicht erbt. Sie kommen bei
+  deiner nächsten Anmeldung zurück.
 
-Die Ansichts-Voreinstellungen im Tab **Meine Anzeigen** (gespeicherte
-Filter- und Sortierkombinationen) sind eine eigene, ältere Funktion.
-Sie bleiben auf dem Gerät und werden nicht synchronisiert.
+Die Ansichts-Voreinstellungen im Tab **Meine Anzeigen** (gespeicherte Filter-
+und Sortierkombinationen) sind eine eigene, ältere Funktion. Sie bleiben auf
+dem Gerät und werden nicht synchronisiert.
+
+## Nächste Schritte
+
+- [Deinen ersten Marktplatz verbinden](/docs/getting-started/connect-your-first-marketplace)
+- [Einstellungen](/docs/getting-started/settings)
+- Bei Fragen zur Abrechnung schau in die [FAQ](/help/faq#billing).

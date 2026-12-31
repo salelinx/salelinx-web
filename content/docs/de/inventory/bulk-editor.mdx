@@ -7,42 +7,410 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['massenbearbeitung', 'anzeigen', 'fotos', 'rabatt', 'löschen', 'neu einstellen', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Massenbearbeitung
 
-Wähle in [Meine Anzeigen](/docs/inventory/listings) eine oder mehrere
-Anzeigen aus, und es erscheint eine Toolbar mit der Anzahl der
-ausgewählten Anzeigen und den Aktionen, die du ausführen kannst. Sie
-zeigt nur die Buttons, die zu deiner Auswahl passen, und ändert sich
-mit ihr. Ist eine eBay-Anzeige in der Auswahl, fehlt **Crossposten** und
-**Duplizieren** ist ausgegraut. **Verknüpfen** und **Neu einstellen**
-funktionieren auch mit eBay.
+Wähle eine oder mehrere Anzeigen in [Meine Anzeigen](/docs/inventory/listings)
+aus, und es erscheint eine Leiste mit der Anzahl der Ausgewählten und den
+Aktionen, die du ausführen kannst. Sie zeigt nur die Buttons, die zu deiner
+Auswahl passen, die Menge ändert sich also mit der Auswahl. Diese Anleitung
+geht jeden einzeln durch.
 
-Die meisten Aktionen kommen in die Warteschlange und laufen im
-Hintergrund, eine Anzeige nach der anderen, mit dem Fortschritt in der
-Warteschlange des Panels. Du kannst weiterarbeiten oder das Panel
-schließen, während sie laufen. Eine Anzeige, die auf einen Auftrag
-wartet, trägt im Raster ein Abzeichen **In Warteschlange** und kann
-erst wieder ausgewählt werden, wenn der Auftrag sie erreicht hat.
+Die meisten Aktionen werden eingereiht und laufen im Hintergrund, eine Anzeige
+nach der anderen, mit dem Fortschritt in der Warteschlange des Panels. Du
+kannst weiterarbeiten oder das Panel schließen, während sie laufen. Eine
+Anzeige, die auf eine Aufgabe wartet, zeigt im Raster das Abzeichen **In
+Warteschlange** und kann erst wieder ausgewählt werden, wenn die Aufgabe sie
+erreicht hat.
+
+## Die Leiste auf einen Blick
+
+Diese sind immer da: **Bearbeiten**, **Abgleichen**, **Duplizieren**,
+**Verknüpfen** (oder **Trennen**), **Cloud**, **Exportieren**, **Löschen** und
+**Abwählen**, das die Auswahl aufhebt. Der Rest hängt davon ab, was du
+ausgewählt hast:
+
+- **Rabatt** - mindestens eine aktive Depop-Anzeige.
+- **Crosslist** - alle Anzeigen sind aktiv und auf demselben Marktplatz.
+- **Neu einstellen** - mindestens eine verkaufte oder gelöschte Anzeige, die
+  in der Cloud gespeichert wurde.
+- **Entwurf posten** - mindestens eine Anzeige ist ein Entwurf.
+- **Anzeige erstellen** - eine Zeile ist ausgewählt und enthält einen
+  Entwurf. Siehe [Meine Anzeigen](/docs/inventory/listings).
+- **Verstecken** oder **Anzeigen** - alle Anzeigen sind aktive oder
+  ausgeblendete Vinted-Anzeigen.
+
+Enthält die Auswahl eine eBay-Anzeige, erscheint **Crosslist** nicht, und
+**Duplizieren** ist ausgegraut („eBay-Anzeigen lassen sich nicht
+duplizieren. Wähle sie ab, um die übrigen zu duplizieren.“). **Verknüpfen**
+und **Neu einstellen** funktionieren mit eBay trotzdem.
+
+**Tarife.** **In der Cloud speichern** und **Cloud aktualisieren** gehören zu
+den Tarifen Pro und Business und zeigen in niedrigeren Tarifen ein Schloss.
+**Neu einstellen** und **Verknüpfen** arbeiten mit in der Cloud gespeicherten
+Anzeigen, brauchen in der Praxis also auch Pro oder Business. **Crosslist**
+nutzt dein monatliches Crosslist-Kontingent (siehe [Preise](/pricing)). Die
+anderen Aktionen hängen an keinem Tarif.
+
+## Bearbeiten
+
+**Bearbeiten** öffnet einen Editor mit einer Karte pro Anzeige, sodass du jede
+von Hand ändern oder mit **Massenbearbeitung** dieselbe Änderung an vielen auf
+einmal machen kannst.
+
+1. Wähle die Anzeigen aus und klicke auf **Bearbeiten**. Verkaufte Anzeigen,
+   Anzeigen, die Vinted noch prüft, und reservierte Vinted-Anzeigen können
+   nicht bearbeitet werden. Sie werden weggelassen, und ein Hinweis oben im
+   Editor sagt warum.
+2. Ändere ein beliebiges Feld auf einer Karte. Je nach Marktplatz hat eine
+   Karte:
+   - **Titel** (nur Vinted, auf Depop ist die erste Zeile der Beschreibung
+     der Titel).
+   - **Beschreibung**, **Kategorie**, **Marke**, **Preis**, **Zustand** und
+     **Farbe** (bis zu zwei).
+   - **Größe**, geladen aus den Größen, die die Kategorie dieser Anzeige
+     erlaubt.
+   - **Menge** (Depop) oder **Paketgröße** (Vinted).
+   - Einen Status-Chip (siehe unten Status).
+   - Die Fotoleiste (siehe unten Fotos).
+   - Auf einer eBay-Karte: Titel, Beschreibung, Preis, Menge, Fotos,
+     Kategorie, Zustand, Artikelmerkmale und Angebotseinstellungen. Die
+     Details zu eBay stehen unter
+     [Meine Anzeigen](/docs/inventory/listings).
+3. Sind mehrere Anzeigen ausgewählt, öffnet sich der Editor mit einer Liste
+   davon: Klicke eine an, um sie zu bearbeiten, und dann auf **Fertig**, um
+   zur Liste zurückzugehen. Klicke auf **Einreihen** (oder **Änderungen
+   speichern**, wenn du nur eine Anzeige bearbeitest). Die Änderungen werden
+   eingereiht und im Hintergrund an die Marktplätze geschickt.
+
+Auf Depop muss die Marke eine sein, die Depop kennt. Ist sie es nicht, sagt
+der Editor das: Wähle eine aus der Liste oder lass das Feld für keine Marke
+leer.
+
+Die Leiste oben im Editor hat außerdem ein Kästchen zum Auswählen aller,
+**Entfernen** (nimmt die angehakten Karten aus dieser Bearbeitung, ohne die
+Anzeigen anzurühren), **Fotos aufteilen** (siehe unten),
+**Massenbearbeitung** und einen Button, der zwei Karten pro Reihe zeigt.
+Klicke irgendwo auf eine Karte, um sie anzuhaken.
+
+### Massenbearbeitung im Editor
+
+1. Klicke im Editor auf **Massenbearbeitung**. Rechts öffnet sich ein Panel.
+2. Wähle ein **Feld**: **Preis**, **Titel**, **Beschreibung**, **Marke**,
+   **Zustand**, **Farbe**, **Größe**, **Menge**, **Preisvorschläge erlauben**
+   (wenn eBay-Anzeigen im Editor sind), **Kategorie**, **Paketgröße**,
+   **Status** oder **Bild**.
+3. Gib den neuen Wert ein oder wähle ihn.
+4. Klicke auf **Anwenden**, um nur die angehakten Karten zu ändern, oder auf
+   **Alle**, um jede Karte im Editor zu ändern.
+5. Prüf die Karten und klicke dann auf **Einreihen**.
+
+Massenänderungen wirken nur dort, wo sie sinnvoll sind. **Titel** und
+**Paketgröße** überspringen Depop-Karten, **Menge** überspringt
+Vinted-Karten, eBay-Karten übernehmen nur **Preis**, **Titel**,
+**Beschreibung**, **Menge** und **Preisvorschläge erlauben** (das
+eBay-Angebote ein- oder ausschaltet), und eine Kategorie gilt nur für Karten
+ihres eigenen Marktplatzes (die Liste bietet Kategorien von Depop und
+Vinted). Ein Wechsel der Kategorie leert die Größe, weil Größen von der
+Kategorie abhängen. Kann nichts im Editor den Wert übernehmen, steht im
+Panel **Keine passenden Artikel für dieses Feld**.
+
+**Preis** hat neben dem Wert einen Modus: **Festlegen auf**, **Erhöhen um**,
+**Senken um**, **Erhöhen um %** oder **Senken um %**. Jeder Modus rechnet vom
+Preis, den die Karte gerade zeigt, zweimal Anwenden addiert sich also. Eine
+Karte, deren Preis auf null oder darunter fallen würde, bleibt unverändert.
+
+### Status
+
+Der Status-Chip auf jeder Karte bietet die Wechsel, die diese Anzeige machen
+kann:
+
+- **Vinted** - zwischen **Aktiv** und **Ausgeblendet** wechseln oder einen
+  Entwurf **Veröffentlichen**.
+- **Depop** - eine aktive Anzeige kann auf **Verkauft** gesetzt werden. Depop
+  hat kein Ausblenden, deshalb setzt das den Bestand auf null, was Depop als
+  verkauft behandelt. Depop sperrt verkaufte Anzeigen, es lässt sich also
+  nicht rückgängig machen. Zurück geht es nur durch Neueinstellen.
+- **eBay** - **Beenden** beendet eine aktive Anzeige. Eine Anzeige mit
+  **Beendet** bietet **Neu einstellen**, was sie wieder zum Verkauf stellt.
+  Bearbeite sie, sobald sie online ist.
+
+Nutze in der **Massenbearbeitung** das Feld **Status** für Vinted-Anzeigen. Es
+bietet **Aktiv**, **Ausgeblendet** und **Veröffentlichen** (für
+Vinted-Entwürfe), und jede Karte übernimmt nur einen Wechsel, den sie machen
+kann. Um Depop-Entwürfe zu veröffentlichen, nutze **Entwurf posten**.
+
+### Fotos
+
+Jede Karte hat eine Fotoleiste. Das erste Foto ist als **Titelbild**
+markiert.
+
+- Die Kachel **Hinzufügen** lädt ein neues Foto hoch, und das &times; auf
+  einem Foto entfernt es.
+- Zieh Fotos, um sie umzusortieren.
+- Der Stift auf einem Foto öffnet **Foto bearbeiten** mit den Reglern
+  **Drehung**, **Skalierung** und **Helligkeit**, **Um 90&deg; drehen**,
+  **Spiegeln**, **Zuschneiden**, **Zufällig** (eine leichte zufällige
+  Anpassung) und **Zurücksetzen**. Klicke auf **Foto speichern**, wenn die
+  Nachher-Vorschau passt.
+
+So passt du viele Fotos auf einmal an:
+
+1. Wähle in der **Massenbearbeitung** **Bild** und klicke auf
+   **Konfigurieren…**.
+2. **Fotos im Stapel bearbeiten** zeigt jedes Foto der angehakten Karten (oder
+   aller Karten, wenn keine angehakt ist). Klicke auf ein Foto, um es
+   auszulassen.
+3. Stell die Regler ein, **Um 90&deg; drehen** oder **Spiegeln**, und klicke
+   dann auf den Button **Auf ... Fotos anwenden**, der zeigt, wie viele Fotos
+   er ändert. Oder klicke auf **Zufällig**, um jedem gewählten Foto eine
+   eigene leichte zufällige Anpassung zu geben.
+4. Klicke im Editor auf **Änderungen speichern**, um die bearbeiteten Fotos
+   hochzuladen.
+
+### Fotos aufteilen (Depop)
+
+**Fotos aufteilen** macht aus jedem Foto einer Depop-Anzeige einen eigenen
+Entwurf, für ein Paket, das du Stück für Stück verkaufen willst.
+
+1. Hake im Editor eine oder mehrere Depop-Anzeigen mit mindestens zwei Fotos
+   an.
+2. Klicke auf **Fotos aufteilen**. Die Bestätigung sagt, wie viele Entwürfe
+   erstellt werden.
+3. Klicke auf **Entwürfe erstellen**.
+
+Preis, Marke, Zustand und Versand werden in jeden Entwurf kopiert. Nur die
+erste Zeile der Beschreibung wird übernommen, sodass du jede selbst schreiben
+kannst. Die ursprüngliche Anzeige wird nicht gelöscht.
+
+## Rabatt (Depop)
+
+**Rabatt** setzt aktive Depop-Anzeigen mit Depops eigenem Rabatt herunter,
+sodass Käufer den ursprünglichen Preis durchgestrichen sehen. Käufer, die den
+Artikel geliked oder gespeichert haben, werden über die Senkung informiert.
+Vinted hat keinen Rabatt pro Artikel, deshalb werden Vinted-Anzeigen in der
+Auswahl weggelassen.
+
+1. Klicke auf **Rabatt**.
+2. Stell den Prozentsatz mit dem Regler ein (5 bis 95&#37; in Schritten von 5)
+   oder tippe eine beliebige ganze Zahl von 1 bis 95.
+3. Prüf die Liste. Jede Anzeige zeigt ihren neuen Preis, und eine Anzeige, die
+   schon diesen Rabatt hat oder deren Verkaufspreis unter Depops Minimum von
+   1,00 fallen würde, ist als übersprungen markiert.
+4. Klicke auf **Rabatt anwenden**.
+
+Um eine Aktion zu beenden, wähle die Anzeigen aus, klicke auf **Rabatt** und
+dann auf **Rabatt entfernen**.
+
+## Abgleichen
+
+**Abgleichen** liest die ausgewählten Anzeigen erneut von ihrem Marktplatz,
+eBay eingeschlossen, sodass das Raster ihren aktuellen Status und ihre Details
+zeigt. Nutze es, nachdem du eine Anzeige auf dem Marktplatz selbst bearbeitet
+hast, oder um zu prüfen, ob sie noch online ist. Es schiebt nichts im
+Suchfeed nach oben. Dafür nutze den
+[Tab Aktualisieren](/docs/inventory/refresh).
+
+## Crosslist
+
+**Crosslist** schickt die Auswahl direkt in die Crosslist-Warteschlange,
+dieselbe, die der [Tab Crosslist](/docs/inventory/crosslist) nutzt, und legt
+von jeder Anzeige eine Kopie auf dem anderen Marktplatz an: von Depop zu
+Vinted oder von Vinted zu Depop. Um zu oder von eBay zu crosslisten, nutze den
+Tab Crosslist.
+
+1. Wähle aktive Anzeigen nur eines Marktplatzes aus. (Entwürfe, verkaufte
+   Anzeigen, eBay-Anzeigen und gemischte Auswahlen bekommen den Button
+   nicht.)
+2. Klicke auf **Crosslist**. Du brauchst einen offenen Depop-Tab und einen
+   offenen Vinted-Tab, und beide Konten müssen mit SaleLinx verknüpft sein.
+
+Von hier aus gibt es keinen Prüfschritt. Willst du die Kopien vor dem Senden
+prüfen oder bearbeiten, starte stattdessen im Tab Crosslist. Ist die Auswahl
+größer als dein restliches Monatskontingent, werden nur so viele eingereiht,
+und das Panel sagt es dir.
+
+Jede Kopie wird als Entwurf gespeichert. Mit einem Tarif mit
+Cloud-Synchronisation werden das Original und seine Kopie außerdem gesichert
+und verknüpft, außer du hast beim letzten Mal im Prüfschritt des Tabs
+Crosslist unter **Für jeden Artikel** **In der Cloud sichern** oder **Mit dem
+Original verknüpfen** ausgeschaltet.
+
+## Duplizieren
+
+**Duplizieren** legt von jeder Anzeige eine Entwurfskopie auf demselben
+Marktplatz an. Die Originale bleiben unverändert.
+
+1. Klicke auf **Duplizieren**.
+2. Ist jede ausgewählte Zeile verknüpft, fragt das Fenster **Verknüpfte
+   Anzeigen**, welche davon dupliziert werden sollen. Wähle die Marktplätze.
+3. Enthält die Auswahl verkaufte Vinted-Anzeigen, die nicht in der Cloud
+   gespeichert wurden, warnt SaleLinx, dass für sie nur ein teilweiser Entwurf
+   möglich ist und du vielleicht Angaben ergänzen musst. Klicke auf
+   **Fortfahren**, um weiterzumachen.
+
+Die Entwürfe erscheinen im Raster mit dem Status **Entwurf**. Veröffentliche
+sie mit **Entwurf posten**.
+
+## Entwürfe posten
+
+**Entwurf posten** erscheint, wenn die Auswahl einen Entwurf enthält, auf
+jedem Marktplatz. Nur die Entwürfe werden gepostet.
+
+1. Klicke auf **Entwurf posten**. Das Fenster **Entwürfe posten** öffnet sich,
+   mit einem Haken bei jedem Entwurf. Entferne einen Haken, um ihn als Entwurf
+   zu lassen.
+2. Wähle **Jetzt posten** oder **Planen** und leg einen Abstand zwischen den
+   Posts fest (1, 5, 10 oder 30 Minuten, oder gib einen eigenen ein).
+3. Klicke auf **Start**.
+
+Das Fenster prüft zuerst jeden Entwurf. Einem, dem etwas fehlt, steht **Zuerst
+... ausfüllen** dabei, und er lässt sich dort ergänzen. eBay-Entwürfe zeigen
+auch eBays Gebühr. Depop postet keinen Entwurf mit mehr als 8 Fotos, entferne
+also die überzähligen mit **Bearbeiten**.
+
+SaleLinx pausiert zwischen den Posts (auf Vinted länger), **Jetzt posten**
+dauert bei einem großen Schwung also trotzdem eine Weile. Die Posts laufen
+weiter, auch wenn du das Panel schließt.
+
+## Verstecken und Anzeigen (Vinted)
+
+**Verstecken** nimmt aktive Vinted-Anzeigen aus der Ansicht, ohne sie zu
+löschen. Ist jede ausgewählte Anzeige schon ausgeblendet, heißt der Button
+**Anzeigen** und stellt sie wieder her. Der Button erscheint nur, wenn die
+ganze Auswahl aus aktiven oder ausgeblendeten Vinted-Anzeigen besteht.
+
+Klicke darauf und bestätige, dann arbeitet ein Fortschrittsfenster die
+Anzeigen einzeln ab und meldet, wie viele geklappt haben.
+
+## Cloud
+
+**Cloud** öffnet ein kleines Menü:
+
+- **In der Cloud speichern** - sichert die Details und Fotos der ausgewählten
+  Anzeigen in deinem SaleLinx-Konto. Nur aktive Anzeigen und Entwürfe lassen
+  sich speichern. Andere werden übersprungen, und das Panel sagt dir, wie
+  viele.
+- **Cloud aktualisieren** - schickt die neuesten Details und Fotos bereits
+  gespeicherter Anzeigen erneut. Nutze es, nachdem du eine Anzeige auf dem
+  Marktplatz bearbeitet hast.
+- **Aus der Cloud entfernen** - löscht nach deiner Bestätigung die
+  gespeicherten Details und Foto-Sicherungen der ausgewählten Anzeigen. Die
+  Anzeigen selbst bleiben online.
+
+**Cloud aktualisieren** und **Aus der Cloud entfernen** erscheinen nur, wenn
+mindestens eine ausgewählte Anzeige gespeichert ist. Zeilen sperren sich mit
+einem Ladesymbol an ihrem Cloud-Schalter, während sie speichern. Siehe
+[Cloud-Synchronisation](/docs/inventory/cloud-sync).
+
+## Verknüpfen und Trennen
+
+**Verknüpfen** verbindet die Anzeigen desselben Artikels auf verschiedenen
+Marktplätzen, damit SaleLinx weiß, dass sie ein Artikel sind. Damit arbeitet
+der [Restocker](/docs/automate/restocker). Verknüpfte Anzeigen erscheinen
+dann als eine Zeile, mit einer Zeile je Marktplatz.
+
+1. Wähle zwei oder drei Anzeigen, je eine pro Marktplatz, den du verknüpfen
+   willst: beliebige aus Depop, Vinted und eBay. Um bereits verknüpften
+   Anzeigen einen dritten Marktplatz hinzuzufügen, wähle ihre Zeile und die
+   neue Anzeige.
+2. Stell sicher, dass jede aktiv, verkauft oder ein Entwurf und in der Cloud
+   gespeichert ist (und das Speichern abgeschlossen hat).
+3. Klicke auf **Verknüpfen**. Sind die Anzeigen im Restocker mit
+   unterschiedlichen Nachfüllzahlen eingerichtet, wähle, welche Zahl alle
+   nutzen sollen.
+
+Passt die Auswahl nicht, sagt das Panel warum, zum Beispiel „Wähle je eine
+Anzeige pro Marktplatz zum Verknüpfen: zwei oder drei aus Depop, Vinted und
+eBay.“
+
+Um es rückgängig zu machen, wähle die verknüpfte Zeile. Der Button heißt dann
+**Trennen**. Zwei Anzeigen werden sofort getrennt. Bei mehreren
+Verknüpfungen auf einmal oder bei Anzeigen, die auf allen drei Marktplätzen
+verknüpft sind, öffnet sich zuerst das Fenster **Diese Anzeigen trennen?**:
+Entferne den Haken bei einer Verknüpfung, um sie zu lassen, oder schalte einen
+Marktplatz aus, damit seine Anzeige mit den anderen verknüpft bleibt, und
+klicke dann auf **Trennen** mit der Anzahl der Verknüpfungen. Verfolgt der
+Restocker die Anzeigen, sagt SaleLinx dir, dass sie einzeln weiter verfolgt
+werden.
+
+Passende Paare in deinem ganzen Sortiment findest du mit dem
+[Tab Verknüpfung](/docs/automate/linking).
+
+## Exportieren
+
+**Exportieren** lädt eine CSV-Datei der ausgewählten Anzeigen im eigenen
+Format von SaleLinx herunter, dem Format, das der
+[CSV-Import](/docs/inventory/csv-import) liest. Um alles zu exportieren,
+nutze den CSV-Button in der Leiste von Meine Anzeigen und wähle **Alle
+exportieren**.
+
+## Löschen
+
+**Löschen** entfernt Anzeigen endgültig vom Marktplatz. Es gibt kein
+Rückgängig. eBay kennt kein Löschen, deshalb wird eine eBay-Anzeige beendet
+und stattdessen aus Meine Anzeigen entfernt.
+
+1. Klicke auf **Löschen**.
+2. Sind Anzeigen in der Cloud gespeichert, hat die Bestätigung ein Kästchen,
+   um auch ihre Cloud-Sicherungen zu löschen. Es ist anfangs nicht angehakt:
+   Lass es so, dann bleiben die Sicherungen, und du kannst die Artikel später
+   neu einstellen.
+3. Klicke zur Bestätigung auf **Löschen**.
+
+Hast du eine ganze verknüpfte Zeile ausgewählt, listet die Bestätigung
+stattdessen jeden Marktplatz auf, mit einem Haken bei **Anzeige** und einem
+bei **Cloud**: „Wähle, was gelöscht wird. Anzeigen sind angehakt,
+Cloud-Backups nicht.“ Entferne den Haken bei einer Anzeige, um sie online zu
+lassen, zum Beispiel um nur die Vinted-Kopie zu löschen und auf Depop weiter
+zu verkaufen. Setz den Haken bei **Cloud**, um auch diese Sicherung zu
+entfernen. Ist nur die Sicherung angehakt, wird nur sie entfernt, und die
+Anzeige bleibt online.
+
+## Verkaufte Artikel neu einstellen
+
+**Neu einstellen** erscheint, wenn die Auswahl eine verkaufte oder gelöschte
+Anzeige enthält, die in der Cloud gespeichert wurde. Es erstellt den Artikel
+aus der Cloud-Kopie als neue Anzeige auf demselben Marktplatz, eBay
+eingeschlossen. Um stattdessen aktive Anzeigen neu einzustellen, nutze den
+[Tab Neu einstellen](/docs/inventory/relist).
+
+1. Klicke auf **Neu einstellen**. Das Fenster **Neu einstellen bestätigen**
+   öffnet sich.
+2. Wähle unter **Marktplätze**, auf welchen Marktplätzen einer verknüpften
+   Zeile neu eingestellt werden soll.
+3. Behalte unter **Änderungen** **Empfohlen** oder wähle **Anpassen**, um
+   eigene Änderungen an Foto, Titel, Beschreibung und Preis festzulegen.
+4. Wähle unter **Cloud-Speicher**, wohin die Cloud-Sicherung geht:
+   - **Zum neuen** nimmt Verknüpfung, Restock-Einstellungen und gespeicherte
+     Details mit zur neuen Anzeige. Das ist die übliche Wahl.
+   - **Beim verkauften** lässt den Eintrag, wo er ist.
+5. Schalte **Als Entwurf speichern** ein, um später selbst zu
+   veröffentlichen, und klicke dann auf **Neu einstellen** (oder **Als
+   Entwürfe neu einstellen**).
 
 ## Tipps
 
-- Filtere zuerst das Raster und wähle dann alle Treffer aus, so trifft eine
-  Aktion genau die gewünschten Anzeigen.
-- Speichere in der Cloud, bevor du löschst, falls du später neu einstellen
-  möchtest.
-- Entwürfe werden mit Pausen gepostet (auf Vinted länger), ein großer Stapel
-  dauert also, auch bei geschlossenem Panel.
+- Filtere zuerst das Raster (Marktplatz, Status, **Erweitert**) und wähle dann
+  alle Treffer aus, damit eine Aktion genau die gemeinte Menge erfasst.
+- Führe vor einer großen Bearbeitung **Abgleichen** aus, wenn du etwas auf dem
+  Marktplatz selbst geändert hast.
+- Speichere Anzeigen in der Cloud, bevor du sie löschst, falls du sie später
+  neu einstellen willst.
+- In der **Massenbearbeitung** addieren sich **Erhöhen um** und **Senken um**
+  bei jedem Klick auf **Anwenden**, klicke also nur einmal.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zu jeder Aktion der
-Toolbar (**Bearbeiten** mit **Massenbearbeitung**, Status, Fotos und
-**Fotos aufteilen**, **Rabatt**, **Abgleichen**, **Crossposten**,
-**Duplizieren**, **Posten**, **Verstecken**, **Cloud**,
-**Verknüpfen**, **Exportieren**, **Löschen** und **Neu einstellen** für
-verkaufte Artikel) und dazu, welche davon an einen Tarif gebunden
-sind, findest du in der
-[englischen Version](/en/docs/inventory/bulk-editor).
-</Callout>
+## Verwandte Seiten
+
+- [Meine Anzeigen](/docs/inventory/listings) - das Raster, die Filter und die
+  Auswahl.
+- [Crosslist](/docs/inventory/crosslist) - Anzeigen mit Prüfschritt auf den
+  anderen Marktplatz kopieren.
+- [Cloud-Synchronisation](/docs/inventory/cloud-sync) - was gespeichert wird
+  und warum.
+- [Verknüpfung](/docs/automate/linking) - Anzeigen über Marktplätze hinweg
+  paaren.
+- [Neu einstellen](/docs/inventory/relist) - aktive Anzeigen neu erstellen, um
+  sie wieder in den Suchfeed zu bringen.

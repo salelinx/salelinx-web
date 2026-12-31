@@ -7,36 +7,338 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['file d\'attente', 'cadence', 'limites de requêtes', 'pauses planifiées', 'pause'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # La file d'attente
 
-La plupart du travail que SaleLinx fait pour vous sur Depop et Vinted
-passe par la file d'attente&nbsp;: Croissance, Rafraîchir, Republier,
-Crosslist, Designer, Baisses de prix, Offres auto, l'import
-CSV et les actions groupées de **Mes annonces**, comme la modification,
-la suppression ou la publication de brouillons.
+La plupart du travail que SaleLinx fait pour vous sur Depop et Vinted passe
+par la file d'attente&nbsp;: une exécution à la fois, avec des pauses entre les
+actions. Regardez-la pour voir ce qui tourne, ce qui attend et pourquoi
+quelque chose s'est arrêté.
 
-Chaque exécution attend son tour, et les requêtes qu'elle envoie sont
-espacées. Les
-marketplaces limitent la vitesse à laquelle un compte peut agir, et un
-compte qui va plus vite peut être ralenti ou bloqué. La file d'attente
-espace le travail pour réduire ce risque.
+Cela couvre Croissance, Rafraîchir, Republier, Crosslist, la création
+d'annonces (affichée dans la file comme **Créer une annonce**), Designer, les
+baisses de prix (affichées comme **Baisses de prix auto**), Offres auto,
+l'import CSV et les actions groupées de **Mes annonces**, comme la
+modification (**Modifier**), la suppression ou la publication de brouillons.
+
+Les marketplaces limitent la vitesse à laquelle un compte peut agir, et un
+compte qui va plus vite peut être ralenti ou bloqué. La file d'attente espace
+le travail pour réduire ce risque.
+
+## Comment ça marche
+
+- **Une exécution à la fois.** Lancez trois choses, et la deuxième et la
+  troisième attendent que la première soit finie.
+- **Des actions espacées.** Il y a quelques secondes entre les actions, un peu
+  plus au début d'une exécution et au fil d'une longue exécution, avec parfois
+  une courte pause au hasard.
+- **Plus d'écart pour les nouvelles annonces.** Les mises en ligne et les
+  republications sont espacées de 30 à 60 secondes, ou de 90 à 120 sur
+  Vinted. Les autres modifications d'annonces Vinted passent une par une, à au
+  moins 20 secondes d'intervalle. Quand vous publiez beaucoup de brouillons
+  d'un coup, SaleLinx s'arrête 5 minutes tous les 10.
+- **Votre ordinateur reste éveillé.** Pendant qu'une exécution travaille,
+  SaleLinx empêche l'ordinateur de se mettre en veille. L'écran peut quand
+  même s'éteindre.
+- **Des pauses planifiées.** Après une période de travail, SaleLinx s'arrête
+  un moment. Voir «&nbsp;Les pauses&nbsp;» plus bas.
+- **Depop et Vinted sont cadencés séparément.** Une pause ou un ralentissement
+  sur l'un n'arrête pas la synchronisation, les réponses aux offres ni les
+  messages sur l'autre. Les exécutions en file attendent toujours leur tour,
+  quelle que soit leur marketplace.
+- **Pas de doublons.** Lancer deux fois exactement la même exécution n'ajoute
+  pas une deuxième copie.
+
+## Où la trouver
 
 La file se trouve en bas de la barre latérale gauche du panneau, sous
-**Paramètres**, et le bouton **Voir plus...** ouvre la fenêtre complète.
-Fermer le panneau ne change rien&nbsp;: la file continue en
-arrière-plan. Tant qu'une tâche attend pour Depop ou Vinted, gardez au
-moins un onglet de cette marketplace ouvert. La plupart des actions eBay n'ont pas besoin d'onglet, sauf
-l'enregistrement de brouillons et les étiquettes eBay.
+**Paramètres**. Le titre **File d'attente** indique combien de tâches elle
+contient, et chaque ligne montre le nom de la tâche et sa progression (par
+exemple `12/50`). Elle affiche **Aucune tâche** quand il n'y a rien à faire.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/getting-started/queue) pour le
-fonctionnement de la file, la ligne d'état, la fenêtre de la file, la
-pause, la reprise et l'annulation, l'ordre des tâches, les pauses
-planifiées, les limites de requêtes des marketplaces, les tâches
-suspendues par les limites de forfait et ce qui se passe quand vous
-fermez le panneau, l'onglet ou le navigateur.
-</Callout>
+Sous la liste, deux boutons&nbsp;: **Pause** (ou **Reprendre**) et **Voir plus**,
+qui ouvre la fenêtre complète de la file. Si vous avez réduit la barre
+latérale, les mêmes commandes apparaissent sous forme d'icônes lecture, pause
+et «&nbsp;plus&nbsp;».
+
+Tout en bas, la ligne d'état vous dit ce qui se passe en ce moment&nbsp;:
+
+- **Inactif**&nbsp;: rien ne tourne.
+- La tâche en cours et sa progression, par exemple **Rafraîchir 12/50**.
+- **En pause**&nbsp;: vous avez mis la file en pause.
+- **Pause 12m**&nbsp;: une pause planifiée, avec les minutes restantes.
+- **Limité 2m**&nbsp;: une marketplace limite les requêtes, avec le temps restant.
+
+Les annonces qui attendent dans une tâche en file portent un badge comme
+**En attente &middot; Supprimer** dans les grilles, et sont verrouillées pour
+que vous ne puissiez pas mettre en file une deuxième action sur le même
+article.
+
+## La fenêtre de la file
+
+**Voir plus** ouvre une vue plus grande de la file. En haut&nbsp;:
+
+- **Pause** ou **Reprendre** pour toute la file.
+- **Tout effacer**, qui demande s'il faut effacer seulement l'historique
+  (**Effacer l’historique**) ou aussi annuler tout ce qui tourne et attend
+  (**Tout effacer**).
+- Un résumé du nombre de tâches **En cours**, **En attente** et
+  **Suspendu**, combien sont **Terminé**, **Échoué** ou **Annulé**, et toute
+  pause ou limite de requêtes avec son temps restant.
+
+En dessous, les tâches sont groupées en **En cours**, **Annulé**, **Échoué**
+et **Terminé**. Chaque tâche montre sa marketplace, un statut, une barre de
+progression et une ligne de détail, par exemple&nbsp;:
+
+- **En cours**&nbsp;: «&nbsp;En cours depuis 3m &middot; ~2m restant&nbsp;».
+- **En attente**&nbsp;: «&nbsp;Position n°2 &middot; Ajouté il y a 5m&nbsp;».
+- **En pause**&nbsp;: «&nbsp;En attente de reprise&nbsp;».
+- **Suspendu**&nbsp;: pourquoi la tâche attend et quand elle réessaiera.
+- **En repos** ou **Limité**&nbsp;: quand l'exécution reprendra.
+- **Programmé**&nbsp;: le prochain rafraîchissement automatique, avec un compte à
+  rebours.
+
+Les tâches finies indiquent quand elles se sont terminées et combien de temps
+elles ont pris, plus le nombre d'articles ignorés ou en échec. Une tâche
+échouée montre la raison.
+
+Chaque groupe montre cinq tâches au départ, avec un bouton pour afficher le
+reste, et a son propre bouton **Effacer**. Le &times; d'une tâche finie
+n'efface que celle-là. Effacer **En cours** annule tout ce qui tourne et
+attend, il demande donc confirmation. SaleLinx garde les 100 dernières tâches
+finies.
+
+## Pause, reprise et annulation
+
+**Pause** arrête la file. Un Crosslist ou une action groupée finit d'abord
+l'article en cours, et le bouton affiche **Mise en pause...** d'ici là. Si
+cela prend plus de 30 secondes, le bouton devient **Arrêter**. Les autres
+exécutions s'arrêtent tout de suite. Rien n'est perdu&nbsp;: **Reprendre** continue
+avec ce qui reste.
+
+Pour retirer une seule tâche, cliquez sur le &times; de sa ligne&nbsp;:
+
+- **Sur une tâche en attente**, SaleLinx demande s'il faut la retirer de la
+  file.
+- **Sur la tâche en cours**, il vous demande de confirmer l'annulation, en
+  montrant sa progression et combien d'articles restent à faire. Ce qui est
+  déjà fait reste fait. Le reste reste en l'état, et la tâche suivante
+  démarre.
+
+La pause peut aussi retenir les autres activités de SaleLinx sur cette
+marketplace, comme la synchronisation et les réponses aux offres, jusqu'à ce
+que vous cliquiez sur **Reprendre**. Ne laissez pas la file en pause plus
+longtemps que nécessaire.
+
+## Changer l'ordre
+
+Les tâches s'exécutent dans l'ordre où vous les avez lancées. Pour le
+changer&nbsp;:
+
+- **Dans la barre latérale**, mettez d'abord la file en pause. Des flèches
+  haut et bas apparaissent alors sur les tâches en attente.
+- **Dans la fenêtre de la file**, les flèches sont toujours là.
+
+Si vous placez une tâche en attente au-dessus de celle qui tourne, la tâche en
+cours se met en pause (un Crosslist ou une action groupée finit d'abord son
+article), la tâche déplacée s'exécute, et celle en pause reprend ensuite toute
+seule.
+
+Les actions rapides et ponctuelles n'entrent pas dans la liste des tâches.
+Répondre à une offre, envoyer un message ou charger vos étiquettes
+d'expédition part en priorité, entre les étapes de ce qui tourne et avant la
+synchronisation en arrière-plan. Ces actions ponctuelles ne comptent jamais
+pour le déclenchement d'une pause.
+
+## Les pauses
+
+Après quelques dizaines d'actions sur une marketplace, SaleLinx prend une
+pause planifiée. La plupart durent quelques minutes, et il arrive qu'une aille
+jusqu'à une demi-heure. La ligne d'état affiche **Pause** avec les minutes
+restantes, et la tâche en cours affiche **En repos** avec «&nbsp;Pause planifiée&nbsp;»
+et le moment de la reprise.
+
+Vous n'avez rien à faire. L'exécution reprend d'elle-même à la fin de la
+pause, et la période suivante redémarre doucement. Il n'y a pas de bouton pour
+sauter une pause.
+
+Pendant qu'une marketplace est en pause, rien d'autre ne lui est envoyé non
+plus, y compris les actions ponctuelles comme une réponse à une offre. Elles
+partent dès la fin de la pause. L'autre marketplace n'est pas touchée, à part
+les exécutions qui attendent leur tour derrière celle-ci.
+
+## Quand une marketplace freine
+
+Parfois Depop ou Vinted répond «&nbsp;trop de requêtes&nbsp;». SaleLinx gère cela par
+étapes&nbsp;:
+
+1. **Il réessaie.** La requête est retentée quelques fois, avec un écart plus
+   long à chaque fois.
+2. **Il attend.** Si la marketplace refuse toujours, SaleLinx arrête de lui
+   envoyer des requêtes pendant un moment. La ligne d'état affiche **Limité**
+   avec un compte à rebours, et la tâche en cours affiche **Limité** avec
+   «&nbsp;Depop demande de ralentir (429), rien n'est envoyé&nbsp;» (ou Vinted) et le
+   moment de la reprise. Le travail repart tout seul ensuite. Sur Vinted, une
+   de ces réponses retient toutes les requêtes Vinted pendant 2 à 5 minutes.
+3. **Il arrête l'exécution.** Si la marketplace refuse trois fois de suite,
+   SaleLinx met fin à l'exécution en cours. Ce qui est fait reste fait, et
+   l'historique montre jusqu'où elle est allée (par exemple `12/50`).
+
+Si une exécution s'est arrêtée tôt, attendez un peu avant de la relancer, et
+envisagez une exécution plus petite ou le préréglage **Prudent** proposé par
+Croissance, Rafraîchir, Republier et Crosslist. Relancer tout de suite risque
+de buter de nouveau sur la limite.
+
+**Offres auto** fonctionne un peu différemment. Quand Vinted limite la vitesse
+d'envoi des offres, la tâche passe en **Suspendu** et reprend d'elle-même dès
+que la marketplace laisse de nouveau passer les offres.
+
+Si une marketplace refuse carrément l'accès au lieu de demander à SaleLinx de
+ralentir, l'exécution s'arrête aussitôt. Ouvrez la marketplace dans un onglet
+normal, vérifiez que vous êtes toujours connecté et pouvez parcourir votre
+boutique, et passez toute vérification que le site vous présente. Relancez
+ensuite l'exécution.
+
+Si Vinted affiche une page disant que le compte est banni ou restreint, ou
+vous demande d'accepter de nouvelles conditions, de remplir des informations
+fiscales ou de vérifier votre e-mail, SaleLinx met l'exécution Vinted en pause
+et affiche **Tâches Vinted arrêtées**. Après un bannissement ou une
+restriction, il ne modifie aucune annonce Vinted pendant 24 heures, sauf si
+vous cliquez sur **Reprendre quand même**. Dans les autres cas, faites ce que
+Vinted demande, puis reprenez.
+
+## Quand une tâche échoue
+
+Si une tâche échoue, ou se termine avec des articles en échec, une carte
+apparaît avec ce qui n'a pas marché et jusqu'à trois des articles concernés.
+Si le panneau est fermé, la carte s'affiche près du bouton SaleLinx, et l'icône
+de la barre d'outils reçoit un badge rouge.
+
+- Les échecs passés sont gardés sous la cloche **Alertes** dans l'en-tête du
+  panneau, où vous pouvez **Ouvrir** la marketplace, **Voir la file
+  d’attente**, en **Retirer** un ou les **Effacer**.
+- Une tâche échouée dans la fenêtre de la file s'ouvre pour lister ses
+  articles.
+- **Signaler** nous envoie la tâche, la raison et jusqu'où elle est allée. Il
+  n'envoie jamais les titres de vos articles.
+
+## Limites de formule et tâches suspendues
+
+Certaines actions comptent dans un quota journalier ou mensuel (voir les
+compteurs dans les [Paramètres](/docs/getting-started/settings))&nbsp;:
+
+- **Si vous demandez plus que ce qu'il vous reste**, SaleLinx ne met en file
+  que ce qui rentre et vous le dit, par exemple «&nbsp;20 sur 50 mises en file&nbsp;».
+- **Si le quota s'épuise avant qu'une tâche en file démarre**, elle passe en
+  **Suspendu** avec une note comme «&nbsp;Limite de Crosslist atteinte&nbsp;». Le reste
+  de la file continue. La tâche suspendue réessaie environ une fois par heure,
+  elle s'exécute donc toute seule quand votre quota se réinitialise. Les
+  quotas journaliers repartent à minuit UTC et les mensuels le premier du
+  mois. Retirez-la avec &times; si vous ne voulez pas attendre.
+- **Si la fonction n'est plus dans votre formule** quand vient le tour de la
+  tâche, elle échoue et le dit.
+
+Les limites de chaque formule sont sur la [page des tarifs](/pricing).
+
+## Garder un onglet de marketplace ouvert
+
+SaleLinx travaille via vos onglets Depop et Vinted ouverts, avec la session à
+laquelle vous êtes connecté. Tant qu'il y a du travail en file pour une
+marketplace, gardez au moins un onglet ouvert pour elle. Il peut être dans
+n'importe quelle fenêtre, n'a pas besoin d'être celui que vous regardez, et le
+panneau lui-même peut être fermé.
+
+Quand un onglet du panneau a besoin d'une marketplace sans onglet ouvert dans
+le navigateur, une fenêtre le dit, par exemple «&nbsp;Ouvrez Depop pour publier
+entre vos boutiques ici.&nbsp;» Cliquez sur **Ouvrir** et l'onglet du panneau
+continue dès que la page est chargée. Crosslist demande un onglet pour chacune
+des marketplaces Depop et Vinted entre lesquelles vous publiez.
+
+## eBay fonctionne autrement
+
+SaleLinx atteint l'essentiel d'eBay via son propre serveur et la connexion
+officielle d'eBay, pas via un onglet du navigateur, et les pauses planifiées
+et les attentes pour limite de requêtes de cette page ne s'appliquent pas aux
+requêtes eBay. Une exécution qui contient des annonces eBay, comme un crosslist
+ou une modification depuis **Mes annonces**, apparaît quand même dans la file
+et attend son tour comme les autres.
+
+Quelques opérations se font plutôt dans votre compte eBay dans le navigateur,
+et demandent un onglet ouvert et connecté sur votre site eBay&nbsp;: enregistrer
+des brouillons eBay (depuis Crosslist, la création d'annonce ou une
+republication en brouillon) et obtenir ou acheter des étiquettes d'expédition
+eBay.
+
+## Fermer le panneau, l'onglet ou le navigateur
+
+- **Fermer le panneau** ne change rien. La file tourne en arrière-plan.
+- **Fermer votre dernier onglet Depop ou Vinted** coupe SaleLinx de cette
+  marketplace, et ses tâches ne peuvent plus avancer. Gardez-en un ouvert.
+- **Fermer Chrome** arrête tout. À la prochaine ouverture, la file revient
+  **En pause** avec vos tâches toujours listées. Une tâche qui tournait
+  reprend là où elle s'est arrêtée quand vous cliquez sur **Reprendre**. Rien
+  ne redémarre sans vous, et toute attente pour limite de requêtes est oubliée.
+- **Une mise à jour de SaleLinx** peut effacer les tâches en attente au lieu
+  de les reporter sur la nouvelle version&nbsp;: vérifiez la file après une mise à
+  jour.
+- **Se déconnecter** annule tout dans la file et efface son historique. C'est
+  pareil quand vous êtes déconnecté parce que vous avez
+  [pris la main sur un autre appareil](/docs/getting-started/account-and-subscription).
+
+## Les autres entrées de la file
+
+Trois sortes d'entrées ne sont pas des exécutions que vous avez mises en file
+vous-même&nbsp;:
+
+- **Sauvegarde cloud** apparaît pendant que SaleLinx copie les détails des
+  annonces dans votre [sauvegarde cloud](/docs/inventory/cloud-sync). Elle
+  s'efface quand une tâche en file tourne, et a ses propres boutons de pause,
+  reprise et annulation.
+- **Mise à jour des annonces** apparaît pendant que **Mettre à jour** dans Mes
+  annonces relit vos annonces. Elle démarre tout de suite sans attendre son
+  tour, et n'a pas de boutons.
+- **Rafraîchissement auto**, affiché comme **Programmé** avec un compte à
+  rebours, est votre prochain
+  [rafraîchissement automatique](/docs/inventory/refresh). Son &times;
+  désactive la programmation.
+
+La synchronisation en arrière-plan de vos annonces, offres et messages
+n'apparaît pas dans la liste, mais elle passe par la même file d'accès à
+chaque marketplace que vos exécutions.
+
+### Abonnements et désabonnements Depop
+
+Les exécutions Croissance sur Depop (suivre et ne plus suivre) apparaissent
+dans la file et attendent leur tour comme le reste, mais elles se cadencent
+elles-mêmes au lieu d'utiliser l'espacement de la file. Elles attendent entre
+5 et 8 secondes au hasard entre deux personnes, ou votre propre intervalle si
+vous activez **Choisir mon propre temps d’attente**, et ne prennent pas de
+pauses planifiées. Utilisez **Arrêter après ce nombre d’actions** et
+**Arrêter après ce nombre de minutes** pour garder ces exécutions courtes. Les
+exécutions Croissance sur Vinted utilisent le rythme normal de la file. Voir
+[Croissance](/docs/inventory/bots).
+
+## Conseils
+
+- Vous pouvez fermer le panneau pendant une longue exécution, mais laissez
+  Chrome ouvert et un onglet pour chaque marketplace concernée.
+- Pour finir d'abord une petite tâche, placez-la au-dessus de celle en cours
+  avec les flèches. La longue exécution reprend ensuite.
+- **Pause** et **Limité** dans la ligne d'état ne sont pas des pannes.
+  L'exécution reprend toute seule.
+- Reprenez une file en pause dès que possible, pour ne pas retenir la
+  synchronisation et les réponses aux offres.
+- Si une exécution s'arrête parce que la marketplace refusait toujours,
+  attendez, puis essayez une exécution plus petite ou le préréglage
+  **Prudent**.
+
+## Étapes suivantes
+
+- [Paramètres](/docs/getting-started/settings)&nbsp;: votre formule et vos
+  compteurs.
+- [Croissance](/docs/inventory/bots), [Rafraîchir](/docs/inventory/refresh) et
+  [Republier](/docs/inventory/relist)&nbsp;: les exécutions que vous verrez le plus
+  souvent dans la file.
+- [FAQ de dépannage](/help/faq#troubleshooting)

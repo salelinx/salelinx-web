@@ -7,35 +7,152 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['messages', 'conversations', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Messages
 
-L'onglet **Messages** réunit vos conversations Depop, Vinted et eBay dans
-une seule boîte, pour lire et répondre sans ouvrir celle de chaque
-marketplace. La liste est à gauche et la conversation ouverte à droite.
-Celles qui attendent votre réponse viennent en premier, sous **En attente
-de réponse**.
+L'onglet **Messages** réunit vos conversations Depop, Vinted et eBay dans une
+seule boîte, pour lire et répondre sans ouvrir celle de chaque marketplace.
+La liste des conversations est à gauche et celle que vous lisez à droite.
+Messages couvre Depop, Vinted et eBay.
 
-Messages est inclus dans l'essai et les abonnements Starter, Pro et
-Business. Avec Basic vous pouvez lire vos messages, mais répondre ou
-supprimer demande de changer d'abonnement.
+Chaque ligne montre la photo de l'article avec le logo de la marketplace,
+l'avatar et le nom d'utilisateur de l'autre personne, l'ancienneté du dernier
+message, un aperçu de ce message et l'article dont il est question. Les
+conversations avec des messages non lus portent un badge, et une étiquette
+**À répondre** marque celles où l'autre personne a parlé en dernier et attend
+votre réponse.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/buyers/messages) pour le contenu de la boîte
-(filtres, période, limites par marketplace), l'ouverture des
-conversations, les réponses, l'actualisation et les paliers
-d'abonnement.
-</Callout>
+## Ce que montre la boîte
+
+La boîte liste toutes les conversations qui ont un message dans la période,
+lues ou non, que vous ayez déjà répondu ou pas. Celles qui attendent votre
+réponse viennent en premier, sous **En attente de réponse**, puis les autres
+sous **Tout le reste**, les plus récentes en haut dans chaque groupe. La
+première conversation en attente s'ouvre toute seule.
+
+- **Ouverts**, **Offres** et **Vendus.** Ces onglets au-dessus de la liste
+  répartissent vos conversations. **Ouverts** contient vos conversations
+  courantes, et c'est là que l'onglet démarre. **Offres** contient les
+  conversations qui ne sont qu'une offre, sans un mot de l'autre personne.
+  **Vendus** contient les conversations sur une de vos annonces vendue.
+- **Filtres de marketplace.** **Tout**, puis un bouton pour chaque marketplace
+  où vous vendez. Cliquez sur l'une pour ne voir qu'elle, ou sur plusieurs
+  pour les voir ensemble. **Tout** réaffiche toutes les marketplaces. La
+  rangée n'apparaît que si vous vendez sur au moins deux.
+- **La période.** Les boutons de la barre d'outils fixent jusqu'où remonter&nbsp;:
+  **1 j**, **3 j**, **5 j**, **7 j**, **14 j** ou **30 j**. Elle démarre à
+  **7 j**.
+- **Vinted.** SaleLinx lit les 20 conversations Vinted les plus récentes de la
+  période une par une, car en lire beaucoup d'un coup peut vous faire bloquer
+  temporairement&nbsp;: Vinted met donc plus de temps à se remplir que Depop. Les
+  conversations Vinted plus anciennes de la période sont listées aussi, et se
+  chargent quand vous les ouvrez.
+- **Depop** affiche jusqu'aux 72 conversations les plus récentes de la
+  période.
+- **eBay** affiche ses conversations avec les messages déjà chargés, sans
+  onglet eBay ouvert.
+
+La ligne au-dessus de la liste indique combien d'acheteurs vous attendent, par
+exemple **3 acheteurs attendent une réponse**, et le nombre à côté correspond
+aux conversations listées. Aucun des deux ne compte les conversations
+d'offres ou vendues, et aucun n'est un compteur de non lus.
+
+Sur Depop et Vinted, les conversations où vous êtes l'acheteur apparaissent
+aussi, avec une pastille **Achat**, et le nom d'utilisateur sur la carte est
+celui du vendeur.
+
+Le **&times;** d'une ligne la masque jusqu'à la prochaine actualisation.
+
+## Ouvrir une conversation
+
+Cliquez sur une ligne pour ouvrir la conversation à droite. Les conversations
+Vinted sont généralement déjà chargées et s'ouvrent tout de suite. Les
+conversations Depop se chargent à l'ouverture, la première fois prend donc un
+instant.
+
+Ouvrir une conversation retire son badge non lu dans SaleLinx seulement. La
+marketplace n'est pas informée que vous l'avez lue.
+
+Les photos envoyées par l'autre personne s'affichent dans la conversation. Une
+offre apparaît comme **Offre** avec son prix, suivie de **Acceptée** ou
+**Refusée** une fois qu'on y a répondu. Sur Vinted, le menu d'un de vos
+propres messages propose **Supprimer**, qui le retire de la conversation.
+
+## Répondre
+
+La zone de réponse se trouve sous la conversation ouverte. Tapez votre
+message, puis appuyez sur Entrée ou cliquez sur le bouton d'envoi.
+Maj+Entrée ajoute une ligne. Ce que vous n'avez pas envoyé reste dans la zone
+pendant que vous regardez d'autres conversations.
+
+Sur Vinted et eBay, le bouton de pièce jointe ajoute des photos à une réponse,
+jusqu'à 5 par message (JPEG, PNG ou GIF). Sur eBay, une photo doit être
+accompagnée d'un message. Les réponses Depop sont en texte seul. Les réponses
+à eBay peuvent aller jusqu'à 2000 caractères.
+
+Les réponses passent devant tout travail que SaleLinx fait en arrière-plan sur
+cette marketplace. Si une réponse ne peut pas être envoyée, la conversation le
+dit, par exemple **Vinted n’a pas accepté votre réponse. Vérifiez que vous y
+êtes connecté, puis réessayez.**, et votre texte reste dans la zone pour que
+vous puissiez réessayer.
+
+**Ouvrir dans Depop** (ou **Ouvrir dans Vinted**, **Ouvrir dans eBay**), en
+haut de la conversation, l'ouvre sur la marketplace pour tout ce que le
+panneau ne fait pas, comme bloquer ou signaler.
+
+## Actualiser
+
+L'onglet se charge à son ouverture. Il ne se recharge pas à intervalles
+réguliers pendant que vous le regardez. Quand vous êtes sur un autre onglet,
+SaleLinx vérifie toutes les 5 minutes pour garder à jour le compteur à côté
+de **Messages**. Revenir sur l'onglet dans les deux minutes (cinq pour eBay)
+réutilise les derniers résultats au lieu de réinterroger les marketplaces.
+
+Pour avoir des résultats frais, cliquez sur le bouton d'actualisation de la
+barre d'outils ou changez la période. La liste reste à l'écran pendant le
+rechargement, et chaque marketplace se met à jour dès qu'elle répond.
+
+## Quand la liste est vide
+
+- **Aucun nouveau message** veut dire que rien ne tombe dans la période.
+  Essayez une période plus longue. Si vos filtres masquent tout, la liste
+  affiche **Rien ne correspond à ces filtres.** et **Tout afficher** les
+  efface.
+- Si SaleLinx ne peut pas joindre une marketplace, il le dit au lieu
+  d'afficher une liste vide, par exemple quand aucun onglet de cette
+  marketplace n'est ouvert ou que vous êtes déconnecté. Réglez cela, puis
+  actualisez. Pour eBay, il affiche **Reconnectez eBay pour voir vos messages
+  eBay ici.** avec un bouton **Reconnecter**, car seule une reconnexion à eBay
+  peut le régler.
+- **Compte Depop non lié. Ses articles ne s’affichent pas ici.** (ou pareil
+  pour Vinted) avec un bouton **Lier le compte** veut dire que vous n'avez pas
+  encore lié cette marketplace.
 
 ## Conseils
 
-- Commencez par **En attente de réponse**&nbsp;: ces personnes ont parlé
-  en dernier.
+- Commencez par **En attente de réponse**&nbsp;: ces acheteurs ont parlé en
+  dernier.
 - Élargissez la période si une conversation manque.
-- La croix **&times;** d'une ligne la masque jusqu'à la prochaine
+- Utilisez le **&times;** d'une ligne pour l'écarter jusqu'à la prochaine
   actualisation.
-- Utilisez **Ouvrir dans** en haut d'une conversation pour bloquer ou
+- Appuyez sur **Ouvrir dans** en haut d'une conversation pour bloquer ou
   signaler quelqu'un.
+
+## Formule et accès
+
+Messages est inclus dans l'essai et les formules Starter, Pro et Business.
+Avec Basique, vous pouvez lire vos messages, mais répondre ou supprimer vous
+propose de changer de formule. Voir les [tarifs](/pricing) pour ce que chaque
+formule comprend.
+
+## Étapes suivantes
+
+- [Offres](/docs/buyers/offers)&nbsp;: acceptez, refusez les offres des acheteurs
+  ou faites une contre-offre depuis le même panneau.
+- [Étiquettes](/docs/buyers/labels)&nbsp;: l'étape suivante après une vente. Chaque
+  commande y a un bouton **Message** qui ouvre la conversation de l'acheteur
+  dans cet onglet.
+- [Croissance](/docs/inventory/bots)&nbsp;: développez l'audience à qui
+  appartiennent ces messages.

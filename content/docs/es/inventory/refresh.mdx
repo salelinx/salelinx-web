@@ -7,68 +7,250 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['refrescar', 'depop', 'visibilidad', 'programador', 'ajustes guardados'],
   marketplaces: ['depop'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Refrescar
 
-La pestaña **Refrescar** vuelve a guardar tus anuncios de Depop sin
-cambiarlos. Cada anuncio guardado de nuevo vuelve al principio de tu
-tienda y recibe una nueva hora de &laquo;&nbsp;última
-edición&nbsp;&raquo;, lo que lo sube en las búsquedas de Depop. Los
-compradores ven el mismo precio, las mismas fotos y el mismo texto.
+La pestaña Refrescar vuelve a guardar tus anuncios de Depop sin cambiarlos. Cada
+anuncio guardado de nuevo vuelve a lo más alto de tu tienda y recibe una fecha de
+«última edición» reciente, lo que lo sube en la búsqueda de Depop. Los
+compradores ven el mismo precio, las mismas fotos y las mismas palabras.
 
 La pestaña tiene dos partes:
 
-- **Auto-Refrescar** - refresca tu tienda según un calendario, cada 4
-  a 24&nbsp;horas, incluso con el panel cerrado. Solo Pro y Business.
-- **Refresco manual** - marca los anuncios que quieras y haz clic en
-  **Refrescar**, o usa **Refrescar todo**. A partir del plan
-  Starter, incluida la prueba gratuita, dentro de una asignación diaria.
-  El plan Basic no tiene.
+- **Auto-refresco**: refresca tu tienda según un horario, cada 4 a 24 horas,
+  incluso con el panel cerrado. Solo Pro y Business.
+- **Refresco manual**: marca los anuncios que quieras y haz clic en
+  **Refrescar**, o usa **Refrescar todo**. Starter y superiores, incluida la
+  prueba gratuita, dentro de un cupo diario.
 
-Refrescar es solo para Depop. Funciona desde cualquier página, siempre
-que haya una pestaña de Depop abierta en algún lugar de Chrome.
+Refrescar es solo para Depop. Funciona desde cualquier página, siempre que haya
+una pestaña de Depop abierta en algún sitio de Chrome.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/inventory/refresh) para cuándo usarlo,
-cómo funciona un refresco (conservación del orden de tu tienda,
-cambio del precio en 0,01), la ejecución manual, los **Ajustes de
-refresco**, el calendario de Auto-Refrescar, la elección del
-intervalo, el ritmo y la seguridad, y la asignación diaria.
-</Callout>
+## Cuándo usarlo
 
-## Ajustes guardados
+- Publicas poco y tu tienda ha bajado en el feed.
+- Unos cuantos artículos se han quedado parados, pero no quieres volver a crearlos
+  desde cero.
 
-El selector de ajustes guardados en la parte superior de **Ajustes de
-refresco** almacena la configuración del refresco con un nombre: el
-máximo de anuncios por **Refrescar todo**, los segundos entre
-anuncios, la opción de omitir los anuncios refrescados en los últimos
-días y **Mover el precio 0,01 cada vez**. Elegir uno rellena los cuatro
-de golpe. Hay dos incorporados:
+Si un anuncio lleva semanas publicado y sigue casi sin vistas, refrescarlo
+probablemente no lo salvará. Prueba en su lugar las
+[Bajadas de precio](/docs/automate/price-drops) o
+[Republicar](/docs/inventory/relist). Para poner tu tienda en otro orden, usa el
+[Diseñador de tienda](/docs/inventory/shop-designer), que funciona volviendo a
+guardar los anuncios en el orden que elijas.
 
-- **Predeterminado** - 100 anuncios por ejecución, 7 segundos entre
-  anuncios, omitir desactivado, cambio de precio desactivado.
-- **Prudente** - 50 anuncios por ejecución, 15 segundos entre
-  anuncios. Más lento, y hace menos por ejecución.
+## Cómo funciona un refresco
 
-Cambia cualquier ajuste a mano y el selector marca los valores como
-sin guardar; desde ahí puedes guardarlos como un ajuste propio.
-Guardar con el nombre de uno de tus ajustes existentes pide
-confirmación antes de sobrescribirlo, y los nombres incorporados no
-se pueden reutilizar. Tus propios ajustes guardados se pueden borrar
-tras una confirmación; los incorporados, no.
+Para cada anuncio, SaleLinx abre sus datos de edición en Depop y, unos segundos
+después, los vuelve a guardar. No cambia nada visible (salvo que actives el
+pequeño ajuste de precio, más abajo), pero Depop registra el anuncio como editado.
 
-Tus ajustes guardados se almacenan con tu cuenta de SaleLinx, así
-que sobreviven a una reinstalación y te siguen a otro ordenador.
-Consulta
-[Cuenta y suscripción](/docs/getting-started/account-and-subscription)
-para saber cómo funcionan la sincronización, el cierre de sesión y
-la selección por dispositivo.
+### El orden de tu tienda se conserva
+
+Volver a guardar un anuncio lo mueve a lo más alto de tu tienda, así que
+refrescar de arriba abajo pondría tu tienda del revés. Por eso SaleLinx trabaja
+de abajo arriba: el anuncio más bajo se refresca primero y el de arriba el
+último, de modo que acaba otra vez arriba.
+
+- **Refrescar todo** lee primero toda tu tienda (dejando fuera los artículos
+  vendidos) y luego trabaja de abajo arriba.
+- **Refrescar** pone los anuncios que marcaste en el orden de la tienda y hace lo
+  mismo.
+
+Cuando una ejecución abarca toda tu tienda, esta queda igual después. Cuando solo
+abarca una parte (por el límite por ejecución, tu cupo diario o el ajuste de
+omisión), los anuncios refrescados acaban por encima de los que no, en el mismo
+orden entre sí.
+
+### Mover el precio 0,01
+
+**Mover el precio 0,01 cada vez**, en Ajustes de refresco, cambia el precio de
+cada anuncio en 0,01 en la moneda de tu tienda en cada refresco: una vez hacia
+abajo y la siguiente de vuelta hacia arriba. Así Depop ve una edición real en vez
+de un guardado sin cambios. Está desactivado de forma predeterminada; desactivado,
+el anuncio se guarda exactamente como estaba. El Auto-refresco también usa este
+ajuste.
+
+## Ejecutarlo a mano
+
+Desde la pestaña **Refrescar**:
+
+1. Espera a que carguen tus anuncios. Aparecen con los más antiguos primero: el
+   que lleva más tiempo sin volver a guardarse está arriba.
+2. Marca los anuncios que quieras y haz clic en **Refrescar**, o haz clic en
+   **Refrescar todo**.
+3. Confirma. SaleLinx pregunta antes de empezar y te dice cuántos anuncios va a
+   tocar, así que un clic por error en **Refrescar todo** no lanza toda tu tienda
+   a una ejecución larga.
+4. Mira la barra de progreso. La &times; al final de la barra cancela la
+   ejecución.
+
+Cada fila muestra cuándo se guardó el anuncio por última vez («Refrescado hace 2
+días»), en verde cuando es reciente, en naranja a partir de 3 días y en rojo
+después de una semana. Cuenta cualquier guardado del anuncio, incluidas las
+ediciones que hagas en Depop. Los anuncios rebajados muestran el precio original
+tachado junto al precio de oferta.
+
+**Refrescar todo** sale en gris cuando no tiene nada que hacer: aún no ha cargado
+ningún anuncio (usa el botón de recargar junto al cuadro de búsqueda), o todos los
+anuncios se refrescaron dentro de tu plazo de omisión.
+
+Puedes cerrar el panel mientras hay una ejecución en marcha. Sigue en segundo
+plano mientras Chrome y una pestaña de Depop sigan abiertos. Si Chrome o la
+extensión se reinician a mitad, la tarea queda en pausa: pulsa **Reanudar** en la
+cola de tareas y sigue desde donde se detuvo.
+
+## Ajustes de refresco
+
+**Ajustes de refresco** está en **Ajustes**, dentro de **Ajustes avanzados**.
+Contiene:
+
+- **Máx. de anuncios por Refrescar todo**: Refrescar todo se detiene al llegar a
+  esta cantidad. Predeterminado 100. **Refrescar** siempre hace exactamente los
+  anuncios que marcaste.
+- **Omitir anuncios refrescados en los últimos (días)**: Refrescar todo y el
+  Auto-refresco dejan fuera todo lo guardado más recientemente que esto. 0, el
+  valor predeterminado, lo refresca todo. Los anuncios que marcas se refrescan
+  siempre.
+- **Segundos entre anuncios**: cuánto esperar después de cada anuncio, de media.
+  Predeterminado 7, mínimo 5. Los primeros anuncios y los últimos de una ejecución
+  larga tienen un poco más de espera, y las ejecuciones largas hacen de vez en
+  cuando una pausa mayor (la cola de tareas muestra **En descanso**), así que una
+  ejecución grande puede quedarse parada varios minutos a mitad.
+- **Mover el precio 0,01 cada vez**: ver más arriba.
+
+El Auto-refresco usa todos estos salvo **Máx. de anuncios por Refrescar todo**.
+
+### Preajustes
+
+El selector de preajustes en la parte superior de **Ajustes de refresco** guarda
+estos ajustes como un conjunto con nombre. Al elegir un preajuste se rellenan los
+cuatro a la vez. Hay dos incluidos:
+
+- **Predeterminado**: 100 anuncios por ejecución, 7 segundos entre anuncios,
+  omisión desactivada, ajuste de precio desactivado.
+- **Prudente**: 50 anuncios por ejecución, 15 segundos entre anuncios. Más lento,
+  y hace menos por ejecución.
+
+Cambia cualquier ajuste a mano y el selector marca los valores actuales como no
+guardados; desde ahí puedes guardarlos como un preajuste propio. Guardar con el
+nombre de uno de tus preajustes existentes pide confirmación antes de
+sobrescribirlo, y los nombres incluidos no se pueden reutilizar. Tus propios
+preajustes se pueden eliminar tras una confirmación; los incluidos no.
+
+Tus preajustes guardados se almacenan con tu cuenta de SaleLinx, así que
+sobreviven a una reinstalación y te siguen a otro ordenador. Consulta
+[Cuenta y suscripción](/docs/getting-started/account-and-subscription) para saber
+cómo funcionan la sincronización, el cierre de sesión y la selección por
+dispositivo.
+
+## Auto-refresco programado
+
+La sección **Auto-refresco**, en la parte superior de la pestaña Refrescar,
+ejecuta Refrescar todo por ti según un horario. En los planes que no la incluyen,
+la sección muestra un candado.
+
+### Configuración
+
+1. Activa el interruptor **Auto-refresco**.
+2. Elige un intervalo en **Refrescar cada**: 4h, 6h, 8h (el predeterminado), 12h o
+   24h.
+
+La primera ejecución ocurre un intervalo después de activarlo. Para lanzar una al
+momento, haz clic en **Iniciar ahora**.
+
+Las filas de estado muestran:
+
+- **Última ejecución**: hace cuánto terminó la última ejecución de Auto-refresco, y
+  cuántos anuncios refrescó de cuántos intentó.
+- **Próxima ejecución**: una cuenta atrás hasta la siguiente.
+
+La siguiente ejecución siempre se cuenta desde que terminó la anterior, así que
+una ejecución lanzada con **Iniciar ahora** reinicia la cuenta atrás. Cambiar el
+intervalo con el Auto-refresco activado reinicia la cuenta atrás desde ahora.
+
+Mientras hay una ejecución programada en marcha, **Iniciar ahora** pasa a ser
+**Cancelar auto-refresco**. Cancelar la ejecución (ahí o desde la cola de tareas)
+también desactiva el Auto-refresco, así que vuelve a activarlo cuando quieras
+recuperar el horario.
+
+### Qué hace cada ejecución programada
+
+Cada ejecución refresca hasta 200 anuncios, de abajo arriba como Refrescar todo, y
+menos si a tu cupo diario le queda menos. Tu ajuste de omisión, los segundos entre
+anuncios y el ajuste de precio se aplican todos. Como cada ejecución empieza por
+la parte baja de tu tienda, una tienda demasiado grande para una sola ejecución se
+cubre en varias: la siguiente empieza por los anuncios a los que no llegó la
+anterior.
+
+Las ejecuciones programadas solo ocurren mientras Chrome está abierto. Cada una
+necesita una pestaña de Depop abierta y con la sesión iniciada en la cuenta de
+Depop vinculada en SaleLinx. Si hay otra tarea de SaleLinx en marcha, o no hay
+ninguna pestaña de Depop abierta, el Auto-refresco lo vuelve a intentar cada 5
+minutos, hasta 3 veces, y luego espera a la siguiente ejecución programada. Si has
+iniciado sesión en una cuenta de Depop distinta, la ejecución se salta hasta la
+siguiente hora programada.
+
+### Elegir un intervalo
+
+- **4h**: agresivo. Ideal para tiendas grandes con un cupo diario que lo aguante.
+- **8h** (predeterminado): sensato para la mayoría de las tiendas, unas tres
+  ejecuciones al día.
+- **12h / 24h**: mantenimiento ligero para tiendas cuyos anuncios cambian poco.
+
+Las ejecuciones programadas usan el mismo cupo diario que los refrescos manuales,
+así que elige un intervalo que quepa en él.
+
+## Ritmo y seguridad
+
+Las ejecuciones manuales y programadas pasan por el control de ritmo de SaleLinx,
+un anuncio cada vez. Si Depop empieza a rechazar peticiones, la ejecución frena y
+lo reintenta unas cuantas veces; si sigue ocurriendo, la ejecución se detiene. Si
+Depop deniega el acceso por completo, la ejecución se detiene de inmediato, y
+deberías cerrar la sesión de Depop y volver a iniciarla antes de intentarlo de
+nuevo.
+
+No hay límite de tiempo para una ejecución. Sigue hasta que ha hecho los anuncios
+que se propuso, o hasta que la detienes.
+
+Si Depop no quiere guardar un anuncio concreto, ese anuncio se deja exactamente
+como estaba y la ejecución sigue. Normalmente significa que hay que volver a
+seleccionar su categoría o talla en depop.com.
 
 ## Consejos
 
-- Omite los anuncios refrescados hace poco para gastar tu asignación en los más antiguos.
-- En una tienda grande, deja que Auto-Refrescar la cubra en varias ejecuciones.
-- Ten una pestaña de Depop abierta y con la sesión iniciada cuando toque una ejecución programada.
+- Configura **Omitir anuncios refrescados en los últimos (días)** para que tu cupo
+  se gaste en los anuncios que más han esperado.
+- En una tienda grande, deja que el Auto-refresco la cubra en varias ejecuciones.
+- Ten una pestaña de Depop abierta y con la sesión iniciada cuando toque una
+  ejecución programada.
+- Si los anuncios siguen sin moverse, prueba
+  [Republicar](/docs/inventory/relist) o un cambio de precio.
+
+## Cupo diario
+
+Cada refresco realizado cuenta para tu cupo diario de refrescos. Los refrescos
+manuales y el Auto-refresco lo comparten. Varía según el plan (consulta los
+[precios](/pricing)) y se restablece a medianoche UTC. Si una ejecución pide más
+de lo que te queda, se recorta a lo que queda. La tarjeta **Membresía** de la
+pestaña Ajustes muestra lo que te queda hoy; consulta
+[Ajustes](/docs/getting-started/settings).
+
+Aplicar un diseño en el [Diseñador de tienda](/docs/inventory/shop-designer) no
+usa este cupo.
+
+El refresco manual necesita Starter o superior, incluida la prueba gratuita.
+Básico no tiene refrescos. El Auto-refresco es solo para Pro y Business.
+
+## Siguientes pasos
+
+- [Diseñador de tienda](/docs/inventory/shop-designer): pon tu tienda en el orden
+  que quieras.
+- [Republicar](/docs/inventory/relist): la alternativa más contundente para
+  anuncios de verdad parados.
+- [Bajadas de precio](/docs/automate/price-drops): baja el precio de los artículos
+  estancados según un horario.
+- [Stock muerto](/docs/automate/dead-stock): encuentra qué anuncios no se van a
+  salvar solo con refrescar.

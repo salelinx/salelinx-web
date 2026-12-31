@@ -7,7 +7,7 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['restocker', 'stock', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Restocker
@@ -15,36 +15,250 @@ export const metadata = {
 El Restocker mantiene tu stock al día entre marketplaces. Cubre dos
 escenarios:
 
-1. **Vendedor de Vinted con varias unidades.** Tienes 3 camisetas
-   iguales. Pon **2 reposiciones**: cuando se vende cada una de las
-   dos primeras, el Restocker vuelve a publicar un anuncio nuevo de
-   Vinted para la siguiente unidad. La tercera venta cierra el
-   artículo.
-2. **Artículos vinculados.** El mismo artículo está publicado en Depop
-   y en Vinted y [vinculado](/docs/automate/linking). Los dos lados
-   comparten un solo recuento de stock y, cuando se vende la última
-   unidad en cualquiera de ellos, el Restocker retira el otro lado
-   para que no vendas dos veces el mismo artículo.
+1. **Vendedor de Vinted con varias unidades.** Tienes 3 camisetas iguales.
+   Pon **2 reposiciones**: cuando se vende cada una de las dos primeras, el
+   Restocker vuelve a publicar un anuncio nuevo de Vinted para la siguiente
+   unidad, así el artículo sigue publicado sin que hagas nada. La tercera
+   venta lo cierra.
+2. **Artículos vinculados.** El mismo artículo está publicado en Depop y en
+   Vinted y [vinculado](/docs/automate/linking). Los dos lados comparten un
+   solo recuento de stock. Cuando se vende la última unidad en cualquiera de
+   ellos, el Restocker retira el otro lado para que no vendas dos veces el
+   mismo artículo.
 
-Solo se vuelven a publicar anuncios de Vinted. En Depop, SaleLinx
-escribe tu stock en el propio campo de cantidad de Depop. El Restocker
-está incluido únicamente en el plan **Business**.
+Solo se vuelven a publicar anuncios de Vinted. Vinted no tiene campo de
+cantidad, así que un anuncio nuevo es la forma de que un artículo siga
+publicado. En Depop, en cambio, SaleLinx escribe tu stock en el propio campo
+de cantidad de Depop, y Depop mantiene el anuncio activo hasta que se agota.
+
+El Restocker funciona con anuncios de Depop y Vinted, no de eBay. No es lo
+único que retira un anuncio vinculado: desde la versión 1.2.2, SaleLinx
+también lo hace con los anuncios vinculados cuando el Restocker está apagado
+o no está en marcha, y con la copia de eBay de un anuncio. Consulta
+[Vincular](/docs/automate/linking).
+
+## Dónde está
+
+En la pestaña **Restocker** del panel eliges qué rastrear:
+
+- **Abrir Restocker** abre el propio Restocker (ver Cómo ponerlo en marcha
+  más abajo). Mientras está en marcha, aquí aparece también el botón
+  **Detener Restocker**.
+- **Exportar stock** e **Importar stock** sacan y meten tus números de
+  reposiciones como archivo CSV.
+- **Añadir artículos** lista tus anuncios guardados en la nube que aún no se
+  rastrean, incluidos los vendidos. Una pareja vinculada aparece en una sola
+  fila con los dos logos.
+- **Artículos rastreados** lista todo lo que se está rastreando, con un
+  número de **Reposiciones** en cada fila, un interruptor y un botón
+  &times;. Apagar una fila la saca de Artículos rastreados pero conserva su
+  número, así que vuelve a Añadir artículos; &times; la quita y pone el
+  número a cero. Las dos cosas se aplican también a su pareja vinculada.
+  **Seleccionar todo** y **Quitar selección** actúan sobre varias filas a la
+  vez.
+- En las dos listas puedes buscar y filtrar por marketplace o por artículos
+  vinculados y sin vincular. Solo muestran anuncios de cuentas vinculadas a
+  SaleLinx.
+- **Borradores (bloqueados)** aparece cuando alguno de tus anuncios
+  guardados en la nube es un borrador (ver más abajo).
+
+## Cómo añadir un artículo
+
+Un artículo tiene que estar
+[guardado en la nube](/docs/inventory/cloud-sync) antes de poder rastrearlo,
+porque las republicaciones se rehacen a partir de la copia en la nube.
+Después, una de dos:
+
+- **Desde Mis anuncios**: activa **Restock** en la fila de un anuncio activo
+  y pon el número de reposiciones en la columna **Cant**. Son dos cosas
+  separadas: escribir un número no empieza a rastrear hasta que el
+  interruptor **Restock** esté activado. El interruptor está apagado en una
+  fila que incluye un anuncio de eBay, y en una fila vinculada todos los
+  anuncios tienen que estar publicados, no en borrador.
+- **Desde la pestaña Restocker**: en **Añadir artículos**, haz clic en
+  **Añadir** junto a un anuncio, o marca varios y haz clic en **Añadir
+  selección**. Los artículos añadidos así empiezan con 1 reposición, salvo
+  que ya tuvieran un número guardado. Cámbialo en **Artículos rastreados**.
+
+El número es cuántas veces quieres que SaleLinx vuelva a publicar el
+artículo después de venderse. Es una menos que las unidades que tienes, y
+conviene no confundirse:
+
+- **0 reposiciones** es el valor por defecto en Mis anuncios, y es el caso
+  normal de una pieza única. El artículo sigue rastreado, Depop lo anuncia
+  con 1 unidad, y la primera venta lo cierra y retira la pareja vinculada.
+  Nunca se republica.
+- **2 reposiciones** significa 3 unidades: dos republicaciones y después el
+  artículo se cierra.
+
+### Borradores
+
+Los borradores no se pueden rastrear. Se quedan en la sección **Borradores
+(bloqueados)** hasta que los publiques. Si un borrador ya tenía guardado un
+número de reposiciones, vuelve solo cuando el anuncio esté publicado.
+
+### Exportar e importar stock
+
+**Exportar stock** descarga tus artículos rastreados en un CSV con el ID de
+cada anuncio, la marketplace, el título, el número de reposiciones y si el
+rastreo está activado. Cambia los números en una hoja de cálculo y usa
+**Importar stock** para aplicarlos todos a la vez. Cada fila del archivo
+activa el rastreo con su número, salvo que el archivo tenga una columna
+enabled, en cuyo caso solo se activan las filas marcadas como true. La
+importación también acepta el CSV que genera **Exportar todo** en Mis
+anuncios.
+
+## Cómo ponerlo en marcha
+
+1. En la pestaña **Restocker**, haz clic en **Abrir Restocker**. SaleLinx
+   abre tu página de pedidos vendidos de Vinted en una pestaña nueva, o
+   cambia a ella si ya está abierta, y muestra allí el Restocker: su estado,
+   tus artículos rastreados y sus ajustes. Cuando está en marcha, el
+   registro de **Actividad** ocupa su lugar.
+2. Haz clic en **Iniciar Restocker**. Necesitas una pestaña de Vinted
+   abierta, más una de Depop si algún artículo rastreado está en Depop o
+   vinculado, las dos con la sesión de las cuentas vinculadas a SaleLinx. Si
+   falta algo, el Restocker te dice qué abrir en lugar de arrancar.
+3. Primero se pone al día: recoge las ventas de Depop hechas mientras estaba
+   parado, revisa todos los anuncios de Vinted rastreados y envía tus
+   números de stock a Depop. Después pasa a **Monitorizando en vivo** y
+   busca ventas nuevas cada 60 a 105 segundos por defecto.
+4. Haz clic en **Detener Restocker** para pararlo, en esa página o en la
+   pestaña Restocker del panel.
+
+Mantén abierta la pestaña del Restocker mientras trabaja. Cerrarla lo
+detiene, igual que reiniciar Chrome o SaleLinx (después de una
+actualización, por ejemplo). Las ventas que ocurran mientras está parado se
+recogen la próxima vez que pulses **Iniciar Restocker**.
+
+Mientras se republica un anuncio, la página muestra cada paso según ocurre:
+**Esperando** (solo si has puesto un retraso), **Obteniendo datos**,
+**Fotos**, **Creando borrador**, **Publicando** y **Finalizando**. El
+registro de **Actividad** lista las ventas, las reposiciones, las
+actualizaciones de stock y los anuncios retirados.
+
+## Cómo funciona (republicaciones en Vinted)
+
+1. Se vende un anuncio de Vinted rastreado.
+2. En su siguiente comprobación, el Restocker confirma la venta directamente
+   con Vinted en lugar de fiarse de un estado guardado, y vuelve a
+   comprobarlo justo antes de republicar.
+3. Publica una copia nueva a partir de la copia en la nube (título,
+   descripción, fotos, precio y detalles del artículo), con los cambios de
+   tus ajustes (más abajo).
+4. El número de reposiciones baja en 1. El vínculo y el rastreo pasan al
+   anuncio nuevo.
+5. Una venta sin reposiciones pendientes cierra el artículo en lugar de
+   republicarlo, así nunca te quedas con un anuncio activo sin stock detrás.
+   El rastreo de ese artículo se desactiva.
+
+## Cómo funciona (parejas vinculadas)
+
+Cuando un anuncio de Depop y otro de Vinted están
+[vinculados](/docs/automate/linking), comparten un solo recuento de stock, y
+Depop lo muestra como la cantidad del anuncio. El Restocker solo actúa sobre
+las parejas vinculadas mientras está en marcha.
+
+- **Se vende una unidad en Vinted**: el anuncio de Vinted se republica si
+  quedan reposiciones, y la cantidad de Depop baja para coincidir.
+- **Se vende una unidad en Depop**: Depop baja su propia cantidad y mantiene
+  el anuncio publicado, y el anuncio de Vinted sigue activo. SaleLinx baja el
+  recuento compartido la próxima vez que revisa tu stock de Depop, más o
+  menos cada 30 minutos.
+- **Se vende la última unidad**: se retira el otro lado. Depop solo marca un
+  anuncio como vendido cuando su cantidad llega a cero, así que un anuncio de
+  Depop que aparece como vendido se considera agotado del todo.
+
+El anuncio de la pareja solo se retira cuando el stock llega a 0. En Depop,
+eso significa poner su cantidad a 0 para que aparezca como agotado. En
+Vinted, sigue el ajuste **Cuando un artículo vinculado se agota**: el anuncio
+se oculta (por defecto, y reversible) o se elimina.
+
+Una venta en eBay no descuenta stock aquí. Consulta
+[Vincular](/docs/automate/linking) para ver qué retira una venta de eBay.
+
+## Ajustes
+
+La página del Restocker tiene una sección **Ajustes**. Los cambios se guardan
+al hacerlos y solo se aplican a este navegador. La sección se oculta mientras
+el Restocker está en marcha, así que detenlo para cambiar un ajuste.
+
+- **Modificaciones de foto** (activadas por defecto): hacen pequeños cambios
+  al azar en cada foto para que cada republicación salga como un anuncio
+  nuevo. Tú fijas hasta dónde puede llegar cada uno, como un máximo &plusmn;
+  para **Rotación (°)**, **Escala (%)** y **Brillo (%)** (2, 3 y 5 por
+  defecto). Cada republicación elige una cantidad al azar hasta ese límite.
+- **Modificaciones de texto**: **Cambiar mayús./minús. de una letra del
+  título** y **Cambiar mayús./minús. de una letra de la descripción** están
+  activadas por defecto. Cada una cambia la mayúscula o minúscula de una
+  letra al azar en cada republicación.
+- **Modificación de precio**: **Ninguna** por defecto. Elige **Reducir %** o
+  **Reducir fijo** para rebajar un poco el precio en cada republicación.
+- **Tiempos**: **Retraso antes de repostear** (0 minutos por defecto),
+  **Retraso mín entre reposteos** y **Retraso máx entre reposteos** (de 40 a
+  80 segundos por defecto) y **Tiempo entre comprobaciones** (1 minuto por
+  defecto, desde 30 segundos hasta 30 minutos).
+- **Cuando un artículo vinculado se agota**: **Ocultar el anuncio de Vinted**
+  (por defecto) o **Eliminar el anuncio de Vinted**. Ocultar se puede
+  deshacer, eliminar es permanente.
+- **Avanzado**: **Publicar como borradores** (desactivado por defecto) guarda
+  cada republicación como borrador de Vinted para que lo publiques tú. El
+  número de reposiciones baja igualmente, y el rastreo se reanuda cuando
+  publiques el borrador.
+
+Si prefieres que cada anuncio nuevo se vea completamente distinto, usa
+[Republicar](/docs/inventory/relist).
+
+## Lo que no hace
+
+- **No repone sin una venta confirmada.** SaleLinx espera una señal clara de
+  venta antes de actuar, así que un fallo pasajero de la marketplace no
+  provoca una republicación fantasma.
+- **No republica algo que ya has vuelto a publicar.** Si resulta que el
+  anuncio vuelve a estar activo cuando va a republicar, la republicación se
+  cancela.
+- **No distingue una eliminación de una venta.** Un anuncio de Vinted
+  rastreado que desaparece de Vinted se da por vendido y se republica si le
+  quedan reposiciones. Quítalo del seguimiento antes de eliminarlo. Los
+  anuncios ocultos y reservados no se consideran vendidos.
+- **No republica el mismo artículo dos veces en 5 minutos.** Una
+  republicación fallida se vuelve a intentar en una comprobación posterior.
+- **No sigue adelante ante un bloqueo.** Si Vinted bloquea tu sesión, el
+  Restocker se detiene.
+- **No republica en Depop.** Los anuncios de Depop siguen publicados gracias a
+  su cantidad hasta que se agotan.
+- **No republica mientras está parado.** No se republica nada hasta que pulses
+  **Iniciar Restocker**, y entonces se pone al día con lo que se perdió. Los
+  anuncios vinculados se siguen retirando cuando uno se vende (ver arriba).
 
 ## Consejos
 
-- Anota una reposición menos que las unidades que tienes.
-- Un anuncio de Vinted rastreado que desaparece se da por vendido y se
-  republica si queda stock. Quítalo del seguimiento antes de borrarlo.
-- Inicia sesión en tus cuentas vinculadas de Vinted y Depop antes de
-  arrancar.
-- Usa **Exportar stock** antes de un cambio grande.
+- Anota una reposición menos que las unidades que tienes: 3 en el cajón son 2
+  reposiciones.
+- Antes de eliminar en Vinted un anuncio rastreado, quítalo con &times; en
+  **Artículos rastreados**.
+- Inicia sesión en tus cuentas vinculadas de Vinted y Depop antes de pulsar
+  **Iniciar Restocker**.
+- Usa **Exportar stock** para guardar una copia de tus números antes de un
+  cambio grande.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/en/docs/automate/restocker) para dónde está,
-cómo añadir un artículo (desde Mis anuncios o desde la pestaña
-Restocker), los borradores, la exportación e importación de stock,
-cómo poner en marcha el Restocker, el funcionamiento detallado
-(republicaciones en Vinted y parejas vinculadas), los ajustes, lo que
-no hace y los planes que lo incluyen.
-</Callout>
+## Plan y acceso
+
+El Restocker es **solo para Business**. Pro no lo incluye, y en otros planes
+la pestaña Restocker y la columna **Restock** de Mis anuncios están
+bloqueadas.
+
+El Restocker necesita además la
+[Sincronización en la nube](/docs/inventory/cloud-sync) (para el contenido
+que se republica) y, para las parejas entre marketplaces,
+[Vincular](/docs/automate/linking). Las dos vienen incluidas en Business.
+
+## Siguientes pasos
+
+- [Vincular](/docs/automate/linking): une los artículos sobre los que actúa el
+  Restocker. Una copia hecha con crosslist se vincula sola a su original, salvo
+  que desactives **Vincular con el original** al hacer el crosslist.
+- [Sincronización en la nube](/docs/inventory/cloud-sync): el origen del
+  contenido que se republica.
+- [Republicar](/docs/inventory/relist): la alternativa más completa cuando
+  quieres que cada republicación parezca realmente nueva.

@@ -7,72 +7,256 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['rafraîchir', 'depop', 'visibilité', 'planificateur', 'préréglages'],
   marketplaces: ['depop'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Rafraîchir
 
-L'onglet **Rafraîchir** re-enregistre vos annonces Depop sans les
-modifier. Chaque annonce re-enregistrée remonte en haut de votre
-boutique et reçoit une nouvelle heure de &laquo;&nbsp;dernière
-modification&nbsp;&raquo;, ce qui la fait remonter dans la recherche
-Depop. Les acheteurs voient le même prix, les mêmes photos et le même
+L'onglet **Rafraîchir** re-enregistre vos annonces Depop sans les modifier.
+Chaque annonce re-enregistrée remonte en haut de votre boutique et reçoit une
+nouvelle heure de «&nbsp;dernière modification&nbsp;», ce qui la fait remonter dans la
+recherche Depop. Les acheteurs voient le même prix, les mêmes photos et le même
 texte.
 
 L'onglet a deux parties&nbsp;:
 
-- **Rafraîchissement auto** - rafraîchit votre boutique selon un
-  calendrier, toutes les 4 à 24&nbsp;heures, même panneau fermé. Pro
-  et Business uniquement.
-- **Rafraîchissement manuel** - cochez les annonces voulues et cliquez
-  sur **Rafraîchir**, ou utilisez **Tout rafraîchir**. À partir du
-  forfait Starter, essai gratuit compris, dans la limite d'un quota
-  quotidien. Le forfait Basic n'en a pas.
+- **Rafraîchissement auto**&nbsp;: rafraîchit votre boutique selon un calendrier,
+  toutes les 4 à 24 heures, même panneau fermé. Pro et Business uniquement.
+- **Rafraîchissement manuel**&nbsp;: cochez les annonces voulues et cliquez sur
+  **Rafraîchir**, ou utilisez **Tout rafraîchir**. À partir de la formule
+  Starter, essai gratuit compris, dans la limite d'un quota quotidien.
 
-Cette fonctionnalité est Depop uniquement. Elle marche depuis n'importe
-quelle page, tant qu'un onglet Depop est ouvert quelque part dans
-Chrome.
+Le rafraîchissement concerne Depop uniquement. Il marche depuis n'importe quelle
+page, tant qu'un onglet Depop est ouvert quelque part dans Chrome.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/inventory/refresh) pour le fonctionnement
-détaillé (conservation de l'ordre de la boutique, décalage du prix de
-0,01), l'utilisation manuelle, les réglages, la configuration du
-rafraîchissement auto, le choix de l'intervalle, la cadence et le
-quota quotidien.
-</Callout>
+## Quand l'utiliser
 
-## Préréglages
+- Vous publiez rarement et votre boutique a glissé dans le fil.
+- Quelques articles ne bougent plus, mais vous ne voulez pas les recréer de zéro.
 
-Le sélecteur de préréglages en haut de **Réglages du rafraîchissement**
-les enregistre sous un nom&nbsp;: **Annonces max par Tout
-rafraîchir**, **Ignorer les annonces rafraîchies ces derniers
-(jours)**, **Secondes entre les annonces** et **Décaler le prix de
-0,01 à chaque fois**. Choisir un préréglage remplit les quatre d'un
-coup. Deux sont intégrés&nbsp;:
+Si une annonce est en ligne depuis des semaines et n'a toujours presque aucune
+vue, un rafraîchissement ne la sauvera sans doute pas. Essayez plutôt les
+[Baisses de prix](/docs/automate/price-drops) ou
+[Republier](/docs/inventory/relist). Pour présenter votre boutique dans un autre
+ordre, utilisez le [Designer de boutique](/docs/inventory/shop-designer), qui
+fonctionne en re-enregistrant les annonces dans l'ordre que vous choisissez.
 
-- **Par défaut** - 100 annonces par exécution, 7 secondes entre
-  deux annonces, option d'ignorer désactivée, décalage du prix
-  désactivé.
-- **Prudent** - 50 annonces par exécution, 15 secondes entre deux
-  annonces. Plus lent, et fait moins par exécution.
+## Comment fonctionne un rafraîchissement
 
-Modifiez un réglage à la main et le sélecteur signale les valeurs
-comme non enregistrées&nbsp;; vous pouvez alors les enregistrer
-comme préréglage à vous. Enregistrer sous le nom d'un de vos
-préréglages existants demande confirmation avant de l'écraser, et
-les noms intégrés ne peuvent pas être réutilisés. Vos propres
-préréglages peuvent être supprimés après confirmation&nbsp;; les
-intégrés, non.
+Pour chaque annonce, SaleLinx ouvre les détails de modification de l'annonce sur
+Depop et, quelques secondes plus tard, les enregistre tels quels. Rien de visible
+ne change (sauf si vous activez le décalage du prix, voir plus bas), mais Depop
+considère l'annonce comme modifiée.
 
-Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;:
-ils survivent à une réinstallation et vous suivent sur un autre
-ordinateur. Voir
-[Compte et abonnement](/docs/getting-started/account-and-subscription)
-pour la synchronisation, la déconnexion et la sélection par appareil.
+### L'ordre de votre boutique est conservé
+
+Re-enregistrer une annonce la place en haut de votre boutique. Rafraîchir de haut
+en bas mettrait donc votre boutique à l'envers. SaleLinx travaille à la place de
+bas en haut&nbsp;: l'annonce la plus basse est rafraîchie en premier et celle du haut
+en dernier, pour qu'elle se retrouve de nouveau en haut.
+
+- **Tout rafraîchir** lit d'abord toute votre boutique (sans les articles
+  vendus), puis travaille de bas en haut.
+- **Rafraîchir** met les annonces cochées dans l'ordre de la boutique et fait de
+  même.
+
+Quand une exécution couvre toute votre boutique, celle-ci a le même aspect après.
+Quand elle n'en couvre qu'une partie (à cause de la limite par exécution, de
+votre quota quotidien ou de l'option d'ignorer), les annonces rafraîchies se
+retrouvent au-dessus des autres, dans le même ordre entre elles.
+
+### Décaler le prix de 0,01
+
+**Décaler le prix de 0,01 à chaque fois**, dans les réglages du rafraîchissement,
+change le prix de chaque annonce de 0,01 dans la devise de votre boutique à
+chaque rafraîchissement&nbsp;: vers le bas une fois, vers le haut la fois suivante.
+Depop voit alors une vraie modification plutôt qu'un enregistrement à
+l'identique. C'est désactivé par défaut&nbsp;; dans ce cas, l'annonce est enregistrée
+exactement comme elle était. Le rafraîchissement auto utilise aussi ce réglage.
+
+## L'utiliser à la main
+
+Depuis l'onglet **Rafraîchir**&nbsp;:
+
+1. Attendez le chargement de vos annonces. Elles sont triées de la plus ancienne
+   à la plus récente&nbsp;: celle qui n'a pas été re-enregistrée depuis le plus
+   longtemps est en haut.
+2. Cochez les annonces voulues et cliquez sur **Rafraîchir**, ou cliquez sur
+   **Tout rafraîchir**.
+3. Confirmez. SaleLinx demande avant de commencer et vous dit combien d'annonces
+   il s'apprête à toucher, pour qu'un clic par erreur sur **Tout rafraîchir**
+   n'engage pas toute votre boutique dans une longue exécution.
+4. Suivez la barre de progression. Le &times; au bout de la barre annule
+   l'exécution.
+
+Chaque ligne montre quand l'annonce a été re-enregistrée pour la dernière fois
+(«&nbsp;Rafraîchi il y a 2 jours&nbsp;»), en vert quand c'est récent, en orange à partir de
+3 jours et en rouge après une semaine. Cela compte tout enregistrement de
+l'annonce, y compris vos modifications sur Depop. Les annonces en solde montrent
+le prix d'origine barré à côté du prix soldé.
+
+**Tout rafraîchir** est grisé quand il n'a rien à faire&nbsp;: aucune annonce n'est
+encore chargée (utilisez le bouton de rechargement à côté du champ de recherche),
+ou toutes les annonces ont été rafraîchies dans votre délai d'exclusion.
+
+Vous pouvez fermer le panneau pendant une exécution. Elle continue en
+arrière-plan tant que Chrome et un onglet Depop restent ouverts. Si Chrome ou
+l'extension redémarre en cours de route, la tâche est mise en pause&nbsp;: appuyez sur
+**Reprendre** dans la file d'attente et elle repart de là où elle s'était
+arrêtée.
+
+## Les réglages du rafraîchissement
+
+Les **Réglages du rafraîchissement** se trouvent dans **Paramètres**, sous
+**Réglages avancés**. On y trouve&nbsp;:
+
+- **Annonces max par Tout rafraîchir**&nbsp;: Tout rafraîchir s'arrête après ce
+  nombre. 100 par défaut. **Rafraîchir** traite toujours exactement les annonces
+  cochées.
+- **Ignorer les annonces rafraîchies ces derniers (jours)**&nbsp;: Tout rafraîchir et
+  le rafraîchissement auto laissent de côté ce qui a été re-enregistré plus
+  récemment. 0, la valeur par défaut, rafraîchit tout. Les annonces que vous
+  cochez sont toujours rafraîchies.
+- **Secondes entre les annonces**&nbsp;: le temps d'attente moyen après chaque
+  annonce. 7 par défaut, 5 au minimum. Les premières annonces et les dernières
+  d'une longue exécution ont un peu plus de temps, et les longues exécutions font
+  parfois une pause plus longue (la file d'attente affiche **En repos**). Une
+  grosse exécution peut donc rester inactive plusieurs minutes en cours de route.
+- **Décaler le prix de 0,01 à chaque fois**&nbsp;: voir ci-dessus.
+
+Le rafraîchissement auto utilise tous ces réglages sauf **Annonces max par Tout
+rafraîchir**.
+
+### Préréglages
+
+Le sélecteur de préréglages en haut des **Réglages du rafraîchissement** les
+enregistre sous un nom. Choisir un préréglage remplit les quatre d'un coup. Deux
+sont intégrés&nbsp;:
+
+- **Par défaut**&nbsp;: 100 annonces par exécution, 7 secondes entre deux annonces,
+  option d'ignorer désactivée, décalage du prix désactivé.
+- **Prudent**&nbsp;: 50 annonces par exécution, 15 secondes entre deux annonces. Plus
+  lent, et fait moins par exécution.
+
+Modifiez un réglage à la main et le sélecteur signale les valeurs comme non
+enregistrées&nbsp;; vous pouvez alors les enregistrer comme préréglage à vous.
+Enregistrer sous le nom d'un de vos préréglages existants demande confirmation
+avant de l'écraser, et les noms intégrés ne peuvent pas être réutilisés. Vos
+propres préréglages peuvent être supprimés après confirmation&nbsp;; les intégrés,
+non.
+
+Vos préréglages sont enregistrés avec votre compte SaleLinx&nbsp;: ils survivent à une
+réinstallation et vous suivent sur un autre ordinateur. Voir
+[Compte et abonnement](/docs/getting-started/account-and-subscription) pour la
+synchronisation, la déconnexion et la sélection par appareil.
+
+## Le rafraîchissement auto programmé
+
+La section **Rafraîchissement auto** en haut de l'onglet Rafraîchir lance Tout
+rafraîchir pour vous selon un calendrier. Sur les formules qui ne l'incluent pas,
+la section affiche un cadenas.
+
+### Mise en place
+
+1. Activez l'interrupteur **Rafraîchissement auto**.
+2. Choisissez un intervalle dans **Rafraîchir toutes les**&nbsp;: 4h, 6h, 8h (par
+   défaut), 12h ou 24h.
+
+La première exécution a lieu un intervalle après l'activation. Pour en lancer une
+tout de suite, cliquez sur **Lancer maintenant**.
+
+Les lignes d'état montrent&nbsp;:
+
+- **Dernière exécution**&nbsp;: depuis combien de temps la dernière exécution auto
+  s'est terminée, et combien d'annonces elle a rafraîchies sur combien d'essais.
+- **Prochaine exécution**&nbsp;: un compte à rebours jusqu'à la suivante.
+
+La prochaine exécution est toujours comptée à partir de la fin de la précédente&nbsp;:
+une exécution lancée avec **Lancer maintenant** relance donc le compte à rebours.
+Changer l'intervalle quand le rafraîchissement auto est activé fait repartir le
+compte à rebours à partir de maintenant.
+
+Pendant une exécution programmée, **Lancer maintenant** devient **Annuler le
+rafraîchissement auto**. Annuler l'exécution (là ou dans la file d'attente)
+désactive aussi le rafraîchissement auto&nbsp;; réactivez-le quand vous voulez
+retrouver le calendrier.
+
+### Ce que fait chaque exécution programmée
+
+Chaque exécution rafraîchit jusqu'à 200 annonces, de bas en haut comme Tout
+rafraîchir, et moins s'il reste moins dans votre quota quotidien. Votre option
+d'ignorer, les secondes entre les annonces et le décalage du prix s'appliquent
+tous. Comme chaque exécution part du bas de votre boutique, une boutique trop
+grande pour une seule exécution est couverte en plusieurs fois&nbsp;: l'exécution
+suivante commence par les annonces que la précédente n'a pas atteintes.
+
+Les exécutions programmées n'ont lieu que lorsque Chrome est ouvert. Chacune
+demande un onglet Depop ouvert et connecté au compte Depop lié à SaleLinx. Si une
+autre tâche SaleLinx est en cours, ou si aucun onglet Depop n'est ouvert, le
+rafraîchissement auto réessaie toutes les 5 minutes, jusqu'à 3 fois, puis attend
+la prochaine exécution programmée. Si vous êtes connecté à un autre compte Depop,
+l'exécution est sautée jusqu'à la prochaine heure prévue.
+
+### Choisir un intervalle
+
+- **4h**&nbsp;: intensif. Idéal pour les grandes boutiques avec le quota quotidien
+  nécessaire.
+- **8h** (par défaut)&nbsp;: raisonnable pour la plupart des boutiques, soit environ
+  trois exécutions par jour.
+- **12h / 24h**&nbsp;: un entretien léger pour les boutiques où les annonces changent
+  rarement.
+
+Les exécutions programmées puisent dans le même quota quotidien que les
+rafraîchissements manuels. Choisissez donc un intervalle qui tient dedans.
+
+## Cadence et sécurité
+
+Les exécutions manuelles et programmées suivent la cadence de SaleLinx, une
+annonce à la fois. Si Depop commence à refuser des demandes, l'exécution ralentit
+et réessaie quelques fois&nbsp;; si cela continue, elle s'arrête. Si Depop refuse
+carrément l'accès, l'exécution s'arrête immédiatement, et vous devez vous
+déconnecter de Depop puis vous reconnecter avant de réessayer.
+
+Il n'y a pas de limite de temps pour une exécution. Elle continue jusqu'à avoir
+traité les annonces prévues, ou jusqu'à ce que vous l'arrêtiez.
+
+Si Depop n'arrive pas à enregistrer une annonce, elle reste exactement comme elle
+était et l'exécution passe à la suite. En général, sa catégorie ou sa taille doit
+être resélectionnée sur depop.com.
 
 ## Conseils
 
-- Ignorez les annonces rafraîchies récemment pour réserver votre quota aux plus anciennes.
-- Sur une grande boutique, laissez le rafraîchissement auto la couvrir en plusieurs fois.
+- Réglez **Ignorer les annonces rafraîchies ces derniers (jours)** pour que votre
+  quota aille aux annonces qui attendent depuis le plus longtemps.
+- Sur une grande boutique, laissez le rafraîchissement auto la couvrir en
+  plusieurs fois.
 - Gardez un onglet Depop ouvert et connecté au moment d'une exécution prévue.
+- Si les annonces ne bougent toujours pas, essayez
+  [Republier](/docs/inventory/relist) ou un changement de prix.
+
+## Le quota quotidien
+
+Chaque rafraîchissement réussi compte dans votre quota quotidien de
+rafraîchissements. Les rafraîchissements manuels et auto le partagent. Il varie
+selon la formule (voir [les tarifs](/pricing)) et se remet à zéro à minuit UTC.
+Si une exécution demande plus que ce qui vous reste, elle est réduite à ce qui
+reste. La carte **Abonnement** dans l'onglet Paramètres montre ce qu'il vous
+reste aujourd'hui&nbsp;; voir [Paramètres](/docs/getting-started/settings).
+
+Appliquer une disposition dans le
+[Designer de boutique](/docs/inventory/shop-designer) n'utilise pas ce quota.
+
+Le rafraîchissement manuel demande la formule Starter ou plus, essai gratuit
+compris. La formule Basique n'a aucun rafraîchissement. Le rafraîchissement auto
+est réservé à Pro et Business.
+
+## Étapes suivantes
+
+- [Designer de boutique](/docs/inventory/shop-designer)&nbsp;: mettez votre boutique
+  dans l'ordre que vous voulez.
+- [Republier](/docs/inventory/relist)&nbsp;: l'option plus lourde pour les annonces
+  vraiment mortes.
+- [Baisses de prix](/docs/automate/price-drops)&nbsp;: baissez le prix des articles
+  qui traînent selon un calendrier.
+- [Stock mort](/docs/automate/dead-stock)&nbsp;: trouvez les annonces qu'un simple
+  rafraîchissement ne sauvera pas.

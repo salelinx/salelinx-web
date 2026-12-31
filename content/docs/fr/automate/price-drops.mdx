@@ -7,34 +7,188 @@ export const metadata = {
   updated: '2026-12-30',
   tags: ['markdown', 'prix', 'automatisation'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Baisses de prix
 
 L'onglet **Baisses de prix** réduit le prix des annonces que vous avez
-choisi de suivre, selon un calendrier que vous fixez pour chaque
-article. Il écoule le stock lent sans que vous ayez à y penser, et ne
-descend jamais sous le prix plancher que vous choisissez. La
-fonctionnalité marche sur Depop, Vinted et eBay.
+choisi de suivre, selon un calendrier que vous fixez pour chaque article. Il
+écoule le stock lent sans que vous ayez à y repenser, et ne descend jamais
+sous le prix plancher que vous choisissez.
 
-Les baisses sont cumulatives, pas composées&nbsp;: chaque cycle retire
-le même pourcentage du prix d'origine, jamais du prix actuel. Seules
-les annonces actives sauvegardées dans le cloud peuvent être suivies
-(voir [Synchronisation cloud](/docs/inventory/cloud-sync)), et la
-fonctionnalité est réservée au forfait **Business**.
+Les baisses de prix fonctionnent sur les annonces Depop, Vinted et eBay.
+Elles ignorent les enchères eBay, car le prix d'une enchère est l'offre en
+cours, ainsi que les annonces eBay avec variantes.
+
+## Comment se fait le calcul
+
+Les baisses sont **cumulatives**, pas composées. Le cycle N vise&nbsp;:
+
+```
+nouveau_prix = prix_origine × (1 − N × pourcentage / 100)
+```
+
+Ainsi, à 10&nbsp;% par cycle, un article à 30 £ baisse comme ceci&nbsp;:
+
+- Cycle 1&nbsp;: 30 £ &rarr; 27 £ (10&nbsp;% de moins que l'origine)
+- Cycle 2&nbsp;: 27 £ &rarr; 24 £ (20&nbsp;% de moins que l'origine)
+- Cycle 3&nbsp;: 24 £ &rarr; 21 £ (30&nbsp;% de moins que l'origine)
+- ...
+
+Le pourcentage est toujours «&nbsp;N&nbsp;% du prix d'origine&nbsp;», jamais du prix
+actuel. Le montant retiré à chaque cycle reste donc constant au lieu de
+diminuer à chaque fois. Le prix d'origine est celui qu'avait l'annonce lors
+de sa première baisse.
+
+Si une baisse devait faire passer le prix sous le **Prix plancher** de
+l'article, le prix est fixé au plancher. Une fois l'article à son plancher,
+les baisses s'arrêtent. Sans plancher, elles s'arrêtent quand le pourcentage
+cumulé atteint 100&nbsp;%.
+
+## Quelles annonces vous pouvez suivre
+
+Les baisses de prix travaillent sur les annonces que vous avez sauvegardées
+dans le cloud. Seules les annonces actives sauvegardées dans le cloud
+apparaissent sous **Annonces disponibles**. Pour sauvegarder les autres,
+cliquez sur **Sauvegarder dans le cloud** (le bouton indique combien
+d'annonces affichées par vos filtres ne sont pas encore sauvegardées). La
+boîte **Sauvegarder dans le cloud** les liste, toutes cochées&nbsp;: décochez
+celles que vous ne voulez pas sauvegarder, puis sauvegardez. Vous pouvez
+aussi sauvegarder des annonces dans **Mes annonces**. Voir
+[Synchronisation cloud](/docs/inventory/cloud-sync).
+
+Les enchères eBay apparaissent grisées avec la mention «&nbsp;Les annonces aux
+enchères ne peuvent pas utiliser les baisses de prix&nbsp;».
+
+## La mise en place
+
+Dans l'onglet **Baisses de prix**&nbsp;:
+
+1. Sous **Annonces disponibles**, cochez les annonces voulues et cliquez sur
+   **Ajouter la sélection**, ou cliquez sur **Ajouter** sur une seule ligne.
+   La recherche, le filtre de plateforme et le filtre d'âge aident à
+   trouver les articles qui stagnent. Les annonces ajoutées passent dans
+   **Annonces suivies**.
+2. Chaque annonce suivie a sa propre règle, écrite comme une phrase que vous
+   modifiez directement&nbsp;: **Baisser de** (un pourcentage) **tous les** (un
+   nombre de) **jours** **jusqu'à** (un prix plancher) **à compter de**
+   **Âge de l’annonce** ou **Maintenant**.
+   - Le pourcentage va de 1 à 90 par cycle.
+   - Le nombre de jours entre deux baisses va de 1 à 180. C'est aussi l'âge
+     que doit avoir l'annonce (à compter du point de départ) avant la
+     première baisse.
+   - Le plancher est facultatif. Laissez-le vide pour ne pas en avoir.
+   - **Âge de l’annonce** compte à partir de la création de l'annonce, donc
+     un article plus vieux que son intervalle est à baisser tout de suite.
+     **Maintenant** compte à partir du moment où vous cliquez, donc la
+     première baisse attend un intervalle complet.
+3. Activez **Activer les baisses de prix** en haut de l'onglet, et
+   choisissez sous **Vérifier toutes les** la fréquence à laquelle SaleLinx
+   cherche les baisses à faire&nbsp;: 12 h, 24 h (1 jour), 48 h (2 jours),
+   3 jours, 7 jours ou 14 jours. La valeur par défaut est 24 h.
+
+Les annonces que vous ajoutez démarrent à 15&nbsp;% tous les 3 jours, avec un
+plancher à la moitié du prix actuel, à compter de l'âge de l'annonce.
+Modifiez ces valeurs avant la prochaine vérification si elles ne vous
+conviennent pas.
+
+Pour modifier plusieurs articles d'un coup, cochez-les dans **Annonces
+suivies** et cliquez sur **Modification groupée**. Remplissez seulement les
+champs à changer (réduction, fréquence, prix plancher, point de départ) et
+cliquez sur **Appliquer**&nbsp;; ce qui reste vide ne change pas sur chaque
+article.
+
+## Le calendrier des baisses
+
+Sous chaque annonce suivie, une rangée de paliers de prix montre ce qui va
+se passer&nbsp;: le prix actuel (**Maintenant**), puis chaque baisse à venir avec
+sa date, et **plancher** à la fin quand c'est le plancher qui l'arrête. Elle
+affiche jusqu'à 12 baisses. Au-dessus, la ligne de l'annonce indique son
+prix, depuis combien de jours elle est active, combien de baisses ont déjà
+eu lieu et quand la prochaine est prévue.
+
+## Quand les baisses ont lieu
+
+Une fois **Activer les baisses de prix** activé, SaleLinx vérifie vos
+annonces suivies à l'intervalle choisi&nbsp;; la première vérification a lieu un
+intervalle après l'activation. **Prochaine exécution** indique quand aura
+lieu la suivante, et **Exécuter maintenant** en lance une tout de suite.
+
+Pour Depop et Vinted, chaque vérification utilise les prix et statuts que
+SaleLinx a synchronisés en dernier, sans reinterroger la marketplace. Les
+annonces eBay sont relues sur eBay avant que leur prix soit baissé. Si cette
+lecture échoue, ou si eBay est désactivé dans **Paramètres**, aucun prix
+eBay ne change pendant cette exécution. Pour chaque annonce suivie, il&nbsp;:
+
+- Ignore l'annonce si elle est vendue ou n'est plus active.
+- L'ignore si son intervalle n'est pas écoulé depuis la dernière baisse (ou,
+  pour une annonce qui n'a pas encore baissé, depuis son point de départ).
+- L'ignore si elle est déjà à son plancher.
+- Ignore une annonce Depop qui fait partie d'une promotion Depop, car
+  changer le prix mettrait fin à la promotion.
+- Sinon, applique le nouveau prix sur la marketplace.
+
+Au plus une baisse par article et par exécution. Un article suivi depuis
+60 jours avec un intervalle de 14 jours baisse une fois à l'exécution
+suivante. Il ne se rattrape pas en enchaînant 4 baisses d'affilée. Une
+exécution change au maximum 50 prix eBay&nbsp;; les autres attendent la suivante.
+
+Une baisse fixe toujours un prix inférieur à celui que SaleLinx a
+synchronisé en dernier. Si vous baissez un prix à la main sur la
+marketplace, laissez SaleLinx synchroniser vos annonces (ouvrez le panneau
+sur Depop ou Vinted) avant la prochaine vérification, pour qu'une baisse ne
+soit jamais calculée à partir de l'ancien prix, plus élevé.
+
+Gardez un onglet Depop ou Vinted ouvert pour les annonces suivies, car
+SaleLinx change les prix via ces onglets. eBay n'a besoin d'aucun onglet
+ouvert. Si une autre tâche SaleLinx est en cours au moment d'une
+vérification, il réessaie toutes les 5 minutes, jusqu'à 3 fois, puis attend
+la prochaine vérification prévue.
+
+## L'historique
+
+Cliquez sur **Historique** pour ouvrir **Baisses récentes**, le journal des
+500 derniers changements de prix que SaleLinx a faits ou tenté de faire&nbsp;:
+quelle annonce, quelle plateforme, le prix avant et après, le pourcentage et
+le moment. Un changement qui a échoué (par exemple parce que l'annonce
+n'existe plus) est signalé avec l'erreur.
+
+**Effacer l’historique** vide le journal sans toucher aux articles suivis.
+
+## Arrêter les baisses sur un article
+
+Cliquez sur le &times; d'une annonce suivie (**Arrêter le suivi**), ou
+cochez-en plusieurs et cliquez sur **Retirer la sélection**. L'annonce
+revient dans **Annonces disponibles** et plus aucune baisse n'a lieu. Les
+baisses déjà appliquées restent&nbsp;; l'annonce cesse simplement de bouger. Si
+vous l'ajoutez de nouveau plus tard, un nouveau calendrier démarre à partir
+de son prix à ce moment-là.
+
+Pour tout arrêter d'un coup, désactivez **Activer les baisses de prix**.
+Cela annule aussi une exécution en attente ou en cours.
 
 ## Conseils
 
-- Fixez un prix plancher auquel vous seriez encore content de vendre.
-- Choisissez **Maintenant** pour les vieilles annonces si vous ne voulez
+- Fixez chaque plancher à un prix auquel vous seriez encore content de
+  vendre, en tenant compte de ce que vous avez payé.
+- Choisissez **Maintenant** pour les annonces anciennes si vous ne voulez
   pas qu'elles baissent dès la première vérification.
-- Ne vérifiez pas moins souvent que votre délai le plus court entre deux
-  baisses.
+- Gardez **Vérifier toutes les** inférieur ou égal à votre nombre de jours
+  le plus court. Une vérification hebdomadaire ne peut pas baisser un
+  article tous les 3 jours.
+- Consultez **Historique** de temps en temps pour repérer les changements
+  qui ont échoué.
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/en/docs/automate/price-drops) pour le calcul
-détaillé, la mise en place, le calendrier des baisses, le
-déroulement des vérifications, l'historique et l'arrêt du suivi.
-</Callout>
+## Formule et accès
+
+Les baisses de prix sont réservées à la formule **Business**. La formule Pro
+ne les inclut pas.
+
+## Étapes suivantes
+
+- [Stock mort](/docs/automate/dead-stock)&nbsp;: trouvez les annonces à démarquer.
+- [Synchronisation cloud](/docs/inventory/cloud-sync)&nbsp;: sauvegardez dans le
+  cloud les annonces que vous voulez suivre.
+- [Rafraîchir](/docs/inventory/refresh)&nbsp;: l'alternative plus douce pour les
+  articles dont vous ne voulez pas baisser le prix.
