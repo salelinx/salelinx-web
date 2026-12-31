@@ -38,6 +38,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { browserName } from "@/lib/admin/browser";
 import { requireReauth } from "@/lib/admin/reauth";
 import { ReauthModal } from "@/components/admin/ReauthModal";
 import { UserRatings } from "@/components/admin/reviews/UserRatings";
@@ -128,24 +129,11 @@ function formatEpochMs(ms: number | null): string {
   return formatWhen(new Date(ms).toISOString());
 }
 
-// Shorten a self-reported user agent to something scannable. Deliberately
-// crude: this is a display hint in a staff tool, never a decision input, and
-// the full string is kept in the title attribute.
-function browserLabel(ua: string | null): string {
-  if (!ua) return "Unknown browser";
-  if (/Edg\//.test(ua)) return "Edge";
-  if (/OPR\//.test(ua)) return "Opera";
-  if (/Brave\//.test(ua)) return "Brave";
-  if (/Chrome\//.test(ua)) return "Chrome";
-  if (/Firefox\//.test(ua)) return "Firefox";
-  if (/Safari\//.test(ua)) return "Safari";
-  return ua.slice(0, 32);
-}
-
 // Which OS the install runs on, for telling one seller's two machines apart.
 function platformOsLabel(ua: string | null): string | null {
   if (!ua) return null;
   if (/Windows/.test(ua)) return "Windows";
+  if (/iPhone|iPad/.test(ua)) return "iOS";
   if (/Mac OS X|Macintosh/.test(ua)) return "macOS";
   if (/CrOS/.test(ua)) return "ChromeOS";
   if (/Android/.test(ua)) return "Android";
@@ -1112,7 +1100,7 @@ function Devices({
             >
               <span className="min-w-0">
                 <span className="text-zinc-700" title={d.user_agent ?? ""}>
-                  {browserLabel(d.user_agent)}
+                  {browserName(d.user_agent) ?? "Unknown browser"}
                   {os && <span className="text-zinc-400"> on {os}</span>}
                 </span>
                 {/* Per install, not per user: two machines can sit on

@@ -44,8 +44,8 @@ export type AdminUserRow = {
   signup_device: string | null;
   // Last country Vercel geolocated a signed-in visit to (migration 031).
   country: string | null;
-  // From the same freshest install as extension_version (migration 035).
-  user_agent: string | null;
+  // One per install, latest first (migration 090).
+  user_agents: string[];
   // The panel's theme, hero animations switch and language, which the extension
   // saves to user_settings (migration 045). Null until it has.
   theme: string | null;
