@@ -27,6 +27,8 @@ const KEY = 'slx_src';
 
 const REFERRERS: [RegExp, string][] = [
   [/(^|\.)chromewebstore\.google\.com$/, 'chrome_web_store'],
+  // Before Google, whose pattern would swallow it.
+  [/^(gemini|bard)\.google\.com$/, 'gemini'],
   [/(^|\.)google\.[a-z.]+$/, 'google'],
   [/(^|\.)bing\.com$/, 'bing'],
   [/(^|\.)duckduckgo\.com$/, 'duckduckgo'],

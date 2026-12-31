@@ -26,7 +26,7 @@ const line = (title: string, path: string, description?: string) =>
 // the question an assistant is most often asked about us, and under "Seller
 // guides" they were mixed in with fee and tax guides.
 const isComparison = (slug: string) =>
-  slug.startsWith('salelinx-vs-') || slug === 'best-crosslisting-apps-uk';
+  slug.startsWith('salelinx-vs-') || slug.startsWith('best-crosslisting-apps-');
 
 const PLANS = [
   ['Starter', TIER_PRICES.starter],

@@ -30,6 +30,7 @@ export function authorFromSlug(slug: string): AuthorId | undefined {
 // The sitemap, the index page, author pages and related-post links all read
 // from these lists.
 import * as bestCrosslistingAppsUk from '@/content/blog/en/best-crosslisting-apps-uk.mdx';
+import * as bestCrosslistingAppsUs from '@/content/blog/en/best-crosslisting-apps-us.mdx';
 import * as bestTimeToPostOnVinted from '@/content/blog/en/best-time-to-post-on-vinted.mdx';
 import * as crosslistVintedToEbay from '@/content/blog/en/crosslist-vinted-to-ebay.mdx';
 import * as depopVsVintedUk from '@/content/blog/en/depop-vs-vinted-uk.mdx';
@@ -86,6 +87,7 @@ export const BLOG_LOCALES: readonly BlogLocale[] = ['en', 'fr', 'de'];
 
 const POSTS_EN: PostModule[] = [
   bestCrosslistingAppsUk as unknown as PostModule,
+  bestCrosslistingAppsUs as unknown as PostModule,
   bestTimeToPostOnVinted as unknown as PostModule,
   crosslistVintedToEbay as unknown as PostModule,
   depopVsVintedUk as unknown as PostModule,

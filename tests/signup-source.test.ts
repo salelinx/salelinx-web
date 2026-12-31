@@ -19,6 +19,7 @@ describe('classifySource', () => {
   it('maps known referrers and keeps unknown hosts', () => {
     expect(src('/', 'https://www.google.co.uk/')).toBe('google');
     expect(src('/', 'https://chromewebstore.google.com/detail/x')).toBe('chrome_web_store');
+    expect(src('/', 'https://gemini.google.com/app')).toBe('gemini');
     expect(src('/', 'https://m.youtube.com/watch')).toBe('youtube');
     expect(src('/', 'https://www.someblog.net/post')).toBe('someblog.net');
   });

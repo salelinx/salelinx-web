@@ -1,5 +1,7 @@
 import { LANDING_PAGES_DE } from './pages.de';
 import { LANDING_PAGES_FR } from './pages.fr';
+import { BASIC_LIMITS } from '@/lib/basic-plan';
+import { TIER_PRICES } from '@/lib/pricing';
 import type { PreviewImage } from '@/lib/site';
 
 export type LandingPage = {
@@ -177,6 +179,65 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     doc: { label: 'Crosslist guide', path: '/docs/inventory/crosslist' },
     guides: ['ebay-item-specifics', 'ebay-fees-uk', 'depop-vs-vinted-uk'],
+  },
+  {
+    slug: 'vinted-to-depop',
+    image: {
+      src: '/og/crosslist.png',
+      alt: 'The SaleLinx Crosslist tab copying Vinted listings to Depop, with eBay connected too',
+    },
+    navLabel: 'Vinted to Depop crosslister',
+    footerLabel: 'Vinted to Depop',
+    metaTitle: 'Crosslist from Vinted to Depop in bulk',
+    metaDescription:
+      'Copy your Vinted listings to Depop in bulk, or Depop to Vinted. Photos, price, size, brand and category carried over, saved as drafts. Free plan, no card.',
+    title: 'Crosslist your Vinted listings to Depop, or back',
+    intro:
+      'To copy Vinted listings to Depop with SaleLinx, tick the ones you want, check them and click Crosslist. SaleLinx maps each one to Depop\'s categories, sizes and conditions, uploads the original photos and saves the copy on Depop as a draft for you to post. The same tool copies Depop listings to Vinted.',
+    steps: [
+      'Install the SaleLinx Chrome extension and sign in to Vinted and Depop. Keep a tab open on each while it copies.',
+      'Open the Crosslist tab and set From to Vinted and To to Depop.',
+      'Tick the listings you want. The Unlinked filter hides anything already linked to a Depop copy.',
+      'Check each item in the review step, then click Crosslist. The copies are saved as Depop drafts, unless you switch on Post straight away.',
+    ],
+    points: [
+      {
+        title: 'Vinted details translated for Depop',
+        body: 'The two sites use different categories, sizes, conditions and colours, so SaleLinx maps each one across. Depop has no title field, so your Vinted title becomes the first line of the Depop description. A brand Depop does not list is set to Other, for you to change on the draft.',
+      },
+      {
+        title: 'Drafts you can finish for Depop buyers',
+        body: 'Depop buyers search with style words. Before you post a draft, check the shipping, add measurements and a style, and put up to five hashtags in the description.',
+      },
+      {
+        title: 'Depop to Vinted works the same way',
+        body: 'Press the Swap button to copy in the other direction. Those copies are saved as Vinted drafts. Vinted has no hashtag field, so turn the useful ones into plain words.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I list the same item on Vinted and Depop?',
+        a: 'Yes, as long as you take it down on one when it sells on the other. Vinted allows one Vinted listing per item, and a Vinted listing must not mention other sites. On Pro and Business, SaleLinx takes the linked copy down for you after a sale.',
+      },
+      {
+        q: 'Does it work with Vinted and Depop in the US?',
+        a: 'Yes. SaleLinx works on vinted.com as well as vinted.co.uk and Vinted\'s other country sites, and with Depop shops in the US and UK. If your two shops use different currencies, the price is converted at the day\'s rate.',
+      },
+      {
+        q: 'Can I crosslist from Vinted to Depop for free?',
+        a: `Yes. The free Basic plan includes ${BASIC_LIMITS.crosslists_per_month} crosslists a month and needs no card. Paid plans start at ${TIER_PRICES.starter.gbp} a month (${TIER_PRICES.starter.usd} in the US), with a 14-day free trial, and raise the allowance.`,
+      },
+      {
+        q: 'Can I do it from my phone?',
+        a: 'Yes. The SaleLinx app for iPhone and Android has the Crosslist tab too, on the same account and plan. On iPhone, keep the app open until the batch finishes.',
+      },
+      {
+        q: 'Does Vinted allow crosslisting apps?',
+        a: 'Vinted\'s terms restrict external software tools unless Vinted has authorised them, and that includes SaleLinx. Read the current terms before you use any app on your Vinted account, and keep what you do there to what a person would do by hand. SaleLinx is not affiliated with Vinted or Depop.',
+      },
+    ],
+    doc: { label: 'Crosslist guide', path: '/docs/inventory/crosslist' },
+    guides: ['crosslist-vinted-to-depop', 'best-crosslisting-apps-us', 'depop-vs-vinted-uk'],
   },
   {
     slug: 'ebay-bulk-edit',
