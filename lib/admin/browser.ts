@@ -1,5 +1,8 @@
 // Brave and Vivaldi send a plain Chrome user agent, so they land under Chrome.
 const BROWSERS: [RegExp, string][] = [
+  // On an iPad or a Mac the app reports a Mac user agent with no browser name in it.
+  [/iPhone|iPad|Macintosh(?!.*(Chrome|Firefox|Safari)\/)/, 'App Store'],
+  [/; wv\)/, 'Google Play'],
   [/Edg\//, 'Edge'],
   [/OPR\//, 'Opera'],
   [/SamsungBrowser\//, 'Samsung'],
