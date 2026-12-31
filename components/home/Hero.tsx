@@ -164,7 +164,7 @@ export async function Hero() {
             cell="items-end pb-[5cqh]"
             unit="1cqh"
           />
-          <div className="hero-devices flex h-[87%] gap-[3cqw] sm:hidden">
+          <div className="hero-devices flex h-[87%] w-full justify-center gap-[3cqw] sm:hidden">
             <Phone src="/home/phone.webp" upright="-rotate-3">
               <CrosslistPhone />
             </Phone>
