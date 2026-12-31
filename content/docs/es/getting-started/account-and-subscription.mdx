@@ -4,64 +4,244 @@ export const metadata = {
     'Inicia sesión con Google o con tu correo, consulta lo que has usado, cambia de plan, gestiona la facturación y cancela desde un solo sitio.',
   category: 'getting-started',
   slug: 'account-and-subscription',
-  order: 3,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['facturación', 'cuenta', 'suscripción', 'ajustes guardados', 'sincronización'],
   marketplaces: [],
-  status: 'stub',
+  status: 'published',
 };
 
 # Cuenta y suscripción
 
-Tu cuenta de SaleLinx sirve tanto para el sitio web como para la
-extensión. La misma cuenta te da acceso a la facturación en
-salelinx.com y al panel dentro de Chrome, aunque inicias sesión en
-cada uno por separado.
+Tu cuenta de SaleLinx sirve tanto para el sitio web como para la extensión.
+La misma cuenta te da acceso a la facturación en salelinx.com y al panel
+dentro de Chrome, aunque inicias sesión en cada uno por separado.
 
-Puedes iniciar sesión de dos formas: con Google o con un correo y una
-contraseña. Google es la vía más rápida y no te deja ninguna
-contraseña de SaleLinx aparte que recordar.
+Puedes iniciar sesión de dos formas: **Continuar con Google**, o con un correo
+y una contraseña. Google es la vía más rápida y no te deja ninguna contraseña
+de SaleLinx aparte que recordar. Si te registraste con Google y más adelante
+quieres también una contraseña, puedes añadirla desde tu página de cuenta (ver
+Seguridad de la cuenta más abajo).
 
-Una vez en un plan de pago, los cambios de plan, la facturación y la
-cancelación se hacen en el portal de facturación de Stripe, que abres
-con **Gestionar suscripción** en tu página de cuenta de salelinx.com.
+## Usar más de un ordenador
 
-<Callout>
-Traducción española completa próximamente. Consulta la
-[versión en inglés](/docs/getting-started/account-and-subscription) para
-la guía completa. Allí están los detalles sobre el uso en varios
-ordenadores, dónde encontrar tu cuenta, el consumo de tu plan, la
-prueba gratuita de 14 días, la suscripción, los cambios de plan, la
-facturación con Stripe, los pagos fallidos, la seguridad de la cuenta
-y la eliminación de la cuenta.
-</Callout>
+Puedes iniciar sesión en varios ordenadores y móviles, pero solo uno puede
+usar SaleLinx a la vez. Si tu cuenta ya se está usando en otro sitio, el panel
+muestra **En uso en otro dispositivo**. Haz clic en **Usar aquí** para seguir
+en este. El otro dispositivo cierra entonces la sesión de SaleLinx, lo que
+además cancela su [cola](/docs/getting-started/queue), así que deja que las
+tareas importantes terminen antes. Si prefieres no tomar el relevo, cierra el
+panel en el otro dispositivo y la cuenta queda libre pasados unos 10 minutos.
 
-## Los ajustes guardados siguen a tu cuenta
+## Dónde encontrarlo
 
-Varias pestañas del panel permiten guardar su configuración como
-ajustes guardados con nombre: [Crecer](/docs/inventory/bots),
-[Refrescar](/docs/inventory/refresh),
-[Republicar](/docs/inventory/relist) y los controles de **Aceptar
-ofertas automáticamente** en [Ofertas](/docs/buyers/offers). Cada una
-viene con dos incorporados, **Predeterminado** y **Prudente**, y los
+- **Sitio web**: tu página de cuenta está en <a href="/account" className="underline underline-offset-4 hover:text-black dark:hover:text-white">salelinx.com/account</a>.
+  El enlace **Cuenta y facturación** de la ventana que se abre desde el icono
+  de SaleLinx en la barra de herramientas también te lleva allí.
+- **Extensión**: **Administrar cuenta en salelinx.com**, dentro de **Cuenta de
+  SaleLinx** en la pestaña **Ajustes** del panel, o **Mi cuenta** en el menú
+  que se abre al pasar el ratón por el botón de SaleLinx. La tarjeta
+  **Membresía** de la misma pestaña muestra tu plan, y su botón **Ver planes**
+  enseña los demás. Consulta [Ajustes](/docs/getting-started/settings).
+
+## Los planes de un vistazo
+
+Los planes se diferencian en las funciones que desbloquean y en cuánto puedes
+hacer cada día o cada mes. Los precios actuales y lo que incluye cada plan
+están en la [página de precios](/pricing). La extensión lee sus límites del
+mismo sitio, así que lo que ves allí es lo que tienes.
+
+## Ver lo que has usado
+
+La tarjeta **Membresía** de la pestaña **Ajustes** del panel muestra tu plan,
+su estado y una fecha: **Se renueva el**, **La prueba termina el** o **Termina
+el**. Durante la prueba, el plan pone **Prueba gratuita**. Debajo hay una fila
+por cada cupo de tu plan, como **Crosslists este mes** (también cuentan los
+crosslists hacia y desde eBay) o **Refrescos hoy**, que muestra cuánto has
+usado de tu cupo. Las filas con límite tienen además una barra y dicen cuántos
+quedan, para que veas de un vistazo si estás a punto de quedarte sin ellos.
+Las filas sin límite dicen **Ilimitado**. Los planes con almacenamiento en la
+nube tienen también la fila **Almacenamiento en la nube**.
+
+Los cupos diarios se reinician a medianoche UTC, y los mensuales el día 1 de
+cada mes (UTC).
+
+## Básico, el plan gratuito
+
+Una cuenta sin prueba ni plan de pago está en Básico, que es gratis y no
+necesita tarjeta. Incluye **Mis anuncios** y **Estadísticas**, además de 5
+crosslists y 5 republicaciones al mes. Todas las demás pestañas se abren
+igualmente, para que puedas echar un vistazo, y al usar una función que Básico
+no incluye se muestran los planes.
+
+Cuando termina una prueba o un plan de pago, tu cuenta vuelve a Básico. Tus
+anuncios, ajustes y datos en la nube se quedan en tu cuenta, listos para
+cuando vuelvas a suscribirte.
+
+## Prueba gratuita de 14 días
+
+Las cuentas nuevas pueden empezar una prueba gratuita de 14 días. Tiene las
+mismas funciones que Starter, con cupos más bajos. Empiézala en la
+[página de precios](/pricing), o en el panel con **Ver planes** en la tarjeta
+**Membresía** de Ajustes y después **Empezar prueba gratuita**, que abre
+Stripe Checkout al momento. La misma lista tiene **Elegir Pro** si prefieres
+empezar en Pro.
+
+Hace falta una tarjeta para empezar la prueba, pero no se cobra nada mientras
+dura. Cuando pasan los 14 días, la prueba se convierte automáticamente en una
+suscripción Starter de pago salvo que la canceles antes. Puedes cancelar en
+cualquier momento antes de eso con **Gestionar suscripción** en tu página de
+cuenta, y no se te cobrará.
+
+Hay una prueba por persona. Si tu cuenta de SaleLinx ya ha tenido un plan, o
+una cuenta de Depop, Vinted o eBay que has vinculado ya ha usado una prueba,
+la página de precios se salta la prueba y te suscribes al precio normal.
+
+## Suscribirse
+
+1. Abre la [página de precios](/pricing).
+2. Haz clic en **Suscribirse** en el plan que quieras. Si no has iniciado
+   sesión en el sitio web, primero te pide que lo hagas.
+3. Se abre Stripe Checkout. Marca la casilla para confirmar que tu plan empieza
+   ya y completa el pago.
+
+Los botones de plan del panel abren Checkout directamente. Llegas a ellos con
+**Ver planes** en la tarjeta **Membresía** de Ajustes, o al usar una función
+que tu plan no incluye.
+
+Tu plan está activo en cuanto se realiza el pago. No necesitas reinstalar ni
+volver a iniciar sesión: el panel detecta el plan nuevo en unos minutos, la
+próxima vez que cargues una página de Depop, Vinted o eBay.
+
+En las apps para iPhone y Android eliges Starter, Pro o Business dentro de la
+app, con cobro mensual a través de Apple o Google Play, y **Restaurar
+compras** recupera una compra anterior. Una cuenta se factura en un solo sitio
+a la vez: si ya pagas en salelinx.com, cambia tu plan allí.
+
+## Mejorar el plan durante la prueba
+
+Durante la prueba, los botones de la página de precios empiezan tu plan de
+pago en lugar de abrir Checkout. El botón de Starter pone **Empezar Starter
+ahora**; Pro y Business siguen poniendo **Suscribirse**. Tu página de cuenta
+también tiene un botón **Empezar Starter ahora**.
+
+No pasa nada hasta que lo confirmes. Una ventana explica que esto termina tu
+prueba gratuita, cobra en tu tarjeta ahora y cada mes hasta que canceles, y
+que los límites del plan nuevo se aplican al momento. Marca la casilla para
+confirmar que quieres que el plan empiece ya. El botón para seguir (**Pagar
+&hellip; y empezar**) muestra el importe que se te cobrará. Si rechazan tu
+tarjeta, tu plan se queda como estaba y puedes actualizar la tarjeta e
+intentarlo de nuevo.
+
+## Cambiar de plan
+
+Cuando ya tienes un plan de pago, los cambios de plan se hacen en el portal de
+facturación de Stripe. Haz clic en **Gestionar suscripción** en tu página de
+cuenta y elige allí el plan nuevo. Hacer clic en **Suscribirse** en la página
+de precios te lleva al mismo sitio.
+
+## Gestionar la facturación
+
+Si compraste el plan en salelinx.com, haz clic en **Gestionar suscripción** en
+tu página de cuenta para abrir el portal de facturación de Stripe. Un plan
+comprado en la app del móvil se cambia o se cancela con Apple o Google Play, y
+tu página de cuenta muestra **Gestionar en Apple** o **Gestionar en Google
+Play**. Desde Stripe puedes:
+
+- Cambiar de plan.
+- Actualizar tu método de pago.
+- Descargar facturas.
+- Cancelar.
+
+La cancelación se aplica al final del periodo actual. Hasta entonces, el panel
+funciona con normalidad en tu plan actual, tu página de cuenta muestra la
+fecha en que está previsto que termine, y la tarjeta **Membresía** del panel
+muestra **Termina el** y la fecha. Puedes reanudarlo en cualquier momento antes
+de esa fecha desde **Gestionar suscripción**.
+
+Cuando un plan termina, tu cuenta vuelve a Básico (ver más arriba). Tus
+anuncios, ajustes y datos en la nube se quedan en tu cuenta, listos para
+cuando vuelvas a suscribirte.
+
+## ¿Qué pasa si falla un pago?
+
+Si un pago falla, tu página de cuenta muestra **Pago fallido** y la tarjeta
+**Membresía** del panel muestra **Pago pendiente**. Para arreglarlo, haz clic
+en **Gestionar suscripción** y actualiza tu tarjeta.
+
+- **Si ya habías pagado por SaleLinx antes**, conservas el acceso completo
+  durante 7 días mientras lo solucionas. Si pasados los 7 días el pago sigue
+  sin realizarse, tu cuenta está en Básico hasta que se realice.
+- **Si falla el primer cobro después de tu prueba gratuita**, no hay periodo de
+  gracia. Tu cuenta está en Básico hasta que un pago se realice.
+
+## Seguridad de la cuenta
+
+La tarjeta **Seguridad** de tu página de cuenta gestiona tu contraseña y tu
+correo. Los dos cambios se confirman con un enlace que te enviamos por correo.
+
+- **Contraseña**: haz clic en **Enviar enlace** y sigue el enlace para poner
+  una contraseña nueva. Si te registraste con Google, tu cuenta todavía no
+  tiene contraseña. Haz clic en **Enviar enlace para crear contraseña** para
+  añadir una y poder iniciar sesión también con tu correo y contraseña.
+- **Correo**: haz clic en **Cambiar correo**, escribe la dirección nueva y haz
+  clic en **Enviar confirmación**. El cambio se completa al hacer clic en el
+  enlace del correo.
+
+La tarjeta **Preferencias de correo** permite activar o desactivar los consejos
+y las ofertas ocasionales. Los correos de la cuenta, como recibos,
+restablecimientos de contraseña y respuestas a tus consultas de soporte, se
+envían siempre.
+
+## Eliminar tu cuenta
+
+En la parte inferior de tu página de cuenta, haz clic en **Eliminar cuenta**.
+Escribe tu contraseña (las cuentas que inician sesión con Google se saltan este
+paso) y haz clic en **Enviar correo de confirmación**. No se borra nada hasta
+que abras el enlace de ese correo, en un plazo de 60 minutos, y hagas clic en
+**Eliminar mi cuenta permanentemente**.
+
+Al eliminarla se borran tus anuncios, imágenes, cuentas de marketplace
+vinculadas, historial de uso y consultas de soporte. Cualquier suscripción
+activa se cancela al momento, sin reembolso por el tiempo que quede del periodo
+de facturación. Si te suscribiste en la app de iPhone, solo tú puedes cancelar
+esa suscripción: hazlo en los Ajustes de tu iPhone, en tu nombre >
+**Suscripciones**, o Apple seguirá cobrándote. Una suscripción de Google Play
+deja de renovarse sola. La eliminación no se puede deshacer.
+
+## Los preajustes siguen a tu cuenta
+
+Puedes guardar preajustes con nombre para [Crecer](/docs/inventory/bots),
+[Refrescar](/docs/inventory/refresh), [Republicar](/docs/inventory/relist),
+[Crosslist](/docs/inventory/crosslist) y
+[Stock muerto](/docs/automate/dead-stock) (cada uno en su propia tarjeta en
+**Ajustes** &gt; **Ajustes avanzados**), y para
+[Aceptar ofertas automáticamente](/docs/automate/auto-offers) (en su ventana
+de la pestaña **Ofertas**). Cada uno tiene un preajuste incorporado
+**Predeterminado**, y todos menos Stock muerto tienen además **Prudente**. Los
 que guardas tú se almacenan con tu cuenta de SaleLinx, no solo en el
-navegador. La sincronización está incluida en todos los planes,
-incluida la prueba; sin un plan activo, tus ajustes guardados se
-quedan en el dispositivo donde los guardaste y se suben en cuanto
-vuelve a haber un plan activo. Con un plan activo:
+navegador. La sincronización está incluida en todos los planes de pago y en la
+prueba. En Básico, tus preajustes se quedan en el dispositivo donde los
+guardaste y se suben cuando vuelves a tener un plan de pago o una prueba. Con
+la sincronización activa:
 
-- **Sobreviven a una reinstalación** y aparecen en un segundo ordenador
-  en cuanto inicias sesión allí.
+- **Sobreviven a una reinstalación** y aparecen en un segundo ordenador en
+  cuanto inicias sesión allí.
 - **Si dos dispositivos no coinciden**, gana la lista modificada más
   recientemente, pestaña por pestaña.
-- **Los ajustes guardados antes de que existiera la sincronización** se
+- **Los preajustes que guardaste antes de que existiera la sincronización** se
   fusionan por nombre en lugar de perderse.
-- **Cuál está seleccionado es cosa de cada dispositivo.** Elegir uno en
-  el portátil no cambia la selección en el ordenador de sobremesa.
-- **Cerrar sesión borra los ajustes guardados de ese navegador**, para
-  que la siguiente persona que inicie sesión ahí no herede los tuyos.
-  Vuelven la próxima vez que inicies sesión.
+- **El preajuste seleccionado es cosa de cada dispositivo.** Elegir uno en el
+  portátil no cambia la selección en el ordenador de sobremesa.
+- **Cerrar sesión borra los preajustes de ese navegador**, para que la
+  siguiente persona que inicie sesión ahí no herede los tuyos. Vuelven la
+  próxima vez que inicies sesión.
 
-Los **Preajustes** de vista de la pestaña **Mis anuncios**
-(combinaciones de filtros y orden guardadas) son una función aparte y
-más antigua. Se quedan en el dispositivo y no se sincronizan.
+Los preajustes de vista de la pestaña **Mis anuncios** (combinaciones de
+filtros y orden guardadas) son una función aparte y más antigua. Se quedan en
+el dispositivo y no se sincronizan.
+
+## Siguientes pasos
+
+- [Conecta tu primera marketplace](/docs/getting-started/connect-your-first-marketplace)
+- [Ajustes](/docs/getting-started/settings)
+- Para dudas sobre facturación, consulta [la FAQ](/help/faq#billing).

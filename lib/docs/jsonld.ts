@@ -39,12 +39,10 @@ export function breadcrumbJsonLd(
 export function articleJsonLd({
   locale,
   metadata,
-  categoryTitle,
   docsLabel,
 }: {
   locale: string;
   metadata: ArticleMetadata;
-  categoryTitle: string;
   docsLabel: string;
 }): Record<string, unknown> {
   const canonicalLocale = docsCanonicalLocale(locale);
@@ -67,42 +65,8 @@ export function articleJsonLd({
       },
       breadcrumbJsonLd(locale, [
         { name: docsLabel, path: '/docs' },
-        { name: categoryTitle, path: `/docs/${metadata.category}` },
         { name: metadata.title },
       ]),
-      organizationNode(),
-    ],
-  };
-}
-
-export function categoryJsonLd({
-  locale,
-  categoryTitle,
-  docsLabel,
-  articles,
-}: {
-  locale: string;
-  categoryTitle: string;
-  docsLabel: string;
-  articles: { name: string; path: string }[];
-}): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      breadcrumbJsonLd(locale, [
-        { name: docsLabel, path: '/docs' },
-        { name: categoryTitle },
-      ]),
-      {
-        '@type': 'ItemList',
-        name: categoryTitle,
-        itemListElement: articles.map((a, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: a.name,
-          url: absoluteUrl(docsCanonicalLocale(locale), a.path),
-        })),
-      },
       organizationNode(),
     ],
   };

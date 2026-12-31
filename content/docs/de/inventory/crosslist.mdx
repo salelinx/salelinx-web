@@ -4,44 +4,377 @@ export const metadata = {
     'Kopiere Anzeigen zwischen Depop, Vinted und eBay, in jede Richtung. Wähle sie im Raster oder füge Links ein, prüfe sie, SaleLinx kopiert im Hintergrund.',
   category: 'inventory',
   slug: 'crosslist',
-  order: 5,
-  updated: '2026-12-26',
+  updated: '2026-12-30',
   tags: ['crosslist', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Crosslist
 
-Der Tab **Crosslist** kopiert Anzeigen, die du schon auf einem
-Marktplatz erstellt hast, auf einen anderen: Depop, Vinted oder eBay,
-in jede Richtung. Du wählst die Artikel, prüfst sie in einem
-Kontrollschritt, und SaleLinx erstellt jede Kopie im Hintergrund. Kein
-Verkaufsformular, das du doppelt ausfüllen musst, und kein Tab, den du
-beaufsichtigen musst.
+Der Tab **Crosslist** kopiert Anzeigen, die du schon auf einem Marktplatz
+erstellt hast, auf einen anderen: Depop, Vinted oder eBay, in jede Richtung.
+Du wählst die Artikel, prüfst sie in einem Zwischenschritt, und SaleLinx legt
+jede Kopie im Hintergrund an. Kein Verkaufsformular, das du zweimal ausfüllst,
+und kein Tab, den du beaufsichtigen musst.
 
-Jede Kopie wird als Entwurf gespeichert, auch auf eBay, den du prüfst
-und veröffentlichst. Schaltest du im Kontrollschritt für einen Artikel
-**Sofort posten** ein, geht er direkt live, und die eBay-Gebühren
-siehst du vorher.
+Jede Kopie wird als Entwurf gespeichert, den du prüfst und veröffentlichst,
+auch auf eBay, außer du schaltest bei einem Artikel im Prüfschritt **Sofort
+posten** ein.
 
-Dafür müssen zwei Marktplätze mit SaleLinx verknüpft sein (aus Depop,
-Vinted und eBay), und für jedes verknüpfte Depop- oder Vinted-Konto
-muss ein Tab offen und mit genau diesem Konto angemeldet sein. Für
-Kopien zu eBay brauchst du außerdem einen offenen Tab mit deiner
-eBay-Seite, weil die Entwürfe dort gespeichert werden. Crosslistings zu
-oder von eBay zählen wie jedes andere Crosslisting zu deinem
-Monatskontingent. Mit Pro und Business werden Original und Kopie
-automatisch verknüpft: siehe [Verknüpfung](/docs/automate/linking).
+<Figure
+  src="/og/crosslist.png"
+  alt="Der Tab Crosslist von SaleLinx beim Kopieren von Vinted-Anzeigen zu Depop, mit zusätzlich verbundenem eBay"
+/>
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zu den
-Voraussetzungen, zur Auswahl der Anzeigen (Quelle und Ziel, Filter,
-Seitengröße), zu **Per URL hinzufügen**, zum Schritt **Vor dem
-Crosslisting prüfen**, zum Ablauf (Zuordnung von Kategorie, Zustand,
-Farbe, Marke, Größe und Versand, Fotos, Währungsumrechnung), zu
-Batches und Kontingent, zu den Entwürfen, zum Verknüpfen danach, zum
-Crosslisting zu und von eBay (Gebühren, Versand), zu den Abostufen und
-zur Fehlerbehebung findest du in der
-[englischen Version](/docs/inventory/crosslist).
-</Callout>
+## Wann du ihn nutzt
+
+- Du stellst etwas Neues auf Depop ein und willst es auch auf Vinted, oder
+  umgekehrt.
+- Du verkaufst auf Depop oder Vinted und willst dieselben Artikel auf eBay,
+  oder umgekehrt.
+- Du räumst einen alten Shop auf und willst alles kopieren, was noch nicht auf
+  dem anderen Marktplatz ist.
+- Du bist neu bei SaleLinx und willst deinen bestehenden Katalog in einem
+  Zug spiegeln.
+
+## Was du brauchst
+
+- **Zwei mit SaleLinx verknüpfte Marktplätze**, zwei beliebige aus Depop,
+  Vinted und eBay, eingeschaltet unter **Einstellungen &rarr; Marktplätze**
+  (siehe
+  [Deinen ersten Marktplatz verbinden](/docs/getting-started/connect-your-first-marketplace)).
+- **Je einen offenen Tab für Depop und Vinted, zwischen denen du
+  crosslistest**, angemeldet in denselben Konten. SaleLinx arbeitet über
+  diese Seiten. Zum Crosslisten zu eBay braucht es auch einen offenen,
+  angemeldeten Tab auf deiner eBay-Seite, weil eBay-Entwürfe dort gespeichert
+  werden. Fehlt ein Tab, sagt das der Tab Crosslist und bietet einen Button
+  zum Öffnen an.
+- **Übrige Crosslists in diesem Monat.** Jeder Tarif, auch Basis, hat ein
+  monatliches Crosslist-Kontingent.
+
+## So funktioniert Crosslist
+
+Die Karte **So funktioniert Crosslist** oben im Tab fasst es in drei Punkten
+zusammen: Eine Anzeige zwischen Vinted, Depop und eBay kopieren, ohne das
+Verkaufsformular zweimal auszufüllen. Wähle so viele du willst, sie werden
+nacheinander kopiert. Kopien werden als Entwürfe gespeichert, außer du
+schaltest **Sofort posten** ein, und eBays Gebühren werden angezeigt, bevor
+dort etwas online geht. Schließe sie mit dem &times;, sobald du den Ablauf
+kennst, dann bleibt sie ausgeblendet.
+
+## Anzeigen wählen
+
+Der Tab zeigt ein Raster deiner eigenen Anzeigen auf dem Quellmarktplatz, die
+neuesten zuerst. Jede Karte hat das Foto (mit Marktplatz-Logo und Preis
+darauf), den Titel, bei Entwürfen die Markierung **Entwurf**, Markierungen für
+Größe und Kategorie, die Marke, den Zustand sowie Likes und Aufrufe.
+
+Über dem Raster:
+
+- **Von** und **Nach** - wähle den Marktplatz, von dem du kopierst, und den,
+  auf den du kopierst. Ein Marktplatz kann nicht auf beiden Seiten stehen,
+  und der Tauschbutton dazwischen dreht die Richtung um. eBay erscheint in
+  beiden, sobald es verknüpft ist. Bei **Nach** kann mehr als ein Marktplatz
+  angehakt sein. Dann ist der Tauschbutton aus, und **Verknüpft** heißt
+  verknüpft auf allen.
+- **Verknüpfungsfilter** - **Alle**, Verknüpft oder Nicht verknüpft. Er steht
+  anfangs auf **Alle**. Nicht verknüpft blendet Anzeigen aus, die schon mit
+  einer Anzeige auf dem **Nach**-Marktplatz verknüpft sind.
+- **Statusfilter** - **Alle**, **Aktiv** oder **Entwürfe**. Er steht anfangs
+  auf **Alle**: Entwürfe lassen sich genauso crosslisten wie Live-Anzeigen.
+- **Suchen**, **Anzeigen aktualisieren** (liest deine Anzeigen erneut vom
+  Marktplatz), ein Kästchen zum Auswählen aller auf der aktuellen Seite und
+  die Seitengröße (10 bis 200 Karten).
+
+Hake die gewünschten Karten an, oder drück auf eine und zieh über die
+anderen. Deine Auswahl bleibt beim Seitenwechsel erhalten. Der Button heißt
+dann **N crosslisten nach** mit dem Zielllogo. Bist du an der Leiste
+vorbeigescrollt, schwebt eine Kopie dieses Buttons unten rechts, damit du
+nicht zurückscrollen musst.
+
+Eine Karte, die schon für eine andere Aufgabe eingereiht ist (Bearbeiten,
+Löschen oder Duplizieren aus Meine Anzeigen, Neueinstellen oder ein anderes
+Crosslist), ist ausgegraut und zeigt das Abzeichen **In Warteschlange**. Sie
+lässt sich nicht auswählen und fällt aus der Alle-Auswahl, damit zwei
+Aufgaben nicht auf derselben Anzeige zusammenstoßen.
+
+## Per URL hinzufügen
+
+Um etwas zu crosslisten, das nicht im Raster ist, füg es per Link hinzu:
+
+1. Klicke auf **Per URL hinzufügen**.
+2. Füg einen oder mehrere Links zu Anzeigen ein, einen pro Zeile. Hast du das
+   Panel auf einer Vinted-Anzeige geöffnet, kannst du das Feld leer lassen, um
+   diese Anzeige zu nutzen.
+3. Klicke auf **Abrufen**. Jede Anzeige erscheint in einer Liste mit Foto,
+   Titel und Preis und einem &times; zum Entfernen. Ein Link, der nicht
+   abgerufen werden konnte, bleibt im Feld.
+4. Klicke auf **Zur Liste hinzufügen**. Die Anzeigen kommen an den Anfang des
+   Rasters, bereits angehakt.
+
+Crosslist nur deine eigenen Anzeigen. Die Links bestimmen den Marktplatz bei
+**Von**, und die Kopien gehen auf den bei **Nach**. Ein Schwung kopiert nur
+von einem Marktplatz, Links von anderen werden also weggelassen, und das
+Panel sagt, wie viele.
+
+## Vor dem Crosslisting prüfen
+
+Ein Klick auf **N crosslisten nach** öffnet **Vor dem Crosslisting prüfen**
+mit einer Zeile pro Artikel. Stehen bei **Nach** mehrere Marktplätze, prüfst
+du jeden nacheinander (**Nach Vinted &middot; 1 von 2**), und das Bestätigen
+des einen öffnet den nächsten.
+
+- **Bearbeiten** öffnet die Details des Artikels: Titel, Beschreibung,
+  Kategorie, Marke, Preis, Zustand, Farbe (bis zu zwei) und Größe. Kategorie,
+  Marke und Größe stammen aus den eigenen Listen des Zielmarktplatzes, sodass
+  du eine Zuordnung vor dem Senden korrigieren kannst. Klicke auf
+  **Speichern**, um deine Änderungen zu behalten. Preise sind in der Währung
+  der Quellanzeige.
+- Das &times; (**Entfernen**) nimmt den Artikel aus diesem Schwung.
+- Unter einem Artikel erscheint eine Warnung, wenn etwas nicht stimmt, etwa
+  ein Titel, der eine andere Kategorie nennt als die gewählte, oder eine
+  Kindergröße, die geschätzt werden musste.
+- Depop nimmt bis zu 8 Fotos, Vinted 20 und eBay 24. Ein Artikel mit mehr
+  wird markiert: Wähle in **Bearbeiten**, welche mitgehen, sonst werden die
+  ersten genommen.
+
+Oben legen unter **Für jeden Artikel** drei Schalter fest, was mit jeder
+Kopie passiert:
+
+- **Sofort posten** - aus speichert die Kopie als Entwurf, den du selbst
+  postest. Er ist bei jedem Öffnen des Prüfschritts zuerst aus.
+- **In der Cloud sichern** - hält das Original und die neue Anzeige in deiner
+  Cloud-Sicherung, damit du sie später neu einstellen oder nachfüllen kannst.
+  Anfangs an.
+- **Mit dem Original verknüpfen** - verknüpft die Kopie mit ihrem Original,
+  sodass ein Verkauf auf einer Seite die andere aktualisiert. Braucht die
+  Sicherung und ist anfangs an.
+
+Jede Zeile hat dieselben drei als Symbole, damit du sie für einen Artikel
+ändern kannst. SaleLinx merkt sich für das nächste Mal, was du unter **Für
+jeden Artikel** eingestellt hast, außer **Sofort posten**. Sichern und
+Verknüpfen brauchen einen Tarif mit Cloud-Synchronisation und erscheinen ohne
+ihn nicht. Ist ein Artikel auf dem Zielmarktplatz schon verknüpft, sagt das
+seine Zeile und lässt diese beiden aus, da die Kopie dort eine zweite wäre.
+
+Sieht alles richtig aus, klicke auf **Crosslisten nach** mit dem Zielllogo.
+Der Button bleibt ausgegraut, solange Zeilen, die online gehen, noch geprüft
+werden, und solange einer zum Posten gesetzten Zeile etwas fehlt, etwa eine
+Größe oder eine Vinted-Kategorie. Dann sagt er, was zu tun ist, zum Beispiel
+**Fülle zuerst die markierten Artikel aus**. Hat ein Artikel, der auf eBay
+online geht, eine Gebühr, zeigt ein Fenster zuerst die Summe, die eBay
+abrechnet. Klicke auf **Crosslisten**, um fortzufahren, oder auf **Zurück**.
+Die Artikel kommen in die Crosslist-Warteschlange.
+
+Du kannst auch direkt aus [Meine Anzeigen](/docs/inventory/listings)
+crosslisten: Wähle aktive Anzeigen eines Marktplatzes und klicke in der
+Auswahlleiste auf **Crosslist**. Dieser Weg überspringt den Prüfschritt und
+kopiert nur zwischen Depop und Vinted, mit dem, was du zuletzt unter **Für
+jeden Artikel** eingestellt hast. Siehe
+[Massenbearbeitung](/docs/inventory/bulk-editor).
+
+## Crosslist-Einstellungen
+
+**Crosslist-Einstellungen** findest du in den **Einstellungen** unter
+**Erweiterte Einstellungen**. **Sekunden zwischen Anzeigen** ist, wie lange
+nach einer Anzeige, die sofort online geht, gewartet wird, bevor die nächste
+beginnt, ein wenig mehr oder weniger. Anfangs sind es 30 Sekunden, und 0
+wartet nie. Entwürfe warten nicht, außer auf Vinted, wo zwischen ihnen
+mindestens 20 Sekunden liegen. Dieselbe Einstellung gilt, wenn du aus Meine
+Anzeigen crosslistest.
+
+Die Voreinstellung **Standard** nutzt 30 Sekunden und **Vorsichtig** 90. Du
+kannst auch eigene Voreinstellungen speichern.
+
+## Wie das Crosslisting läuft
+
+Für jeden Artikel liest SaleLinx die Quellanzeige, übersetzt Kategorie,
+Zustand, Farbe, Marke, Größe und Versand in das, was der andere Marktplatz
+erwartet, kopiert die Fotos und legt die Kopie beim Ziel an. Alles passiert im
+Hintergrund. Nichts wird in das eigene Verkaufsformular des Marktplatzes
+getippt. Depop hat kein eigenes Titelfeld, bei einer Kopie zu Depop wird der
+Titel also die erste Zeile der Beschreibung.
+
+Häufige Sonderfälle werden für dich behandelt:
+
+- **Marke, die das Ziel nicht kennt** - eine Depop-Kopie bekommt Depops Marke
+  **Other**, und eine Vinted-Kopie bleibt ohne Marke. Wähle vor dem
+  Veröffentlichen im Entwurf die richtige.
+- **Farbe, die das Ziel nicht anbietet** - der nächstliegenden Farbe
+  zugeordnet, die es annimmt (Senfgelb wird zum Beispiel auf Depop zu Gelb).
+- **Größe, die in den Größen des Ziels fehlt** - bleibt für dich leer.
+- **Verschiedene Währungen** - nutzen deine beiden Shops verschiedene
+  Währungen, wird der Preis zum Tageskurs umgerechnet. Lässt sich kein Kurs
+  abrufen, behält die Kopie dieselbe Zahl in der neuen Währung (ein Artikel
+  für &pound;20 wird für &euro;20 eingestellt), prüf also den Preis im
+  Entwurf.
+- **Ein Foto, das nicht kopiert werden kann** - es wird übersprungen, und der
+  Rest geht durch. Kann kein Foto kopiert werden, schlägt der Artikel fehl.
+
+Sieht ein Crosslist komisch aus, steht der Grund meist auf dieser Liste.
+
+## Schwünge
+
+Es gibt keine Grenze, wie viele Artikel du auswählst. Nur dein monatliches
+Kontingent deckelt: Wählst du mehr, als du übrig hast, werden nur so viele
+eingereiht, und das Panel sagt dir, wie viele es geschafft haben.
+
+Ein Schwung:
+
+- Läuft Artikel für Artikel. Nach einem, der sofort online geht, wartet er die
+  **Sekunden zwischen Anzeigen** aus den Crosslist-Einstellungen.
+- Zeigt seinen Fortschritt in der Warteschlange des Panels und läuft weiter,
+  wenn du das Panel schließt.
+- Pausiert, wenn der Browser mittendrin neu startet. Drück in der
+  Warteschlange auf **Fortsetzen**, um an der Stelle weiterzumachen.
+- Überspringt einen Artikel, der fehlschlägt, und geht zum nächsten. Wähle ihn
+  später erneut aus, um es noch einmal zu versuchen.
+- Stoppt, wenn du bei Vinted abgemeldet bist. Melde dich an und setze fort,
+  dann beginnt er wieder bei diesem Artikel.
+- Lässt sich in der Warteschlange pausieren oder abbrechen. Abbrechen behält
+  die schon erstellten Entwürfe, aber nichts Weiteres wird gepostet.
+- Liest den Zielmarktplatz zwischendurch neu, sodass die neuen Kopien in Meine
+  Anzeigen erscheinen.
+
+Jede Kopie zählt beim Anlegen auf dein Kontingent, fehlgeschlagene Artikel
+zählen nicht. Ist das Kontingent mittendrin aufgebraucht, stoppt der Schwung.
+
+Ist der Schwung fertig, sagt ein Hinweis **Crossposting abgeschlossen**, was
+erstellt wurde, zum Beispiel „3 Entwürfe auf Vinted gespeichert.
+Vervollständige und veröffentliche sie unter Meine Anzeigen.“
+
+## Kopien werden als Entwürfe gespeichert
+
+Außer du hast **Sofort posten** eingeschaltet, landet jede Kopie als
+**Entwurf**, auf eBay ebenso wie auf Depop und Vinted. Jeder Zuordnungsfehler
+(falsche Kategorie, fehlende Marke, leere Größe) steht so in einem Entwurf,
+den du prüfen kannst, statt in einer Anzeige, die Käufer sehen.
+
+Öffne den Entwurf auf dem Marktplatz, korrigiere, was nicht stimmt, und
+veröffentliche ihn. Entwürfe kannst du auch aus Meine Anzeigen mit **Entwurf
+posten** veröffentlichen.
+
+Mit **Sofort posten** an geht eine eBay-Kopie zum Festpreis online. Eine
+Depop- oder Vinted-Kopie wird trotzdem zuerst als Entwurf angelegt und danach
+in einer eigenen Aufgabe, **Entwürfe veröffentlichen**, gepostet. Zwischen den
+Posts liegen 30 bis 60 Sekunden (auf Vinted 90 bis 120), und nach je 10 macht
+sie 5 Minuten Pause.
+
+## Original und Kopie verknüpfen
+
+Mit **In der Cloud sichern** und **Mit dem Original verknüpfen** an, was
+anfangs der Fall ist, speichert SaleLinx das Original und seine Kopie in der
+Cloud und verknüpft sie, sodass das Original für diesen Marktplatz nicht mehr
+unter Nicht verknüpft erscheint. Mit verknüpften Anzeigen arbeitet der
+[Restocker](/docs/automate/restocker).
+
+Hast du das Verknüpfen ausgeschaltet, kannst du sie später im
+[Tab Verknüpfung](/docs/automate/linking) verknüpfen oder beide in Meine
+Anzeigen auswählen und auf **Verknüpfen** klicken. Sichern in der Cloud und
+Verknüpfen gehören zu den Tarifen Pro und Business.
+
+## Zu und von eBay crosslisten
+
+Ist dein eBay-Konto unter **Einstellungen &rarr; Marktplatz-Konten**
+verbunden, erscheint eBay in den Auswahlfeldern **Von** und **Nach** des
+Crosslisters. Du kannst von Depop oder Vinted zu eBay crosslisten und von eBay
+zu Depop oder Vinted.
+
+**Zu eBay.** SaleLinx wählt die eBay-Kategorie anhand von Titel und
+Quellkategorie, füllt die Artikelmerkmale aus, die eBay verlangt (Marke,
+Farbe, Größe, Abteilung und mehr), und lädt die Fotos hoch.
+
+- **eBay-Kopien werden als eBay-Entwürfe gespeichert,** außer du schaltest bei
+  einem Artikel **Sofort posten** ein, was ihn zum Festpreis online stellt.
+- **Du siehst eBays Gebühren zuerst.** Für jeden Artikel, der auf **Sofort
+  posten** steht, fragt der Prüfschritt bei eBay nach, bevor etwas gepostet
+  wird, und zeigt die Gebühr (oder **Kostenlos auf eBay einstellen**) und
+  alles, was eBay ablehnen würde. Eine Zeile, die eBay ablehnen würde, hat den
+  Button **Ausfüllen**, damit du das Fehlende ergänzen kannst.
+- **Der Versand kommt von SaleLinx oder deinem eBay-Konto.** SaleLinx nutzt
+  den Versand, den du in SaleLinx gespeichert hast, falls vorhanden, sonst die
+  Geschäftsrichtlinien deiner eBay-Anzeigen, sonst den Versand, den alle deine
+  eBay-Anzeigen teilen. Gibt es nichts, worauf man sich stützen kann, fragt der
+  Tab Crosslist einmal nach Versand, Rückgaben und Artikel-Postleitzahl.
+  Ändern kannst du das später unter **Versand** in der eBay-Zeile unter
+  **Einstellungen &rarr; Marktplatz-Konten**.
+
+**Von eBay.** Wähle bei **Von** eBay und bei **Nach** Depop oder Vinted.
+SaleLinx liest Kategorie, Zustand, Artikelmerkmale, Beschreibung und Fotos der
+eBay-Anzeige und ordnet sie zu, genau wie bei einer Depop- oder Vinted-Quelle.
+
+## Tipps
+
+- Probier zuerst ein oder zwei Artikel und prüf die Entwürfe, bevor du einen
+  großen Schwung schickst.
+- Korrigiere Kategorie, Größe und Marke im Prüfschritt. Das geht schneller, als
+  danach Entwürfe zu bearbeiten.
+- Stell den Filter auf Nicht verknüpft, um zu sehen, was noch nicht auf dem
+  anderen Marktplatz ist.
+- Lass **Mit dem Original verknüpfen** an, wenn der
+  [Restocker](/docs/automate/restocker) mit dem Paar arbeiten soll.
+
+## Tarif und Zugriff
+
+Crosslisting ist in jedem Tarif enthalten, auch in Basis. Jeder Tarif hat sein
+eigenes monatliches Crosslist-Kontingent, die aktuellen Zahlen stehen unter
+[Preise](/pricing). Crosslists zu und von eBay zählen darauf wie alle anderen.
+
+Um stattdessen Anzeigen aus einer Tabelle zu erstellen, siehe
+[CSV-Import](/docs/inventory/csv-import).
+
+## Fehlerbehebung
+
+**„Öffne Vinted, um hier zwischen deinen Shops zu crosslisten.“** (oder
+dasselbe mit Depop oder eBay) Öffne die fehlende Seite mit dem Button
+**Öffnen** oder selbst. Stell sicher, dass jeder Tab in dem Konto angemeldet
+ist, das du mit SaleLinx verknüpft hast.
+
+**„Both Depop and Vinted accounts must be linked before crosslisting.“** (oder
+dieselbe Meldung mit eBay) Verknüpfe zuerst das fehlende Konto, oder schalte
+unter **Einstellungen &rarr; Marktplätze** einen Marktplatz aus, auf dem du
+nicht verkaufst. Siehe
+[Deinen ersten Marktplatz verbinden](/docs/getting-started/connect-your-first-marketplace).
+
+**eBay lehnt einen Artikel ab.** Der Prüfschritt zeigt, was eBay braucht,
+meist ein Pflichtmerkmal wie Größe oder Abteilung. Klicke auf **Ausfüllen**,
+ergänze es, und der Artikel kann gepostet werden.
+
+**„eBay is busy right now.“** eBay weist gerade vorübergehend Anfragen ab.
+Versuch es später erneut. Es wurde nichts gepostet oder berechnet.
+
+**Die Marke ist „Other“ oder fehlt.** Die Quellmarke steht nicht in der
+Markenliste des Zielmarktplatzes. Wähle vor dem Veröffentlichen im Entwurf
+eine Marke, oder beim nächsten Mal im Prüfschritt.
+
+**Die Kategorie sieht falsch aus.** Die Zuordnung von SaleLinx deckt gängige
+Artikel gut ab, ungewöhnliche können aber am falschen Ort landen. Achte im
+Prüfschritt auf die Kategoriewarnung und wähle vor dem Veröffentlichen im
+Entwurf die richtige Kategorie.
+
+**Fotos fehlen.** Ein Foto, das nicht kopiert werden konnte, wird
+übersprungen. Füg es im Entwurf hinzu, oder lösch den Entwurf und crossliste
+den Artikel erneut.
+
+**Der Preis ist falsch.** Deine Shops nutzen verschiedene Währungen, und es
+ließ sich kein Kurs abrufen, deshalb blieb die Zahl gleich. Korrigiere den
+Preis im Entwurf.
+
+**Eine Vinted-Anzeige lässt sich nicht abrufen.** Bei einer Anzeige, die nicht
+in deinem synchronisierten Shop ist, liest SaleLinx die öffentliche Seite der
+Anzeige, und wenn das fehlschlägt, öffnet es sie kurz in einem
+Hintergrund-Tab. Eine gelöschte oder verkaufte Anzeige lässt sich nicht
+abrufen. Prüf den Link, klicke auf **Anzeigen aktualisieren** und versuch es
+erneut.
+
+## Nächste Schritte
+
+- [Massenbearbeitung](/docs/inventory/bulk-editor) - Anzeigen aus Meine
+  Anzeigen in Mengen crosslisten, bearbeiten oder löschen.
+- [Verknüpfung](/docs/automate/linking) - Anzeigen verknüpfen, die auf mehr
+  als einem Marktplatz existieren.
+- [Restocker](/docs/automate/restocker) - nutzt verknüpfte Anzeigen, um
+  automatisch neu einzustellen, wenn eine Seite verkauft wird.
+- [CSV-Import](/docs/inventory/csv-import) - Anzeigen aus einer Tabelle
+  erstellen.

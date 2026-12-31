@@ -1,5 +1,4 @@
 import type { MDXProps } from 'mdx/types';
-import type { IconName } from '@/components/Icon';
 
 export type CategorySlug =
   | 'getting-started'
@@ -11,18 +10,11 @@ export type Marketplace = 'depop' | 'vinted' | 'ebay';
 
 export type StatusState = 'ok' | 'degraded' | 'down';
 
-export type DocCategory = {
-  slug: CategorySlug;
-  icon: IconName;
-  order: number;
-};
-
 export type ArticleMetadata = {
   title: string;
   description?: string;
   category: CategorySlug;
   slug: string;
-  order: number;
   updated: string;
   tags?: string[];
   marketplaces?: Marketplace[];

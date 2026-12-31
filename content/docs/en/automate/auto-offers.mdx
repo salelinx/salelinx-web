@@ -4,8 +4,7 @@ export const metadata = {
     'Auto-accept incoming buyer offers above a percentage threshold on a schedule you control, so you do not have to answer each one by hand.',
   category: 'automate',
   slug: 'auto-offers',
-  order: 2,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['offers', 'auto-accept', 'automation', 'depop', 'vinted', 'ebay', 'presets'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -43,7 +42,9 @@ An offer is accepted only when it clears both checks:
 
 If either fails, the offer is left alone for you to handle manually.
 Both checks are applied to each offer on its own, so a shop with
-mixed prices behaves correctly.
+mixed prices behaves correctly. For an eBay offer on more than one of
+an item, the percentage compares the offer with the listed price for
+that many.
 
 ## Setting it up
 
@@ -82,7 +83,8 @@ panel is closed. SaleLinx reads and accepts offers through your
 signed-in marketplace tabs, so keep a Depop tab and a Vinted tab open
 for the platforms you ticked. eBay needs no open tab. If a marketplace can&rsquo;t be reached,
 that check finds nothing there and tries again at the next interval;
-the other marketplace is still checked.
+the others are still checked. The Depop or Vinted account signed in
+must be the one you linked to SaleLinx.
 
 On Vinted, each check looks at conversations from the last 7 days.
 
@@ -116,13 +118,23 @@ floor stops that.
   pending list for you. Marketplaces expire unanswered offers on their
   own schedule.
 - **Doesn&rsquo;t touch offers you have already answered** - it only
-  looks at pending offers.
+  looks at pending offers, and skips one you&rsquo;ve just answered by
+  hand.
+
+## Tips
+
+- Start with the **Careful** preset, then lower the percentage once
+  you&rsquo;ve checked **Recently auto-accepted** for a few days.
+- Set a price floor if you sell cheap items alongside dear ones.
+- Keep a signed-in tab open for Depop and Vinted while Chrome runs, or
+  those checks find nothing.
 
 ## Plan and access
 
-Auto-Accept Offers is included on **Pro and Business**. On Starter and
-the free trial the popup is locked, while the rest of the Offers tab
-(accept, decline and counter on each card) works as normal. If your
+Auto-Accept Offers is included on **Pro and Business**. On Basic,
+Starter and the free trial, using the controls in the popup asks you to
+upgrade. Starter and the free trial can still accept, decline and
+counter on each card. If your
 plan stops including it, or you sign out, auto-accept switches itself
 off at its next check.
 

@@ -4,8 +4,7 @@ export const metadata = {
     'Cross-platform stock sync. Reposts sold Vinted listings while stock lasts, pools stock for linked Depop and Vinted listings, delists the other at sell-out.',
   category: 'automate',
   slug: 'restocker',
-  order: 4,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['restocker', 'stock', 'depop', 'vinted'],
   marketplaces: ['depop', 'vinted'],
   status: 'published',
@@ -158,7 +157,8 @@ running.
   are restocks left, and the Depop quantity goes down to match.
 - **A unit sells on Depop** - Depop lowers its own quantity and keeps
   the listing up, and the Vinted listing stays live. SaleLinx brings
-  the shared count down the next time it checks your Depop stock.
+  the shared count down the next time it checks your Depop stock,
+  about every 30 minutes.
 - **The last unit sells** - the other side comes down. Depop only
   marks a listing as sold once its quantity reaches zero, so a Depop
   listing showing as sold is treated as a full sell-out.
@@ -167,6 +167,9 @@ The partner listing only comes down when the stock reaches 0. On
 Depop, that means setting its quantity to 0 so it shows as sold out.
 On Vinted, it follows the **When a linked item sells out** setting:
 the listing is hidden (the default, and reversible) or deleted.
+
+A sale on eBay takes no stock off here. See
+[Linking](/docs/automate/linking) for what an eBay sale takes down.
 
 ## Settings
 
@@ -207,11 +210,30 @@ use [Relist](/docs/inventory/relist) instead.
 - **Won&rsquo;t repost something you already put back up.** If the
   listing turns out to be live again when it is about to repost, the
   repost is cancelled.
+- **Won&rsquo;t tell a deletion from a sale.** A tracked Vinted
+  listing that disappears from Vinted is taken as sold and reposted if
+  it has restocks left. Remove it from tracking before you delete it.
+  Hidden and reserved listings are not treated as sold.
+- **Won&rsquo;t repost the same item twice within 5 minutes.** A repost
+  that fails is tried again on a later check.
+- **Won&rsquo;t carry on through a block.** If Vinted blocks your
+  session, the Restocker stops.
 - **Won&rsquo;t repost on Depop.** Depop listings stay up through
   their quantity until they sell out.
 - **Won&rsquo;t repost while stopped.** Nothing is reposted until you
   press **Start Restocker**, and it then catches up on what it missed.
   Linked listings still come down when one sells (see above).
+
+## Tips
+
+- Enter one fewer than the number of units you have: 3 in the drawer
+  means 2 restocks.
+- Before you delete a tracked listing on Vinted, remove it with
+  &times; under **Tracked Items**.
+- Sign in to your linked Vinted and Depop accounts before you press
+  **Start Restocker**.
+- Use **Export Stock** to keep a copy of your numbers before a big
+  change.
 
 ## Plan and access
 

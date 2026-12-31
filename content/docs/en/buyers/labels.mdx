@@ -4,8 +4,7 @@ export const metadata = {
     'Print or email merged PDF shipping labels for your sold Depop, Vinted and eBay orders, buy eBay labels, manage orders, and leave Vinted feedback in bulk.',
   category: 'buyers',
   slug: 'labels',
-  order: 3,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['shipping', 'labels', 'pdf', 'feedback', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -54,6 +53,11 @@ clears your selection.
 A **Pending payout** card adds up the price of the orders still to
 ship in the current view, per currency, split by marketplace when
 more than one has orders.
+
+The tab checks your 24 latest Depop sales, your 100 latest Vinted
+sales and your eBay orders from the last 30 days. An eBay order stays in
+the list after you buy its label, so you can still print it, until
+it&rsquo;s delivered.
 
 Depop leaves sold orders marked as awaiting shipment indefinitely,
 so orders whose label has expired are hidden rather than left in
@@ -114,9 +118,11 @@ labels. Click **Allow**, then allow it in the prompt Chrome shows.
 You only need to do this once. If you don&rsquo;t allow it, the
 Depop labels are left out and the rest are merged.
 
-Vinted labels that come on a full A4 sheet (Evri, InPost and Relay)
-are cropped to the label itself, so you don&rsquo;t waste a page per
-label.
+Vinted and eBay labels that come on a full sheet are cropped to the
+label itself, so you don&rsquo;t waste paper.
+
+eBay labels are downloaded through your eBay tab. If none is open when
+you print or email one, a popup asks you to open it first.
 
 ## QR or PDF (Depop)
 
@@ -189,8 +195,8 @@ in.
 
 ### Extend the posting deadline
 
-**Extend** appears on Vinted orders once a label has been ordered.
-It opens **Extend posting deadline**, which shows your
+**Extend** appears on Vinted orders waiting to be posted, before or
+after you order the label. It opens **Extend posting deadline**, which shows your
 current deadline and the extensions Vinted offers, each with its new
 date. Pick one, edit the **Reason for the buyer** if you like, and
 click **Extend**. Some orders can&rsquo;t be extended, and the window
@@ -233,7 +239,7 @@ helper&rsquo;s. Tick **Remember this address** to pre-fill it next
 time. Click **Send Email** and SaleLinx emails the merged PDF as an
 attachment. The subject and message are fixed.
 
-There is a daily limit on label emails per account. If you reach it,
+You can send up to 15 label emails a day. If you reach the limit,
 the window says so and you can send again the next day (UTC).
 
 If the email service isn&rsquo;t available, SaleLinx downloads the
@@ -303,8 +309,7 @@ For several:
 1. Tick the orders you want, or use **Select all** in the Completed
    orders toolbar.
 2. Click **Leave feedback on selected**.
-3. SaleLinx posts them one after another with its usual pacing, so
-   a bulk run doesn&rsquo;t look automated to Vinted.
+3. SaleLinx posts them one after another, with a gap between each.
 
 The selected cards leave the list as soon as you start the run. If
 the run stops partway, the next refresh of the tab brings back any
@@ -315,10 +320,17 @@ order still counts as done. If Vinted starts refusing or
 rate-limiting requests, the run stops. Check that you&rsquo;re still
 signed in to Vinted and try again later.
 
+## Tips
+
+- Filter by carrier before printing, so each drop-off gets its own PDF.
+- Check the page count against your selection before you post.
+- Work through **Overdue** orders first, or use **Extend** on Vinted.
+- Keep your Vinted and eBay tabs open and signed in while you print.
+
 ## Plan and access
 
 The Labels tab is included in **Pro and Business**. Email Labels is
-**Business** only. On the Trial and Starter plans the tab is locked.
+**Business** only. On Basic, Starter and the free trial the tab is locked.
 See [pricing](/pricing) for the full comparison.
 
 ## Next steps

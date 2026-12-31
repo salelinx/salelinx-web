@@ -4,8 +4,7 @@ export const metadata = {
     'Drag-and-drop layout tool for your Depop shop. Rearrange your listings, preview the result on mobile and desktop, then apply it in one go.',
   category: 'inventory',
   slug: 'shop-designer',
-  order: 6,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['shop', 'depop', 'design', 'layout'],
   marketplaces: ['depop'],
   status: 'published',
@@ -29,7 +28,8 @@ This feature is **Depop only**.
 Open the **Shop Designer** tab. It works from any page, as long as a
 Depop tab is open somewhere in Chrome. Each time you open it, it loads
 your active listings straight from Depop, in the order your shop shows
-them now. Large shops can take a few seconds.
+them now. Large shops can take a few seconds. The Depop account you are
+signed into must be the one linked to SaleLinx.
 
 Your shop appears twice, side by side:
 
@@ -73,7 +73,9 @@ the saves like a person working through them, so a big rearrangement
 can take a while. You can close the panel and carry on browsing; keep
 the Depop tab open. Other SaleLinx jobs wait until it finishes. When
 it&rsquo;s done, the designer reloads your shop from Depop so you can
-check the result.
+check the result. A listing that fails to save is counted as skipped and
+the rest carry on. If Depop refuses access or keeps limiting requests,
+the run stops.
 
 Re-saving is the same thing a [refresh](/docs/inventory/refresh) does,
 so the listings that moved also get a fresh &ldquo;last edited&rdquo;
@@ -100,6 +102,15 @@ on your profile.
 ones. Move the ones you want seen to the top and apply. Because moving
 up is cheap, this is quick even in a large shop.
 
+## Tips
+
+- Do your new listings, edits and refreshes first, then apply the layout,
+  so nothing jumps back to the top afterwards.
+- Change as little near the bottom as you can: moving items up is quick,
+  moving them down is slow.
+- Check both previews before applying, as rows break differently on phone
+  and desktop.
+
 ## Limitations
 
 - **Depop only.**
@@ -115,6 +126,6 @@ Shop Designer is included on Starter, Pro and Business, and on the
 
 - [Refresh](/docs/inventory/refresh) - the re-save that powers the
   designer, for bumping listings without changing the order.
-- [Crosslist](/docs/inventory/crosslist) - post any listing to the
-  other marketplace.
+- [Crosslist](/docs/inventory/crosslist) - post any listing to your
+  other marketplaces.
 - [My Listings](/docs/inventory/listings) - the unified inventory view.

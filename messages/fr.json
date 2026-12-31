@@ -832,46 +832,17 @@
     "metaTitle": "Documentation et guides",
     "metaDescription": "Guides pas à pas pour l'extension Chrome SaleLinx : installation, crosslist, republication, automatisations, offres et étiquettes sur Depop, Vinted et eBay.",
     "eyebrow": "Docs",
-    "heroTitle": "Apprendre SaleLinx.",
-    "heroBody": "Guides pas à pas et explications pour l'extension Chrome SaleLinx. Pour des réponses rapides aux questions courantes, consultez la <faq>FAQ</faq>.",
-    "browseByTopic": "Parcourir par thème",
-    "byMarketplaceEyebrow": "Par marketplace",
-    "byMarketplaceTitle": "Trouver de l'aide pour une plateforme précise",
-    "faqLinkPrompt": "Vous cherchez une réponse rapide ?",
-    "faqLinkCta": "Consulter la FAQ",
-    "category": {
-      "getting-started": {
-        "title": "Premiers pas",
-        "blurb": "Installez l'extension, connectez-vous et publiez votre première annonce.",
-        "metaDescription": "Premiers pas avec SaleLinx : installez l'extension Chrome, reliez Depop, Vinted ou eBay et découvrez la file d'attente, les réglages et votre abonnement."
-      },
-      "inventory": {
-        "title": "Inventaire et publication",
-        "blurb": "Annonces, statistiques, bots, republication, rafraîchissement, crosslist, shop designer, import CSV, synchro cloud.",
-        "metaDescription": "Votre stock dans SaleLinx : annonces, Statistiques, Grow, republication, rafraîchissement, crosslist, Shop Designer, import CSV, édition en masse et cloud."
-      },
-      "automate": {
-        "title": "Automatisation",
-        "blurb": "Stock dormant, envoi d'offres, linking, réapprovisionneur, baisses de prix.",
-        "metaDescription": "Automatisez vos ventes avec SaleLinx : stock dormant, offres acceptées automatiquement, envoi d'offres, liaison d'annonces et baisses de prix."
-      },
-      "buyers": {
-        "title": "Messages acheteurs",
-        "blurb": "Offres, messages, étiquettes d'expédition et évaluations.",
-        "metaDescription": "Gérez vos acheteurs avec SaleLinx : répondez aux offres et aux messages depuis un seul panneau et imprimez vos étiquettes d'expédition réunies dans un seul PDF."
-      }
+    "heroTitle": "Apprendre SaleLinx",
+    "heroBody": "Choisissez ce que vous voulez faire et suivez les étapes. Pour une réponse rapide, consultez la <faq>FAQ</faq>.",
+    "gettingStarted": "Premiers pas",
+    "guides": {
+      "install": "Ajoutez SaleLinx à Chrome et ouvrez le panneau",
+      "connect": "Reliez votre boutique Depop, Vinted ou eBay",
+      "account": "Forfaits, facturation et ce qu’il vous reste ce mois-ci",
+      "queue": "Voyez ce qui tourne, mettez en pause ou changez l’ordre",
+      "settings": "Vos boutiques, la langue, le thème et les marketplaces",
+      "phone": "SaleLinx sur iPhone et Android"
     },
-    "task": {
-      "install": "Installer l'extension",
-      "connect": "Connecter une marketplace",
-      "crosslist": "Crosslister une annonce",
-      "manage": "Gérer votre inventaire"
-    },
-    "categoryPageEyebrow": "Catégorie",
-    "categoryCardBrowse": "Parcourir",
-    "articleCountOne": "{count} article",
-    "articleCountOther": "{count} articles",
-    "articleStub": "Ébauche",
     "articleUpdated": "Mis à jour le {date}",
     "sidebarAria": "Navigation des docs",
     "search": {

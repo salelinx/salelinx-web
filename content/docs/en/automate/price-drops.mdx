@@ -4,8 +4,7 @@ export const metadata = {
     'Schedule percentage-based markdowns on stale listings to keep search visibility fresh and turn over slow-moving stock.',
   category: 'automate',
   slug: 'price-drops',
-  order: 5,
-  updated: '2026-11-17',
+  updated: '2026-12-30',
   tags: ['markdown', 'price', 'automation'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -111,9 +110,11 @@ at the interval you picked; the first check comes one interval after
 you switch it on. **Next run** shows when the next check is, and
 **Run now** starts one straight away.
 
-Each check uses the prices and statuses SaleLinx last synced from
-your shop, rather than asking the marketplace again. For each tracked
-listing it:
+For Depop and Vinted, each check uses the prices and statuses
+SaleLinx last synced, rather than asking the marketplace again. eBay
+listings are re-read from eBay before their price is dropped. If that
+read fails, or eBay is switched off in **Settings**, no eBay prices are
+changed on that run. For each tracked listing it:
 
 - Skips the listing if it has sold or is no longer active.
 - Skips it if its interval hasn&rsquo;t passed since the last drop
@@ -126,7 +127,8 @@ listing it:
 
 At most one drop per item per run. An item that&rsquo;s been on for
 60 days with a 14-day interval drops once on the next run. It
-doesn&rsquo;t catch up by firing 4 drops back-to-back.
+doesn&rsquo;t catch up by firing 4 drops back-to-back. A single run
+changes at most 50 eBay prices; the rest wait for the next one.
 
 A drop always sets a price lower than the one SaleLinx last synced.
 If you lower a price by hand on the marketplace, let SaleLinx sync
@@ -134,9 +136,10 @@ your listings (open the panel on Depop or Vinted) before the next
 check, so a drop is never worked out from the old, higher price.
 
 Keep a Depop or Vinted tab open for the listings you track, because
-SaleLinx changes prices through those tabs. If another SaleLinx job is
-running when a check is due, it waits and tries again a few minutes
-later.
+SaleLinx changes prices through those tabs. eBay needs no open tab. If
+another SaleLinx job is running when a check is due, it tries again
+every 5 minutes, up to 3 times, then waits for the next scheduled
+check.
 
 ## History
 
@@ -156,7 +159,18 @@ several and click **Remove selected**. The listing goes back to
 applied stay in place; the listing just stops moving. If you add it
 again later, it starts a fresh schedule from its price at that time.
 
-To stop everything at once, switch off **Run price drops**.
+To stop everything at once, switch off **Run price drops**. That also
+cancels a run that is queued or under way.
+
+## Tips
+
+- Set each floor at a price you would still be happy to sell for,
+  counting what you paid.
+- Pick **Now** for older listings if you don&rsquo;t want them dropping
+  at the very first check.
+- Keep **Check every** no longer than your shortest number of days. A
+  weekly check can&rsquo;t drop an item every 3 days.
+- Look through **History** now and then for changes that failed.
 
 ## Plan and access
 

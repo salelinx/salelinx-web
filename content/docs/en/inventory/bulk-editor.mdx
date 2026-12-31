@@ -4,8 +4,7 @@ export const metadata = {
     'Bulk actions in My Listings: edit fields and photos, discount, duplicate, post drafts, hide, back up, link, crosslist, export, delete, relist.',
   category: 'inventory',
   slug: 'bulk-editor',
-  order: 1.5,
-  updated: '2026-11-24',
+  updated: '2026-12-30',
   tags: ['bulk edit', 'listings', 'photos', 'discount', 'delete', 'relist', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -244,7 +243,14 @@ marketplace. Only the drafts are posted.
    between posts (1, 5, 10 or 30 minutes, or type your own).
 3. Click **Start**.
 
-Scheduled posts keep running even if you close the panel.
+The window checks each draft first. A draft that is missing something says
+**Fill in ... first** and can be completed there; eBay drafts also show
+eBay&rsquo;s fee. Depop won&rsquo;t post a draft with more than 8 photos, so
+remove the extras with **Edit**.
+
+SaleLinx pauses between posts (longer on Vinted), so **Post all now** still
+takes a while for a big batch. Posts keep running even if you close the
+panel.
 
 ## Hide and Unhide (Vinted)
 
@@ -347,6 +353,17 @@ listings instead, use the [Relist tab](/docs/inventory/relist).
    - **Keep on sold** leaves that record where it is.
 5. Turn on **Save as draft** to publish it yourself later, then click
    **Relist** (or **Relist as drafts**).
+
+## Tips
+
+- Filter the grid first (platform, status, **Advanced**), then select all
+  the matches, so one action covers exactly the set you mean.
+- Run **Update** before a big edit if you have changed things on the
+  marketplace itself.
+- Save listings to the cloud before deleting them if you might want to
+  relist them later.
+- In **Bulk Edit**, **Increase by** and **Decrease by** stack each time you
+  click **Apply**, so click once.
 
 ## Related
 

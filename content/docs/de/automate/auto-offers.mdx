@@ -1,46 +1,155 @@
 export const metadata = {
   title: 'Angebote automatisch annehmen',
   description:
-    'Nimm eingehende Käuferangebote oberhalb einer Prozent-Schwelle automatisch an, nach einem Zeitplan, den du festlegst.',
+    'Nimm eingehende Angebote von Depop, Vinted und eBay oberhalb einer Prozent-Schwelle automatisch an, nach einem Zeitplan, den du festlegst.',
   category: 'automate',
   slug: 'auto-offers',
-  order: 2,
-  updated: '2026-10-13',
-  tags: ['angebote', 'automatisch annehmen', 'automatisierung', 'depop', 'vinted', 'voreinstellungen'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['angebote', 'automatisch annehmen', 'automatisierung', 'depop', 'vinted', 'voreinstellungen', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Angebote automatisch annehmen
 
-**Angebote automatisch annehmen** prüft deine offenen Depop- und
-Vinted-Angebote nach Zeitplan und nimmt alle an, die eine von dir
-festgelegte Schwelle erreichen. Das spart dir den manuellen Schritt
-bei Angeboten, zu denen du ohnehin Ja sagen würdest, während du
-größere oder interessantere Angebote weiter selbst bearbeitest.
+**Angebote automatisch annehmen** prüft deine offenen Depop-, Vinted- und
+eBay-Angebote nach Zeitplan und nimmt alle an, die eine von dir
+festgelegte Schwelle erreichen. So entfällt der Handgriff bei Angeboten, zu
+denen du ohnehin immer Ja sagen würdest, und die größeren oder
+interessanteren bearbeitest du weiter selbst.
 
-Du findest es als Block **Angebote automatisch annehmen** oben im Tab
-**Angebote**, über der Liste der offenen Angebote. Es ist nicht der
-Tab **Auto-Angebote**: Der schickt Angebote *an* Leute, die deine
-Vinted-Artikel geliked haben, siehe
-[Angebote senden](/docs/automate/send-offers).
+Anfangs ist kein Marktplatz angehakt, hake also die an, die abgedeckt sein
+sollen. eBay-Angebote werden höchstens einmal pro Stunde geprüft, egal
+welches Intervall du wählst. Gewerbliche Verkäufer können außerdem bei jedem
+eBay-Angebot im Editor unter [Meine Anzeigen](/docs/inventory/listings)
+einen Preis für die automatische Annahme festlegen.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zur
-Entscheidungslogik (Prozentsatz vom Listenpreis und
-Preisuntergrenze), zur Einrichtung, dazu, warum die Marktplatz-Tabs
-offen bleiben müssen, zum Status und zu den zuletzt angenommenen
-Angeboten, zu den Kompromissen, zu dem, was die Funktion nicht tut,
-und zu den Abostufen findest du in der
-[englischen Version](/docs/automate/auto-offers).
-</Callout>
+## Wo du es findest
 
-## Voreinstellungen
+Du findest es im Tab **Angebote**. Klicke in der Symbolleiste über den
+Angeboten auf **Auto-Annahme**, um das Fenster **Angebote automatisch
+annehmen** zu öffnen. Darin stehen die Regel, der Ein/Aus-Button und der
+Status.
 
-Schwelle, Preisuntergrenze, Plattformen und Prüfintervall lassen sich
-auf einmal aus einer Voreinstellung übernehmen (**Standard**: 90 %,
-keine Untergrenze, beide Plattformen, alle 15 Minuten;
-**Vorsichtig**: 95 %, alle 30 Minuten), und du kannst eigene
-speichern. Der Ein/Aus-Schalter ist nie Teil einer Voreinstellung.
-Wie Voreinstellungen funktionieren und synchronisiert werden, steht
-unter [Angebote](/docs/buyers/offers).
+Es ist nicht der Tab **Auto-Angebote**. Der schickt Angebote *an* Leute, die
+deine Vinted-Artikel geliked haben oder deine eBay-Angebote beobachten, und
+wird unter [Angebote senden](/docs/automate/send-offers) erklärt.
+
+## Wie entschieden wird
+
+Ein Angebot wird nur angenommen, wenn es beide Prüfungen besteht:
+
+1. Das Angebot erreicht mindestens den gewählten Prozentsatz des
+   Listenpreises.
+2. Das Angebot liegt auf oder über deiner Preisuntergrenze (falls du eine
+   gesetzt hast).
+
+Scheitert eine der beiden, bleibt das Angebot liegen und du bearbeitest es
+selbst. Beide Prüfungen gelten für jedes Angebot einzeln, ein Shop mit
+gemischten Preisen verhält sich also richtig. Bei einem eBay-Angebot über
+mehr als ein Stück eines Artikels wird das Angebot mit dem Listenpreis für
+genau diese Menge verglichen.
+
+## Einrichten
+
+1. Klicke im Tab **Angebote** auf **Auto-Annahme**, um das Fenster zu
+   öffnen. Du kannst die Regel einrichten, bevor du etwas einschaltest.
+2. Gib neben **Mindestangebot** einen Prozentsatz des Listenpreises ein. 90
+   bedeutet zum Beispiel „nimm jedes Angebot ab 90 % des Preises an“. Du
+   kannst zwischen 50 und 100 wählen.
+3. Gib neben **Preisuntergrenze** optional einen Mindestpreis ein. 5 £
+   bedeutet zum Beispiel „ignoriere alles unter 5 £, egal wie hoch der
+   Prozentsatz ist“. Bei 0 gibt es keine Untergrenze.
+4. **Marktplätze** - hake Depop, Vinted und eBay nach Wunsch an. Für jeden
+   angehakten gilt dieselbe Regel.
+5. **Prüfen alle** - wie oft geprüft wird: alle 5, 10, 15 oder 30 Minuten
+   oder jede 1 Stunde (Standard sind 10 Minuten).
+6. Klicke unten im Fenster auf **Starten**, um die automatische Annahme
+   einzuschalten. Daneben zeigt das Fenster **an** oder **aus**. Solange sie
+   läuft, heißt der Button **Stopp**. Ein Klick darauf schaltet sie aus.
+
+Beim Einschalten läuft sofort eine Prüfung, du musst also nicht ein ganzes
+Intervall warten, um zu sehen, dass es funktioniert. **Starten** bleibt
+ausgegraut, bis ein Marktplatz angehakt ist, und das Fenster zeigt **Wähle
+eine Plattform für automatisches Annehmen.** Änderst du die Regel, während
+sie läuft, gilt die Änderung ab der nächsten Prüfung.
+
+Die Schritte 2 bis 5 lassen sich auf einmal aus einer Voreinstellung
+ausfüllen (**Standard**: 90 %, keine Untergrenze, alle 10 Minuten, kein
+Marktplatz angehakt; **Vorsichtig**: 95 %, alle 30 Minuten), und du kannst
+eigene speichern. Ob die automatische Annahme läuft, ist nie Teil einer
+Voreinstellung. Wie Voreinstellungen funktionieren und synchronisiert
+werden, steht unter [Angebote](/docs/buyers/offers).
+
+## Marktplatz geöffnet lassen
+
+Die Prüfungen laufen im Hintergrund, solange Chrome geöffnet ist, auch bei
+geschlossenem Panel. SaleLinx liest und bestätigt Angebote über deine
+angemeldeten Marktplatz-Tabs, lass also für die angehakten Plattformen einen
+Depop-Tab und einen Vinted-Tab offen. eBay braucht keinen offenen Tab. Ist
+ein Marktplatz nicht erreichbar, findet diese Prüfung dort nichts und
+versucht es im nächsten Intervall erneut. Die anderen werden trotzdem
+geprüft. Das angemeldete Depop- oder Vinted-Konto muss das sein, das du mit
+SaleLinx verknüpft hast.
+
+Auf Vinted schaut jede Prüfung in die Unterhaltungen der letzten 7 Tage.
+
+## Status und letzte Annahmen
+
+Sobald die automatische Annahme läuft, zeigt das Fenster:
+
+- **Letzte Ausführung** - wann die letzte Prüfung fertig war und wie viele
+  Angebote sie angenommen hat, oder **Wird geprüft…**, während eine Prüfung
+  läuft.
+- **Nächste Ausführung** - ein Countdown bis zur nächsten Prüfung.
+- **Kürzlich angenommen** - die fünf neuesten Angebote, die SaleLinx für
+  dich angenommen hat, mit Marktplatz, Artikel, Preis und Zeitpunkt, damit du
+  die Entscheidungen stichprobenartig kontrollieren kannst.
+
+## Abwägungen
+
+Die automatische Annahme nimmt manchmal Angebote an, bei denen du ein
+Gegenangebot gemacht hättest. Setz die Schwelle lieber vorsichtig; 90 % ist
+ein vernünftiger Standard. Stellst du 70 % ein, nimmst du automatisch
+Lockangebote an, die du noch um ein paar Pfund hättest hochhandeln können.
+
+Bei Shops mit gemischten Preisen ist die Preisuntergrenze der sicherere
+Hebel. Eine Schwelle von 90 % nimmt bei einem Artikel für 5 £ immer noch
+4,50 £ an; eine Untergrenze von 5 £ verhindert das.
+
+## Was es nicht macht
+
+- **Keine Gegenangebote** - es nimmt nur an. Für ein Gegenangebot braucht es
+  dein Urteil, wie weit du runtergehst.
+- **Kein Ablehnen** - Angebote unter der Schwelle bleiben für dich in der
+  offenen Liste. Unbeantwortete Angebote lassen die Marktplätze nach ihren
+  eigenen Fristen ablaufen.
+- **Keine bereits beantworteten Angebote** - es schaut nur auf offene
+  Angebote und überspringt eines, das du gerade selbst beantwortet hast.
+
+## Tipps
+
+- Beginne mit der Voreinstellung **Vorsichtig** und senke den Prozentsatz,
+  nachdem du **Kürzlich angenommen** ein paar Tage geprüft hast.
+- Setze eine Preisuntergrenze, wenn du Günstiges neben Teurem verkaufst.
+- Lass je einen angemeldeten Depop- und Vinted-Tab offen, solange Chrome
+  läuft, sonst finden diese Prüfungen nichts.
+
+## Tarif und Zugriff
+
+**Angebote automatisch annehmen** ist in **Pro und Business** enthalten. In
+Basis, Starter und der kostenlosen Testphase fordert dich die Bedienung im
+Fenster zum Upgrade auf. In Starter und der Testphase kannst du Angebote
+trotzdem auf jeder Karte annehmen, ablehnen und mit einem Gegenangebot
+beantworten. Enthält dein Tarif die Funktion nicht mehr oder meldest du dich
+ab, schaltet sich die automatische Annahme bei der nächsten Prüfung selbst
+aus.
+
+## Nächste Schritte
+
+- [Angebote](/docs/buyers/offers) - der manuelle Posteingang für Angebote
+  unter deiner Schwelle.
+- [Preissenkungen](/docs/automate/price-drops) - senke Preise, damit
+  niedrigere Angebote gar nicht erst kommen.
+- [Angebote senden](/docs/automate/send-offers) - mach Leuten Angebote, die
+  deine Vinted-Artikel geliked haben oder deine eBay-Angebote beobachten.

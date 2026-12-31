@@ -4,32 +4,190 @@ export const metadata = {
     'Plane prozentuale Preissenkungen für veraltete Anzeigen, damit sie in der Suche sichtbar bleiben und langsamer Bestand sich bewegt.',
   category: 'automate',
   slug: 'price-drops',
-  order: 5,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['markdown', 'preis', 'automatisierung'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Preissenkungen
 
-**Preissenkungen** senkt den Preis der Anzeigen, die du dafür
-ausgewählt hast, nach einem Zeitplan, den du je Artikel festlegst. So
-bewegt sich langsamer Bestand, ohne dass du daran denken musst, und
-der Preis fällt nie unter die Untergrenze, die du wählst.
+**Preissenkungen** senkt den Preis der Anzeigen, die du dafür ausgewählt
+hast, nach einem Zeitplan, den du je Artikel festlegst. So bewegt sich
+langsamer Bestand, ohne dass du daran denken musst, und der Preis fällt nie
+unter die Untergrenze, die du wählst.
 
-Die Senkungen sind kumulativ, nicht zusammengesetzt: Jede Stufe zieht
-denselben Prozentsatz vom ursprünglichen Preis ab. Bei 10 % pro
-Zyklus fällt ein Artikel für 30 £ also auf 27 £, dann auf 24 £, dann
-auf 21 £. Die Funktion arbeitet mit aktiven Anzeigen, die du in der
-Cloud gespeichert hast.
+Preissenkungen funktioniert mit Anzeigen auf Depop, Vinted und eBay.
+eBay-Auktionen lässt es aus, weil der Preis einer Auktion das aktuelle Gebot
+ist, ebenso eBay-Angebote mit Varianten.
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zur Berechnung,
-dazu, welche Anzeigen du verfolgen kannst, zur Einrichtung (Regel je
-Anzeige, Sammelbearbeitung, **Preissenkungen ausführen**), zum
-Zeitplan der Senkungen, dazu, wann Senkungen laufen und was
-übersprungen wird, zum **Verlauf**, zum Beenden und zu den Abostufen
-findest du in der
-[englischen Version](/docs/automate/price-drops).
-</Callout>
+## So wird gerechnet
+
+Die Senkungen sind **kumulativ**, nicht zusammengesetzt. Stufe N zielt auf:
+
+```
+neuer_preis = ursprünglicher_preis × (1 − N × prozent / 100)
+```
+
+Bei 10 % pro Zyklus fällt ein Artikel für 30 £ also so:
+
+- Zyklus 1: 30 £ &rarr; 27 £ (10 % unter Originalpreis)
+- Zyklus 2: 27 £ &rarr; 24 £ (20 % unter Originalpreis)
+- Zyklus 3: 24 £ &rarr; 21 £ (30 % unter Originalpreis)
+- ...
+
+Der Prozentsatz bezieht sich immer auf „N % des ursprünglichen Preises“, nie
+auf den aktuellen Preis. Der Betrag pro Zyklus bleibt also gleich, statt mit
+jeder Runde kleiner zu werden. Als ursprünglicher Preis zählt der, den die
+Anzeige bei ihrer ersten Senkung hatte.
+
+Würde eine Senkung den Preis unter den **Mindestpreis** des Artikels
+drücken, wird stattdessen der Mindestpreis gesetzt. Liegt ein Artikel auf
+seinem Mindestpreis, hören die Senkungen auf. Ohne Mindestpreis hören sie
+auf, wenn der kumulierte Prozentsatz 100 % erreicht.
+
+## Welche Anzeigen du verfolgen kannst
+
+Preissenkungen arbeitet mit den Anzeigen, die du in der Cloud gespeichert
+hast. Nur aktive, in der Cloud gespeicherte Anzeigen erscheinen unter
+**Verfügbare Anzeigen**. Um die übrigen zu speichern, klicke auf **In der
+Cloud speichern** (der Button zeigt, wie viele der Anzeigen in deinen
+Filtern noch nicht gespeichert sind). Das Fenster **In der Cloud speichern**
+listet sie auf, alle angehakt: Entferne den Haken bei denen, die du nicht
+speichern willst, und speichere dann. Du kannst Anzeigen auch in **Meine
+Anzeigen** speichern. Siehe
+[Cloud-Synchronisation](/docs/inventory/cloud-sync).
+
+eBay-Auktionen erscheinen ausgegraut mit „Auktionen können keine
+Preissenkungen nutzen“.
+
+## Einrichten
+
+Im Tab **Preissenkungen**:
+
+1. Hake unter **Verfügbare Anzeigen** die gewünschten an und klicke auf
+   **Auswahl hinzufügen**, oder klicke bei einer einzelnen Zeile auf
+   **Hinzufügen**. Suchfeld, Marktplatzfilter und Altersfilter helfen dir,
+   alte Ware zu finden. Hinzugefügte Anzeigen wandern zu **Verfolgte
+   Anzeigen**.
+2. Jede verfolgte Anzeige hat ihre eigene Regel, als Satz geschrieben, den du
+   direkt bearbeitest: **Senken um** (ein Prozentsatz) **alle** (eine Anzahl
+   von) **Tage** **bis auf** (ein Mindestpreis) **gerechnet ab**
+   **Anzeigenalter** oder **Jetzt**.
+   - Der Prozentsatz liegt bei 1 bis 90 pro Zyklus.
+   - Die Tage zwischen zwei Senkungen liegen bei 1 bis 180. So alt muss die
+     Anzeige außerdem sein (gezählt ab dem Startpunkt), bevor die erste
+     Senkung kommt.
+   - Der Mindestpreis ist optional. Leer heißt kein Mindestpreis.
+   - **Anzeigenalter** zählt ab dem Erstellen der Anzeige, ein Artikel, der
+     älter als sein Intervall ist, ist also sofort fällig. **Jetzt** zählt ab
+     dem Moment deines Klicks, die erste Senkung wartet also ein volles
+     Intervall.
+3. Schalte oben im Tab **Preissenkungen ausführen** ein und wähle unter
+   **Prüfintervall**, wie oft SaleLinx nach fälligen Senkungen schaut: 12
+   Std., 24 Std. (1 Tag), 48 Std. (2 Tage), 3 Tage, 7 Tage oder 14 Tage.
+   Standard sind 24 Std.
+
+Neu hinzugefügte Anzeigen starten mit 15 % alle 3 Tage, einem Mindestpreis
+beim halben aktuellen Preis, gerechnet ab dem Anzeigenalter. Passt dir das
+nicht, ändere es vor der nächsten Prüfung.
+
+Um mehrere Artikel auf einmal zu ändern, hake sie unter **Verfolgte
+Anzeigen** an und klicke auf **Sammelbearbeitung**. Fülle nur die Felder aus,
+die du ändern willst (Rabatt, wie oft, Mindestpreis, Beginnen ab), und
+klicke auf **Anwenden**; was leer bleibt, bleibt bei jedem Artikel wie es
+ist.
+
+## Der Senkungsplan
+
+Unter jeder verfolgten Anzeige zeigt eine Reihe von Preisstufen, was
+passieren wird: den aktuellen Preis (**Jetzt**), dann jede kommende Senkung
+mit Datum, bis **Minimum**, wenn der Mindestpreis sie stoppt. Gezeigt werden
+bis zu 12 Senkungen. Darüber stehen in der Zeile der Anzeige ihr Preis, wie
+viele Tage sie schon aktiv ist, wie viele Senkungen es bisher gab und wann
+die nächste fällig ist.
+
+## Wann Senkungen laufen
+
+Ist **Preissenkungen ausführen** an, prüft SaleLinx deine verfolgten
+Anzeigen im gewählten Intervall; die erste Prüfung kommt ein Intervall nach
+dem Einschalten. **Nächster Lauf** zeigt, wann die nächste Prüfung ist, und
+**Jetzt ausführen** startet sofort eine.
+
+Bei Depop und Vinted nutzt jede Prüfung die Preise und Status, die SaleLinx
+zuletzt synchronisiert hat, statt den Marktplatz erneut zu fragen.
+eBay-Angebote werden vor einer Senkung neu von eBay gelesen. Schlägt das
+fehl oder ist eBay in den **Einstellungen** ausgeschaltet, werden in diesem
+Lauf keine eBay-Preise geändert. Für jede verfolgte Anzeige gilt:
+
+- Sie wird übersprungen, wenn sie verkauft oder nicht mehr aktiv ist.
+- Sie wird übersprungen, wenn ihr Intervall seit der letzten Senkung noch
+  nicht um ist (oder, ohne bisherige Senkung, seit ihrem Startpunkt).
+- Sie wird übersprungen, wenn sie schon auf ihrem Mindestpreis liegt.
+- Eine Depop-Anzeige in einem Depop-Sale wird übersprungen, weil eine
+  Preisänderung den Sale beenden würde.
+- Andernfalls wird der neue Preis auf dem Marktplatz gesetzt.
+
+Höchstens eine Senkung pro Artikel und Lauf. Ein Artikel, der seit 60 Tagen
+dabei ist und ein Intervall von 14 Tagen hat, wird beim nächsten Lauf einmal
+gesenkt. Er holt nicht mit 4 Senkungen hintereinander auf. Ein Lauf ändert
+höchstens 50 eBay-Preise; der Rest wartet auf den nächsten.
+
+Eine Senkung setzt immer einen Preis unter dem, den SaleLinx zuletzt
+synchronisiert hat. Senkst du einen Preis von Hand auf dem Marktplatz, lass
+SaleLinx vor der nächsten Prüfung deine Anzeigen synchronisieren (öffne das
+Panel auf Depop oder Vinted), damit eine Senkung nie vom alten, höheren
+Preis berechnet wird.
+
+Lass für die verfolgten Anzeigen einen Depop- oder Vinted-Tab offen, denn
+SaleLinx ändert die Preise über diese Tabs. eBay braucht keinen offenen Tab.
+Läuft zum Prüfzeitpunkt ein anderer SaleLinx-Auftrag, wird es alle 5
+Minuten noch bis zu 3 Mal versucht und dann auf die nächste geplante Prüfung
+gewartet.
+
+## Verlauf
+
+Klicke auf **Verlauf**, um **Letzte Preissenkungen** zu öffnen, ein
+Protokoll der letzten 500 Preisänderungen, die SaleLinx durchgeführt oder
+versucht hat: welche Anzeige, welcher Marktplatz, Preis vorher und nachher,
+Prozentsatz und Zeitpunkt. Eine fehlgeschlagene Änderung (etwa weil die
+Anzeige nicht mehr da ist) ist mit dem Fehler markiert.
+
+**Verlauf löschen** leert das Protokoll, ohne die verfolgten Artikel zu
+berühren.
+
+## Senkungen für einen Artikel stoppen
+
+Klicke bei einer verfolgten Anzeige auf das &times; (**Verfolgung beenden**)
+oder hake mehrere an und klicke auf **Auswahl entfernen**. Die Anzeige geht
+zurück zu **Verfügbare Anzeigen**, und es gibt keine weiteren Senkungen.
+Bereits erfolgte Senkungen bleiben; die Anzeige bewegt sich einfach nicht
+mehr. Fügst du sie später wieder hinzu, beginnt ein neuer Zeitplan vom dann
+geltenden Preis.
+
+Um alles auf einmal zu stoppen, schalte **Preissenkungen ausführen** aus.
+Das bricht auch einen wartenden oder laufenden Lauf ab.
+
+## Tipps
+
+- Setz jeden Mindestpreis so, dass du zu ihm noch gern verkaufst, unter
+  Berücksichtigung deines Einkaufspreises.
+- Wähl bei älteren Anzeigen **Jetzt**, wenn sie nicht schon bei der ersten
+  Prüfung günstiger werden sollen.
+- Stell das **Prüfintervall** nicht länger als deine kürzeste Anzahl von
+  Tagen ein. Eine wöchentliche Prüfung kann einen Artikel nicht alle 3 Tage
+  senken.
+- Schau ab und zu im **Verlauf** nach fehlgeschlagenen Änderungen.
+
+## Tarif und Zugriff
+
+Preissenkungen gibt es **nur in Business**. Pro enthält sie nicht.
+
+## Nächste Schritte
+
+- [Lagerhüter](/docs/automate/dead-stock) - finde die Anzeigen, die für
+  Preissenkungen infrage kommen.
+- [Cloud-Synchronisation](/docs/inventory/cloud-sync) - speichere die
+  Anzeigen, die du verfolgen willst, in der Cloud.
+- [Aktualisieren](/docs/inventory/refresh) - die sanftere Alternative für
+  Artikel, deren Preis du nicht senken willst.

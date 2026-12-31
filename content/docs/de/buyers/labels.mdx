@@ -1,36 +1,369 @@
 export const metadata = {
   title: 'Etiketten',
   description:
-    'Drucke gesammelte PDF-Versandetiketten für verkaufte Depop- und Vinted-Bestellungen oder schick sie per E-Mail, verwalte Bestellungen, gib Bewertungen ab.',
+    'Drucke oder maile gesammelte PDF-Etiketten für Depop, Vinted und eBay, verwalte Bestellungen und gib Vinted-Bewertungen ab.',
   category: 'buyers',
   slug: 'labels',
-  order: 3,
-  updated: '2026-10-16',
-  tags: ['versand', 'etiketten', 'pdf', 'bewertungen'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['versand', 'etiketten', 'pdf', 'bewertungen', 'depop', 'vinted', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Etiketten
 
-Der Tab **Etiketten** sammelt deine verkauften Bestellungen von Depop
-und Vinted und macht aus den Etiketten, die du auswählst, ein PDF,
-das du drucken oder per E-Mail verschicken kannst. So musst du nicht
-jede Bestellung auf dem Marktplatz öffnen und Etiketten einzeln
-speichern.
+Der Tab **Etiketten** sammelt deine verkauften Bestellungen von Depop,
+Vinted und eBay und macht aus den gewählten Etiketten ein PDF, das du
+drucken oder per E-Mail senden kannst, statt jede Bestellung auf dem
+Marktplatz zu öffnen und Etiketten einzeln zu speichern. Im selben Tab
+kannst du für Vinted-Bestellungen Etiketten bestellen, die Frist
+verlängern oder stornieren, für eBay-Bestellungen Etiketten kaufen und sie
+als versendet markieren und für abgeschlossene Vinted-Verkäufe
+gesammelt Bewertungen abgeben.
 
-Im selben Tab kannst du für Vinted-Bestellungen Etiketten bestellen,
-die Versandfrist verlängern oder Bestellungen stornieren, und unter
-**Abgeschlossene Bestellungen** Vinted-Bewertungen für abgeschlossene
-Verkäufe gesammelt abgeben.
+## Was er zeigt
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details dazu, was der Tab
-zeigt, zum Etikettenstatus auf jeder Karte, zum Auswählen, zum Drucken
-mit **Etiketten drucken**, zu QR oder PDF bei Depop, zum Bestellen
-eines Vinted-Etiketts, zum Verwalten von Vinted-Bestellungen
-(verlängern, stornieren, Käufer anschreiben), zum E-Mail-Versand mit
-**Per E-Mail senden**, zu Vinted-Bewertungen und zu den Abostufen
-findest du in der
-[englischen Version](/docs/buyers/labels).
-</Callout>
+Der Tab hat zwei Listen:
+
+1. Oben die zu versendenden Bestellungen: Depop-Verkäufe, die auf den
+   Versand warten, Vinted-Verkäufe, die du noch verschicken musst, und
+   eBay-Bestellungen, die auf den Versand warten. eBay-Bestellungen
+   erscheinen, sobald eBay verknüpft und unter **Einstellungen &rarr;
+   Marktplätze** eingeschaltet ist.
+2. Darunter **Abgeschlossene Bestellungen**: abgeschlossene
+   Vinted-Verkäufe, die du noch bewerten kannst. Siehe weiter unten
+   Vinted-Bewertungen.
+
+Jede Bestellkarte zeigt Foto und Titel des Artikels, den Käufer, den
+Preis, wie lange der Verkauf her ist und den Versanddienst. Bestellungen
+mit mehreren Artikeln listen jeden darunter auf. Vinted-Bestellungen
+zeigen außerdem einen Countdown bis zur Versandfrist, geschätzt als fünf
+Werktage ab dem Verkauf, der zu **Überfällig** wird, sobald sie abläuft.
+eBay-Bestellungen zeigen denselben Countdown mit dem eigenen
+Versanddatum von eBay.
+
+Über der Liste:
+
+- Plattform-Chips (Alle, Depop, Vinted und eBay) mit je einer Anzahl.
+- Ein Auswahlfeld für den Versanddienst (standardmäßig **Alle
+  Versanddienste**), das das Logo jedes Dienstes und die Anzahl seiner
+  Bestellungen zeigt, sodass du vor einer Abgaberunde nur den Stapel von
+  Evri aufrufen kannst.
+- Ein Suchfeld, das Artikeltitel oder Käufer findet.
+- Der Aktualisieren-Button.
+
+Die Liste zeigt 20 Bestellungen pro Seite, oder 50 oder 100, wenn du das
+änderst. Ein Wechsel des Plattform- oder Versandfilters, der Seite oder
+der Seitengröße hebt deine Auswahl auf.
+
+Die Karte **Ausstehende Auszahlung** addiert den Preis der noch zu
+versendenden Bestellungen in der aktuellen Ansicht, je Währung,
+aufgeteilt nach Marktplatz, wenn mehr als einer Bestellungen hat.
+
+Der Tab prüft deine 24 neuesten Depop-Verkäufe, deine 100 neuesten
+Vinted-Verkäufe und deine eBay-Bestellungen der letzten 30 Tage. Eine
+eBay-Bestellung bleibt nach dem Kauf des Etiketts in der Liste, damit du
+es noch drucken kannst, bis sie zugestellt ist.
+
+Depop lässt verkaufte Bestellungen unbegrenzt als auf Versand wartend
+stehen. Bestellungen mit abgelaufenem Etikett werden deshalb
+ausgeblendet, statt ein Etikett anzubieten, das sich nicht mehr scannen
+lässt.
+
+### Laden
+
+Die Details der Vinted-Bestellungen werden einzeln geladen. Eine
+Fortschrittszeile zählt sie mit („Bestelldetails 3 von 8 werden
+geladen“), und noch wartende Karten zeigen **Details werden geladen**.
+Kehrst du zum Tab zurück, zeigt er sofort die letzte Liste und
+aktualisiert sie im Hintergrund. Klicke auf den Aktualisieren-Button, um
+alles neu zu laden.
+
+## Etikettstatus auf jeder Karte
+
+- **Etikett bereit**: Das Etikett kann gedruckt werden. Wähle die Karte
+  aus.
+- **QR**: Das Etikett gibt es nur als QR-Code. Es wird als QR-Zettel
+  gedruckt, den du an der Abgabestelle zeigen kannst.
+- Umschalter **PDF / QR** (Depop): Der Versanddienst bietet beides an.
+  Siehe unten QR oder PDF.
+- **Etikett erforderlich** bei einer Vinted-Bestellung: Es wurde noch
+  kein Etikett bestellt. Siehe unten Ein Vinted-Etikett bestellen.
+- **Etikett erforderlich** bei einer Depop-Bestellung: Erstelle das
+  Etikett auf Depop. Für Depop-Bestellungen gibt es in SaleLinx keinen
+  Button zum Bestellen. Sobald das Etikett existiert, aktualisiere den
+  Tab.
+- **Etikett erforderlich** bei einer eBay-Bestellung: Klicke auf
+  **Etikett holen**. Siehe unten eBay-Etiketten.
+
+## Bestellungen auswählen
+
+Klicke auf eine Karte oder ihr Kästchen, um sie auszuwählen. Ein erneuter
+Klick hebt die Auswahl auf. Nur Karten mit fertigem Etikett lassen sich
+zum Drucken auswählen. Die Werkzeugleiste zeigt, wie viele ausgewählt
+sind.
+
+**Fertige Etiketten auswählen** wählt jede Bestellung mit fertigem Etikett
+auf der aktuellen Seite aus, unter Beachtung der Filter und der Suche,
+sodass du den Versand eines Tages in einer Auswahl erledigen kannst.
+
+## Etiketten drucken
+
+Klicke mit einer oder mehreren ausgewählten Karten auf **Etiketten
+drucken**. SaleLinx:
+
+1. Lädt jedes Etikett vom Marktplatz herunter.
+2. Fügt sie zu einem PDF zusammen, in der Reihenfolge, in der sie im Tab
+   erscheinen.
+3. Öffnet das PDF in einem neuen Tab im PDF-Betrachter von Chrome, wo du
+   es drucken kannst.
+
+Nichts wird in deinem Download-Ordner gespeichert. Nutze den
+Download-Button des Betrachters, wenn du eine Kopie willst. Das PDF wird
+nach Datum und Anzahl der Etiketten benannt, etwa
+`labels-13-Oct-2026-3`.
+
+Lässt sich ein Etikett nicht herunterladen, lässt SaleLinx es weg und
+fügt den Rest zusammen. Vergleiche also die Seitenzahl mit deiner
+Auswahl.
+
+Beim ersten Drucken oder Senden eines Depop-Etiketts fragt ein Fenster
+**Depop-Etiketten herunterladen**, ob SaleLinx deine
+Depop-Versandetiketten lesen darf. Klicke auf **Erlauben** und erlaube es
+dann in der Abfrage, die Chrome zeigt. Das ist nur einmal nötig. Erlaubst
+du es nicht, werden die Depop-Etiketten weggelassen und der Rest
+zusammengefügt.
+
+Etiketten von Vinted und eBay, die auf einem ganzen Blatt kommen, werden
+auf das Etikett selbst zugeschnitten, damit du kein Papier verschwendest.
+
+eBay-Etiketten werden über deinen eBay-Tab heruntergeladen. Ist beim
+Drucken oder Senden keiner offen, bittet dich zuerst ein Pop-up, ihn zu
+öffnen.
+
+## QR oder PDF (Depop)
+
+Depop bietet manche Versanddienste sowohl als QR-Code als auch als PDF an.
+Bei diesen Bestellungen zeigt die Karte den Umschalter **PDF / QR**. Wähle,
+was deine Abgabestelle annimmt: Manche scannen einen Code, statt ein
+gedrucktes Etikett zu nehmen.
+
+Enthält deine Auswahl mehr als eine solche Bestellung, erscheint in der
+Werkzeugleiste ein zweiter Umschalter **PDF / QR**, der alle auf einmal
+setzt, sodass du nicht jede Karte umschalten musst. Er zeigt nur dann QR,
+wenn jede schon auf QR steht. Sonst zeigt er PDF, und ein Klick auf eine
+der beiden Seiten setzt die ganze Auswahl.
+
+## Ein Vinted-Etikett bestellen
+
+Bei Vinted-Bestellungen, die noch ein Etikett brauchen, zeigt die Karte
+einen Button **PDF**, einen Button **QR** oder beide, je nachdem, was der
+Versanddienst anbietet. Klicke auf einen, und SaleLinx bestellt diesen
+Etikettentyp bei Vinted. Ein Hinweis **Etikett bestellt** bestätigt es.
+
+Vinted aktualisiert die Bestellung nicht immer sofort. Die Karte kann also
+auf **Etikett erforderlich** bleiben und lässt sich erst zum Drucken
+auswählen, wenn Vinted die Bestellung weiterführt. Klicke später auf den
+Aktualisieren-Button oder hole das Etikett in der Bestellung auf Vinted.
+Drückst du bei einer Bestellung, die schon ein Etikett hat, erneut auf
+**PDF** oder **QR**, warnt SaleLinx **Etikett bereits bestellt** und
+bestellt nur dann ein weiteres, wenn du auf **Erneut bestellen** klickst.
+Tu das nur, wenn du den Etikettentyp wechseln wolltest.
+
+Hat Vinted deine Adresse nicht, siehst du stattdessen **Adresse bei Vinted
+hinzufügen**: Vinted braucht deine Adresse und Telefonnummer, um ein
+Etikett zu erstellen. Trage sie in deinen Vinted-Einstellungen ein und
+versuche es erneut.
+
+## eBay-Etiketten
+
+eBay-Bestellungen, die noch ein Etikett brauchen, haben einen Button
+**Etikett holen**. Er öffnet **eBay-Versandetikett**, das die
+Versandarten, die eBay für dein Paket anbietet, mit Preisen zeigt:
+
+1. Wähle die **Paketgröße** (**Brief**, **Großbrief**, **Kleines Paket**,
+   **Mittleres Paket** oder **Großes Paket**; anfangs steht sie auf
+   **Kleines Paket**) und gib **Gewicht (g)** ein. SaleLinx merkt sich
+   beides für diese Bestellung.
+2. Das Fenster zeigt, was der Käufer für den Versand bezahlt hat, und dann
+   die Versandarten, die das Paket annehmen, zuerst die Wahl des Käufers
+   (markiert als **Vom Käufer gewählt**), danach die günstigste. Fünf sind
+   anfangs zu sehen; **Alle anzeigen** listet den Rest auf, und
+   **Versandart suchen** grenzt sie ein. Kostet eine Versandart mehr, als
+   der Käufer bezahlt hat, sagt das Fenster, um wie viel.
+3. Wähle eine Versandart und klicke auf **Etikett kaufen** (der Button
+   zeigt den Preis). eBay berechnet dir das Etikett, nicht SaleLinx.
+
+Nach dem Kauf erscheint der Hinweis **Etikett gekauft**, und die
+Bestellung kann aus der Liste mit **Etiketten drucken** gedruckt werden.
+Will eBay, dass du die Zahlung bestätigst, sagt das Fenster das, und dir
+wurde noch nichts berechnet. Klicke auf **eBay öffnen**, bestätige dort und
+aktualisiere dann den Tab.
+
+**Als versendet markieren** im selben Fenster teilt eBay und dem Käufer
+mit, dass die Bestellung unterwegs ist. Trage **Versanddienst** und
+**Sendungsnummer (optional)** ein, wenn du sie hast.
+
+Preise abrufen, ein Etikett kaufen und drucken läuft über dein eBay-Konto
+im Browser. Lass also einen Tab auf deiner eBay-Seite offen und angemeldet.
+
+## Bestellungen verwalten
+
+### Die Versandfrist verlängern
+
+**Verlängern** erscheint bei Vinted-Bestellungen, die auf den Versand
+warten, vor oder nach dem Bestellen des Etiketts. Es öffnet
+**Versandfrist verlängern**, wo du deine aktuelle Frist und die
+Verlängerungen siehst, die Vinted anbietet, jeweils mit dem neuen Datum.
+Wähle eine, passe bei Bedarf den **Grund für den Käufer** an und klicke
+auf **Verlängern**. Manche Bestellungen lassen sich nicht verlängern, und
+das Fenster sagt es.
+
+Der Grund beginnt mit deinem **Standardgrund für Verlängerung**, den du in
+den Bewertungseinstellungen festlegst (siehe unten Die Nachricht
+einrichten). Ab Werk lautet er: „Hi! Sorry for the delay, I need a bit
+more time to post this. Thanks for your patience!“
+
+### Eine Bestellung stornieren
+
+Noch nicht versendete Vinted- und eBay-Bestellungen haben einen
+Stornieren-Button. Er öffnet **Diese Bestellung stornieren?**, wo du einen
+der Stornierungsgründe des Marktplatzes wählst. Bei manchen Gründen von
+Vinted kannst du eine Notiz für den Käufer ergänzen. Klicke auf
+**Bestellung stornieren**, um zu bestätigen, oder auf **Bestellung
+behalten**, um zurückzugehen. Der Käufer wird benachrichtigt und erstattet.
+Für Depop-Bestellungen ist das Stornieren nicht verfügbar.
+
+Eine eBay-Stornierung wartet auf die Bestätigung von eBay. Bis dahin zeigt
+die Karte **Stornierung ausstehend**: Verschicke den Artikel nicht.
+
+### Dem Käufer schreiben
+
+Die meisten Karten haben einen Button **Nachricht**, der den Chat des
+Käufers im Tab [Nachrichten](/docs/buyers/messages) öffnet.
+Vinted-Bestellungen öffnen genau diese Unterhaltung. Depop-Bestellungen
+werden über Artikel und Käufer zugeordnet. Wird der Chat nicht gefunden,
+sagt SaleLinx **Kein Chat gefunden** und schlägt in Nachrichten einen
+längeren Zeitraum vor.
+
+## Etiketten per E-Mail senden
+
+Manchmal brauchst du die Etiketten auf einem anderen Gerät (deinem Handy
+zum Drucken in der Postfiliale oder dem Computer einer Person, die dir
+hilft). Wähle deine Bestellungen aus und klicke auf **Per E-Mail senden**.
+
+Das Fenster **Versandetiketten per E-Mail senden** fragt, wohin sie gehen
+sollen. Trage unter **An** eine beliebige Adresse ein: deine, die eines
+Copyshops oder die einer Hilfe. Hake **Diese Adresse merken** an, damit
+sie beim nächsten Mal vorausgefüllt ist. Klicke auf **E-Mail senden**, und
+SaleLinx schickt das zusammengefügte PDF als Anhang. Betreff und Text sind
+fest vorgegeben.
+
+Du kannst bis zu 15 Etiketten-E-Mails pro Tag senden. Ist das Limit
+erreicht, sagt das Fenster es, und du kannst am nächsten Tag (UTC) wieder
+senden.
+
+Ist der E-Mail-Dienst nicht verfügbar, lädt SaleLinx das PDF herunter und
+öffnet dein E-Mail-Programm mit einer vorbereiteten Nachricht, sodass du
+die Datei selbst anhängen kannst. Schlägt das Senden aus einem anderen
+Grund fehl, zeigt das Fenster **Senden fehlgeschlagen** mit dem Grund, und
+du kannst es erneut versuchen.
+
+Per E-Mail senden ist eine Business-Funktion. Bei Pro zeigt der Button ein
+Schloss, und ein Klick öffnet den Hinweis zum Upgrade.
+
+## Vinted-Bewertungen
+
+Die Liste **Abgeschlossene Bestellungen** enthält abgeschlossene
+Vinted-Verkäufe, die du noch bewerten kannst. Jede Karte hat einen Button
+**Bewertung abgeben**. Du kannst einzeln oder gesammelt bewerten, mit
+einer optionalen Folgenachricht im Chat.
+
+Das Auswahlfeld in der Abschnittsüberschrift legt fest, wie weit
+zurückgeschaut wird, von **Letzte 7 Tage** bis **Letzte 90 Tage** (7, 14,
+30, 60 oder 90 Tage). Es beginnt bei 30 Tagen und merkt sich deine Wahl.
+
+### Welche Bestellungen erscheinen
+
+Eine verkaufte Vinted-Bestellung erscheint nur, wenn **alles** davon
+zutrifft:
+
+- Vinted markiert die Bestellung als abgeschlossen (der Käufer hat den
+  Artikel erhalten).
+- Du hast noch keine Bewertung dafür abgegeben.
+- Vinted bietet die Bewertung noch an (du bist innerhalb des
+  Bewertungszeitraums).
+
+Bestellungen, die noch unterwegs oder storniert sind, erscheinen nicht,
+du bewertest also nie eine Bestellung, die der Käufer nicht erhalten hat.
+Ist die Liste leer, steht dort, warum, zum Beispiel dass im gewählten
+Zeitraum keine abgeschlossene Bestellung eine Bewertung braucht.
+
+### Die Nachricht einrichten
+
+Klicke in der Abschnittsüberschrift auf **Bewertung**, um die
+Einstellungen zu öffnen:
+
+- **Bewertung** - 1 bis 5 Sterne. Standard ist 5.
+- **Bewertungstext** - der öffentliche Text der Bewertung. Standard ist
+  „Thank you for your purchase!“.
+- **Zusätzlich eine Nachricht im Chat senden** - ist es angehakt, schickt
+  SaleLinx dem Käufer nach der Bewertung außerdem eine private
+  Chatnachricht. Standardmäßig aus.
+- Die Folgenachricht selbst, im Feld unter dem Schalter.
+- **Standardgrund für Verlängerung** - der Text, der beim Verlängern einer
+  Versandfrist den Grund vorausfüllt.
+
+In beiden Nachrichten wird `@username` durch den Vinted-Benutzernamen des
+Käufers ersetzt. Schreibe `\@` für ein wörtliches `@`.
+
+Klicke auf **Speichern**, um deine Änderungen zu behalten.
+**Zurücksetzen** füllt das Formular mit den Standardwerten, die ebenfalls
+gespeichert werden müssen. Die Einstellungen liegen in deinem Browser und
+gelten für jede Bestellung. Eine Ausnahme je Bestellung gibt es nicht.
+
+### Ausführen
+
+Für eine einzelne Bestellung klicke auf ihrer Karte auf **Bewertung
+abgeben**. Die Karte verschwindet, sobald die Bewertung veröffentlicht
+ist.
+
+Für mehrere:
+
+1. Hake die gewünschten Bestellungen an oder nutze **Alle auswählen** in
+   der Werkzeugleiste der abgeschlossenen Bestellungen.
+2. Klicke auf **Bewertung für Auswahl**.
+3. SaleLinx veröffentlicht sie nacheinander, mit einer Pause dazwischen.
+
+Die ausgewählten Karten verlassen die Liste, sobald du den Lauf startest.
+Bricht er mittendrin ab, bringt die nächste Aktualisierung des Tabs die
+Bestellungen zurück, die keine Bewertung bekommen haben.
+
+Eine fehlgeschlagene Folgenachricht macht die Bewertung nicht rückgängig:
+Die Bestellung gilt trotzdem als erledigt. Beginnt Vinted, Anfragen
+abzulehnen oder zu drosseln, stoppt der Lauf. Prüfe, ob du noch bei Vinted
+angemeldet bist, und versuche es später erneut.
+
+## Tipps
+
+- Filtere vor dem Drucken nach Versanddienst, damit jede Abgabestelle ihr
+  eigenes PDF bekommt.
+- Vergleiche vor dem Versand die Seitenzahl mit deiner Auswahl.
+- Arbeite **überfällige** Bestellungen zuerst ab oder nutze bei Vinted
+  **Verlängern**.
+- Halte beim Drucken deine Vinted- und eBay-Tabs offen und angemeldet.
+
+## Tarif und Zugang
+
+Der Tab Etiketten ist in **Pro und Business** enthalten. Das Senden per
+E-Mail gibt es nur in **Business**. In Basis, Starter und der kostenlosen
+Testphase ist der Tab gesperrt. Den vollständigen Vergleich findest du
+unter [Preise](/pricing).
+
+## Nächste Schritte
+
+- [Nachrichten](/docs/buyers/messages) - Käufernachrichten im selben Panel
+  beantworten.
+- [Angebote](/docs/buyers/offers) - den Kreis vor dem Verkauf schließen.
+- [Restocker](/docs/automate/restocker) - Artikel, die du mehrfach
+  verkaufst, beim Verkauf neu einstellen.

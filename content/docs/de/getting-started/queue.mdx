@@ -1,44 +1,349 @@
 export const metadata = {
   title: 'Die Warteschlange',
   description:
-    'Wie SaleLinx seine Arbeit auf Depop und Vinted einreiht und taktet, um deine Konten zu schützen, und wie du sie pausierst, umsortierst, abbrichst und prüfst.',
+    'Wie SaleLinx seine Arbeit auf Depop und Vinted einreiht und taktet, und wie du sie pausierst, umsortierst, abbrichst und prüfst.',
   category: 'getting-started',
   slug: 'queue',
-  order: 4,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['warteschlange', 'taktung', 'ratenbegrenzung', 'pausen', 'pausieren'],
   marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Die Warteschlange
 
-Die meiste Arbeit, die SaleLinx auf Depop und Vinted für dich erledigt,
-läuft über die Warteschlange: Läufe aus **Wachstum**, **Aktualisieren**,
-**Neu einstellen**, **Crosslist**, **Shop-Designer**, **Preissenkungen**
-(in der Warteschlange als **Auto Markdown** aufgeführt),
-**Auto-Angebote**, CSV-Import und Massenaktionen aus **Meine Anzeigen**
-wie Bearbeiten, Löschen oder Entwürfe posten.
+Die meiste Arbeit, die SaleLinx auf Depop und Vinted für dich erledigt, läuft
+über die Warteschlange: ein Lauf nach dem anderen, mit Abständen zwischen den
+Aktionen. Schau hinein, um zu sehen, was läuft, was wartet und warum etwas
+angehalten hat.
 
-Jeder Lauf wartet, bis er dran ist, und seine Anfragen werden so
-verteilt, wie ein Mensch die Seite benutzen würde. Marktplätze
-begrenzen, wie schnell ein Konto handeln darf, und ein Konto, das
+Dazu gehören Läufe aus Wachstum, Aktualisieren, Neu einstellen, Crosslist,
+Anzeige erstellen (in der Warteschlange als **Anzeige erstellen**
+aufgeführt), Shop-Designer, Preissenkungen (in der Warteschlange als
+**Auto-Preissenkung** aufgeführt), Angebote senden, CSV-Import und
+Massenaktionen aus **Meine Anzeigen** wie Bearbeiten (**Bearbeiten**),
+Löschen oder Entwürfe posten.
+
+Marktplätze begrenzen, wie schnell ein Konto handeln darf, und ein Konto, das
 schneller ist, kann gebremst oder gesperrt werden. Die Warteschlange
-sorgt dafür, dass SaleLinx unter diesen Grenzen bleibt.
+verteilt die Arbeit, um das unwahrscheinlicher zu machen.
 
-Du findest sie unten in der linken Seitenleiste des Panels, unter
-**Einstellungen**. Darunter liegen die Buttons **Pause** (oder
-**Resume**) und **See more...**, das die vollständige Ansicht der
-Warteschlange öffnet. Das Schließen des Panels ändert nichts: Die
-Warteschlange läuft im Hintergrund weiter.
+## So funktioniert sie
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zur Funktionsweise,
-zur Statuszeile, zur großen Ansicht der Warteschlange, zum Pausieren,
-Fortsetzen und Abbrechen, zum Ändern der Reihenfolge, zu geplanten
-Pausen, dazu, was passiert, wenn ein Marktplatz bremst, zu
-Tarifgrenzen und zurückgestellten Aufgaben, dazu, warum ein
-Marktplatz-Tab offen bleiben muss, zum Schließen von Panel, Tab oder
-Browser und zu den übrigen Einträgen in der Warteschlange findest du
-in der [englischen Version](/docs/getting-started/queue).
-</Callout>
+- **Ein Lauf nach dem anderen.** Startest du drei Dinge, warten das zweite
+  und dritte, bis das erste fertig ist.
+- **Aktionen mit Abstand.** Zwischen den Aktionen liegen ein paar Sekunden,
+  am Anfang eines Laufs und je länger er dauert etwas mehr, dazu ab und zu
+  zufällig eine kurze Pause.
+- **Größere Abstände bei neuen Anzeigen.** Live-Posts und Neueinstellungen
+  liegen 30 bis 60 Sekunden auseinander, auf Vinted 90 bis 120. Andere
+  Änderungen an Vinted-Anzeigen gehen einzeln raus, mindestens 20 Sekunden
+  auseinander. Postest du viele Entwürfe auf einmal, hält SaleLinx nach je
+  10 für 5 Minuten an.
+- **Dein Computer bleibt wach.** Während ein Lauf arbeitet, verhindert
+  SaleLinx, dass der Computer in den Ruhezustand geht. Der Bildschirm kann
+  trotzdem ausgehen.
+- **Geplante Pausen.** Nach einer Weile Arbeit hält SaleLinx eine Zeit lang
+  an. Siehe unten Pausen.
+- **Depop und Vinted werden getrennt getaktet.** Eine Pause oder Bremse bei
+  einem stoppt nicht Synchronisation, Angebotsantworten oder Nachrichten beim
+  anderen. Wartende Läufe kommen trotzdem der Reihe nach dran, egal für
+  welchen Marktplatz.
+- **Keine Doppelten.** Denselben Lauf zweimal zu starten fügt keine zweite
+  Kopie hinzu.
+
+## Wo du sie findest
+
+Die Warteschlange sitzt unten in der linken Seitenleiste des Panels, unter
+**Einstellungen**. Die Überschrift **Warteschlange** zeigt, wie viele
+Aufgaben darin sind, und jede Zeile zeigt Name und Fortschritt der Aufgabe
+(zum Beispiel `12/50`). Gibt es nichts zu tun, steht dort **Keine
+Aufgaben**.
+
+Unter der Liste sind zwei Buttons: **Pause** (oder **Fortsetzen**) und
+**Mehr...**, das das vollständige Fenster der Warteschlange öffnet. Hast du
+die Seitenleiste eingeklappt, erscheinen dieselben Bedienelemente als
+Symbole für Abspielen, Pause und „Mehr“.
+
+Ganz unten sagt dir die Statuszeile, was gerade passiert:
+
+- **Bereit** - nichts läuft.
+- Die laufende Aufgabe und ihr Fortschritt, zum Beispiel **Aktualisieren
+  12/50**.
+- **Pausiert** - du hast die Warteschlange pausiert.
+- **Pause 12m** - eine geplante Pause mit den verbleibenden Minuten.
+- **Begrenzt 2m** - ein Marktplatz begrenzt Anfragen, mit der Restzeit.
+
+Anzeigen, die in einer wartenden Aufgabe stecken, bekommen in den
+Rasteransichten ein Abzeichen wie **In Warteschlange &middot; Löschen** und
+sind gesperrt, damit du keine zweite Aktion auf denselben Artikel legen
+kannst.
+
+## Das Warteschlangen-Fenster
+
+**Mehr...** öffnet eine größere Ansicht der Warteschlange. Oben stehen:
+
+- **Pause** oder **Fortsetzen** für die ganze Warteschlange.
+- **Alles löschen**, das fragt, ob nur der Verlauf gelöscht werden soll
+  (**Verlauf löschen**) oder auch alles Laufende und Wartende abgebrochen
+  wird (**Alles löschen**).
+- Eine Übersicht, wie viele Aufgaben **Läuft**, **In Warteschlange** und
+  **Zurückgestellt** sind, wie viele **Abgeschlossen**, **Fehlgeschlagen**
+  oder **Abgebrochen** sind, und jede Pause oder Begrenzung mit Restzeit.
+
+Darunter sind die Aufgaben in **Aktuell**, **Abgebrochen**,
+**Fehlgeschlagen** und **Abgeschlossen** gruppiert. Jede zeigt ihren
+Marktplatz, einen Status, einen Fortschrittsbalken und eine Detailzeile, zum
+Beispiel:
+
+- **Läuft** - „Läuft seit 3m &middot; ~2m übrig“.
+- **In Warteschlange** - „Position Nr. 2 &middot; Hinzugefügt vor 5m“.
+- **Pausiert** - „Wartet auf Fortsetzung“.
+- **Zurückgestellt** - warum die Aufgabe wartet und wann sie es erneut
+  versucht.
+- **Kurze Pause** oder **Begrenzt** - wann der Lauf weitergeht.
+- **Geplant** - die nächste geplante Auto-Aktualisierung mit Countdown.
+
+Fertige Aufgaben zeigen, wann sie endeten und wie lange sie dauerten, dazu,
+wie viele Artikel übersprungen wurden oder fehlgeschlagen sind. Eine
+fehlgeschlagene Aufgabe zeigt den Grund.
+
+Jede Gruppe zeigt zuerst fünf Aufgaben, mit einem Button für den Rest, und
+hat ihren eigenen Button **Löschen**. Das &times; an einer fertigen Aufgabe
+löscht nur diese. Das Löschen von **Aktuell** bricht alles Laufende und
+Wartende ab, deshalb wird vorher gefragt. SaleLinx behält die letzten 100
+fertigen Aufgaben.
+
+## Pausieren, fortsetzen und abbrechen
+
+**Pause** stoppt die Warteschlange. Ein Crosslist oder eine Massenaktion
+beendet erst den aktuellen Artikel, und bis dahin steht auf dem Button **Wird
+pausiert...**. Dauert das länger als 30 Sekunden, wird der Button zu **Jetzt
+stoppen**. Andere Läufe stoppen sofort. Nichts geht verloren:
+**Fortsetzen** macht mit dem Rest weiter.
+
+Um eine einzelne Aufgabe herauszunehmen, klicke auf das &times; in ihrer
+Zeile:
+
+- **Bei einer wartenden Aufgabe** fragt SaleLinx, ob sie aus der
+  Warteschlange entfernt werden soll.
+- **Bei der laufenden Aufgabe** sollst du den Abbruch bestätigen, mit dem
+  Fortschritt und der Zahl der noch offenen Artikel. Was schon erledigt ist,
+  bleibt erledigt. Der Rest bleibt wie er ist, und die nächste Aufgabe
+  startet.
+
+Das Pausieren kann auch andere SaleLinx-Aktivität auf diesem Marktplatz
+aufhalten, etwa Synchronisation und Angebotsantworten, bis du auf
+**Fortsetzen** drückst. Lass die Warteschlange nicht länger als nötig
+pausiert.
+
+## Die Reihenfolge ändern
+
+Aufgaben laufen in der Reihenfolge, in der du sie gestartet hast. So änderst
+du das:
+
+- **In der Seitenleiste** pausierst du zuerst die Warteschlange. Dann
+  erscheinen an den wartenden Aufgaben Pfeile nach oben und unten.
+- **Im Warteschlangen-Fenster** sind die Pfeile immer da.
+
+Schiebst du eine wartende Aufgabe über die laufende, pausiert die laufende
+(ein Crosslist oder eine Massenaktion beendet erst den aktuellen Artikel),
+die verschobene läuft, und die pausierte macht danach von selbst weiter.
+
+Schnelle Einzelaktionen kommen gar nicht in die Aufgabenliste. Ein Angebot
+beantworten, eine Nachricht senden oder deine Versandetiketten laden geht als
+Nächstes raus, zwischen den Schritten dessen, was gerade läuft, und vor der
+Synchronisation im Hintergrund. Diese Einzelaktionen zählen nie für eine
+Pause.
+
+## Pausen
+
+Nach ein paar Dutzend Aktionen auf einem Marktplatz macht SaleLinx eine
+geplante Pause. Die meisten dauern ein paar Minuten, ab und zu eine auch bis
+zu einer halben Stunde. Die Statuszeile zeigt **Pause** mit den
+verbleibenden Minuten, und die laufende Aufgabe zeigt **Kurze Pause** mit
+„Geplante Pause“ und dem Zeitpunkt, an dem es weitergeht.
+
+Du musst nichts tun. Der Lauf macht von selbst weiter, wenn die Pause endet,
+und der nächste Abschnitt beginnt wieder langsam. Einen Button zum
+Überspringen einer Pause gibt es nicht.
+
+Während ein Marktplatz Pause hat, geht auch sonst nichts an ihn, auch keine
+Einzelaktionen wie eine Angebotsantwort. Sie gehen raus, sobald die Pause
+endet. Der andere Marktplatz ist nicht betroffen, abgesehen von Läufen, die
+hinter diesem auf ihre Reihe warten.
+
+## Wenn ein Marktplatz bremst
+
+Manchmal antwortet Depop oder Vinted mit „zu viele Anfragen“. SaleLinx geht
+dann in Stufen vor:
+
+1. **Es versucht erneut.** Die Anfrage wird ein paar Mal wiederholt, jedes
+   Mal mit größerem Abstand.
+2. **Es wartet.** Lehnt der Marktplatz weiter ab, sendet SaleLinx ihm eine
+   Weile nichts. Die Statuszeile zeigt **Begrenzt** mit Countdown, und die
+   laufende Aufgabe zeigt **Begrenzt** mit „Depop bittet um langsamere
+   Anfragen (429), es wird nichts gesendet“ (oder Vinted) und wann es
+   weitergeht. Danach macht die Arbeit von selbst weiter. Auf Vinted hält
+   eine solche Antwort jede Vinted-Anfrage für 2 bis 5 Minuten zurück.
+3. **Es stoppt den Lauf.** Lehnt der Marktplatz dreimal hintereinander ab,
+   beendet SaleLinx den aktuellen Lauf vorzeitig. Was fertig ist, bleibt
+   fertig, und der Verlauf zeigt, wie weit er kam (zum Beispiel `12/50`).
+
+Ist ein Lauf vorzeitig gestoppt, warte eine Weile, bevor du ihn neu startest,
+und überleg dir einen kleineren Lauf oder die Voreinstellung **Vorsichtig**,
+die Wachstum, Aktualisieren, Neu einstellen und Crosslist anbieten. Sofort
+neu zu starten stößt wahrscheinlich wieder an die Grenze.
+
+**Angebote senden** funktioniert etwas anders. Begrenzt Vinted, wie schnell
+Angebote gesendet werden dürfen, wird die Aufgabe **Zurückgestellt** und
+macht von selbst weiter, sobald der Marktplatz wieder Angebote durchlässt.
+
+Verweigert ein Marktplatz den Zugriff ganz, statt SaleLinx um mehr Geduld zu
+bitten, stoppt der Lauf sofort. Öffne den Marktplatz in einem normalen Tab,
+prüf, dass du noch angemeldet bist und deinen Shop durchsehen kannst, und
+erledige jede Prüfung, die die Seite dir zeigt. Starte den Lauf dann neu.
+
+Zeigt Vinted eine Seite, dass das Konto gesperrt oder eingeschränkt ist, oder
+sollst du neue Bedingungen akzeptieren, Steuerdaten ausfüllen oder deine
+E-Mail bestätigen, pausiert SaleLinx den Vinted-Lauf und zeigt
+**Vinted-Aufgaben gestoppt**. Nach einer Sperre oder Einschränkung ändert es
+24 Stunden lang keine Vinted-Anzeigen, außer du klickst auf **Trotzdem
+fortsetzen**. Bei den anderen Fällen machst du, was Vinted verlangt, und
+setzt dann fort.
+
+## Wenn eine Aufgabe fehlschlägt
+
+Schlägt eine Aufgabe fehl oder endet mit einigen fehlgeschlagenen Artikeln,
+erscheint eine Karte mit dem Grund und bis zu drei der Artikel. Ist das Panel
+geschlossen, erscheint die Karte beim SaleLinx-Button, und das Symbol in der
+Symbolleiste bekommt ein rotes Abzeichen.
+
+- Frühere Fehler liegen unter der Glocke **Meldungen** im Kopf des Panels,
+  wo du den Marktplatz mit **Öffnen** aufrufen, **In der Warteschlange
+  ansehen**, einen mit **Entfernen** wegnehmen oder alle mit **Leeren**
+  löschen kannst.
+- Eine fehlgeschlagene Aufgabe im Warteschlangen-Fenster lässt sich
+  aufklappen und listet ihre Artikel.
+- **Melden** schickt uns die Aufgabe, den Grund und wie weit sie kam. Deine
+  Artikeltitel werden nie mitgeschickt.
+
+## Tarifgrenzen und zurückgestellte Aufgaben
+
+Manche Aktionen zählen auf ein Tages- oder Monatskontingent (siehe die
+Verbrauchsanzeigen in den [Einstellungen](/docs/getting-started/settings)):
+
+- **Verlangst du mehr, als du noch hast**, reiht SaleLinx nur ein, was
+  passt, und sagt es dir, zum Beispiel „20 von 50 eingereiht“.
+- **Ist das Kontingent aufgebraucht, bevor eine wartende Aufgabe startet**,
+  wird sie **Zurückgestellt** mit einem Hinweis wie „Crosslist-Limit
+  erreicht“. Der Rest der Warteschlange läuft weiter. Die zurückgestellte
+  Aufgabe versucht es etwa einmal pro Stunde erneut und läuft von selbst,
+  sobald dein Kontingent zurückgesetzt ist. Tageskontingente werden um
+  Mitternacht UTC zurückgesetzt, Monatskontingente am Ersten des Monats.
+  Entfern sie mit &times;, wenn du nicht warten willst.
+- **Enthält dein Tarif die Funktion nicht mehr**, wenn die Aufgabe dran ist,
+  schlägt sie fehl und sagt das.
+
+Die Grenzen jedes Tarifs stehen auf der [Preisseite](/pricing).
+
+## Einen Marktplatz-Tab offen halten
+
+SaleLinx erledigt seine Arbeit über deine offenen Depop- und Vinted-Tabs, mit
+der Sitzung, mit der du angemeldet bist. Solange für einen Marktplatz Arbeit
+in der Warteschlange steht, lass mindestens einen Tab dafür offen. Er kann in
+irgendeinem Fenster sein und muss nicht der sein, den du gerade ansiehst,
+und das Panel selbst darf geschlossen sein.
+
+Braucht ein Tab im Panel einen Marktplatz, für den kein Browser-Tab offen
+ist, sagt das ein Popup, zum Beispiel „Öffne Depop, damit du hier
+crosslisten kannst.“ Klicke auf **Öffnen**, und der Tab im Panel macht
+weiter, sobald die Seite geladen ist. Crosslist braucht einen Tab für Depop
+und Vinted, je nachdem, zwischen welchen du crosslistest.
+
+## eBay funktioniert anders
+
+SaleLinx erreicht das meiste von eBay über seinen eigenen Server und eBays
+offizielle Verbindung, nicht über einen Browser-Tab, und die geplanten Pausen
+und Wartezeiten wegen Begrenzungen auf dieser Seite gelten nicht für
+eBay-Anfragen. Ein Lauf mit eBay-Angeboten, etwa ein Crosslist oder eine
+Bearbeitung aus **Meine Anzeigen**, erscheint trotzdem in der Warteschlange
+und wartet wie jeder andere.
+
+Ein paar Dinge passieren stattdessen in deinem eBay-Konto im Browser und
+brauchen einen offenen, angemeldeten Tab auf deiner eBay-Seite:
+eBay-Entwürfe speichern (aus Crosslist, Anzeige erstellen oder einem als
+Entwurf gespeicherten Neueinstellen) und eBay-Versandetiketten holen oder
+kaufen.
+
+## Panel, Tab oder Browser schließen
+
+- **Das Panel schließen** ändert nichts. Die Warteschlange läuft im
+  Hintergrund.
+- **Den letzten Depop- oder Vinted-Tab schließen** trennt SaleLinx von diesem
+  Marktplatz, Aufgaben dafür kommen also nicht voran. Lass einen offen.
+- **Chrome schließen** stoppt alles. Beim nächsten Öffnen steht die
+  Warteschlange auf **Pausiert**, deine Aufgaben sind noch aufgelistet. Eine
+  laufende Aufgabe macht an der Stelle weiter, wenn du auf **Fortsetzen**
+  drückst. Ohne dich startet nichts neu, und jede Wartezeit wegen
+  Begrenzungen ist vergessen.
+- **SaleLinx aktualisieren** kann wartende Aufgaben löschen, statt sie in
+  die neue Version mitzunehmen, schau also nach einem Update in die
+  Warteschlange.
+- **Abmelden** bricht alles in der Warteschlange ab und löscht ihren
+  Verlauf. Dasselbe passiert, wenn du abgemeldet wirst, weil du
+  [auf einem anderen Gerät übernommen hast](/docs/getting-started/account-and-subscription).
+
+## Andere Einträge in der Warteschlange
+
+Drei Arten von Einträgen sind keine Läufe, die du selbst eingereiht hast:
+
+- **Speichere in Cloud** erscheint, während SaleLinx Anzeigendetails in deine
+  [Cloud-Sicherung](/docs/inventory/cloud-sync) kopiert. Er tritt zurück,
+  während eine wartende Aufgabe läuft, und hat eigene Buttons für Pause,
+  Fortsetzen und Abbrechen.
+- **Gleiche Anzeigen ab** erscheint, während **Abgleichen** in Meine
+  Anzeigen deine Anzeigen neu liest. Er startet sofort, statt zu warten, und
+  hat keine Buttons.
+- **Auto-Aktualisierung**, angezeigt als **Geplant** mit Countdown, ist deine
+  nächste geplante
+  [Auto-Aktualisierung](/docs/inventory/refresh). Ihr &times; schaltet den
+  Zeitplan aus.
+
+Die Hintergrund-Synchronisation deiner Anzeigen, Angebote und Nachrichten
+erscheint nicht in der Liste, läuft aber über dieselbe Leitung zu jedem
+Marktplatz wie deine Läufe.
+
+### Folgen und Entfolgen auf Depop
+
+Läufe aus Wachstum auf Depop (Folgen und Entfolgen) erscheinen in der
+Warteschlange und kommen wie alles andere der Reihe nach dran, takten sich
+aber selbst, statt die Abstände der Warteschlange zu nutzen. Sie warten
+zufällig 5 bis 8 Sekunden zwischen Personen, oder deinen eigenen Bereich,
+wenn du **Eigene Wartezeit wählen** einschaltest, und machen keine geplanten
+Pausen. Nutze **Nach so vielen Aktionen stoppen** und **Nach so vielen
+Minuten stoppen**, um diese Läufe kurz zu halten. Läufe aus Wachstum auf
+Vinted nutzen die normale Taktung der Warteschlange. Siehe
+[Wachstum](/docs/inventory/bots).
+
+## Tipps
+
+- Du kannst das Panel bei einem langen Lauf schließen, lass aber Chrome
+  laufen und für jeden Marktplatz im Lauf einen Tab offen.
+- Soll ein kurzer Auftrag zuerst fertig werden, schieb ihn mit den Pfeilen
+  über den laufenden. Der lange Lauf macht danach weiter.
+- **Pause** und **Begrenzt** in der Statuszeile sind keine Fehler. Der Lauf
+  macht von selbst weiter.
+- Setz eine pausierte Warteschlange so bald wie möglich fort, damit
+  Synchronisation und Angebotsantworten nicht aufgehalten werden.
+- Stoppt ein Lauf, weil der Marktplatz immer wieder abgelehnt hat, warte und
+  versuch dann einen kleineren Lauf oder die Voreinstellung **Vorsichtig**.
+
+## Nächste Schritte
+
+- [Einstellungen](/docs/getting-started/settings): dein Tarif und die
+  Verbrauchsanzeigen.
+- [Wachstum](/docs/inventory/bots), [Aktualisieren](/docs/inventory/refresh)
+  und [Neu einstellen](/docs/inventory/relist): die Läufe, die du am
+  häufigsten in der Warteschlange siehst.
+- [FAQ zur Fehlerbehebung](/help/faq#troubleshooting)

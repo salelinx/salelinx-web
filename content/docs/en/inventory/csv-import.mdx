@@ -4,8 +4,7 @@ export const metadata = {
     'Bulk-load an inventory from a Shopify, dotb or SaleLinx CSV export and post the items to Depop or Vinted without retyping each listing.',
   category: 'inventory',
   slug: 'csv-import',
-  order: 7,
-  updated: '2026-10-16',
+  updated: '2026-12-30',
   tags: ['import', 'bulk', 'csv'],
   marketplaces: ['depop', 'vinted'],
   status: 'published',
@@ -32,7 +31,7 @@ If you only have a handful of items, the standard
 SaleLinx checks the headers and shows the format it found in the
 preview, for example **Format: Shopify**:
 
-- **SaleLinx** - the file SaleLinx&rsquo;s own **Export All** creates.
+- **SaleLinx** - the file SaleLinx&rsquo;s own **Export** and **Export All** create.
   Recognised by its `platform`, `platform_id`, `title`, `price` and
   `photo_1` columns. Carries the title, description, brand, price,
   currency and photos.
@@ -76,11 +75,11 @@ import stops if you aren&rsquo;t logged into Depop.
    it to publish straight away.
 8. Click **Start Import**.
 
-SaleLinx works through the file one item at a time with pauses
-between photo uploads and listings, so the marketplace doesn&rsquo;t
-see a sudden burst. The progress bar shows how many items were
-created, failed and skipped. Click **Stop** to halt the import
-part-way.
+SaleLinx works through the file one item at a time, with pauses
+between photo uploads and listings. The progress bar shows how many
+items were created, failed and skipped. Click **Stop** to halt the
+import part-way. If nothing fails, the window closes by itself when
+the import finishes.
 
 ## What gets filled in
 
@@ -90,9 +89,11 @@ include, so expect to finish some listings by hand:
 - **Vinted** - from a SaleLinx or Shopify file, the category, size
   and brand are left empty. Condition is set to **Good** and the
   parcel size to small when the file doesn&rsquo;t say.
-- **Depop** - SaleLinx fills in the title, description, brand, price
-  and photos. Category, size, condition and shipping are left for you
-  to complete on Depop.
+- **Depop** - SaleLinx fills in the description, brand, price and
+  photos. Depop has no title field, so the title is only used when a
+  row has no description. Category, size, condition and shipping are
+  left for you to complete. Listings are given a United Kingdom
+  location, so check that if you sell from somewhere else.
 
 This is why **Save as Draft** is the safer choice for anything other
 than a dotb file going to Vinted.
@@ -109,7 +110,9 @@ A photo that can&rsquo;t be downloaded is left out, and the item is
 still created with the photos that did work, even if that is none.
 If the marketplace turns an item down (for example because a
 required detail is missing), it counts as failed and the import moves
-on to the next row. One bad row never stops the rest.
+on to the next row. If publishing to Vinted fails after the draft was
+made, the draft stays on Vinted, so look there before importing the row
+again.
 
 ## Exporting
 
@@ -120,11 +123,20 @@ inventory to a different SaleLinx account. To export only some
 listings, select them and use **Export** in the toolbar (see
 [Bulk editor](/docs/inventory/bulk-editor)).
 
+## Tips
+
+- Import a file with two or three rows first and check the drafts before
+  doing the whole inventory.
+- Put the title at the start of each description if you are importing to
+  Depop.
+- Don&rsquo;t import the same file twice: SaleLinx doesn&rsquo;t check for
+  duplicates.
+
 ## Plan and access
 
-CSV import is included on every plan, including the 14-day free
-trial. Imported listings don&rsquo;t count against your monthly
-crosslist allowance.
+CSV import and export are included on every plan, Basic included.
+Imported listings don&rsquo;t count against your monthly crosslist
+allowance.
 
 ## Next steps
 

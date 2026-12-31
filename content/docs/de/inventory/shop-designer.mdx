@@ -4,40 +4,134 @@ export const metadata = {
     'Drag-and-drop-Layout-Tool für deinen Depop-Shop. Ordne deine Anzeigen neu, sieh dir das Ergebnis mobil und am Desktop an und wende es in einem Schritt an.',
   category: 'inventory',
   slug: 'shop-designer',
-  order: 6,
-  updated: '2026-10-13',
+  updated: '2026-12-30',
   tags: ['shop', 'depop', 'design', 'layout'],
   marketplaces: ['depop'],
-  status: 'stub',
+  status: 'published',
 };
 
 # Shop-Designer
 
-Mit dem **Shop-Designer** ziehst du die Anzeigen in deinem Depop-Shop
-in die gewünschte Reihenfolge, und SaleLinx wendet sie dann für dich
-an. Praktisch, um besondere Stücke nach vorn zu holen und ältere Ware
-weiter nach hinten zu schieben.
+Mit dem Shop-Designer ordnest du die Anzeigen in deinem Depop-Shop neu, indem
+du sie in die gewünschte Reihenfolge ziehst, und er setzt diese Reihenfolge
+dann für dich um. Praktisch, um Highlights nach vorn zu stellen und ältere
+Ware weiter nach unten zu schieben.
 
-Das funktioniert, weil Depop deinen Shop mit der zuletzt gespeicherten
-Anzeige zuerst zeigt. Beim Anwenden speichert SaleLinx deine Anzeigen
-in der richtigen Reihenfolge erneut, sodass jede dort landet, wo du
-sie hingezogen hast.
+Das funktioniert, weil Depop deinen Shop mit der zuletzt gespeicherten Anzeige
+zuerst zeigt. Wenn du ein Layout anwendest, speichert SaleLinx deine Anzeigen
+in der richtigen Reihenfolge neu, sodass jede dort landet, wo du sie
+hingesetzt hast.
 
-Ziehe eine Anzeige an eine neue Stelle oder nutze **Nach oben** und
-**Nach unten** an jeder Anzeige. **Zurücksetzen** stellt die aktuelle
-Reihenfolge deines Shops wieder her, und **Layout anwenden** speichert
-das neue Layout. Die Vorschauen **Mobil** und **Desktop** zeigen deinen
-Shop so, wie Käufer ihn sehen. Das Anwenden verbraucht nicht dein
-tägliches Kontingent für **Aktualisieren**.
+Diese Funktion gibt es **nur für Depop**.
 
-Diese Funktion gibt es **nur für Depop**, in Starter, Pro und Business
-sowie in der 14-tägigen kostenlosen Testphase.
+## Den Designer öffnen
 
-<Callout>
-Vollständige deutsche Übersetzung folgt. Details zum Anwenden eines
-Layouts (warum das Verschieben nach oben schnell geht und das
-Verschieben nach unten länger dauert), zum Abbrechen mit **Stopp**,
-zum Erhalten deines Layouts, zu häufigen Aufgaben und zu den
-Einschränkungen findest du in der
-[englischen Version](/docs/inventory/shop-designer).
+Öffne den Tab **Shop-Designer**. Er funktioniert von jeder Seite aus, solange
+irgendwo in Chrome ein Depop-Tab offen ist. Bei jedem Öffnen lädt er deine
+aktiven Anzeigen direkt von Depop, in der Reihenfolge, in der dein Shop sie
+jetzt zeigt. Große Shops können ein paar Sekunden brauchen. Das Depop-Konto,
+in dem du angemeldet bist, muss das mit SaleLinx verknüpfte sein.
+
+Dein Shop erscheint zweimal nebeneinander:
+
+- **Mobil** - dein Shop, wie er auf dem Handy aussieht.
+- **Desktop** - dein Shop, wie er im Browser aussieht.
+
+Beide zeigen über dem Raster dein Profilbild, deine Bio und die Zahlen für
+Follower, Folge ich und Verkäufe, damit du das Layout so beurteilen kannst,
+wie ein Käufer es sieht. Eine Änderung in einer Vorschau zeigt sich in beiden.
+
+## Umordnen
+
+- **Zieh** eine Anzeige an eine neue Stelle.
+- **Nach oben** und **Nach unten**, die zwei Pfeilbuttons an jeder Anzeige,
+  schicken sie direkt an die erste oder letzte Stelle.
+- Anzeigen, die nicht mehr an ihrer ursprünglichen Stelle sind, werden
+  markiert, damit du siehst, was sich geändert hat.
+- **Zurücksetzen** stellt alles wieder in die aktuelle Reihenfolge deines
+  Shops.
+
+Der Button zum Neuladen neben der Artikelanzahl holt deine Anzeigen erneut von
+Depop.
+
+## Das Layout anwenden
+
+Klicke auf **Layout anwenden**. SaleLinx speichert die Anzeigen neu, die sich
+bewegen müssen, beginnend mit der untersten und nach oben, sodass die zuletzt
+gespeicherte oben landet. Anzeigen ganz unten in deinem Shop, die schon in der
+richtigen Reihenfolge sind, bleiben unberührt.
+
+Deshalb ist es günstig, eine Anzeige nach oben zu holen, und teuer, eine nach
+unten zu schieben. Eine Anzeige nach ganz oben zu bringen, speichert nur diese
+eine neu. Eine nach ganz unten zu schicken, heißt, jede Anzeige neu zu
+speichern, die darüber stehen soll.
+
+Ein Fortschrittsbalken zeigt, wie weit er ist, und **Stopp** beendet es
+vorzeitig. Stoppst du mittendrin, stehen die bisher neu gespeicherten Anzeigen
+oben in deinem Shop und der Rest behält darunter die alte Reihenfolge.
+
+Jede Anzeige, die sich bewegt, braucht mehrere Sekunden, weil SaleLinx die
+Speichervorgänge taktet wie jemand, der sie von Hand durchgeht, ein großes
+Umordnen kann also eine Weile dauern. Du kannst das Panel schließen und weiter
+surfen, lass den Depop-Tab offen. Andere Aufgaben von SaleLinx warten, bis es
+fertig ist. Danach lädt der Designer deinen Shop neu von Depop, damit du das
+Ergebnis prüfen kannst. Eine Anzeige, die sich nicht speichern lässt, zählt
+als übersprungen, und der Rest läuft weiter. Verweigert Depop den Zugriff oder
+bremst immer wieder, stoppt der Lauf.
+
+Neu speichern ist dasselbe, was ein [Aktualisieren](/docs/inventory/refresh)
+tut, die bewegten Anzeigen bekommen also auch eine neue Zeit für „zuletzt
+bearbeitet“. Das Anwenden eines Layouts verbraucht dein tägliches
+Aktualisierungs-Kontingent nicht.
+
+<Callout variant="tip" title="Dein Layout behalten">
+Dein Layout hält, bis etwas anderes eine Anzeige speichert. Eine neue Anzeige,
+eine Bearbeitung oder eine Aktualisierung setzt diese Anzeige an die Spitze
+deines Shops. Alle aktualisieren und die Auto-Aktualisierung behalten deine
+Reihenfolge, wenn sie deinen ganzen Shop abdecken. Wird ein Lauf gekürzt
+(durch sein Limit, dein Kontingent oder die Einstellung zum Überspringen),
+rücken die erreichten Anzeigen nach oben. Wende dein Layout danach erneut an.
 </Callout>
+
+## Häufige Aufgaben
+
+**Eine neue Kollektion hervorheben.** Zieh die neuen Teile nach oben (oder
+nutze bei jedem **Nach oben**, beginnend mit dem, das zuletzt stehen soll),
+und klicke dann auf **Layout anwenden**. Sie sind das Erste, was Besucher auf
+deinem Profil sehen.
+
+**Ältere Teile wieder nach oben holen.** Ältere Anzeigen sinken, wenn du neue
+einstellst. Schieb die, die gesehen werden sollen, nach oben und wende an. Weil
+das Hochschieben günstig ist, geht das auch in einem großen Shop schnell.
+
+## Tipps
+
+- Erledige zuerst neue Anzeigen, Bearbeitungen und Aktualisierungen und wende
+  dann das Layout an, damit danach nichts wieder nach oben springt.
+- Ändere unten so wenig wie möglich: Artikel nach oben zu schieben ist
+  schnell, nach unten ist langsam.
+- Prüf vor dem Anwenden beide Vorschauen, denn die Reihen brechen auf Handy und
+  Desktop unterschiedlich um.
+
+## Einschränkungen
+
+- **Nur Depop.**
+- **Nur aktive Anzeigen** - verkaufte Artikel und Entwürfe werden nicht
+  angezeigt.
+- **Eine flache Reihenfolge** - es gibt keine Abschnitte oder Gruppen.
+
+## Tarif und Zugriff
+
+Der Shop-Designer ist in Starter, Pro und Business und in der 14-tägigen
+kostenlosen Testphase enthalten. Ohne einen dieser Tarife zeigt der Tab ein
+Schloss.
+
+## Nächste Schritte
+
+- [Aktualisieren](/docs/inventory/refresh) - das Neu-Speichern, das den
+  Designer antreibt, um Anzeigen nach oben zu holen, ohne die Reihenfolge zu
+  ändern.
+- [Crosslist](/docs/inventory/crosslist) - poste eine Anzeige auf dem anderen
+  Marktplatz.
+- [Meine Anzeigen](/docs/inventory/listings) - die gemeinsame
+  Bestandsansicht.

@@ -101,7 +101,7 @@ app/admin/                   Internal staff console. Owns its own <html>/theme/s
 
 components/                  Shared React components (Header, VerifyEmailBanner, …)
 components/admin/            Admin console components (AdminSidebar, support/AdminTicketTable, …)
-components/docs/             Docs-only components (Sidebar, CategoryCard, DocsSearch, MDX widgets)
+components/docs/             Docs-only components (DocsSidebar, DocsSearch, SupportCard, MDX widgets)
 components/blog/             Blog-only components (PostCard, PostCta, MDX CompareTable)
 components/calculators/      FeeCalculator, TaxCalculator and their form controls (/tools)
 components/features/         ToolScreen (the animated screens on /features and /features/[slug]), PricingSection (/pricing + homepage; its cards are PricingCards, which runs in the browser), RoadmapSection (/roadmap + homepage, under the FAQ)

@@ -1,70 +1,174 @@
 export const metadata = {
   title: 'Ofertas',
   description:
-    'Ofertas pendientes de Depop y Vinted en una sola bandeja. Acepta, rechaza o contraoferta desde el panel sin abrir la marketplace.',
+    'Ofertas pendientes de Depop, Vinted y eBay en una sola bandeja. Acepta, rechaza o contraoferta desde el panel.',
   category: 'buyers',
   slug: 'offers',
-  order: 1,
-  updated: '2026-10-13',
-  tags: ['ofertas', 'depop', 'vinted', 'ajustes guardados'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['ofertas', 'depop', 'vinted', 'ajustes guardados', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Ofertas
 
-La pestaña **Ofertas** reúne tus ofertas pendientes de Depop y Vinted
-en un solo sitio, en dos columnas una al lado de la otra. La columna de
-la marketplace en la que estás aparece a la izquierda. Cada tarjeta
-muestra el artículo, el usuario del comprador, cuándo llegó la oferta,
-el importe ofrecido, tu precio y el descuento que pide el comprador,
-con tres botones: **Aceptar**, **Rechazar** y **Contraoferta**.
+La pestaña **Ofertas** reúne tus ofertas pendientes de Depop, Vinted y eBay en
+un solo sitio, cada una en su columna, una al lado de la otra. La marketplace
+en la que estás navegando tiene su columna a la izquierda. Cada tarjeta
+muestra el artículo, el nombre de usuario del comprador, cuándo llegó la
+oferta, el importe ofrecido, tu precio publicado y el descuento que pide el
+comprador, con tres botones: **Aceptar**, **Rechazar** y **Contraoferta**.
 
-La pestaña también aloja en la parte superior el bloque
-[Aceptar ofertas automáticamente](/docs/automate/auto-offers), para
-aceptar sin intervenir las ofertas que superan un umbral.
+La barra de herramientas muestra cuántas ofertas hay pendientes, y el mismo
+número aparece junto a **Ofertas** en la barra lateral. Su botón
+**Auto-aceptar** abre
+[Aceptar ofertas automáticamente](/docs/automate/auto-offers), para aceptar
+las ofertas que superen un umbral sin tener que hacerlo a mano. Un punto
+verde en el botón significa que está activado.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/buyers/offers) para qué se muestra, el
-filtro de antigüedad de Vinted, las acciones (incluidos los botones de
-contraoferta rápida), la actualización, la caché de Vinted compartida
-con Mensajes, la ausencia de rechazo masivo y los planes que lo
-incluyen.
-</Callout>
+Ofertas cubre Depop, Vinted y eBay. En eBay muestra las Best Offers (mejores
+ofertas), que puedes aceptar, rechazar o contraofertar aquí. Las opciones de
+ofertas de eBay se siguen configurando en cada anuncio, en su editor de
+[Mis anuncios](/docs/inventory/listings).
 
-## Ajustes guardados de la aceptación automática
+## Qué aparece
 
-Los ajustes de
-[Aceptar ofertas automáticamente](/docs/automate/auto-offers) tienen
-un selector de ajustes guardados en la parte superior. Un ajuste
-guardado almacena el porcentaje mínimo del precio pedido, el precio
-mínimo, qué plataformas revisar (Depop, Vinted) y cada cuánto
-comprobar. Elegir uno rellena todos los ajustes de golpe, y en la
-aceptación automática el ajuste elegido pasa a ser la regla activa de
-inmediato. Hay dos incorporados:
+- **Depop**: ofertas en anuncios que estás vendiendo y que esperan tu
+  respuesta.
+- **Vinted**: ofertas que los compradores han hecho en tus conversaciones y
+  que aún no has respondido. Las ofertas que hiciste tú al comprar no se
+  muestran. SaleLinx revisa hasta tus 200 últimas conversaciones del periodo.
+- **eBay**: Best Offers que esperan tu respuesta. eBay da a cada una un plazo
+  de 48 horas. Sus tarjetas toman el título y la foto del anuncio en Mis
+  anuncios.
 
-- **Predeterminado** - 90 % del precio pedido, sin precio mínimo,
-  ambas plataformas, comprobación cada 15 minutos.
-- **Prudente** - 95 % del precio pedido, sin precio mínimo, ambas
-  plataformas, comprobación cada 30 minutos.
+Las ofertas por un lote (varios artículos en una sola oferta de Vinted) listan
+cada artículo del lote dentro de la tarjeta. Una oferta de eBay por más de una
+unidad de un artículo dice cuántas (**por 2**, por ejemplo). En Depop y
+Vinted, si el comprador ya había hecho ofertas, **Antes** en la tarjeta las
+lista, con tus contraofertas y si cada una se aceptó, se rechazó o recibió una
+contraoferta.
 
-Un ajuste guardado no incluye, a propósito, el interruptor de
-encendido de la aceptación automática. Activarla es siempre un paso
-aparte y explícito, sea cual sea el ajuste elegido.
+Una columna sin nada pendiente dice **Sin ofertas nuevas**. Al abrir la
+pestaña, SaleLinx comprueba que Depop y Vinted estén abiertos en una pestaña,
+y una ventana te pide que abras el que falte. eBay no necesita pestaña. Si aun
+así no se puede conectar con una marketplace, su columna lo dice en lugar de
+mostrar una lista vacía. La columna de una marketplace que no has vinculado
+aparece difuminada, con un aviso para vincular la cuenta en Ajustes. Una
+marketplace que tienes desactivada en Ajustes no tiene columna.
 
-Cambia cualquier ajuste a mano y el selector mantiene el nombre del
-ajuste con un punto al lado, para indicar que los valores han
-cambiado. Su menú ofrece entonces **Guardar como nuevo&hellip;**,
-**Revertir** y, si es uno de tus propios ajustes, **Guardar cambios**.
-Guardar con el nombre de uno de tus ajustes existentes pide
-confirmación antes de sobrescribirlo, y los nombres incorporados no
-se pueden reutilizar. Tus propios ajustes guardados se pueden borrar
-desde el menú tras una confirmación; los incorporados, no.
+## Periodo y orden
 
-Tus ajustes guardados se almacenan con tu cuenta de SaleLinx, así
-que sobreviven a una reinstalación y te siguen a otro ordenador.
-Consulta
-[Cuenta y suscripción](/docs/getting-started/account-and-subscription)
-para saber cómo funcionan la sincronización, el cierre de sesión y
-la selección por dispositivo.
+El desplegable **Periodo** marca cuánto tiempo atrás mira SaleLinx: 1, 3, 5, 7,
+14 o 30 días (3 por defecto). Se aplica a todas las columnas, pero donde más
+se nota es en Vinted, donde se acumulan las conversaciones antiguas. Las
+ofertas de Depop y eBay caducan en uno o dos días de todos modos.
+
+**Ordenar ofertas** ordena cada columna por **Más recientes** (por defecto),
+**Más antiguas** o **Mejores ofertas**, que pone primero el descuento más
+pequeño. Los dos vuelven a sus valores por defecto cuando se recarga el panel.
+
+## Responder a una oferta
+
+Cada tarjeta tiene tres botones:
+
+- **Aceptar**: acepta la oferta del comprador en la marketplace.
+- **Rechazar**: rechaza la oferta.
+- **Contraoferta**: abre una casilla de precio. Escribe un precio superior a la
+  oferta del comprador y no mayor que tu precio publicado, y pulsa **Enviar**
+  (o Intro). **Cancelar** cierra la casilla sin enviar.
+
+Después de actuar, la tarjeta muestra el resultado durante dos segundos
+(**Aceptada**, **Rechazada** o **Contraoferta a** con tu precio) y sale de la
+lista. Una línea corta al final de la columna guarda el registro, y una
+columna que has vaciado dice **Todo respondido**. Si la oferta ya había
+caducado o se había respondido, la tarjeta dice **Caducada o ya respondida**.
+Si una acción falla por otro motivo, la tarjeta se queda con un error para que
+puedas intentarlo de nuevo.
+
+Las acciones sobre ofertas pasan por delante de otras tareas de SaleLinx que
+esperan en la misma marketplace, así que se envían enseguida aunque haya un
+bot en marcha.
+
+## Actualizar
+
+Las ofertas se cargan al abrir la pestaña. El botón **Actualizar** (la flecha
+circular de la barra de herramientas) vuelve a cargar todas las marketplaces.
+La pestaña no se recarga sola con un temporizador mientras la estás mirando,
+pero sí después de que la aceptación automática acepte una oferta. Mientras
+estás en otra pestaña, SaleLinx comprueba cada 5 minutos para que el contador
+de **Ofertas** siga al día. Una conversación nueva de Vinted o una oferta nueva
+de eBay pueden tardar un par de minutos en aparecer, porque SaleLinx las
+reutiliza durante dos minutos para no repetir peticiones.
+
+## Compartido con Mensajes
+
+En Vinted, Ofertas y [Mensajes](/docs/buyers/messages) comparten la bandeja y
+las conversaciones que SaleLinx ya ha cargado, así que abrir las dos pestañas
+no descarga dos veces los mismos chats. Aceptar, rechazar o contraofertar
+borra esa copia guardada, así que nunca ves una vista desfasada.
+
+## Sin rechazo en lote
+
+No hay ningún botón para rechazar muchas ofertas a la vez. Responde las
+ofertas tarjeta a tarjeta, o deja que caduquen las que no quieras.
+
+## Preajustes de aceptación automática
+
+La ventana de
+[Aceptar ofertas automáticamente](/docs/automate/auto-offers) tiene un
+selector de preajustes debajo de sus ajustes. Un preajuste guarda el
+porcentaje mínimo del precio pedido, el precio mínimo, qué plataformas revisar
+(Depop, Vinted, eBay) y cada cuánto comprobar. Elegir uno rellena todos los
+ajustes de golpe, y en la aceptación automática el preajuste elegido pasa a
+ser la regla activa de inmediato. Hay dos incorporados:
+
+- **Predeterminado**: 90 % del precio pedido, sin precio mínimo, ninguna
+  marketplace marcada, comprobación cada 10 minutos.
+- **Prudente**: 95 % del precio pedido, sin precio mínimo, ninguna marketplace
+  marcada, comprobación cada 30 minutos.
+
+Un preajuste no incluye, a propósito, el interruptor de encendido de la
+aceptación automática. Activarla es siempre un paso aparte y explícito, sea
+cual sea el preajuste elegido.
+
+Cambia cualquier ajuste a mano y el selector mantiene el nombre del preajuste
+con un punto al lado, para indicar que los valores han cambiado. Su menú
+ofrece entonces **Guardar como nuevo&hellip;**, **Revertir** y, si es uno de
+tus propios preajustes, **Guardar cambios**. Guardar con el nombre de uno de
+tus preajustes existentes pide confirmación antes de sobrescribirlo, y los
+nombres incorporados no se pueden reutilizar. Tus propios preajustes se pueden
+eliminar desde el menú tras una confirmación; los incorporados, no.
+
+Tus preajustes guardados se almacenan con tu cuenta de SaleLinx, así que
+sobreviven a una reinstalación y te siguen a otro ordenador. Consulta
+[Cuenta y suscripción](/docs/getting-started/account-and-subscription) para
+saber cómo funcionan la sincronización, el cierre de sesión y la selección por
+dispositivo.
+
+## Consejos
+
+- Ordena por **Mejores ofertas** para despachar primero los síes fáciles.
+- Haz una contraoferta en lugar de rechazar cuando la cifra se acerque, para
+  que el comprador tenga un precio al que decir que sí.
+- Amplía el **Periodo** si falta una oferta antigua de Vinted.
+- Usa [Aceptar ofertas automáticamente](/docs/automate/auto-offers) para las
+  ofertas que siempre aceptarías.
+
+## Plan y acceso
+
+La pestaña Ofertas está disponible en **Starter, Pro y Business**, y en la
+prueba gratuita. En Básico puedes ver tus ofertas, pero responder a una te
+pide que mejores de plan.
+[Aceptar ofertas automáticamente](/docs/automate/auto-offers) (el botón
+**Auto-aceptar** de la barra de herramientas) es solo para **Pro y
+Business**.
+
+## Siguientes pasos
+
+- [Aceptar ofertas automáticamente](/docs/automate/auto-offers): acepta solas
+  las ofertas que superen un umbral.
+- [Mensajes](/docs/buyers/messages): responde a las conversaciones de los
+  compradores en la misma bandeja compartida.
+- [Bajadas de precio](/docs/automate/price-drops): si te llegan demasiadas
+  ofertas bajas, bajar el precio puede mover el punto de partida.

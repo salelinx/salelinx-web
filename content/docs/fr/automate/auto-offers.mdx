@@ -1,45 +1,164 @@
 export const metadata = {
   title: 'Acceptation automatique des offres',
   description:
-    'Acceptez automatiquement les offres entrantes des acheteurs au-dessus d\'un seuil en pourcentage, selon un calendrier que vous contrôlez.',
+    'Acceptez automatiquement les offres entrantes Depop, Vinted et eBay au-dessus d\'un seuil en pourcentage, selon un calendrier que vous contrôlez.',
   category: 'automate',
   slug: 'auto-offers',
-  order: 2,
-  updated: '2026-10-13',
-  tags: ['offres', 'acceptation automatique', 'automatisation', 'depop', 'vinted', 'préréglages'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['offres', 'acceptation automatique', 'automatisation', 'depop', 'vinted', 'préréglages', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Acceptation automatique des offres
 
-L'acceptation automatique vérifie vos offres Depop et Vinted en
-attente selon un calendrier et accepte celles qui atteignent un seuil
-que vous fixez. Elle supprime l'étape manuelle pour les offres
-auxquelles vous diriez toujours oui, tout en vous laissant gérer à la
-main les offres plus importantes ou plus intéressantes.
+L'acceptation automatique vérifie vos offres Depop, Vinted et eBay en
+attente selon un calendrier et accepte celles qui atteignent le seuil que
+vous fixez. Elle supprime la manipulation pour les offres auxquelles vous
+diriez toujours oui, et vous laisse gérer à la main les offres plus grosses
+ou plus intéressantes.
 
-Il s'agit du bloc **Acceptation automatique** en haut de l'onglet
-**Offres**, au-dessus de la liste des offres en attente. Ce n'est pas
-l'onglet **Offres auto**&nbsp;: celui-ci envoie des offres *aux*
-personnes qui ont liké vos articles Vinted, voir
-[Envoi d'offres](/docs/automate/send-offers).
+Au départ, aucune plateforme n'est cochée&nbsp;: cochez celles que vous voulez
+couvrir. Les offres eBay sont vérifiées au plus une fois par heure, quelle
+que soit la fréquence choisie. Les vendeurs Business peuvent aussi fixer un
+prix d'acceptation automatique sur chaque annonce eBay, dans son éditeur,
+dans [Mes annonces](/docs/inventory/listings).
 
-<Callout>
-Traduction française complète à venir. Voir la
-[version anglaise](/docs/automate/auto-offers) pour la logique
-de décision, la configuration (pourcentage, prix plancher, plateformes,
-fréquence), les onglets de marketplace à garder ouverts, le statut,
-les compromis et les paliers d'abonnement.
-</Callout>
+## Où la trouver
 
-## Préréglages
+Elle se trouve dans l'onglet **Offres**. Cliquez sur **Acceptation auto**
+dans la barre d'outils au-dessus des offres pour ouvrir la fenêtre
+**Acceptation automatique**, qui contient la règle, le bouton
+marche/arrêt et le statut.
 
-Le pourcentage, le prix plancher, les plateformes et la fréquence de
-vérification peuvent être remplis d'un coup depuis un préréglage
-(**Par défaut**&nbsp;: 90&nbsp;%, pas de plancher, les deux
-plateformes, toutes les 15&nbsp;minutes&nbsp;; **Prudent**&nbsp;:
-95&nbsp;%, toutes les 30&nbsp;minutes), et vous pouvez enregistrer les
-vôtres. L'interrupteur marche/arrêt ne fait jamais partie d'un
-préréglage. Voir [Offres](/docs/buyers/offers) pour le fonctionnement
-et la synchronisation des préréglages.
+Ce n'est pas l'onglet **Offres auto**. Celui-là envoie des offres *aux*
+personnes qui ont liké vos articles Vinted ou qui suivent vos annonces
+eBay, et il est décrit dans [Envoi d'offres](/docs/automate/send-offers).
+
+## Comment elle décide
+
+Une offre n'est acceptée que si elle passe les deux contrôles&nbsp;:
+
+1. L'offre atteint au moins le pourcentage choisi du prix affiché.
+2. L'offre est égale ou supérieure à votre prix plancher (si vous en avez
+   fixé un).
+
+Si l'un des deux échoue, l'offre reste telle quelle pour que vous la gériez
+à la main. Les deux contrôles s'appliquent à chaque offre séparément, donc
+une boutique avec des prix variés se comporte correctement. Pour une offre
+eBay portant sur plusieurs exemplaires d'un article, le pourcentage compare
+l'offre au prix affiché pour ce nombre d'exemplaires.
+
+## La configurer
+
+1. Dans l'onglet **Offres**, cliquez sur **Acceptation auto** pour ouvrir
+   la fenêtre. Vous pouvez préparer la règle avant d'activer quoi que ce
+   soit.
+2. À côté de **Offre minimale**, saisissez un pourcentage du prix demandé.
+   Par exemple, 90 signifie «&nbsp;accepter toute offre à 90&nbsp;% du prix demandé
+   ou plus&nbsp;». Vous pouvez choisir de 50 à 100.
+3. À côté de **Prix plancher**, saisissez un prix minimum facultatif. Par
+   exemple, 5 £ signifie «&nbsp;ignorer tout ce qui est sous 5 £, quel que soit
+   le pourcentage&nbsp;». Laissez 0 pour ne pas avoir de plancher.
+4. **Plateformes**&nbsp;: cochez Depop, Vinted et eBay comme vous voulez. La même
+   règle s'applique à chaque plateforme cochée.
+5. **Vérifier toutes les**&nbsp;: la fréquence de vérification, 5, 10, 15 ou
+   30 minutes, ou 1 heure (10 minutes par défaut).
+6. Cliquez sur **Démarrer** en bas de la fenêtre pour activer
+   l'acceptation automatique. À côté, la fenêtre indique **activé** ou
+   **désactivé**. Tant qu'elle est activée, le bouton affiche **Arrêter**&nbsp;;
+   cliquez dessus pour la désactiver.
+
+L'activation lance une vérification tout de suite, vous n'avez donc pas à
+attendre un intervalle complet pour la voir fonctionner. **Démarrer** reste
+grisé tant qu'aucune plateforme n'est cochée, et la fenêtre affiche
+**Choisissez une plateforme pour l’acceptation automatique.** Une règle
+modifiée pendant que la fonction est activée s'applique dès la
+vérification suivante.
+
+Les étapes 2 à 5 peuvent être remplies d'un coup depuis un préréglage
+(**Par défaut**&nbsp;: 90&nbsp;%, pas de plancher, toutes les 10 minutes, aucune
+plateforme cochée&nbsp;; **Prudent**&nbsp;: 95&nbsp;%, toutes les 30 minutes), et vous
+pouvez enregistrer les vôtres. Le fait que l'acceptation automatique soit
+en marche ne fait jamais partie d'un préréglage. Voir
+[Offres](/docs/buyers/offers) pour le fonctionnement et la synchronisation
+des préréglages.
+
+## Garder la marketplace ouverte
+
+Les vérifications tournent en arrière-plan tant que Chrome est ouvert, même
+quand le panneau est fermé. SaleLinx lit et accepte les offres via vos
+onglets de marketplace connectés, gardez donc un onglet Depop et un onglet
+Vinted ouverts pour les plateformes cochées. eBay n'a besoin d'aucun onglet
+ouvert. Si une marketplace est injoignable, cette vérification n'y trouve
+rien et réessaie à l'intervalle suivant&nbsp;; les autres sont vérifiées quand
+même. Le compte Depop ou Vinted connecté doit être celui que vous avez lié
+à SaleLinx.
+
+Sur Vinted, chaque vérification regarde les conversations des 7 derniers
+jours.
+
+## Statut et dernières offres acceptées
+
+Une fois l'acceptation automatique activée, la fenêtre affiche&nbsp;:
+
+- **Dernière exécution**&nbsp;: quand la dernière vérification s'est terminée et
+  combien d'offres elle a acceptées, ou **Vérification en cours…** pendant
+  qu'une vérification tourne.
+- **Prochaine exécution**&nbsp;: le compte à rebours avant la prochaine
+  vérification.
+- **Acceptées récemment**&nbsp;: les cinq dernières offres que SaleLinx a
+  acceptées pour vous, avec la plateforme, l'article, le prix et le moment,
+  pour que vous puissiez contrôler ses décisions.
+
+## Les compromis
+
+L'acceptation automatique acceptera parfois des offres auxquelles vous
+auriez fait une contre-offre. Fixez un seuil prudent&nbsp;; 90&nbsp;% est une valeur
+de départ raisonnable. Si vous le réglez à 70&nbsp;%, vous accepterez
+automatiquement des offres très basses que vous auriez pu faire remonter de
+quelques livres.
+
+Le prix plancher est le levier le plus sûr pour les boutiques aux prix
+variés. Un seuil de 90&nbsp;% sur un article à 5 £ accepte encore 4,50 £&nbsp;; un
+plancher de 5 £ l'empêche.
+
+## Ce qu'elle ne fait pas
+
+- **Elle ne fait pas de contre-offre**&nbsp;: elle accepte, c'est tout. Une
+  contre-offre demande votre jugement sur le bon montant.
+- **Elle ne refuse rien**&nbsp;: les offres sous le seuil restent dans la liste
+  en attente pour vous. Les marketplaces font expirer les offres sans
+  réponse selon leurs propres délais.
+- **Elle ne touche pas aux offres auxquelles vous avez déjà répondu**&nbsp;:
+  elle ne regarde que les offres en attente, et ignore celle à laquelle
+  vous venez de répondre à la main.
+
+## Conseils
+
+- Commencez avec le préréglage **Prudent**, puis baissez le pourcentage
+  après avoir consulté **Acceptées récemment** pendant quelques jours.
+- Fixez un prix plancher si vous vendez des articles bon marché à côté
+  d'articles chers.
+- Gardez un onglet connecté ouvert pour Depop et Vinted tant que Chrome
+  fonctionne, sinon ces vérifications ne trouvent rien.
+
+## Formule et accès
+
+L'acceptation automatique est incluse dans les formules **Pro et
+Business**. Avec Basique, Starter et l'essai gratuit, utiliser les
+commandes de la fenêtre vous propose de changer de formule. Avec Starter et
+l'essai gratuit, vous pouvez toujours accepter, refuser et faire une
+contre-offre sur chaque carte. Si votre formule ne l'inclut plus, ou si
+vous vous déconnectez, l'acceptation automatique se désactive à sa
+vérification suivante.
+
+## Étapes suivantes
+
+- [Offres](/docs/buyers/offers)&nbsp;: la boîte de réception manuelle pour les
+  offres sous votre seuil.
+- [Baisses de prix](/docs/automate/price-drops)&nbsp;: baissez vos prix pour que
+  les offres trop basses cessent d'arriver.
+- [Envoi d'offres](/docs/automate/send-offers)&nbsp;: faites des offres aux
+  personnes qui ont liké vos articles Vinted ou qui suivent vos annonces
+  eBay.

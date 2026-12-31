@@ -3,7 +3,8 @@ import { getTranslations } from 'next-intl/server';
 import { Breadcrumbs } from '@/components/docs/Breadcrumbs';
 import { DocsSidebar } from '@/components/docs/DocsSidebar';
 import { PrevNextPager } from '@/components/docs/PrevNextPager';
-import { getCategory } from '@/lib/docs/categories';
+import { groupOf } from '@/lib/docs/categories';
+import { formatChangelogDate } from '@/lib/docs/changelog';
 import {
   getArticle,
   getPrevNext,
@@ -15,8 +16,6 @@ import { routing } from '@/i18n/routing';
 import { articleJsonLd } from '@/lib/docs/jsonld';
 import { TRANSLATED_DOCS_LOCALES } from '@/lib/docs/manifest';
 import { pageMetadata } from '@/lib/site';
-
-const LABEL = 'text-sm font-medium';
 
 // Only the pages generateStaticParams lists exist. Rendering an unknown slug
 // on demand reached notFound() in a static route, and next-intl then read the
@@ -63,19 +62,17 @@ export default async function ArticlePage({
   params: Promise<{ locale: string; category: string; slug: string }>;
 }) {
   const { locale, category, slug } = await params;
-  const cat = getCategory(category);
   const article = getArticle(locale as Locale, category as CategorySlug, slug);
-  if (!cat || !article) notFound();
+  if (!article) notFound();
 
-  const t = await getTranslations('Docs');
+  const t = await getTranslations();
   const MDX = article.default;
   const { prev, next } = getPrevNext(locale as Locale, article.metadata);
-  const categoryTitle = t(`category.${cat.slug}.title`);
+  const group = groupOf(slug);
   const jsonLd = articleJsonLd({
     locale,
     metadata: article.metadata,
-    categoryTitle,
-    docsLabel: t('breadcrumbDocs'),
+    docsLabel: t('Docs.breadcrumbDocs'),
   });
 
   return (
@@ -85,29 +82,25 @@ export default async function ArticlePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="flex flex-col gap-10 lg:flex-row lg:gap-12">
-        <DocsSidebar
-          activeCategory={cat.slug}
-          activeSlug={article.metadata.slug}
-        />
         <article className="min-w-0 flex-1 lg:max-w-3xl">
           <Breadcrumbs
             trail={[
-              { label: t('breadcrumbDocs'), href: '/docs' },
-              { label: categoryTitle, href: `/docs/${cat.slug}` },
+              { label: t('Docs.breadcrumbDocs'), href: '/docs' },
+              { label: t(group.title), href: `/docs#${group.id}` },
               { label: article.metadata.title },
             ]}
           />
-          <div className="mt-6 flex items-center gap-3">
-            <span className={`${LABEL} text-muted`}>{categoryTitle}</span>
-            <span className={`${LABEL} text-ink/40`}>
-              {t('articleUpdated', { date: article.metadata.updated })}
-            </span>
-          </div>
+          <p className="mt-6 text-sm font-medium text-muted">
+            {t('Docs.articleUpdated', {
+              date: formatChangelogDate(article.metadata.updated, locale as Locale),
+            })}
+          </p>
           <div className="mt-2">
             <MDX />
           </div>
           <PrevNextPager prev={prev} next={next} />
         </article>
+        <DocsSidebar activeSlug={slug} />
       </div>
     </main>
   );

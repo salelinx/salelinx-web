@@ -4,8 +4,7 @@ export const metadata = {
     'Recreate a listing from scratch with optional photo modifications, then delete the original so it re-enters search as new content.',
   category: 'inventory',
   slug: 'relist',
-  order: 3,
-  updated: '2026-12-09',
+  updated: '2026-12-30',
   tags: ['relist', 'depop', 'vinted', 'ebay', 'presets'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -13,11 +12,10 @@ export const metadata = {
 
 # Relist
 
-Relist is a refresh tool with teeth. It posts a brand-new copy of a
-stale listing, then deletes the original. The photos are saved again
-with small changes (and, if you like, the title, description and
-price) so the copy goes up as a new listing rather than a duplicate of
-the old one.
+Relist posts a brand-new copy of a stale listing, then deletes the
+original. The photos are saved again
+with small changes, and you can change the title, description and
+price too.
 
 The result: your item gets a fresh listed date and goes back out to
 buyers as new stock, instead of sinking further down as old stock.
@@ -95,6 +93,9 @@ popup asks you to open it.
    every item is set to save as a draft, and **Cancel bids and relist**
    when an eBay auction you ticked has bids. It stays greyed out while
    nothing is ticked or a price is invalid.
+
+If you tick more listings than you have relists left this month, the window
+says so, and only that many relist.
 
 While it runs, a progress bar shows how far the run has got and about
 how long is left, and each listing in it shows **Waiting**,
@@ -222,13 +223,12 @@ the new listing stays at full price.
 
 **Relist settings** is a card in the **Settings** tab, under
 **Advanced settings**. It holds **Seconds between listings**: how long
-SaleLinx waits after each Depop or Vinted listing, on average. The
-default is 10 seconds and the minimum is 5. eBay relists run one after
-another without this wait.
-The first few listings and the later ones in a long run get a little
-extra, and long runs take the odd longer break (the job queue shows
-**On break**), so a big run can sit idle for several minutes partway
-through. That&rsquo;s expected.
+SaleLinx waits after each listing at the least, with up to 30 seconds
+added at random. It starts at 30 seconds and can&rsquo;t go lower, and it
+applies on Depop, Vinted and eBay. Vinted always waits at least 90 seconds,
+whatever you enter. Long Depop and Vinted runs also take the odd longer
+break (the job queue shows **On break**), so a big run can sit idle for
+several minutes partway through. That&rsquo;s expected.
 
 Each relist also takes a while on its own, longer for listings with
 lots of photos, because the photos upload one at a time with short
@@ -245,11 +245,11 @@ title and description changes, the price change, and save as draft).
 Choices you make on single rows aren&rsquo;t saved. Picking a preset
 fills in all of them at once. Two are built in:
 
-- **Default** - 10 seconds between listings; photo modifications on,
+- **Default** - 30 seconds between listings; photo modifications on,
   at &plusmn;2&deg; rotation, &plusmn;2% scale and &plusmn;1.8%
   brightness; title and description changes on; price change off;
   save as draft off.
-- **Careful** - 20 seconds between listings, and every relist lands as
+- **Careful** - 60 seconds between listings, and every relist lands as
   a draft. Slower, and nothing goes live until you publish it (the
   originals are still deleted).
 
@@ -267,12 +267,22 @@ survive a reinstall and follow you to another computer. See
 [Account and subscription](/docs/getting-started/account-and-subscription)
 for how syncing, sign-out and per-device selection work.
 
+## Tips
+
+- Relist a few old listings first and check they look right before running a
+  big batch.
+- Try **Save as draft** if you want to check each copy before it goes live.
+  The item is off sale until you publish it.
+- Use the age filter to pick out only the listings that have been up for a
+  while.
+- Don&rsquo;t relist something just for a small price change. Edit it in
+  [My Listings](/docs/inventory/listings) instead.
+
 ## Plan and allowance
 
-Relist is on every plan, including the 14-day free trial.
-There&rsquo;s no tab-level lock. What varies by plan is your monthly
-relist allowance; higher plans raise it. See [pricing](/pricing) for
-current numbers.
+Relist is on every plan, including Basic, with a monthly relist
+allowance that higher plans raise. See [pricing](/pricing) for current
+numbers.
 
 - Each relist that goes through counts once, on any marketplace.
   Relists that fail don&rsquo;t count.

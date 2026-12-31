@@ -1,34 +1,151 @@
 export const metadata = {
   title: 'Enviar ofertas',
   description:
-    'Envía una oferta con descuento a todos los que dieron me gusta a tus artículos de Vinted, con un precio mínimo que tú controlas.',
+    'Envía una oferta con descuento a quienes dieron me gusta a tus artículos de Vinted o siguen tus anuncios de eBay, con un precio mínimo que tú controlas.',
   category: 'automate',
   slug: 'send-offers',
-  order: 6,
-  updated: '2026-10-13',
-  tags: ['ofertas', 'auto-ofertas', 'me gusta', 'vinted', 'automatización'],
-  marketplaces: ['vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['ofertas', 'auto-ofertas', 'me gusta', 'vinted', 'automatización', 'ebay'],
+  marketplaces: ['vinted', 'ebay'],
+  status: 'published',
 };
 
 # Enviar ofertas
 
-La pestaña **Auto-Ofertas** del panel encuentra a quienes dieron me
-gusta a tus artículos de Vinted y envía a cada uno una oferta, con el
-descuento que elijas y nunca por debajo de tu precio mínimo. Así
-conviertes los me gusta en ventas sin escribir a nadie a mano. Quien
-ya ha recibido una oferta por un artículo no recibe otra por ese
-mismo artículo durante 30 días.
+Quien ha dado me gusta a un artículo es el comprador más interesado que
+tienes: lo ha visto, lo quiere y algo le frena. Normalmente es el precio.
+La pestaña **Enviar ofertas** del panel encuentra a quienes dieron me
+gusta a tus artículos de Vinted, o siguen tus anuncios de eBay, y les
+envía una oferta a cada uno, para que conviertas el interés en ventas sin
+escribir a nadie a mano.
 
 Es una función distinta de
 [Aceptar ofertas automáticamente](/docs/automate/auto-offers), que
-acepta las ofertas que los compradores te envían a ti. Auto-Ofertas
-es saliente: la oferta la haces tú.
+acepta las ofertas que los compradores te envían *a ti*. Enviar ofertas va
+hacia fuera: la oferta la haces tú.
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/automate/send-offers) para cuándo
-usarla, el funcionamiento (escaneo de me gusta, descuento, precio
-mínimo, precio personalizado), las salvaguardas, las estadísticas y
-los planes que la incluyen.
-</Callout>
+## Cuándo usarla
+
+- Un artículo tiene muchos me gusta o seguidores, pero no se vende.
+- Quieres dar salida a stock antes de reponer o de un cambio de
+  temporada.
+- Prefieres ofrecer un pequeño descuento a los compradores interesados
+  antes que bajar el precio para todos con una
+  [bajada de precio](/docs/automate/price-drops).
+
+## Cómo funciona
+
+1. **Escanea.** Si vendes en Vinted y en eBay, elige **Todos**,
+   **Vinted** o **eBay** arriba y pulsa el botón de escanear (**Escanear
+   likes** para Vinted, **Escanear seguidores** para eBay, **Escanear**
+   para los dos). La elección se recuerda.
+   - En Vinted, SaleLinx lee hasta tus 200 últimas notificaciones y agrupa
+     los me gusta por artículo, así que ves cada artículo con el número de
+     me gusta nuevos. Los artículos en los que todos ya han recibido una
+     oferta se quedan fuera, y los que tienen más me gusta nuevos salen
+     primero.
+   - En eBay, SaleLinx le pregunta a eBay qué anuncios tienen gente
+     siguiéndolos o guardándolos en la cesta, y muestra cuántas personas
+     siguen cada uno. Un anuncio por el que enviaste una oferta en las
+     últimas 48 horas se queda fuera.
+2. **Elige artículos.** Todos empiezan marcados. Desmarca los que quieras
+   dejar fuera, o usa **Seleccionar todo** para marcarlos o desmarcarlos
+   todos.
+3. **Fija el precio.** Elige un **Descuento** (del 5 al 50 %, 10 % por
+   defecto) y un **Precio mínimo** (1,00 por defecto, y nunca menos de 1).
+   Cuando SaleLinx conoce el precio de un artículo, su casilla **Oferta**
+   se rellena a partir de esos dos ajustes y se actualiza al cambiarlos.
+   Escribe tu propio precio en la casilla **Oferta** de cualquier artículo
+   para cambiarlo solo en ese.
+4. **Añade un mensaje (opcional).** Escribe una nota en la casilla
+   **Mensaje**, de hasta 2000 caracteres, para enviarla con cada oferta.
+   En Vinted va en el chat, y en eBay llega a los seguidores junto con la
+   oferta. La casilla empieza vacía, así que no se envía nada hasta que
+   escribas algo. Desactiva **Mensaje** para enviar las ofertas sin tu
+   nota.
+5. **Envía.** El botón muestra cuántas ofertas van a salir, por ejemplo
+   **Enviar 12 ofertas**, y un resumen muestra cuánto suman. En Vinted es
+   una oferta por cada me gusta nuevo. En eBay es una oferta por anuncio,
+   que llega a todos los que lo siguen.
+
+La oferta es el precio del artículo menos tu descuento, pero nunca por
+debajo de tu Precio mínimo. Un precio que escribas tú tiene que ser como
+mínimo tu Precio mínimo y menor que el precio del artículo; si no lo es,
+aparece un aviso debajo de la casilla y ese artículo no se envía. Si tu
+Precio mínimo es igual o superior al precio de un artículo, ese artículo
+también se queda fuera. Si el precio ha cambiado cuando sale la oferta y
+esta ya no supondría un descuento, se omite a ese comprador.
+
+**Reescanear** vuelve a leer y actualiza la lista. Mientras salen las
+ofertas, una barra de progreso muestra cuántas se han enviado, omitido y
+fallado, y **Parar** termina el proceso.
+
+Tu descuento, tu Precio mínimo y tu mensaje se guardan en este navegador
+al pulsar enviar. Esta pestaña no tiene preajustes.
+
+## Protecciones incluidas
+
+- **Una oferta por persona y artículo.** A quien ya ha recibido una
+  oferta por un artículo no se le envía otra durante 30 días, por muchas
+  veces que escanees. SaleLinx guarda este registro en tu navegador.
+- **Los límites de eBay.** eBay permite una oferta por anuncio cada 48
+  horas. Sus ofertas duran 2 días, y los compradores no pueden hacer
+  contraofertas.
+- **Una a una.** Las ofertas de Vinted salen con una pausa entre cada una,
+  por la misma cola que tus otras tareas de Vinted. Si Vinted le pide a
+  SaleLinx que vaya más despacio, la tarea se pausa y continúa cuando
+  termina la espera. Las ofertas de eBay se envían con un segundo y medio
+  de diferencia, más o menos. Con **Todos** elegido, primero va eBay y
+  después Vinted.
+- **Cuando eBay dice que no.** Un anuncio que según eBay ya tiene una
+  oferta, o no tiene a quién enviársela, cuenta como omitido. Si llegas
+  al límite de ofertas de eBay, necesitas volver a conectar, o tu sitio
+  de eBay no permite ofertas de esta forma, la parte de eBay del proceso
+  se detiene.
+- **Funciona en segundo plano.** La tarea sigue aunque cierres el panel, y
+  puedes pausarla o cancelarla desde la cola. Mantén abierta una pestaña
+  de Vinted mientras se ejecuta, porque las ofertas de Vinted se envían a
+  través de ella. Las ofertas de eBay no necesitan ninguna pestaña de
+  eBay.
+
+## Estadísticas
+
+La parte superior de la pestaña muestra cómo van las ofertas:
+
+- **Ofertas enviadas** en los últimos 30 días. En eBay, cada anuncio por
+  el que enviaste una oferta cuenta una vez.
+- **Artículos vendidos** entre los artículos por los que enviaste ofertas.
+- **Tasa de venta**, los artículos vendidos como porcentaje de las ofertas
+  enviadas.
+
+**Enviadas recientemente** muestra tus 30 últimas ofertas con el
+comprador (en eBay, a cuántos compradores llegó), el precio del artículo
+y tu oferta.
+
+## Consejos
+
+- Pon en **Precio mínimo** lo menos que aceptarías de verdad antes de
+  enviar.
+- Escanea cada pocos días: solo se leen tus 200 últimas notificaciones de
+  Vinted.
+- Revisa las casillas **Oferta** de tus artículos más caros y escribe tu
+  propio precio si el porcentaje es demasiado generoso.
+- Mantén una pestaña de Vinted abierta hasta que termine el envío.
+
+## Plan y acceso
+
+Enviar ofertas funciona en Vinted y eBay, y necesita que tu cuenta de esa
+marketplace esté vinculada en SaleLinx. Si no lo está, la pestaña muestra
+un botón **Vincular cuenta**. Puedes abrir la pestaña y escanear con
+cualquier plan. Para enviar necesitas **Pro o Business**: en Básico,
+Starter y la prueba gratuita, el botón de enviar te pide que mejores de
+plan.
+
+## Siguientes pasos
+
+- [Aceptar ofertas automáticamente](/docs/automate/auto-offers): acepta
+  solas las ofertas que superen tu umbral.
+- [Ofertas](/docs/buyers/offers): acepta, rechaza o haz contraofertas a
+  mano.
+- [Stock muerto](/docs/automate/dead-stock): encuentra los artículos que
+  más necesitan un empujón.

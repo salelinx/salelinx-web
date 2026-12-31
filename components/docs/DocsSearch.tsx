@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import Fuse from 'fuse.js';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Icon } from '@/components/Icon';
+import { groupOf } from '@/lib/docs/categories';
 
 type SearchRecord = {
   title: string;
@@ -34,7 +35,7 @@ const FUSE_OPTIONS = {
 };
 
 export function DocsSearch() {
-  const t = useTranslations('Docs.search');
+  const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const [records, setRecords] = useState<SearchRecord[] | null>(null);
@@ -118,9 +119,9 @@ export function DocsSearch() {
           onChange={(e) => onChangeQuery(e.target.value)}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder={t('placeholder')}
+          placeholder={t('Docs.search.placeholder')}
           className="flex-1 bg-transparent text-base outline-none placeholder:text-ink/40"
-          aria-label={t('aria')}
+          aria-label={t('Docs.search.aria')}
           aria-controls="docs-search-results"
         />
       </div>
@@ -149,7 +150,7 @@ export function DocsSearch() {
                         {hit.item.title}
                       </span>
                       <span className="shrink-0 text-xs text-muted">
-                        {hit.item.category.replace(/-/g, ' ')}
+                        {t(groupOf(hit.item.slug).title)}
                       </span>
                     </div>
                     {hit.item.description ? (
@@ -163,7 +164,7 @@ export function DocsSearch() {
             </ul>
           ) : (
             <div className="px-5 py-6 text-sm text-muted">
-              {t('noResults', { query })}
+              {t('Docs.search.noResults', { query })}
             </div>
           )}
         </div>

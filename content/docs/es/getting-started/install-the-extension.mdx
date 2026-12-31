@@ -4,8 +4,7 @@ export const metadata = {
     'Cómo instalar SaleLinx en Chrome, anclarla a la barra de herramientas, iniciar sesión y abrir el panel por primera vez.',
   category: 'getting-started',
   slug: 'install-the-extension',
-  order: 1,
-  updated: '2026-12-09',
+  updated: '2026-12-30',
   tags: ['instalar', 'configurar', 'chrome'],
   marketplaces: [],
   status: 'published',
@@ -29,17 +28,18 @@ Chrome te pedirá que confirmes los permisos que necesita la extensión.
 Haz clic en **Añadir extensión** para continuar.
 
 <Callout variant="tip" title="Qué significan los permisos">
-SaleLinx pide acceso a Depop, a los sitios de Vinted de los países
-compatibles y a los sitios de eBay. En Depop y Vinted usa ese acceso
-para leer tus propios anuncios, pedidos y mensajes, y para publicar,
-editar y republicar artículos por ti a través de las mismas conexiones
-que usa la propia web de la marketplace. En eBay muestra el panel, y
-tus anuncios de eBay pasan por la conexión oficial de eBay, que
-autorizas al vincular tu cuenta de eBay. También se comunica con
-algunos servicios de apoyo: la nube de SaleLinx (tu cuenta y tus copias
-de seguridad), los servidores de fotos de las marketplaces y el
-proveedor de etiquetas de envío. El panel de SaleLinx solo aparece en
-las páginas de Depop, Vinted y eBay.
+SaleLinx pide acceso a Depop y a los sitios de Vinted de los países
+compatibles. En Depop y Vinted usa ese acceso para leer tus propios anuncios,
+pedidos y mensajes, y para publicar, editar y republicar artículos por ti a
+través de las mismas conexiones que usa la propia web de la marketplace. El
+acceso a los sitios de eBay no se pide al instalar: Chrome lo pide cuando
+vinculas eBay, y puedes rechazarlo. En eBay, ese acceso muestra el panel y
+guarda borradores de eBay, y tus anuncios de eBay pasan por la conexión
+oficial de eBay, que autorizas al vincular tu cuenta de eBay. También se
+comunica con algunos servicios de apoyo: la nube de SaleLinx (tu cuenta y tus
+copias de seguridad), los servidores de fotos de las marketplaces y el
+proveedor de etiquetas de envío. El panel de SaleLinx solo aparece en las
+páginas de Depop, Vinted y eBay.
 </Callout>
 
 ## 2. Anclar la extensión
@@ -53,9 +53,9 @@ tenerla a un solo clic.
 ## 3. Iniciar sesión
 
 Haz clic en el icono anclado de SaleLinx. Se abre una pequeña ventana
-en la que puedes iniciar sesión con **Continue with Google**, o con tu
-correo y tu contraseña y **Log in**. Si todavía no tienes cuenta, haz
-clic en **Sign up** para crear una ahí mismo. Si te registras con un
+en la que puedes iniciar sesión con **Continuar con Google**, o con tu
+correo y tu contraseña e **Iniciar sesión**. Si todavía no tienes cuenta, haz
+clic en **Registrarse** para crear una ahí mismo. Si te registras con un
 correo, confírmalo desde el email que te enviamos y luego vuelve e
 inicia sesión.
 
@@ -64,8 +64,7 @@ Depop, Vinted o eBay sin haber iniciado sesión, muestra las mismas
 opciones.
 
 Una vez iniciada la sesión, la ventana muestra qué cuenta estás
-usando, con botones para abrir Depop, Vinted o eBay, un enlace **Account
-&amp; billing** a tu página de cuenta en salelinx.com y **Log out**.
+usando, con botones para abrir Depop, Vinted o eBay, un enlace **Cuenta y facturación** a tu página de cuenta en salelinx.com y **Cerrar sesión**.
 
 <Callout>
 El sitio web y la extensión usan la misma cuenta, pero inicias sesión
@@ -82,14 +81,14 @@ solo está en las páginas de Depop, Vinted y eBay; no se abre desde el
 icono de la barra de herramientas.
 
 En eBay, el panel aparece en ebay.co.uk, ebay.com, .de, .fr, .it, .es,
-.ie, .nl, .at, .com.au y .ca.
+.ie, .nl, .at, .com.au y .ca, una vez que hayas permitido que SaleLinx funcione en los
+sitios de eBay.
 
 Si ya tenías pestañas de Depop, Vinted o eBay abiertas antes de
 instalar, recárgalas una vez para que aparezca el botón.
 
 También hay un atajo de teclado: **Alt+S** abre y cierra el panel
-mientras estás en una pestaña de Depop o Vinted. En otros sitios no
-hace nada. Si otra extensión ya usa Alt+S, define tu propio atajo en
+mientras estás en una pestaña de Depop, Vinted o eBay. Si otra extensión ya usa Alt+S, define tu propio atajo en
 `chrome://extensions/shortcuts`, o abre **Ajustes** en el panel y haz
 clic en **Cambiar** junto a **Atajo del panel**.
 
@@ -102,7 +101,11 @@ es que todavía no has iniciado sesión en esa marketplace en este
 navegador. eBay se vincula a través de la página de inicio de sesión de
 eBay.
 
-Después, el panel se abre en **Mis anuncios**. La guía completa de
+Cuando al menos una de las tiendas elegidas esté vinculada, haz clic en
+**Continuar**. El panel se abre en **Mis anuncios** y una tarjeta de
+bienvenida ofrece un recorrido corto: haz clic en **Empezar tutorial**, o
+ciérrala y hazlo más tarde con **Empezar** junto a **Tutorial** en
+**Ajustes > Pantalla**. La guía completa de
 vinculación está en [Conecta tu primera marketplace](/docs/getting-started/connect-your-first-marketplace).
 
 Una cuenta nueva está en Básico, el plan gratuito: Mis anuncios,

@@ -4,8 +4,7 @@ export const metadata = {
     'Copy listings between Depop, Vinted and eBay in any direction. Pick from a grid or paste links, review, and SaleLinx creates the copies in the background.',
   category: 'inventory',
   slug: 'crosslist',
-  order: 5,
-  updated: '2026-11-17',
+  updated: '2026-12-30',
   tags: ['crosslist', 'depop', 'vinted', 'ebay'],
   marketplaces: ['depop', 'vinted', 'ebay'],
   status: 'published',
@@ -48,8 +47,8 @@ unless you switch on **Post straight away** for an item in the review step.
   sites. Crosslisting to eBay also needs a tab open on your eBay site,
   signed in, because eBay drafts are saved there. If a tab is missing, the
   Crosslist tab says so and offers a button to open it.
-- **A plan with crosslists.** Every plan from the 14-day free trial up
-  includes a monthly crosslist allowance.
+- **Crosslists left this month.** Every plan, including Basic, has a
+  monthly crosslist allowance.
 
 ## How Crosslist works
 
@@ -73,7 +72,9 @@ Above the grid:
 - **From** and **To** - pick the marketplace you&rsquo;re copying from and
   the one you&rsquo;re copying to. One marketplace can&rsquo;t be on both
   sides, and the swap button between them flips the direction. eBay appears
-  in both once it&rsquo;s linked.
+  in both once it&rsquo;s linked. **To** can have more than one marketplace
+  ticked. The swap button is then off, and **Linked** means linked on all
+  of them.
 - **Link filter** - **All**, Linked or Unlinked. It starts on **All**.
   Unlinked hides listings that are already linked to a listing on the
   **To** marketplace.
@@ -115,7 +116,8 @@ says how many.
 ## Review before crosslisting
 
 Clicking **Crosslist N to** opens **Review before crosslisting**, with one
-row per item.
+row per item. With more than one marketplace in **To**, you review each in
+turn (**To Vinted &middot; 1 of 2**), and confirming one opens the next.
 
 - **Edit** opens the item&rsquo;s details: title, description, category,
   brand, price, condition, colour (up to two) and size. Category, brand and
@@ -126,6 +128,8 @@ row per item.
 - A warning appears under an item when something looks off, such as a title
   that names a different category from the one picked, or a kids&rsquo; size
   that had to be estimated.
+- Depop takes up to 8 photos, Vinted 20 and eBay 24. An item with more is
+  flagged: choose which go across in **Edit**, or the first ones are used.
 
 At the top, under **For every item**, three switches set what happens to
 each copy:
@@ -145,6 +149,10 @@ linked on the target marketplace, its row says so and leaves those two off,
 since the copy would be a second one there.
 
 When everything looks right, click **Crosslist to** with the target logo.
+The button stays greyed out while rows going live are still being checked,
+and while a row set to post is missing something, such as a size or a
+Vinted category. It then says what to do, for example **Fill in the marked
+items first**.
 If an item going live on eBay has a fee, a window shows the total first,
 billed by eBay; click **Crosslist** to go ahead or **Go back**. The items
 join the crosslist queue.
@@ -159,9 +167,10 @@ See [Bulk editor](/docs/inventory/bulk-editor).
 
 **Crosslist settings** is in **Settings**, under **Advanced settings**.
 **Seconds between listings** is how long to wait after a listing that goes
-live straight away before starting the next, give or take a little so runs
-look human. It starts at 30 seconds, and 0 never waits. Drafts don&rsquo;t
-wait. The same setting applies when you crosslist from My Listings.
+live straight away before starting the next, give or take a little. It
+starts at 30 seconds, and 0 never waits. Drafts don&rsquo;t wait, except on
+Vinted, where each one is at least 20 seconds after the last. The same
+setting applies when you crosslist from My Listings.
 
 The **Default** preset uses 30 seconds and **Careful** 90. You can also save
 your own presets.
@@ -208,6 +217,10 @@ A batch:
   job queue to carry on from where it stopped.
 - Skips an item that fails and moves on to the next. Select it again later
   to retry.
+- Stops if you&rsquo;re signed out of Vinted. Sign in and resume, and it
+  starts again from that item.
+- Can be paused or cancelled from the job queue. Cancelling keeps the drafts
+  already made, but nothing more is posted.
 - Re-reads the target marketplace as it goes, so the new copies show up in
   My Listings.
 
@@ -231,8 +244,9 @@ it. You can also publish drafts from My Listings with **Post draft**.
 
 With **Post straight away** on, an eBay copy goes live at a fixed price. A
 Depop or Vinted copy is still made as a draft first, then posted
-afterwards in its own job, **Posting Drafts**, which posts in batches of 10
-with a 5-minute break between them.
+afterwards in its own job, **Posting Drafts**. It leaves 30 to 60 seconds
+between posts (90 to 120 on Vinted) and takes a 5-minute break after every
+10.
 
 ## Linking the original and the copy
 
@@ -278,9 +292,19 @@ SaleLinx reads the eBay listing&rsquo;s category, condition, item
 specifics, description and photos and maps them across, just like a
 Depop or Vinted source.
 
+## Tips
+
+- Try one or two items first and check the drafts before sending a big batch.
+- Fix category, size and brand in the review step. It&rsquo;s quicker than
+  editing drafts afterwards.
+- Set the filter to Unlinked to see what isn&rsquo;t on the other marketplace
+  yet.
+- Leave **Link to the original** on if you want the
+  [Restocker](/docs/automate/restocker) to work with the pair.
+
 ## Plan and access
 
-Crosslisting is included on every plan from the 14-day free trial up. Each
+Crosslisting is included on every plan, including Basic. Each
 plan has its own monthly crosslist allowance; see [pricing](/pricing) for
 the current numbers. Crosslists to and from eBay count against it like any
 other.

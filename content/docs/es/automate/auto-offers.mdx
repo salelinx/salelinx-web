@@ -1,46 +1,159 @@
 export const metadata = {
   title: 'Aceptar ofertas automáticamente',
   description:
-    'Acepta automáticamente las ofertas entrantes que superen un umbral en porcentaje, según el calendario que tú controlas.',
+    'Acepta automáticamente las ofertas de Depop, Vinted y eBay que superen un umbral en porcentaje, según el calendario que tú controlas.',
   category: 'automate',
   slug: 'auto-offers',
-  order: 2,
-  updated: '2026-10-13',
-  tags: ['ofertas', 'aceptación automática', 'automatización', 'depop', 'vinted', 'ajustes guardados'],
-  marketplaces: ['depop', 'vinted'],
-  status: 'stub',
+  updated: '2026-12-30',
+  tags: ['ofertas', 'aceptación automática', 'automatización', 'depop', 'vinted', 'ajustes guardados', 'ebay'],
+  marketplaces: ['depop', 'vinted', 'ebay'],
+  status: 'published',
 };
 
 # Aceptar ofertas automáticamente
 
 **Aceptar ofertas automáticamente** revisa tus ofertas pendientes de
-Depop y Vinted según un calendario y acepta las que cumplen el umbral
-que tú fijas. Elimina el paso manual para las ofertas a las que
-siempre dirías que sí, y te deja gestionar a mano las ofertas mayores
-o más interesantes.
+Depop, Vinted y eBay según un calendario y acepta las que cumplen el
+umbral que tú fijas. Te ahorra el paso manual en las ofertas a las que
+siempre dirías que sí, y te deja gestionar a mano las más grandes o las
+más interesantes.
 
-Es el bloque **Aceptar ofertas automáticamente** de la parte superior
-de la pestaña **Ofertas**, encima de la lista de ofertas pendientes.
-No es la pestaña **Auto-Ofertas**, que envía ofertas a quienes dieron
-me gusta a tus artículos de Vinted (consulta
-[Enviar ofertas](/docs/automate/send-offers)). Está incluido en los
-planes **Pro y Business**.
+Al principio no hay ninguna marketplace marcada, así que marca las que
+quieras que cubra. Las ofertas de eBay se comprueban como mucho una vez
+por hora, elijas el intervalo que elijas. Los vendedores Business
+también pueden fijar un precio de aceptación automática en cada anuncio
+de eBay, en su editor de [Mis anuncios](/docs/inventory/listings).
 
-<Callout>
-Traducción completa al español próximamente. Consulta la
-[versión en inglés](/docs/automate/auto-offers) para la lógica
-de decisión, la configuración (umbral &#37;, precio mínimo,
-plataformas, intervalo), por qué mantener abiertas las pestañas de
-las marketplaces, el estado y las últimas aceptaciones, los
-compromisos, lo que no hace y los planes que lo incluyen.
-</Callout>
+## Dónde está
 
-## Ajustes guardados
+Está en la pestaña **Ofertas**. Haz clic en **Auto-aceptar** en la barra
+de herramientas que hay encima de las ofertas para abrir la ventana
+**Aceptar ofertas automáticamente**, donde están la regla, el botón para
+activar y desactivar y el estado.
 
-El umbral, el precio mínimo, las plataformas y el intervalo se pueden
-rellenar de golpe desde un ajuste guardado (**Predeterminado**: 90 %,
-sin precio mínimo, ambas plataformas, cada 15 minutos;
-**Prudente**: 95 %, cada 30 minutos), y puedes guardar los tuyos. El
-interruptor de encendido nunca forma parte de un ajuste guardado.
-Consulta [Ofertas](/docs/buyers/offers) para saber cómo funcionan y
-se sincronizan.
+No es la pestaña **Enviar ofertas**. Esa pestaña envía ofertas *a*
+quienes dieron me gusta a tus artículos de Vinted o siguen tus anuncios
+de eBay, y se explica en [Enviar ofertas](/docs/automate/send-offers).
+
+## Cómo decide
+
+Una oferta solo se acepta si supera las dos comprobaciones:
+
+1. La oferta es como mínimo el porcentaje que has elegido del precio
+   publicado.
+2. La oferta es igual o superior a tu precio mínimo (si has puesto uno).
+
+Si falla cualquiera de las dos, la oferta se queda como está para que la
+gestiones a mano. Las dos comprobaciones se aplican a cada oferta por
+separado, así que una tienda con precios variados se comporta
+correctamente. En una oferta de eBay por más de una unidad de un
+artículo, el porcentaje compara la oferta con el precio publicado de esa
+cantidad.
+
+## Cómo configurarlo
+
+1. En la pestaña **Ofertas**, haz clic en **Auto-aceptar** para abrir la
+   ventana. Puedes preparar la regla antes de activar nada.
+2. Junto a **Oferta mínima**, escribe un porcentaje del precio pedido.
+   Por ejemplo, 90 significa «acepta cualquier oferta del 90 % del precio
+   pedido o más». Puedes elegir entre 50 y 100.
+3. Junto a **Precio mínimo**, escribe un precio mínimo opcional. Por
+   ejemplo, 5 £ significa «ignora todo lo que baje de 5 £, sea cual sea
+   el porcentaje». Déjalo en 0 para no tener mínimo.
+4. **Plataformas**: marca las que quieras entre Depop, Vinted y eBay. La
+   misma regla se aplica a todas las que marques.
+5. **Comprobar cada**: cada cuánto se comprueba: 5, 10, 15 o 30 minutos,
+   o 1 hora (10 minutos por defecto).
+6. Haz clic en **Iniciar** en la parte inferior de la ventana para activar
+   la aceptación automática. Al lado, la ventana indica **activado** o
+   **desactivado**. Mientras está activada, el botón pasa a ser
+   **Parar**; haz clic en él para desactivarla.
+
+Al activarla se hace una comprobación al momento, así que no tienes que
+esperar un intervalo entero para verla funcionar. **Iniciar** sigue en
+gris hasta que marques una marketplace, y la ventana dice **Elige una
+plataforma para aceptar automáticamente.** Si cambias la regla mientras
+está activada, se aplica desde la siguiente comprobación.
+
+Los pasos 2 a 5 se pueden rellenar de golpe con un preajuste
+(**Predeterminado**: 90 %, sin precio mínimo, cada 10 minutos, sin
+ninguna marketplace marcada; **Prudente**: 95 %, cada 30 minutos), y
+puedes guardar los tuyos. Que la aceptación automática esté en marcha
+nunca forma parte de un preajuste. Consulta [Ofertas](/docs/buyers/offers)
+para saber cómo funcionan y se sincronizan los preajustes.
+
+## Mantén abierta la marketplace
+
+Las comprobaciones se hacen en segundo plano mientras Chrome está
+abierto, incluso con el panel cerrado. SaleLinx lee y acepta las ofertas
+a través de tus pestañas de las marketplaces con la sesión iniciada, así
+que mantén abierta una pestaña de Depop y otra de Vinted para las
+plataformas que hayas marcado. eBay no necesita ninguna pestaña abierta.
+Si no se puede conectar con una marketplace, esa comprobación no
+encuentra nada allí y lo vuelve a intentar en el siguiente intervalo; las
+demás se comprueban igualmente. La cuenta de Depop o de Vinted con la
+sesión iniciada tiene que ser la que vinculaste a SaleLinx.
+
+En Vinted, cada comprobación mira las conversaciones de los últimos 7
+días.
+
+## Estado y ofertas aceptadas
+
+Cuando la aceptación automática está activada, la ventana muestra:
+
+- **Última ejecución**: cuándo terminó la última comprobación y cuántas
+  ofertas aceptó, o **Comprobando…** mientras hay una en marcha.
+- **Próxima ejecución**: una cuenta atrás hasta la siguiente
+  comprobación.
+- **Aceptadas recientemente**: las cinco últimas ofertas que SaleLinx
+  aceptó por ti, con la marketplace, el artículo, el precio y cuándo, para
+  que puedas revisar sus decisiones.
+
+## Ventajas y desventajas
+
+La aceptación automática aceptará a veces ofertas a las que habrías
+respondido con una contraoferta. Fija el umbral con prudencia; un 90 % es
+un valor de partida sensato. Si lo pones en 70 %, aceptarás
+automáticamente ofertas muy bajas que podrías haber subido unas libras.
+
+El precio mínimo es el control más seguro en tiendas con precios
+variados. Un umbral del 90 % en un artículo de 5 £ sigue aceptando
+4,50 £; un mínimo de 5 £ lo impide.
+
+## Lo que no hace
+
+- **No hace contraofertas**: solo acepta. Una contraoferta necesita tu
+  criterio para saber cuánto bajar.
+- **No rechaza**: las ofertas por debajo del umbral se quedan en la lista
+  de pendientes para ti. Las marketplaces hacen caducar las ofertas sin
+  respuesta según sus propios plazos.
+- **No toca las ofertas que ya has respondido**: solo mira las ofertas
+  pendientes, y se salta una que acabes de responder a mano.
+
+## Consejos
+
+- Empieza con el preajuste **Prudente** y baja el porcentaje después de
+  revisar **Aceptadas recientemente** durante unos días.
+- Pon un precio mínimo si vendes artículos baratos junto a otros caros.
+- Mantén abierta y con la sesión iniciada una pestaña de Depop y otra de
+  Vinted mientras Chrome esté en marcha, o esas comprobaciones no
+  encontrarán nada.
+
+## Plan y acceso
+
+**Aceptar ofertas automáticamente** está incluido en **Pro y Business**.
+En Básico, Starter y la prueba gratuita, usar los controles de la ventana
+te pide que mejores de plan. Starter y la prueba gratuita pueden seguir
+aceptando, rechazando y haciendo contraofertas en cada tarjeta. Si tu
+plan deja de incluirlo, o cierras sesión, la aceptación automática se
+desactiva sola en su siguiente comprobación.
+
+## Siguientes pasos
+
+- [Ofertas](/docs/buyers/offers): la bandeja manual para las ofertas por
+  debajo de tu umbral.
+- [Bajadas de precio](/docs/automate/price-drops): baja precios para que
+  dejen de llegar ofertas tan bajas.
+- [Enviar ofertas](/docs/automate/send-offers): haz ofertas a quienes
+  dieron me gusta a tus artículos de Vinted o siguen tus anuncios de
+  eBay.

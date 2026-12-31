@@ -4,8 +4,7 @@ export const metadata = {
     'Re-save Depop listings to bump them up in search without changing the price, photos or wording. Run manually, or on a schedule in the background.',
   category: 'inventory',
   slug: 'refresh',
-  order: 4,
-  updated: '2026-11-17',
+  updated: '2026-12-30',
   tags: ['refresh', 'depop', 'visibility', 'scheduler', 'presets'],
   marketplaces: ['depop'],
   status: 'published',
@@ -23,8 +22,8 @@ The tab has two parts:
 - **Auto-Refresh** - refreshes your shop on a schedule, every 4 to 24
   hours, even with the panel closed. Pro and Business only.
 - **Manual refresh** - tick the listings you want and click
-  **Refresh**, or use **Refresh All**. On every plan, within a daily
-  allowance.
+  **Refresh**, or use **Refresh All**. Starter and higher, including the
+  free trial, within a daily allowance.
 
 Refresh is Depop only. It works from any page, as long as a Depop tab
 is open somewhere in Chrome.
@@ -209,8 +208,8 @@ pick an interval that fits inside it.
 
 ## Pacing and safety
 
-Manual and scheduled runs go through SaleLinx&rsquo;s pacing, so the
-run looks like normal editing rather than a burst. If Depop starts
+Manual and scheduled runs go through SaleLinx&rsquo;s pacing, one
+listing at a time. If Depop starts
 refusing requests, the run backs off and retries a few times; if it
 keeps happening, the run stops. If Depop denies access outright, the
 run stops immediately, and you should sign out of Depop and back in
@@ -222,6 +221,15 @@ the listings it set out to do, or you stop it.
 If Depop won&rsquo;t save a particular listing, that listing is left
 exactly as it was and the run moves on. This usually means its
 category or size needs re-selecting on depop.com.
+
+## Tips
+
+- Set **Skip listings refreshed in the last (days)** so your allowance goes
+  on the listings that have waited longest.
+- On a big shop, let Auto-Refresh cover it over several runs.
+- Keep a Depop tab open and signed in when a scheduled run is due.
+- If listings still don&rsquo;t move, try
+  [Relist](/docs/inventory/relist) or a price change.
 
 ## Daily allowance
 
@@ -235,8 +243,8 @@ today; see [Settings](/docs/getting-started/settings).
 Applying a layout in [Shop Designer](/docs/inventory/shop-designer)
 doesn&rsquo;t use this allowance.
 
-Manual refresh is on every plan, including the free trial.
-Auto-Refresh is Pro and Business only.
+Manual refresh needs Starter or higher, including the free trial. Basic
+has no refreshes. Auto-Refresh is Pro and Business only.
 
 ## Next steps
 
