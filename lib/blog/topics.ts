@@ -2,6 +2,7 @@
 export const TOPICS: string[][] = [
   [
     'best-crosslisting-apps-uk',
+    'best-crosslisting-apps-us',
     'salelinx-vs-crosslist',
     'salelinx-vs-vendoo',
     'salelinx-vs-list-perfectly',
