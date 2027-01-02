@@ -24,7 +24,7 @@ import {
   STALENESS_TONE,
 } from "@/lib/admin/relative-time";
 import { useClientNow } from "@/lib/admin/use-client-now";
-import { compareVersions, highestVersion } from "@/lib/admin/version";
+import { compareVersions, highestVersion, installVersion } from "@/lib/admin/version";
 import { TIER_ORDER } from "@/lib/admin/tiers";
 import {
   accountPlan,
@@ -371,13 +371,17 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
     ] as [string, string][];
   }, [users]);
 
-  // Newest version anyone has reported, used only to tint rows behind it. Read
+  // Newest version anyone has reported for each app, used only to tint rows behind it. Read
   // from the whole roster rather than the filtered view so the ceiling does not
   // move when a filter is applied and half the users stop looking outdated.
-  const newestVersion = useMemo(
-    () => highestVersion(users.map((u) => u.extension_version)),
-    [users],
-  );
+  const newestVersion = useMemo(() => {
+    const byApp = new Map<string, string | null>();
+    for (const u of users) {
+      const { app, version } = installVersion(u.user_agents[0] ?? null, u.extension_version);
+      byApp.set(app, highestVersion([byApp.get(app) ?? null, version]));
+    }
+    return byApp;
+  }, [users]);
 
   const visible = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -439,10 +443,11 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
       if (browser !== "all" && !browserNames(u.user_agents).includes(browser)) return false;
       if (device !== "all" && (u.signup_device ?? "unknown") !== device) return false;
       if (version !== "all") {
-        const v = u.extension_version;
+        const { app, version: v } = installVersion(u.user_agents[0] ?? null, u.extension_version);
+        const newest = newestVersion.get(app) ?? null;
         if (version === "none" ? v !== null : v === null) return false;
-        if (version !== "none" && newestVersion !== null) {
-          const behind = compareVersions(v!, newestVersion) < 0;
+        if (version !== "none" && newest !== null) {
+          const behind = compareVersions(v!, newest) < 0;
           if (behind !== (version === "outdated")) return false;
         }
       }
@@ -825,7 +830,7 @@ export function AdminUserTable({ initialUsers, deletedAccounts, hiddenUserIds, t
                     </td>
                     <td className="whitespace-nowrap px-3 py-2">
                       <VersionCell
-                        version={u.extension_version}
+                        {...installVersion(u.user_agents[0] ?? null, u.extension_version)}
                         newest={newestVersion}
                       />
                     </td>
@@ -1176,8 +1181,8 @@ function FilterSelect({
   );
 }
 
-// Extension version of the user's freshest install. Amber means they are behind
-// the newest version anyone has reported, which is the roster's whole purpose:
+// Version of the user's freshest install. Amber means they are behind the
+// newest version anyone has reported for the same app, which is the roster's whole purpose:
 // spotting who is still running a build a bug was already fixed in.
 //
 // "-" covers two different things that look the same here: an install that has
@@ -1185,19 +1190,22 @@ function FilterSelect({
 // 015_device_session_version.sql (which reports no version). Both resolve
 // themselves once the user updates.
 function VersionCell({
+  app,
   version,
-  newest,
+  newest: newestByApp,
 }: {
+  app: string;
   version: string | null;
-  newest: string | null;
+  newest: Map<string, string | null>;
 }) {
   if (!version) return <span className="text-zinc-400">-</span>;
+  const newest = newestByApp.get(app) ?? null;
   const outdated = newest !== null && compareVersions(version, newest) < 0;
   if (!outdated) {
     return (
       <span
         className="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-xs text-emerald-700"
-        title="Newest reported version"
+        title={`Newest reported ${app} version`}
       >
         {version}
       </span>
@@ -1206,7 +1214,7 @@ function VersionCell({
   return (
     <span
       className="rounded bg-amber-50 px-1.5 py-0.5 font-mono text-xs text-amber-700"
-      title={`Behind the newest reported version (${newest})`}
+      title={`Behind the newest reported ${app} version (${newest})`}
     >
       {version}
     </span>
