@@ -1,3 +1,5 @@
+import { browserName } from "@/lib/admin/browser";
+
 // Extension version comparison for the admin console.
 //
 // Versions reach us self-reported through the device_sessions heartbeat
@@ -51,3 +53,26 @@ export function highestVersion(versions: (string | null)[]): string | null {
   }
   return best;
 }
+
+// Phone builds up to 1.1.0 reported the extension version they were built from.
+const BUILT_FROM: Record<string, Record<string, string>> = {
+  "App Store": { "1.3.0": "1.0", "1.3.5": "1.0", "1.4.0": "1.1.0" },
+  "Google Play": {
+    "1.3.0": "1.0",
+    "1.3.3": "1.0",
+    "1.3.4": "1.0.1-1.0.2",
+    "1.3.5": "1.0.3-1.0.4",
+    "1.4.0": "1.1.0",
+  },
+};
+
+/** An install's app, and that app's own version. */
+export function installVersion(
+  userAgent: string | null,
+  reported: string | null,
+): { app: string; version: string | null } {
+  const app = browserName(userAgent);
+  if (app !== "App Store" && app !== "Google Play") return { app: "Extension", version: reported };
+  return { app, version: (reported && BUILT_FROM[app][reported]) || reported };
+}
+

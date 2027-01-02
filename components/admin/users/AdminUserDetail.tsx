@@ -39,6 +39,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { browserName } from "@/lib/admin/browser";
+import { installVersion } from "@/lib/admin/version";
 import { requireReauth } from "@/lib/admin/reauth";
 import { ReauthModal } from "@/components/admin/ReauthModal";
 import { UserRatings } from "@/components/admin/reviews/UserRatings";
@@ -1110,7 +1111,7 @@ function Devices({
                     no version. */}
                 {d.extension_version ? (
                   <span className="ml-1.5 rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-zinc-600">
-                    v{d.extension_version}
+                    v{installVersion(d.user_agent, d.extension_version).version}
                   </span>
                 ) : (
                   <span className="ml-1.5 text-zinc-400" title="This install has not reported a version yet">
